@@ -323,4 +323,50 @@ public class EstadualTestes
         Assert.Equal(1, tabela.Sum(l => l.Bonus));
         Assert.Equal(tabela.Skip(1).Select(l => l.ClubeId), estadual.Rebaixados);
     }
+
+    [Fact]
+    public void Cearense_SegundaFaseComOsTresPrimeirosESemifinalNoGrupoNovo()
+    {
+        var definicao = new Estadual("cearense", "CE", "Cearense",
+            new FaseDeLiga("Primeira fase", 1, [Clubes("a", 5), Clubes("b", 5)]),
+            new FaseMataMata("Mata-mata", ChaveamentoMataMata.DentroDoGrupoAteASemi, [Etapa("Semifinal", true), Etapa("Final", true)]),
+            2,
+            grupoDoRebaixamento: new GrupoDeRebaixamento("Quadrangular", 2, 1, 2),
+            segundaFase: new SegundaFase("Segunda fase", 3));
+
+        var estadual = JogarTudo(definicao, 6);
+
+        Assert.True(estadual.Encerrado);
+        Assert.Equal(3, estadual.DatasDaSegunda);
+        var (a, b) = (estadual.Tabelas()[0], estadual.Tabelas()[1]);
+        var grupos = estadual.GruposDaSegunda;
+        Assert.Equal(a.Take(3).Select(l => l.ClubeId).Order(), grupos[0].Order());
+        Assert.Equal(b.Take(3).Select(l => l.ClubeId).Order(), grupos[1].Order());
+        // Segunda fase sem levar pontos: cada clube joga 3 vezes, só contra o outro grupo novo.
+        Assert.All(estadual.TabelasDaSegunda().SelectMany(t => t), l => Assert.Equal(3, l.Jogos));
+        // Semifinal 1º × 2º de cada grupo novo; a final cruza os grupos.
+        var segunda = estadual.TabelasDaSegunda();
+        Assert.All(estadual.Etapas[0], c => Assert.Contains(segunda, t =>
+            t.Take(2).Select(l => l.ClubeId).Order().SequenceEqual(new[] { c.MelhorId, c.PiorId }.Order())));
+        Assert.Equal(4, estadual.ClubesDoRebaixamento.Count);
+        Assert.Equal(2, estadual.Rebaixados.Count);
+    }
+
+    [Fact]
+    public void Goiano_GruposSoParaOCruzamentoComTabelaUnica()
+    {
+        var definicao = new Estadual("goiano", "GO", "Goianão",
+            new FaseDeLiga("Primeira fase", 1, [Clubes("a", 4), Clubes("b", 4), Clubes("c", 4)], ModoDeLiga.Cruzado, UmaTabela: true),
+            new FaseMataMata("Mata-mata", ChaveamentoMataMata.Geral, [Etapa("Quartas", true), Etapa("Semifinal", true), Etapa("Final", true)]),
+            2);
+
+        var estadual = JogarTudo(definicao, 9);
+
+        Assert.True(estadual.Encerrado);
+        Assert.Single(estadual.Tabelas());
+        Assert.All(estadual.TabelaGeral(), l => Assert.Equal(8, l.Jogos));
+        var top8 = estadual.TabelaGeral().Take(8).Select(l => l.ClubeId).ToHashSet();
+        Assert.All(estadual.Etapas[0], c => Assert.True(top8.Contains(c.MelhorId) && top8.Contains(c.PiorId)));
+        Assert.Equal(estadual.TabelaGeral().TakeLast(2).Select(l => l.ClubeId).Order(), estadual.Rebaixados.Order());
+    }
 }

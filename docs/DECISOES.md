@@ -241,3 +241,11 @@ Formato curto: contexto → decisão → consequência. Quando houver decisões 
   - **Copa com reforço** (Taça ACESC do Catarinense): os eliminados das quartas jogam uma repescagem e os vencedores enfrentam os eliminados das semifinais; a etapa espera as semifinais acabarem. Cada etapa de mata-mata agora tem a sua data de início.
   - **Calibração:** com mais clubes da Série A jogando estadual (que serve de pré-temporada e dá entrosamento), a meta "campeão entre os 4 mais fortes" ficou mais perto do limite e oscilava cerca de 10 pontos com 30 temporadas. O padrão subiu para 90 temporadas (77% com a seed 1).
 - **Consequência:** são 26 clubes novos só do estadual, e o mundo passa a ter 113. O Galo Maringá veio vazio da API e tem elenco gerado. As cores dos clubes novos são estimativa nossa. Detalhes não confirmados na fonte: a final do Paranaense em ida e volta, o mando na Taça ACESC e o cruzamento da semifinal dela. Faltam 19 estaduais.
+
+### D-045 · Cearense, Goiano e Paraense: segunda fase de grupos e tabela única com cruzamento (2026-11-28)
+- **Contexto:** quarto lote dos estaduais. Formatos lidos na Wikipédia e em matérias de jornal; onde a fonte não era clara, a regra é estimativa nossa.
+- **Decisão:**
+  - **Segunda fase** (Cearense): os 3 primeiros de cada grupo da 1ª fase formam os grupos C e D, sem levar os pontos, e jogam cruzado (3 jogos). Os 2 primeiros de cada grupo novo fazem a semifinal entre si, e a final junta os vencedores. Os 2 últimos de cada grupo da 1ª fase jogam o quadrangular da permanência; caem 2.
+  - **Tabela única com grupos** (`umaTabela`): no Goiano (3 grupos de 4) e no Paraense (2 de 6) os grupos só definem quem enfrenta quem; a classificação é uma só e vão ao mata-mata os 8 primeiros.
+  - **Fora por enquanto:** disputas de 3º e 5º lugar e a Taça Padre Cícero (Cearense), o playoff entre 10º e 11º e o torneio de 5º a 8º (Goiano).
+- **Consequência:** são 25 clubes novos só do estadual, e o mundo passa a ter 138. A composição dos grupos do Goiano e do Cearense é estimativa nossa. São Raimundo-PA e Amazônia vieram vazios da API e têm elenco gerado; São Francisco-PA e Bragantino-PA vieram incompletos e o jogo completa. As cores dos clubes novos são estimativa nossa. Faltam 16 estaduais.

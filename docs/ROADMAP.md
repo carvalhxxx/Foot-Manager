@@ -5,7 +5,7 @@ Cada entrega termina com testes passando, commit claro e este arquivo atualizado
 
 ## Em andamento
 
-- **Estaduais (D-042) · G:** os 27, no formato de cada federação, em lotes. Feito: motor de formatos (copas paralelas, grupo ou mata-mata do rebaixamento, folgas, sorteio e campo neutro), calendário antes do Brasileirão, save, telas, Paulistão, Carioca, Mineiro, Gauchão, Paranaense, Catarinense, Baiano e Pernambucano. Faltam os outros 19 (pesquisa do formato e leitura única dos elencos novos na API).
+- **Estaduais (D-042) · G:** os 27, no formato de cada federação, em lotes. Feito: motor de formatos (copas paralelas, grupo ou mata-mata do rebaixamento, folgas, sorteio e campo neutro), calendário antes do Brasileirão, save, telas, Paulistão, Carioca, Mineiro, Gauchão, Paranaense, Catarinense, Baiano, Pernambucano, Cearense, Goiano e Paraense. Faltam os outros 16 (pesquisa do formato e leitura única dos elencos novos na API).
 
 ## Refinando
 
@@ -29,6 +29,9 @@ _(nada)_
 Mobile, saves na nuvem, ligas online entre amigos, modelo freemium/assinatura.
 
 ## Feito
+
+### Estaduais, etapa 4: Cearense, Goiano e Paraense · G
+- Segunda fase de grupos com os 3 primeiros de cada grupo e semifinal no grupo novo, quadrangular da permanência (Cearense); grupos só para o cruzamento com tabela única (Goiano e Paraense) (D-045). 25 clubes novos só do estadual, com elencos da leitura única da API-Football.
 
 ### Estaduais, etapa 3: Paranaense, Catarinense, Baiano e Pernambucano · G
 - Folgas no mata-mata (Pernambucano), chave só no grupo até a semifinal e Torneio da Morte (Paranaense), Taça ACESC com reforço dos eliminados da semifinal e bônus ao melhor 5º no quadrangular (Catarinense), Baiano em pontos corridos com semifinal e final em jogo único (D-044). 26 clubes novos só do estadual, com elencos da leitura única da API-Football. Calibração com 90 temporadas.

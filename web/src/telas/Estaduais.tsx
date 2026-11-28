@@ -50,6 +50,17 @@ export function Estaduais({ estaduais, meuClubeId }: Props) {
         />
       ))}
 
+      {(estadual.gruposDaSegunda ?? []).map((g) => (
+        <TabelaGrupo
+          key={g.nome}
+          grupo={g}
+          titulo={`${estadual.nome} · ${g.nome}`}
+          classificados={estadual.classificadosDaSegunda}
+          rebaixados={0}
+          meuClubeId={meuClubeId}
+        />
+      ))}
+
       {estadual.etapas.map((etapa) => (
         <Etapa key={etapa.nome} etapa={etapa} titulo={etapa.nome} />
       ))}
@@ -83,7 +94,7 @@ export function Estaduais({ estaduais, meuClubeId }: Props) {
         )}
         <ul className="legenda-lista">
           {estadual.classificadosPorGrupo > 0 && (
-            <li className="legenda-zona zona-Acesso">{t.zonaClassificacao(estadual.classificadosPorGrupo)}</li>
+            <li className="legenda-zona zona-Acesso">{t.zonaClassificacao(estadual.classificadosPorGrupo, estadual.gruposDaSegunda !== undefined || estadual.classificadosDaSegunda > 0)}</li>
           )}
           {estadual.zonaDoRebaixamento > 0 && (
             <li className="legenda-zona zona-Rebaixamento">

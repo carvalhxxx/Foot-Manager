@@ -91,6 +91,7 @@ Estaduais jogados antes da 1ª rodada do Brasileirão. Sem o arquivo, o mundo n�
         "turnos": 1,                   // 1 ou 2
         "modo": "Potes",               // DentroDoGrupo (padrão), Cruzado ou Potes
         "jogosContraOutrosPotes": 5,   // só nos potes
+        "umaTabela": false,            // opcional: grupos só para o cruzamento, com tabela única (Goiano, Paraense)
         "grupos": [["santos", "palmeiras", "sao-paulo", "corinthians"], ["..."]]
       },
       "mataMata": {                    // opcional
@@ -103,6 +104,11 @@ Estaduais jogados antes da 1ª rodada do Brasileirão. Sem o arquivo, o mundo n�
           { "nome": "Semifinal", "idaEVolta": true, "desempate": "Penaltis", "sorteio": true },
           { "nome": "Final", "idaEVolta": false, "desempate": "MelhorCampanha", "campoNeutro": true }
         ]
+      },
+      "segundaFase": {                 // opcional: os primeiros de cada grupo formam grupos novos, sem levar pontos (Cearense)
+        "nome": "Segunda fase",
+        "porGrupo": 3,
+        "turnos": 1
       },
       "copa": {                        // opcional: copa paralela
         "nome": "Taça Rio",

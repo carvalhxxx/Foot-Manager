@@ -98,7 +98,7 @@ public sealed class ConfrontoEstadual
 
 /// <summary>
 /// Números de etapa dos jogos do estadual: 0 é a fase de liga, 1 a 9 o mata-mata principal, 11 em diante a copa
-/// paralela (11 = 1ª etapa), -1 o grupo do rebaixamento e -2 o rebaixamento em mata-mata. Saves antigos só têm 0 e o
+/// paralela (11 = 1ª etapa), -1 o grupo do rebaixamento, -2 o rebaixamento em mata-mata e -3 a segunda fase de grupos. Saves antigos só têm 0 e o
 /// mata-mata, e continuam valendo.
 /// </summary>
 public static class EtapaEstadual
@@ -106,6 +106,7 @@ public static class EtapaEstadual
     public const int Liga = 0;
     public const int Rebaixamento = -1;
     public const int RebaixamentoMataMata = -2;
+    public const int SegundaFase = -3;
     public const int Copa = 10;
 
     public static bool EhMataMata(int etapa) => etapa is > Liga and < Copa;
@@ -127,6 +128,8 @@ public sealed class EstadualDaTemporada
     private List<string>? _clubesDoRebaixamento;
     private string? _bonus;
     private IReadOnlyList<IReadOnlyList<JogoAgendado>> _calendarioRebaixamento = [];
+    private IReadOnlyList<IReadOnlyList<string>>? _gruposDaSegunda;
+    private IReadOnlyList<IReadOnlyList<JogoAgendado>> _calendarioSegunda = [];
 
     public EstadualDaTemporada(Estadual definicao, ulong seed)
     {
@@ -135,8 +138,14 @@ public sealed class EstadualDaTemporada
         _seed = seed;
         CalendarioLiga = CalendarioEstadual.Liga(definicao.Liga, new GeradorAleatorio(seed));
 
+        if (definicao.SegundaFase is { } segunda)
+        {
+            // Grupos de mesmo tamanho jogando cruzado: uma data por adversário (vezes os turnos).
+            DatasDaSegunda = segunda.PorGrupo * segunda.Turnos;
+        }
+
         var mataMata = definicao.MataMata?.Etapas ?? [];
-        _principal = new Chave(0, mataMata, Inicios(mataMata, DatasDaLiga + 1, _ => 0));
+        _principal = new Chave(0, mataMata, Inicios(mataMata, DatasDaLiga + DatasDaSegunda + 1, _ => 0));
         if (definicao.Copa is { } copa)
         {
             var primeira = copa.DaEtapa == 0 ? DatasDaLiga + 1 : _principal.FimDaEtapa(copa.DaEtapa - 1) + 1;
@@ -154,6 +163,17 @@ public sealed class EstadualDaTemporada
     public Estadual Definicao { get; }
     public IReadOnlyList<IReadOnlyList<JogoAgendado>> CalendarioLiga { get; }
     public int DatasDaLiga => CalendarioLiga.Count;
+
+    /// <summary>Datas da segunda fase de grupos (0 se não houver).</summary>
+    public int DatasDaSegunda { get; }
+
+    /// <summary>Grupos da segunda fase (vazio até a 1ª fase acabar).</summary>
+    public IReadOnlyList<IReadOnlyList<string>> GruposDaSegunda => _gruposDaSegunda ?? [];
+
+    public bool SegundaEncerrada =>
+        Definicao.SegundaFase is null
+        || (_gruposDaSegunda is not null
+            && _disputados.Count(j => j.Etapa == EtapaEstadual.SegundaFase) == _calendarioSegunda.Sum(d => d.Count));
 
     /// <summary>Datas do rebaixamento (começa logo depois da fase de liga).</summary>
     public int DatasDoRebaixamento
@@ -206,7 +226,7 @@ public sealed class EstadualDaTemporada
                 : _disputados.Count(j => j.Etapa == EtapaEstadual.Rebaixamento) == _calendarioRebaixamento.Sum(d => d.Count)));
 
     public bool Encerrado =>
-        LigaEncerrada && (Definicao.MataMata is null || Campeao is not null) && (_copa is null || CampeaoDaCopa is not null)
+        LigaEncerrada && SegundaEncerrada && (Definicao.MataMata is null || Campeao is not null) && (_copa is null || CampeaoDaCopa is not null)
         && RebaixamentoEncerrado;
 
     /// <summary>Campeão: o da final ou, sem mata-mata, o líder da fase de liga.</summary>
@@ -303,6 +323,21 @@ public sealed class EstadualDaTemporada
             .Select((l, i) => l with { Posicao = i + 1 })];
     }
 
+    /// <summary>Tabelas dos grupos da segunda fase: só os jogos dela (vazio até ela começar).</summary>
+    public IReadOnlyList<IReadOnlyList<LinhaTabela>> TabelasDaSegunda()
+    {
+        if (_gruposDaSegunda is null)
+        {
+            return [];
+        }
+
+        var placares = _disputados.Where(j => j.Etapa == EtapaEstadual.SegundaFase).Select(j => j.Placar).ToList();
+        var geral = Classificacao.Calcular(_gruposDaSegunda.SelectMany(g => g), placares, _seed);
+        return [.. _gruposDaSegunda.Select(g => (IReadOnlyList<LinhaTabela>)[.. geral
+            .Where(l => g.Contains(l.ClubeId, StringComparer.Ordinal))
+            .Select((l, i) => l with { Posicao = i + 1 })])];
+    }
+
     /// <summary>Tabela de cada grupo (uma só quando a tabela é única), com a posição dentro do grupo.</summary>
     public IReadOnlyList<IReadOnlyList<LinhaTabela>> Tabelas()
     {
@@ -321,6 +356,7 @@ public sealed class EstadualDaTemporada
     public string NomeDaEtapa(int etapa) => etapa switch
     {
         EtapaEstadual.Liga => Definicao.Liga.Nome,
+        EtapaEstadual.SegundaFase => Definicao.SegundaFase!.Nome,
         EtapaEstadual.Rebaixamento or EtapaEstadual.RebaixamentoMataMata => Definicao.GrupoDoRebaixamento!.Nome,
         _ when EtapaEstadual.EhCopa(etapa) => $"{Definicao.Copa!.Nome}: {Definicao.Copa.Etapas[etapa - EtapaEstadual.Copa - 1].Nome}",
         _ => Definicao.MataMata!.Etapas[etapa - 1].Nome,
@@ -343,6 +379,14 @@ public sealed class EstadualDaTemporada
         }
 
         var jogos = new List<JogoEstadualMarcado>();
+        var d2 = data - DatasDaLiga - 1;
+        if (d2 < _calendarioSegunda.Count)
+        {
+            jogos.AddRange(_calendarioSegunda[d2]
+                .Select((j, i) => new JogoEstadualMarcado(EtapaEstadual.SegundaFase, i, 0, j.MandanteId, j.VisitanteId))
+                .Where(j => !Disputado(EtapaEstadual.SegundaFase, data, j.Confronto)));
+        }
+
         jogos.AddRange(_principal.Jogos(data));
         if (_copa is not null)
         {
@@ -454,10 +498,17 @@ public sealed class EstadualDaTemporada
             MontarRebaixamento(grupo);
         }
 
-        var campanha = TabelaGeral().Select((l, i) => (l.ClubeId, i)).ToDictionary(x => x.ClubeId, x => x.i, StringComparer.Ordinal);
-        if (Definicao.MataMata is { } mataMata)
+        if (Definicao.SegundaFase is { } segunda && _gruposDaSegunda is null)
         {
-            Montar(_principal, campanha, k => k == 0 ? PrimeirosConfrontos(mataMata) : Seguintes(_principal, k));
+            MontarSegunda(segunda);
+        }
+
+        var campanha = TabelaGeral().Select((l, i) => (l.ClubeId, i)).ToDictionary(x => x.ClubeId, x => x.i, StringComparer.Ordinal);
+        if (Definicao.MataMata is { } mataMata && SegundaEncerrada)
+        {
+            // Com segunda fase, a campanha que vale para mando e vantagem é a dela.
+            var campanhaDoMataMata = _gruposDaSegunda is null ? campanha : CampanhaDaSegunda(campanha);
+            Montar(_principal, campanhaDoMataMata, k => k == 0 ? PrimeirosConfrontos(mataMata) : Seguintes(_principal, k));
         }
 
         if (_copa is not null)
@@ -467,6 +518,29 @@ public sealed class EstadualDaTemporada
                 : k == 1 && copa.ReforcoDaEtapa > 0 ? ComReforco(copa, campanha)
                 : Seguintes(_copa, k));
         }
+    }
+
+    private void MontarSegunda(SegundaFase segunda)
+    {
+        var grupos = Tabelas().Select(t => (IReadOnlyList<string>)[.. t.Take(segunda.PorGrupo).Select(l => l.ClubeId)]).ToList();
+        var fase = new FaseDeLiga(segunda.Nome, segunda.Turnos, grupos, ModoDeLiga.Cruzado);
+        var calendario = CalendarioEstadual.Liga(fase, new GeradorAleatorio(_seed ^ GeradorDeMundo.HashEstavel("segunda-fase")));
+        _gruposDaSegunda = grupos;
+        _calendarioSegunda = [.. calendario.Select((d, i) =>
+            (IReadOnlyList<JogoAgendado>)[.. d.Select(j => new JogoAgendado(DatasDaLiga + 1 + i, j.MandanteId, j.VisitanteId))])];
+        if (_calendarioSegunda.Count != DatasDaSegunda)
+        {
+            throw new InvalidOperationException($"Segunda fase do estadual {Definicao.Id} fora das datas previstas.");
+        }
+    }
+
+    /// <summary>Ordem de campanha para o mata-mata: primeiro a tabela da segunda fase, depois o resto pela 1ª fase.</summary>
+    private Dictionary<string, int> CampanhaDaSegunda(Dictionary<string, int> primeira)
+    {
+        var placares = _disputados.Where(j => j.Etapa == EtapaEstadual.SegundaFase).Select(j => j.Placar).ToList();
+        var segunda = Classificacao.Calcular(_gruposDaSegunda!.SelectMany(g => g), placares, _seed).Select(l => l.ClubeId).ToList();
+        var ordem = segunda.Concat(primeira.OrderBy(x => x.Value).Select(x => x.Key).Where(id => !segunda.Contains(id)));
+        return ordem.Select((id, i) => (id, i)).ToDictionary(x => x.id, x => x.i, StringComparer.Ordinal);
     }
 
     private void MontarRebaixamento(GrupoDeRebaixamento grupo)
@@ -582,7 +656,7 @@ public sealed class EstadualDaTemporada
     /// <summary>Confrontos da 1ª etapa, na ordem da chave (vencedores de pares vizinhos se enfrentam depois).</summary>
     private List<(string, string?)> PrimeirosConfrontos(FaseMataMata mataMata)
     {
-        var tabelas = Tabelas();
+        var tabelas = _gruposDaSegunda is null ? Tabelas() : TabelasDaSegunda();
         if (mataMata.Chaveamento == ChaveamentoMataMata.CruzadoPorGrupo)
         {
             var pares = new List<(string, string?)>();
@@ -598,9 +672,15 @@ public sealed class EstadualDaTemporada
         if (mataMata.Chaveamento is ChaveamentoMataMata.DentroDoGrupo or ChaveamentoMataMata.DentroDoGrupoAteASemi)
         {
             var (a, b) = (tabelas[0], tabelas[1]);
-            return mataMata.Chaveamento == ChaveamentoMataMata.DentroDoGrupo
-                ? [(a[0].ClubeId, a[3].ClubeId), (b[1].ClubeId, b[2].ClubeId), (b[0].ClubeId, b[3].ClubeId), (a[1].ClubeId, a[2].ClubeId)]
-                : [(a[0].ClubeId, a[3].ClubeId), (a[1].ClubeId, a[2].ClubeId), (b[0].ClubeId, b[3].ClubeId), (b[1].ClubeId, b[2].ClubeId)];
+            if (mataMata.Chaveamento == ChaveamentoMataMata.DentroDoGrupo)
+            {
+                return [(a[0].ClubeId, a[3].ClubeId), (b[1].ClubeId, b[2].ClubeId), (b[0].ClubeId, b[3].ClubeId), (a[1].ClubeId, a[2].ClubeId)];
+            }
+
+            // Só no grupo: 1º × último classificado, 2º × penúltimo... em cada grupo, um grupo depois do outro.
+            var porGrupo = mataMata.Classificados / 2;
+            return [.. tabelas.SelectMany(t => Enumerable.Range(0, porGrupo / 2)
+                .Select(i => (t[i].ClubeId, (string?)t[porGrupo - 1 - i].ClubeId)))];
         }
 
         // Com folgas, as posições além dos classificados ficam vazias e o adversário delas passa direto.

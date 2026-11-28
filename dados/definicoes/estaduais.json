@@ -493,6 +493,164 @@
           }
         ]
       }
+    },
+    {
+      "id": "cearense",
+      "uf": "CE",
+      "nome": "Cearense",
+      "rebaixados": 2,
+      "liga": {
+        "nome": "Primeira fase",
+        "turnos": 1,
+        "modo": "DentroDoGrupo",
+        "grupos": [
+          [
+            "fortaleza",
+            "ferroviario",
+            "iguatu",
+            "maranguape",
+            "tirol"
+          ],
+          [
+            "ceara",
+            "floresta",
+            "horizonte",
+            "quixada",
+            "maracana-ce"
+          ]
+        ]
+      },
+      "mataMata": {
+        "nome": "Mata-mata",
+        "chaveamento": "DentroDoGrupoAteASemi",
+        "etapas": [
+          {
+            "nome": "Semifinal",
+            "idaEVolta": true,
+            "desempate": "Penaltis"
+          },
+          {
+            "nome": "Final",
+            "idaEVolta": true,
+            "desempate": "Penaltis"
+          }
+        ]
+      },
+      "segundaFase": {
+        "nome": "Segunda fase",
+        "porGrupo": 3,
+        "turnos": 1
+      },
+      "grupoDoRebaixamento": {
+        "nome": "Quadrangular da Permanência",
+        "porGrupo": 2,
+        "turnos": 1,
+        "rebaixados": 2
+      }
+    },
+    {
+      "id": "goiano",
+      "uf": "GO",
+      "nome": "Goianão",
+      "rebaixados": 2,
+      "liga": {
+        "nome": "Primeira fase",
+        "turnos": 1,
+        "modo": "Cruzado",
+        "umaTabela": true,
+        "grupos": [
+          [
+            "goias",
+            "anapolis",
+            "crac",
+            "inhumas"
+          ],
+          [
+            "vila-nova",
+            "anapolina",
+            "jataiense",
+            "centro-oeste"
+          ],
+          [
+            "atletico-go",
+            "abecat",
+            "aparecidense",
+            "goiatuba"
+          ]
+        ]
+      },
+      "mataMata": {
+        "nome": "Mata-mata",
+        "chaveamento": "Geral",
+        "etapas": [
+          {
+            "nome": "Quartas de final",
+            "idaEVolta": true,
+            "desempate": "Penaltis"
+          },
+          {
+            "nome": "Semifinal",
+            "idaEVolta": true,
+            "desempate": "Penaltis"
+          },
+          {
+            "nome": "Final",
+            "idaEVolta": true,
+            "desempate": "Penaltis"
+          }
+        ]
+      }
+    },
+    {
+      "id": "paraense",
+      "uf": "PA",
+      "nome": "Parazão",
+      "rebaixados": 2,
+      "liga": {
+        "nome": "Primeira fase",
+        "turnos": 1,
+        "modo": "Cruzado",
+        "umaTabela": true,
+        "grupos": [
+          [
+            "remo",
+            "sao-raimundo-pa",
+            "capitao-poco",
+            "tuna-luso",
+            "cameta",
+            "santa-rosa"
+          ],
+          [
+            "paysandu",
+            "sao-francisco-pa",
+            "bragantino-pa",
+            "castanhal",
+            "amazonia",
+            "aguia"
+          ]
+        ]
+      },
+      "mataMata": {
+        "nome": "Mata-mata",
+        "chaveamento": "Geral",
+        "etapas": [
+          {
+            "nome": "Quartas de final",
+            "idaEVolta": false,
+            "desempate": "Penaltis"
+          },
+          {
+            "nome": "Semifinal",
+            "idaEVolta": false,
+            "desempate": "Penaltis"
+          },
+          {
+            "nome": "Final",
+            "idaEVolta": true,
+            "desempate": "Penaltis"
+          }
+        ]
+      }
     }
   ]
 }

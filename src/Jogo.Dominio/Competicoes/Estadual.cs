@@ -41,8 +41,8 @@ public enum ChaveamentoMataMata
     DentroDoGrupo,
 
     /// <summary>
-    /// Dentro do grupo até a semifinal (Paranaense 2026): 1º × 4º e 2º × 3º de cada grupo, os vencedores se
-    /// enfrentam no próprio grupo e os campeões dos grupos fazem a final.
+    /// Dentro do grupo até a final (Paranaense 2026: 1º × 4º e 2º × 3º de cada grupo; Cearense: 1º × 2º): os
+    /// vencedores seguem no próprio grupo e os campeões dos grupos fazem a final.
     /// </summary>
     DentroDoGrupoAteASemi,
 }
@@ -61,18 +61,26 @@ public enum SelecaoDoMataMata
 public abstract record FaseEstadual(string Nome);
 
 /// <summary>
-/// Fase de liga. Com mais de um grupo, cada grupo tem a sua tabela (salvo nos potes, que usam tabela única).
+/// Fase de liga. Com mais de um grupo, cada grupo tem a sua tabela, salvo nos potes ou com
+/// <paramref name="UmaTabela"/> (grupos só para o cruzamento, como no Goiano e no Paraense 2026).
 /// </summary>
 public sealed record FaseDeLiga(
     string Nome,
     int Turnos,
     IReadOnlyList<IReadOnlyList<string>> Grupos,
     ModoDeLiga Modo = ModoDeLiga.DentroDoGrupo,
-    int JogosContraOutrosPotes = 0) : FaseEstadual(Nome)
+    int JogosContraOutrosPotes = 0,
+    bool UmaTabela = false) : FaseEstadual(Nome)
 {
-    /// <summary>Tabela única (um grupo só, ou potes) em vez de uma por grupo.</summary>
-    public bool TabelaUnica => Grupos.Count == 1 || Modo == ModoDeLiga.Potes;
+    /// <summary>Tabela única (um grupo só, potes ou grupos só para o cruzamento) em vez de uma por grupo.</summary>
+    public bool TabelaUnica => Grupos.Count == 1 || Modo == ModoDeLiga.Potes || UmaTabela;
 }
+
+/// <summary>
+/// Segunda fase de grupos (Cearense 2026): os <paramref name="PorGrupo"/> primeiros de cada grupo da 1ª fase formam um
+/// grupo novo, sem levar os pontos, e jogam cruzado contra os do outro grupo. O mata-mata sai das tabelas desta fase.
+/// </summary>
+public sealed record SegundaFase(string Nome, int PorGrupo, int Turnos = 1) : FaseEstadual(Nome);
 
 /// <summary>
 /// Uma etapa de mata-mata (quartas, semifinal, final...). Com <paramref name="Sorteio"/>, os confrontos
@@ -133,7 +141,7 @@ public sealed class Estadual
 {
     public Estadual(
         string id, string uf, string nome, FaseDeLiga liga, FaseMataMata? mataMata, int rebaixados,
-        CopaParalela? copa = null, GrupoDeRebaixamento? grupoDoRebaixamento = null)
+        CopaParalela? copa = null, GrupoDeRebaixamento? grupoDoRebaixamento = null, SegundaFase? segundaFase = null)
     {
         ArgumentNullException.ThrowIfNull(liga);
 
@@ -144,8 +152,16 @@ public sealed class Estadual
         MataMata = mataMata;
         Copa = copa;
         GrupoDoRebaixamento = grupoDoRebaixamento;
+        SegundaFase = segundaFase;
 
         var problemas = Problemas(liga, mataMata, copa, grupoDoRebaixamento);
+        if (segundaFase is not null && (liga.TabelaUnica || liga.Grupos.Count != 2 || segundaFase.PorGrupo < 2
+            || segundaFase.Turnos is not (1 or 2) || liga.Grupos.Any(g => g.Count < segundaFase.PorGrupo)
+            || mataMata is null || mataMata.Classificados > 2 * segundaFase.PorGrupo))
+        {
+            problemas.Add("Segunda fase: 2 grupos na 1ª fase e o mata-mata saindo dos grupos novos.");
+        }
+
         if (problemas.Count > 0)
         {
             throw new ArgumentException($"Estadual \"{id}\" inválido: {string.Join(" ", problemas)}");
@@ -164,6 +180,7 @@ public sealed class Estadual
     public FaseMataMata? MataMata { get; }
     public CopaParalela? Copa { get; }
     public GrupoDeRebaixamento? GrupoDoRebaixamento { get; }
+    public SegundaFase? SegundaFase { get; }
 
     /// <summary>Quantos caem (os últimos do grupo do rebaixamento, se houver; senão os últimos da campanha).</summary>
     public int Rebaixados { get; }
@@ -236,10 +253,16 @@ public sealed class Estadual
                 problemas.Add("O chaveamento cruzado precisa de um número par de grupos e de 2 classificados por grupo.");
             }
 
-            if (mataMata.Chaveamento is ChaveamentoMataMata.DentroDoGrupo or ChaveamentoMataMata.DentroDoGrupoAteASemi
+            if (mataMata.Chaveamento == ChaveamentoMataMata.DentroDoGrupo
                 && (liga.TabelaUnica || liga.Grupos.Count != 2 || mataMata.Classificados != 8))
             {
                 problemas.Add("O chaveamento dentro do grupo precisa de 2 grupos e 4 classificados por grupo.");
+            }
+
+            if (mataMata.Chaveamento == ChaveamentoMataMata.DentroDoGrupoAteASemi
+                && (liga.TabelaUnica || liga.Grupos.Count != 2 || mataMata.Classificados is not (4 or 8)))
+            {
+                problemas.Add("O chaveamento só no grupo precisa de 2 grupos e 2 ou 4 classificados por grupo.");
             }
 
             if (mataMata.Vagas != 0 && (mataMata.Vagas <= mataMata.Chave / 2 || mataMata.Vagas > mataMata.Chave

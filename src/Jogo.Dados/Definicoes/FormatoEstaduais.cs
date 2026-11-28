@@ -32,6 +32,7 @@ public static class FormatoEstaduais
                     Turnos = e.Liga.Turnos,
                     Modo = e.Liga.Modo.ToString(),
                     JogosContraOutrosPotes = e.Liga.Modo == ModoDeLiga.Potes ? e.Liga.JogosContraOutrosPotes : null,
+                    UmaTabela = e.Liga.UmaTabela ? true : null,
                     Grupos = [.. e.Liga.Grupos.Select(g => g.ToList())],
                 },
                 MataMata = e.MataMata is not { } mm ? null : new FaseMataMataJson
@@ -42,6 +43,7 @@ public static class FormatoEstaduais
                     Vagas = mm.Vagas == 0 ? null : mm.Vagas,
                     Etapas = Etapas(mm.Etapas),
                 },
+                SegundaFase = e.SegundaFase is not { } sf ? null : new SegundaFaseJson { Nome = sf.Nome, PorGrupo = sf.PorGrupo, Turnos = sf.Turnos },
                 Copa = e.Copa is not { } copa ? null : new CopaParalelaJson
                 {
                     Nome = copa.Nome,
@@ -105,7 +107,8 @@ public static class FormatoEstaduais
                 liga.Turnos ?? 1,
                 [.. (liga.Grupos ?? []).Select(g => (IReadOnlyList<string>)[.. g])],
                 Enum<ModoDeLiga>(liga.Modo ?? nameof(ModoDeLiga.DentroDoGrupo), "modo"),
-                liga.JogosContraOutrosPotes ?? 0);
+                liga.JogosContraOutrosPotes ?? 0,
+                liga.UmaTabela ?? false);
             var mataMata = e.MataMata is not { } mm ? null : new FaseMataMata(
                 mm.Nome ?? "Mata-mata",
                 Enum<ChaveamentoMataMata>(mm.Chaveamento ?? nameof(ChaveamentoMataMata.Geral), "chaveamento"),
@@ -115,7 +118,8 @@ public static class FormatoEstaduais
             var copa = e.Copa is not { } cp ? null : new CopaParalela(cp.Nome ?? "Copa", cp.DaEtapa ?? 0, Etapas(cp.Etapas), cp.ReforcoDaEtapa ?? 0);
             var grupo = e.GrupoDoRebaixamento is not { } g ? null : new GrupoDeRebaixamento(
                 g.Nome ?? "Rebaixamento", g.PorGrupo ?? 0, g.Turnos ?? 1, g.Rebaixados ?? 0, g.Repescagem ?? 0, g.MataMata ?? false, g.BonusAoMelhor ?? 0);
-            return new Estadual(e.Id ?? "", e.Uf ?? "", e.Nome ?? "", fase, mataMata, e.Rebaixados ?? 0, copa, grupo);
+            var segunda = e.SegundaFase is not { } sf ? null : new SegundaFase(sf.Nome ?? "Segunda fase", sf.PorGrupo ?? 0, sf.Turnos ?? 1);
+            return new Estadual(e.Id ?? "", e.Uf ?? "", e.Nome ?? "", fase, mataMata, e.Rebaixados ?? 0, copa, grupo, segunda);
         })];
     }
 
@@ -140,8 +144,16 @@ internal sealed class EstadualJson
     public int? Rebaixados { get; set; }
     public FaseDeLigaJson? Liga { get; set; }
     public FaseMataMataJson? MataMata { get; set; }
+    public SegundaFaseJson? SegundaFase { get; set; }
     public CopaParalelaJson? Copa { get; set; }
     public GrupoDeRebaixamentoJson? GrupoDoRebaixamento { get; set; }
+}
+
+internal sealed class SegundaFaseJson
+{
+    public string? Nome { get; set; }
+    public int? PorGrupo { get; set; }
+    public int? Turnos { get; set; }
 }
 
 internal sealed class CopaParalelaJson
@@ -169,6 +181,7 @@ internal sealed class FaseDeLigaJson
     public int? Turnos { get; set; }
     public string? Modo { get; set; }
     public int? JogosContraOutrosPotes { get; set; }
+    public bool? UmaTabela { get; set; }
     public List<List<string>>? Grupos { get; set; }
 }
 

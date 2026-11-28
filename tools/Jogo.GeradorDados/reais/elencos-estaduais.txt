@@ -992,3 +992,435 @@ jaguar|Edson Silva|ATA|30|
 jaguar|Juninho|ATA|26|
 jaguar|Léo Mago|ATA|23|
 jaguar|Wallace|ATA|31|
+ferroviario|Daniel|GOL|17|
+ferroviario|Junior Sivaldo|GOL|24|
+ferroviario|Victor Brasil|GOL|32|
+ferroviario|Bruno Miranda|DEF|26|
+ferroviario|Iago|DEF|26|
+ferroviario|Pablo Maldini|DEF|25|
+ferroviario|Thomas Luciano|DEF|24|
+ferroviario|Tiago Santana|DEF|27|
+ferroviario|Caio Bahia|MEI|24|
+ferroviario|Portel Fernando|MEI|25|
+ferroviario|Luan|MEI|20|
+ferroviario|Freitas Raphael|MEI|24|
+ferroviario|Brayan Rosa|MEI|20|
+ferroviario|Camilo|ATA|27|
+ferroviario|Carlinhos|ATA|27|
+ferroviario|Kiuan Gabriel|ATA|22|
+ferroviario|Y. Mena|ATA|26|
+ferroviario|Pablinho|ATA|22|
+ferroviario|Ricardo Paulo|ATA|19|
+tirol|Jonh Wilquer|GOL|27|
+tirol|Rayr|GOL|26|
+tirol|Dieguinho|DEF|33|
+tirol|Isaias dos Santos Vieira|DEF|25|
+tirol|Jairo|DEF|33|
+tirol|Lucas Gomes|DEF|29|
+tirol|Taua|DEF|25|
+tirol|Ytalo|DEF|24|
+tirol|Ze Augusto|DEF|32|
+tirol|César Sampaio|MEI|35|
+tirol|Fernandinho|MEI|18|
+tirol|Janeudo|MEI|35|
+tirol|Jeffinho|MEI|29|
+tirol|J. Lima|MEI|17|
+tirol|Correia Rodrigo|MEI|31|
+tirol|Sidin|MEI|29|
+tirol|Welton Santana|MEI|30|
+tirol|Dagoberto|ATA|22|
+tirol|Hulk Felipe|ATA|30|
+tirol|Natan Baiano|ATA|27|
+tirol|Rochinha|ATA|28|
+tirol|Walison Madalena|ATA|27|
+tirol|Wilkson|ATA|31|
+tirol|Yuri|ATA|21|
+horizonte|Frank|GOL|27|
+horizonte|Jean|GOL|25|
+horizonte|Daelson|DEF|32|
+horizonte|Lalim|DEF|22|
+horizonte|Max|DEF|27|
+horizonte|Pedro Cavalini|DEF|23|
+horizonte|Rafael|DEF|32|
+horizonte|Ray Sape|DEF|23|
+horizonte|Tiago Bettim|DEF|25|
+horizonte|Athyrson|MEI|23|
+horizonte|Italo Dude|MEI|29|
+horizonte|Lauro|MEI|20|
+horizonte|Ramos|MEI|22|
+horizonte|Henrique|ATA|21|
+horizonte|Leo Ribeiro|ATA|25|
+horizonte|Pentecoste|ATA|21|
+iguatu|Geferson|GOL|28|
+iguatu|Ytalo|GOL|25|
+iguatu|Ze Rafael|GOL|23|
+iguatu|Biel Potiguar|DEF|28|
+iguatu|Diguinho|DEF|24|
+iguatu|Eric|DEF|25|
+iguatu|João Pedro|DEF|21|
+iguatu|Marquinhos|DEF|22|
+iguatu|Tafinha|DEF|22|
+iguatu|Talisson Calcinha|DEF|28|
+iguatu|Menezes|MEI|23|
+iguatu|Caio|MEI|20|
+iguatu|Danilo|MEI|25|
+iguatu|Joao Neto|MEI|21|
+iguatu|Pedrinho|MEI|24|
+iguatu|Rogério|MEI|39|
+iguatu|Uchoa|MEI|24|
+iguatu|Victor Salvador|MEI|31|
+iguatu|Ze Oliveira|MEI|26|
+iguatu|J. Klaivert|ATA|22|
+iguatu|Leandrinho|ATA|25|
+iguatu|Matheus Lima|ATA|23|
+iguatu|Marcos Otacilio|ATA|30|
+maracana-ce|Douglas Dias|GOL|38|
+maracana-ce|D. Santos|GOL|24|
+maracana-ce|Geilson Souza|DEF|22|
+maracana-ce|Guilha|DEF|22|
+maracana-ce|Guilherme|DEF|26|
+maracana-ce|V. Oliveira|DEF|24|
+maracana-ce|Pedro da Dalto|DEF|22|
+maracana-ce|Willian|DEF|28|
+maracana-ce|V. Hugo|MEI|24|
+maracana-ce|Lincoln|MEI|33|
+maracana-ce|Luan Lucas|MEI|21|
+maracana-ce|Marcos Vinicius|MEI|27|
+maracana-ce|Patuta|MEI|32|
+maracana-ce|Robert|MEI|23|
+maracana-ce|Alison Araçoiaba|ATA|27|
+maracana-ce|Joao Gabriel|ATA|21|
+maracana-ce|Luís Soares|ATA|34|
+maracana-ce|Mateus Ramos|ATA|32|
+maracana-ce|Shider|ATA|24|
+maracana-ce|Testinha|ATA|33|
+maracana-ce|Valdo Paraiba|ATA|22|
+maracana-ce|Vinicius Ferreira|ATA|26|
+maranguape|Matheus Maldine|GOL|19|
+maranguape|Maxwell|GOL|25|
+maranguape|Otavio de Oliveira Duarte|GOL|26|
+maranguape|Germano|DEF|26|
+maranguape|Mael|DEF|23|
+maranguape|Nailton|DEF|25|
+maranguape|Rian Kelvi|DEF|22|
+maranguape|Adilton|MEI|29|
+maranguape|Clodo|MEI|24|
+maranguape|Doda|MEI|25|
+maranguape|Lessinho|MEI|30|
+maranguape|Paulo Roberto Araujo da Silva|MEI|18|
+maranguape|Wallyson|MEI|26|
+maranguape|O. de Azevedo|MEI|23|
+maranguape|Breno Araujo|ATA|22|
+maranguape|V. Ferreira|ATA|25|
+maranguape|Pedrinho|ATA|24|
+quixada|Kerven|GOL|31|
+quixada|M. Silva|GOL|28|
+quixada|Conrado|DEF|30|
+quixada|Erikin|DEF|27|
+quixada|Le Santos|DEF|31|
+quixada|Natan|DEF|25|
+quixada|W. Neto|DEF|24|
+quixada|Rafael|DEF|27|
+quixada|S. Santos|DEF|21|
+quixada|Anderson Paulista|MEI|27|
+quixada|Arquias|MEI|21|
+quixada|Caninde|MEI|23|
+quixada|Dico|MEI|38|
+quixada|Dim|MEI|36|
+quixada|Eduardo Ninja|MEI|29|
+quixada|Gustavo Queiroz|MEI|26|
+quixada|Kauan|MEI|22|
+quixada|Murilo|MEI|21|
+quixada|Renisson|MEI|20|
+quixada|Juninho Quixadá|ATA|38|
+quixada|Lucas|ATA|28|
+quixada|Lucas Santos|ATA|30|
+abecat|Bruno Pianissolla|GOL|38|
+abecat|Lucas Alves|GOL|28|
+abecat|Ryan Santos|GOL|19|
+abecat|Cleitinho|DEF|26|
+abecat|Douglas Carvalho|DEF|22|
+abecat|Joao Gabriel|DEF|25|
+abecat|Marcílio|DEF|30|
+abecat|Marcos Moser|DEF|27|
+abecat|Pablo|DEF|26|
+abecat|Rafael Dumas|DEF|30|
+abecat|Victor Joao|MEI|20|
+abecat|Kadu|MEI|29|
+abecat|Lucas Silva|MEI|26|
+abecat|P. Matielo|MEI|24|
+abecat|Thiago Campos|MEI|20|
+abecat|Uesley Gaucho|MEI|24|
+abecat|Wellington Oliveira|MEI|20|
+abecat|Alan Junior|ATA|32|
+abecat|Matheusinho|ATA|31|
+anapolina|Artur|GOL|36|
+anapolina|Nata Gabriel Lobo E Silva|GOL|17|
+anapolina|Paiva Tiago|GOL|22|
+anapolina|Herick|DEF|27|
+anapolina|Lula|DEF|33|
+anapolina|Michel|DEF|24|
+anapolina|Tiago Baiano|DEF|30|
+anapolina|D. Dos Santos|MEI|24|
+anapolina|Esquerdinha|MEI|35|
+anapolina|Gabriel Borges|MEI|23|
+anapolina|Gregory|MEI|24|
+anapolina|Roberto Baggio|MEI|29|
+anapolina|Romarinho|MEI|23|
+anapolina|Davi|ATA|26|
+anapolina|Iury Tanque|ATA|31|
+anapolina|Manoel|ATA|22|
+aparecidense|Gobetti Alan|GOL|24|
+aparecidense|Pedro Henrique|GOL|40|
+aparecidense|Caetano|DEF|32|
+aparecidense|Ferreira Fellipe|DEF|28|
+aparecidense|Martins Ivan|DEF|33|
+aparecidense|Jefferson|DEF|24|
+aparecidense|L. Guilherme|DEF|19|
+aparecidense|Mário Henrique|DEF|32|
+aparecidense|Lima Matheus|DEF|24|
+aparecidense|Perin|DEF|20|
+aparecidense|Amorim Rodrigo|DEF|22|
+aparecidense|C. Baje|MEI|24|
+aparecidense|Dourado Guilherme|MEI|21|
+aparecidense|Lauro|MEI|20|
+aparecidense|Luan|MEI|21|
+aparecidense|Raphael Luz|MEI|36|
+aparecidense|Richard|MEI|24|
+aparecidense|Kleberson Rodrigues Santos|MEI|24|
+aparecidense|Thierry|MEI|17|
+centro-oeste|Joao Vitor|GOL|23|
+centro-oeste|Murillo Lopes|GOL|25|
+centro-oeste|Wendel Kaua Michelan de Oliveira|GOL|21|
+centro-oeste|Cauan|DEF|22|
+centro-oeste|Eliel|DEF|24|
+centro-oeste|Felipe|DEF|31|
+centro-oeste|Nascimento|DEF|27|
+centro-oeste|R. Oliveira|DEF|22|
+centro-oeste|Abimael|DEF|23|
+centro-oeste|Caua|MEI|22|
+centro-oeste|Edson Baiano|MEI|26|
+centro-oeste|Maycon Lucas|MEI|30|
+centro-oeste|Moacir|MEI|39|
+centro-oeste|Victor Pereira|MEI|22|
+centro-oeste|Flavio|ATA|20|
+centro-oeste|F. Ugino Santos Junior|ATA|22|
+crac|Cleriston|GOL|33|
+crac|Henrique Luis|GOL|22|
+crac|Almeida Vinicius|GOL|26|
+crac|Airton|DEF|36|
+crac|Da Silva|DEF|24|
+crac|Danrlei Santos|DEF|31|
+crac|Gabriel Fontes|DEF|25|
+crac|Luan Sales|DEF|24|
+crac|Lima Lucas|DEF|25|
+crac|Caio Cunha|MEI|24|
+crac|Jair|MEI|24|
+crac|Jefferson|MEI|33|
+crac|Azevedo Leo|MEI|23|
+crac|Menezes|MEI|28|
+crac|Riquelmo|MEI|23|
+crac|Robson Alemao|MEI|30|
+crac|Tata|MEI|28|
+crac|Mota Vitor|MEI|20|
+crac|A. Choco|ATA|25|
+crac|Martins Iago|ATA|31|
+crac|João Veras|ATA|25|
+crac|Lucao|ATA|26|
+crac|Rafhael Lucas|ATA|33|
+crac|Reidiner Nascimento de Jesus|ATA|21|
+crac|Robinho|ATA|22|
+crac|Romario|ATA|32|
+crac|Ruan|ATA|24|
+crac|Valter Bala|ATA|27|
+crac|Vitor Hugo|ATA|21|
+goiatuba|Andrade|GOL|34|
+goiatuba|Marcos Daniel|GOL|27|
+goiatuba|Omar|GOL|36|
+goiatuba|Erik|DEF|28|
+goiatuba|Euller Viana|DEF|30|
+goiatuba|Felipe Alves|DEF|24|
+goiatuba|Frank Henrique Pena de Oliveira|DEF|24|
+goiatuba|Genílson|DEF|35|
+goiatuba|Lucas Balardin|DEF|30|
+goiatuba|Rafael Castro|DEF|21|
+goiatuba|Renan Silva|DEF|21|
+goiatuba|Henrique Roger|DEF|25|
+goiatuba|Costa Daniel|MEI|37|
+goiatuba|Davi Cristovao|MEI|22|
+goiatuba|Fagner|MEI|36|
+goiatuba|Victor Hugo Belfort Ferreira Lopes|MEI|17|
+goiatuba|Thalles|MEI|27|
+goiatuba|Tsumita|MEI|27|
+goiatuba|Alex Henrique|ATA|40|
+goiatuba|Gabriel Silva|ATA|21|
+goiatuba|Gui Sales|ATA|24|
+goiatuba|Higor|ATA|20|
+goiatuba|Jean Silva|ATA|36|
+goiatuba|Julio Vitor|ATA|25|
+goiatuba|Hora Vini|ATA|20|
+inhumas|João Vitor|GOL|23|
+inhumas|Wallace|GOL|33|
+inhumas|Alan Ferreira|DEF|29|
+inhumas|Einstein Davy|DEF|31|
+inhumas|Fernando Augusto|DEF|32|
+inhumas|Selson Gomes da Silva Paulo|DEF|30|
+inhumas|Victor Salles Nogueira Joao|DEF|24|
+inhumas|Everton|MEI|30|
+inhumas|Maciel Gean|MEI|28|
+inhumas|Neves Jonathan|MEI|21|
+inhumas|Miguel Lucas|MEI|20|
+inhumas|Luisinho|MEI|24|
+inhumas|Rosa Murilo|MEI|30|
+inhumas|Ninho|MEI|25|
+inhumas|Rafinha|MEI|26|
+inhumas|Robert|MEI|34|
+inhumas|Nicolas Ferreira Castro|ATA|23|
+inhumas|Victor Lucas|ATA|28|
+inhumas|Marcos Vinicius|ATA|21|
+inhumas|Igor Pedro|ATA|29|
+inhumas|Waltinho|ATA|21|
+jataiense|Augusto Luis|GOL|31|
+jataiense|Max|GOL|22|
+jataiense|Patrick de Souza Ritter|GOL|29|
+jataiense|Arthur Amorim|DEF|28|
+jataiense|Dieyson|DEF|32|
+jataiense|Guilherme Martins|DEF|26|
+jataiense|Ian Barreto|DEF|29|
+jataiense|Marley Iury|DEF|24|
+jataiense|P. Botelho|DEF|35|
+jataiense|Bahia Gabriel|MEI|20|
+jataiense|Íkaro Mychell Moura Maia|MEI|29|
+jataiense|Marcelo|MEI|17|
+jataiense|Maurício|MEI|27|
+jataiense|G. R. Oliveira da Silva|MEI|18|
+jataiense|Yuri|MEI|17|
+jataiense|Paulinho|ATA|24|
+capitao-poco|Maycon|GOL|33|
+capitao-poco|Yann|DEF|25|
+capitao-poco|Jhonnata|DEF|21|
+capitao-poco|Leone|DEF|35|
+capitao-poco|Paulo Pontes|DEF|27|
+capitao-poco|Yan Mafra|DEF|31|
+capitao-poco|Alexandre Pinho|MEI|31|
+capitao-poco|Anthony|MEI|28|
+capitao-poco|Chiclete|MEI|30|
+capitao-poco|Cleilson|MEI|29|
+capitao-poco|Genilson|MEI|24|
+capitao-poco|Otavio|MEI|35|
+capitao-poco|Lucas Mendes|MEI|22|
+capitao-poco|Raylson|MEI|28|
+capitao-poco|Ganso|ATA|35|
+capitao-poco|Inacio|ATA|25|
+capitao-poco|E. Ogbe|ATA|25|
+capitao-poco|Welthon|ATA|34|
+tuna-luso|Joanderson|GOL|29|
+tuna-luso|Vinícius|GOL|41|
+tuna-luso|Amaral|DEF|26|
+tuna-luso|Franklin Douglas|DEF|29|
+tuna-luso|Lua Niger|DEF|26|
+tuna-luso|Lucao|DEF|27|
+tuna-luso|Marcio|DEF|31|
+tuna-luso|Vinicius|DEF|26|
+tuna-luso|Wesley|DEF|33|
+tuna-luso|F. Afonso|MEI|25|
+tuna-luso|Alan Maia|MEI|31|
+tuna-luso|Derlan|MEI|24|
+tuna-luso|Dieguinho|MEI|35|
+tuna-luso|Trindade Filipe|MEI|26|
+tuna-luso|Henrique Gustavo|MEI|33|
+tuna-luso|Iago Tipizal|MEI|21|
+tuna-luso|Kaue|MEI|28|
+tuna-luso|Otavio|MEI|26|
+tuna-luso|Tulio|MEI|26|
+tuna-luso|Jayme|ATA|32|
+tuna-luso|Bilau|ATA|35|
+tuna-luso|Daniel GTA|ATA|27|
+tuna-luso|Debu|ATA|29|
+tuna-luso|Gabriel Furtado|ATA|24|
+tuna-luso|Paulo Rangel|ATA|41|
+cameta|J. Manoel|GOL|33|
+cameta|Pedro Henrique|GOL|26|
+cameta|Dede Baiano|DEF|27|
+cameta|Eduardo Elias|DEF|26|
+cameta|Elyvelton Neguinho|DEF|29|
+cameta|Hyago|DEF|30|
+cameta|Jorge Pet|DEF|26|
+cameta|Josivan|DEF|20|
+cameta|Lucimário|DEF|22|
+cameta|R. Aleffe|MEI|28|
+cameta|Germano|MEI|31|
+cameta|D. Henrique|MEI|25|
+cameta|Leleu|MEI|32|
+cameta|Maruda|MEI|24|
+cameta|Ronalbson|MEI|24|
+cameta|Taua|MEI|25|
+cameta|I. A. da SIlva Filho|MEI|36|
+cameta|Leandro Cearense|ATA|40|
+cameta|Rocha Rodrigo|ATA|25|
+santa-rosa|Claudio Vitor|GOL|25|
+santa-rosa|Andre Gaia|GOL|25|
+santa-rosa|Davi|DEF|23|
+santa-rosa|Macedo Diego|DEF|38|
+santa-rosa|Edicarlos|DEF|20|
+santa-rosa|Zanella Matheus|DEF|21|
+santa-rosa|Thyago|DEF|24|
+santa-rosa|Tiago Cametá|DEF|33|
+santa-rosa|Wanderson|DEF|31|
+santa-rosa|Rosa Andre|MEI|28|
+santa-rosa|Cristian|MEI|26|
+santa-rosa|Darilson|MEI|26|
+santa-rosa|Pedro|MEI|22|
+santa-rosa|Diogo|ATA|21|
+santa-rosa|Cabral Flavio|ATA|24|
+santa-rosa|Para|ATA|24|
+sao-francisco-pa|Jefferson|GOL|24|
+sao-francisco-pa|Dani González|DEF|23|
+sao-francisco-pa|Yan Carlo|DEF|20|
+sao-francisco-pa|D. Pascoal Nobrega|DEF|22|
+sao-francisco-pa|Warlison Coutinho Vasques|ATA|24|
+sao-francisco-pa|Marcos Bahia|ATA|37|
+sao-francisco-pa|Peu|ATA|24|
+bragantino-pa|Victor Souza|DEF|32|
+bragantino-pa|Matheus Rodrigues Martins|MEI|29|
+bragantino-pa|Gileard|ATA|29|
+castanhal|Tom|GOL|36|
+castanhal|M. Felix|DEF|27|
+castanhal|Guizão|DEF|23|
+castanhal|Hercules|DEF|27|
+castanhal|K. Saucedo|DEF|25|
+castanhal|Ramón Rocha|DEF|24|
+castanhal|Renan|DEF|29|
+castanhal|Carlinhos Rocha|DEF|40|
+castanhal|M. Santos|DEF|38|
+castanhal|J. Angulo|MEI|22|
+castanhal|Danilo Orue|MEI|21|
+castanhal|Luther|MEI|24|
+castanhal|B. Heron|MEI|25|
+castanhal|Marcos Paulo|MEI|25|
+castanhal|Romarinho|MEI|25|
+castanhal|Vinicius Torres|MEI|25|
+castanhal|Arian Taperacu|ATA|25|
+castanhal|Taperacu Arian|ATA|26|
+castanhal|P. Campos|ATA|25|
+castanhal|D. Cohen|ATA|25|
+castanhal|Jhonatan|ATA|23|
+castanhal|Jorginho|ATA|37|
+castanhal|Jose Pereira|ATA|17|
+aguia|Xandao|GOL|24|
+aguia|Bruno Limão|DEF|36|
+aguia|Cassio|DEF|30|
+aguia|Dede|DEF|30|
+aguia|Weslley|DEF|24|
+aguia|Wendell|DEF|33|
+aguia|Carlos Maia|MEI|24|
+aguia|Diogo Carlos|MEI|32|
+aguia|Wendell|MEI|29|
+aguia|Kukri|MEI|18|
+aguia|Tiago Bagabem|MEI|31|
+aguia|Willian Daltro|MEI|33|
+aguia|Yago|MEI|19|
+aguia|Kaique Lima|ATA|32|
+aguia|Dedé|ATA|30|
+aguia|Erick Bahia|ATA|31|
+aguia|PH|ATA|32|

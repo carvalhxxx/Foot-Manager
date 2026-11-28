@@ -319,7 +319,7 @@ export const textos = {
       encerrado: 'Estadual encerrado.',
       vivo: 'Aguardando a próxima etapa.',
     } as Record<string, string>,
-    zonaClassificacao: (n: number) => `Os ${n} primeiros vão ao mata-mata`,
+    zonaClassificacao: (n: number, segundaFase: boolean) => `Os ${n} primeiros vão ${segundaFase ? 'à segunda fase' : 'ao mata-mata'}`,
     zonaRebaixamento: (n: number) => (n === 1 ? 'O último da campanha cai (informativo)' : `Os ${n} últimos da campanha caem (informativo)`),
     zonaGrupoRebaixamento: (n: number) => `Os ${n} últimos de cada grupo vão ao grupo do rebaixamento (informativo)`,
     campeaoDaCopa: (copa: string, nome: string) => `${copa}: ${nome}`,

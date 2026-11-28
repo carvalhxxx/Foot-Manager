@@ -204,6 +204,7 @@ export const estaduais: Estaduais = {
       rebaixadosNomes: ['Vale do Sol'],
       meu: true,
       zonaDoRebaixamento: 1,
+      classificadosDaSegunda: 0,
       copaNome: 'Taça do Cerrado',
       etapasDaCopa: [{ nome: 'Final', idaEVolta: false, confrontos: [{ aNome: 'Vale do Sol', aSigla: 'VAL', bNome: 'Serra Azul', bSigla: 'SER', idaGolsA: 0, idaGolsB: 1, vencedorSigla: 'SER', meu: false }] }],
       campeaoDaCopaNome: 'Serra Azul',

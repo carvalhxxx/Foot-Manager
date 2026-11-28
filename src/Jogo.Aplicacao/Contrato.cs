@@ -194,7 +194,8 @@ public sealed record EstadualDto(
     string? CampeaoNome, string? ViceNome, IReadOnlyList<string> RebaixadosNomes, bool Meu,
     int ZonaDoRebaixamento = 0, GrupoEstadualDto? GrupoDoRebaixamento = null, IReadOnlyList<string>? RepescagemNomes = null,
     string? CopaNome = null, IReadOnlyList<EtapaEstadualDto>? EtapasDaCopa = null, string? CampeaoDaCopaNome = null,
-    EtapaEstadualDto? RebaixamentoMataMata = null);
+    EtapaEstadualDto? RebaixamentoMataMata = null, IReadOnlyList<GrupoEstadualDto>? GruposDaSegunda = null,
+    int ClassificadosDaSegunda = 0);
 
 public sealed record EstaduaisDto(IReadOnlyList<EstadualDto> Estaduais);
 

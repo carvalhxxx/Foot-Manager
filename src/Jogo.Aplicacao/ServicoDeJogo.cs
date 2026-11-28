@@ -197,7 +197,7 @@ public sealed class ServicoDeJogo
         }
 
         var grupos = tabelas.Select((linhas, i) => new GrupoEstadualDto(nomesGrupos[i], [.. linhas.Select(Linha)])).ToArray();
-        var classificados = def.MataMata is null ? 0 : def.MataMata.Classificados / tabelas.Count;
+        var classificados = def.SegundaFase?.PorGrupo ?? (def.MataMata is null ? 0 : def.MataMata.Classificados / tabelas.Count);
         EtapaEstadualDto[] Chave(IReadOnlyList<IReadOnlyList<Simulacao.Estaduais.ConfrontoEstadual>> chave, IReadOnlyList<Dominio.Competicoes.EtapaMataMata> regras) =>
             [.. chave.Select((confrontos, i) => new EtapaEstadualDto(regras[i].Nome, regras[i].IdaEVolta, [.. confrontos.Select(x =>
             {
@@ -232,7 +232,10 @@ public sealed class ServicoDeJogo
             zona, grupoX, [.. e.Repescagem.Select(id => c.Mundo.Clube(id).Nome)],
             def.Copa?.Nome, def.Copa is null ? null : Chave(e.EtapasDaCopa, def.Copa.Etapas),
             e.CampeaoDaCopa is { } cc ? c.Mundo.Clube(cc).Nome : null,
-            e.ConfrontosDoRebaixamento.Count == 0 ? null : Chave([e.ConfrontosDoRebaixamento], [new(rebaixamento!.Nome, rebaixamento.Turnos == 2, Dominio.Competicoes.DesempateMataMata.Penaltis)])[0]);
+            e.ConfrontosDoRebaixamento.Count == 0 ? null : Chave([e.ConfrontosDoRebaixamento], [new(rebaixamento!.Nome, rebaixamento.Turnos == 2, Dominio.Competicoes.DesempateMataMata.Penaltis)])[0],
+            e.GruposDaSegunda.Count == 0 ? null
+                : [.. e.TabelasDaSegunda().Select((linhas, i) => new GrupoEstadualDto($"{def.SegundaFase!.Nome} · Grupo {(char)('C' + i)}", [.. linhas.Select(Linha)]))],
+            def.SegundaFase is null ? 0 : def.MataMata!.Classificados / 2);
     })]));
 
     private static CopaEstadoDto? CopaDe(Carreira c)

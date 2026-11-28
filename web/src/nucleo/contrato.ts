@@ -303,6 +303,9 @@ export interface Estadual {
   campeaoDaCopaNome?: string
   /** Rebaixamento em mata-mata (Torneio da Morte): quem perde cai. */
   rebaixamentoMataMata?: EtapaEstadual
+  /** Segunda fase de grupos (Cearense): tabelas novas, e quantos de cada uma vão ao mata-mata. */
+  gruposDaSegunda?: GrupoEstadual[]
+  classificadosDaSegunda: number
 }
 
 export interface Estaduais {
