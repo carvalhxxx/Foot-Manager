@@ -15,7 +15,9 @@ public class DadosBaseTestes
         var (manifesto, mundo) = LeitorDefinicoes.Carregar(PastaBase);
 
         Assert.Equal("Foot Manager BR · Brasileirão 2026", manifesto.Nome);
-        Assert.Equal(60, mundo.Clubes.Count);
+        Assert.Equal(65, mundo.Clubes.Count);
+        Assert.Equal(60, mundo.ClubesNacionais.Count());
+        Assert.Equal(16, Assert.Single(mundo.Estaduais).ClubeIds.Count);
         Assert.Equal(2026, mundo.TemporadaAtual);
         Assert.Contains(mundo.Clubes, c => c.Nome == "Flamengo");
     }
@@ -28,8 +30,8 @@ public class DadosBaseTestes
     public void DadosBase_IguaisAoGeradorComSeed2027()
     {
         using var pasta = new PastaTemporaria();
-        var reais = LeitorDadosReais.Carregar(Path.Combine(RaizDoRepositorio(), "tools", "Jogo.GeradorDados", "reais"));
-        var mundo = GeradorDeMundoReal.Gerar(2027, 2026, reais);
+        var pastaReais = Path.Combine(RaizDoRepositorio(), "tools", "Jogo.GeradorDados", "reais");
+        var mundo = GeradorDeMundoReal.Gerar(2027, 2026, LeitorDadosReais.Carregar(pastaReais), LeitorDadosReais.CarregarEstaduais(pastaReais));
         EscritorDefinicoes.Salvar(mundo, LeitorDefinicoes.Carregar(PastaBase).Manifesto, pasta.Caminho);
 
         var gerados = Directory.GetFiles(pasta.Caminho, "*.json", SearchOption.AllDirectories)

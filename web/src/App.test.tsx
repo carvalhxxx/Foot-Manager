@@ -226,6 +226,28 @@ describe('App', () => {
     expect(screen.getByText(/pên\. 3 × 4/)).toBeInTheDocument()
   })
 
+  it('estaduais: painel mostra o jogo da data e a aba traz tabela e mata-mata', async () => {
+    const adversario = { ...mundo.divisoes[0].clubes[1], nome: 'Serra Azul', sigla: 'SER' }
+    const meu = {
+      id: 'planalto',
+      nome: 'Campeonato do Planalto',
+      situacao: 'vivo' as const,
+      proximoJogo: { data: 3, etapa: 'Primeira fase', perna: 0, adversario, emCasa: true },
+    }
+    const nucleo = await entrarNoJogo(criarNucleoFalso({ estaduais: { emAndamento: true, dataAtual: 2, totalDatas: 6, meu } }))
+    const painel = screen.getByRole('region', { name: textos.inicio.proximoJogo })
+    expect(painel).toHaveTextContent('Campeonato do Planalto')
+    expect(painel).toHaveTextContent(textos.estaduais.datas(3, 6))
+    expect(painel).toHaveTextContent('Serra Azul')
+
+    await userEvent.click(screen.getByRole('button', { name: textos.menu.classificacao }))
+    await userEvent.click(screen.getByRole('tab', { name: textos.estaduais.aba }))
+    expect(nucleo.estaduais).toHaveBeenCalled()
+    expect(screen.getByRole('row', { name: /Vale do Sol/ })).toHaveClass('zona-Rebaixamento')
+    expect(screen.getByRole('region', { name: 'Final' })).toHaveTextContent('Serra Azul × Cerrado EC')
+    expect(screen.getByText(textos.estaduais.rebaixados('Vale do Sol'))).toBeInTheDocument()
+  })
+
   it('classificação troca de divisão e destaca o clube do jogador', async () => {
     const nucleo = await entrarNoJogo()
     await userEvent.click(screen.getByRole('button', { name: textos.menu.classificacao }))

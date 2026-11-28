@@ -13,14 +13,23 @@ namespace Jogo.Simulacao.Temporadas;
 /// <summary>Um jogo disputado: placar (para a tabela) e o resultado completo do motor (eventos, estatísticas).</summary>
 public sealed record JogoDisputado(PlacarJogo Placar, ResultadoPartida Resultado);
 
-/// <summary>Os jogos de uma rodada, por divisão.</summary>
-/// <summary>Os jogos de uma rodada, por divisão, e os da Copa do Brasil que vieram logo depois (meio de semana).</summary>
+/// <summary>Um jogo de estadual já disputado, com o estadual a que pertence.</summary>
+public sealed record JogoEstadualDisputado(string EstadualId, Estaduais.JogoEstadual Jogo);
+
+/// <summary>
+/// Os jogos de uma rodada, por divisão, e os da Copa do Brasil que vieram logo depois (meio de semana).
+/// Numa data de estaduais (antes do Brasileirão), DataEstadual vem preenchida, a rodada é 0
+/// e os jogos estão em JogosEstaduais.
+/// </summary>
 public sealed record RelatorioRodada(
     int Rodada,
     IReadOnlyDictionary<string, IReadOnlyList<JogoDisputado>> JogosPorDivisao,
-    IReadOnlyList<Copas.JogoCopa>? JogosDaCopa = null)
+    IReadOnlyList<Copas.JogoCopa>? JogosDaCopa = null,
+    int? DataEstadual = null,
+    IReadOnlyList<JogoEstadualDisputado>? JogosEstaduais = null)
 {
     public IReadOnlyList<Copas.JogoCopa> JogosDaCopa { get; } = JogosDaCopa ?? [];
+    public IReadOnlyList<JogoEstadualDisputado> JogosEstaduais { get; } = JogosEstaduais ?? [];
 }
 
 /// <summary>
@@ -100,12 +109,76 @@ public sealed class Temporada
         Competicoes = [.. mundo.Divisoes.Select(d => new CompeticaoDaTemporada(
             d, Temporadas.Calendario.PontosCorridos(d.ClubeIds, new GeradorAleatorio(Semente(d.Id, 0, 0)))))];
         TotalRodadas = Competicoes.Max(c => c.RodadasRegulares + c.RodadasDePlayoff);
-        Copa = Copas.CopaDoBrasil.Cabe(mundo.Clubes.Count)
+        Copa = Copas.CopaDoBrasil.Cabe(mundo.ClubesNacionais.Count())
             ? new Copas.CopaDoBrasil(mundo, _seed ^ GeradorDeMundo.HashEstavel($"{Ano}/copa"))
             : null;
+        Estaduais = [.. mundo.Estaduais.Select(e =>
+            new Estaduais.EstadualDaTemporada(e, _seed ^ GeradorDeMundo.HashEstavel($"{Ano}/estadual/{e.Id}")))];
+        DatasEstaduais = Estaduais.Count == 0 ? 0 : Estaduais.Max(e => e.TotalDatas);
     }
 
     public int Ano { get; }
+
+    /// <summary>Estaduais da temporada, jogados em datas antes da 1ª rodada do Brasileirão.</summary>
+    public IReadOnlyList<Estaduais.EstadualDaTemporada> Estaduais { get; }
+
+    /// <summary>Datas de estaduais (as do estadual mais longo).</summary>
+    public int DatasEstaduais { get; }
+
+    /// <summary>Última data de estaduais jogada (0 = nenhuma).</summary>
+    public int DataEstadualAtual { get; private set; }
+
+    /// <summary>Ainda há datas de estaduais antes do Brasileirão.</summary>
+    public bool EmEstaduais => DataEstadualAtual < DatasEstaduais;
+
+    public Estaduais.EstadualDaTemporada Estadual(string id) =>
+        Estaduais.FirstOrDefault(e => e.Definicao.Id == id)
+        ?? throw new KeyNotFoundException($"Estadual \"{id}\" não está nesta temporada.");
+
+    /// <summary>Recoloca as datas de estaduais já jogadas (vindas de um save, sem reaplicar pós-jogo nem dinheiro).</summary>
+    public void RestaurarEstaduais(int dataAtual, IEnumerable<JogoEstadualDisputado> jogos)
+    {
+        ArgumentNullException.ThrowIfNull(jogos);
+        if (DataEstadualAtual != 0 || Estaduais.Any(e => e.Disputados.Count > 0))
+        {
+            throw new InvalidOperationException("Só dá para restaurar estaduais recém-criados.");
+        }
+
+        if (dataAtual < 0 || dataAtual > DatasEstaduais)
+        {
+            throw new ArgumentOutOfRangeException(nameof(dataAtual), dataAtual, "Data fora do calendário dos estaduais.");
+        }
+
+        foreach (var j in jogos.OrderBy(j => j.Jogo.Data).ThenBy(j => j.EstadualId, StringComparer.Ordinal).ThenBy(j => j.Jogo.Confronto))
+        {
+            if (j.Jogo.Data > dataAtual)
+            {
+                throw new InvalidOperationException("Há jogo de estadual depois da data salva.");
+            }
+
+            Estadual(j.EstadualId).Registrar(j.Jogo);
+        }
+
+        foreach (var estadual in Estaduais)
+        {
+            // Jogos(d) só lista o que falta jogar: até a data salva, nada pode faltar.
+            if (Enumerable.Range(1, Math.Min(dataAtual, estadual.TotalDatas)).Any(d => estadual.Jogos(d).Count > 0))
+            {
+                throw new InvalidOperationException($"Faltam jogos do {estadual.Definicao.Nome} no save.");
+            }
+        }
+
+        DataEstadualAtual = dataAtual;
+    }
+
+    /// <summary>Relatório de uma data de estaduais já jogada.</summary>
+    public RelatorioRodada? RelatorioDaDataEstadual(int data)
+    {
+        var jogos = Estaduais
+            .SelectMany(e => e.Disputados.Where(j => j.Data == data).Select(j => new JogoEstadualDisputado(e.Definicao.Id, j)))
+            .ToArray();
+        return jogos.Length == 0 ? null : new RelatorioRodada(0, new Dictionary<string, IReadOnlyList<JogoDisputado>>(), null, data, jogos);
+    }
     public RegrasTemporada Regras { get; }
     public RegrasFinanceiras RegrasFinanceiras { get; }
     public ConfiguracaoMotor Configuracao { get; }
@@ -131,7 +204,7 @@ public sealed class Temporada
             (Copa ?? throw new InvalidOperationException("Esta temporada não tem Copa do Brasil.")).Registrar(jogo);
         }
     }
-    public bool Encerrada => RodadaAtual >= TotalRodadas;
+    public bool Encerrada => !EmEstaduais && RodadaAtual >= TotalRodadas;
 
     /// <summary>
     /// Recoloca as rodadas já disputadas (vindas de um save). O calendário é recalculado pela seed,
@@ -340,6 +413,11 @@ public sealed class Temporada
             throw new InvalidOperationException("Já há uma rodada em andamento.");
         }
 
+        if (EmEstaduais)
+        {
+            return IniciarDataEstadual(escalacoesFixas, clubesManuais);
+        }
+
         var rodada = RodadaAtual + 1;
         var jogos = new List<JogoEmAndamento>();
 
@@ -377,10 +455,15 @@ public sealed class Temporada
             throw new InvalidOperationException("Ainda há jogos em andamento nesta rodada.");
         }
 
+        if (emAndamento.DataEstadual is { } data)
+        {
+            return ConcluirDataEstadual(emAndamento, data);
+        }
+
         var jogosPorDivisao = new Dictionary<string, IReadOnlyList<JogoDisputado>>(StringComparer.Ordinal);
         var partidas = new List<(Clube Clube, TimeEscalado Escalacao, ResultadoPartida Resultado, Equipe Equipe)>();
 
-        foreach (var grupo in emAndamento.Jogos.GroupBy(j => j.Competicao))
+        foreach (var grupo in emAndamento.Jogos.GroupBy(j => j.Competicao!))
         {
             var jogos = new List<JogoDisputado>();
             foreach (var j in grupo)
@@ -416,8 +499,8 @@ public sealed class Temporada
         foreach (var j in emAndamento.Jogos)
         {
             Financas.Financas.ProcessarJogoEmCasa(j.Mandante, j.Visitante,
-                AproveitamentoRecente(j.Competicao, j.Mandante.Id, emAndamento.Rodada), RegrasFinanceiras);
-            Financas.Financas.ProcessarRodada(j.Mandante, j.Competicao.Divisao, j.Competicao.RodadasRegulares, RegrasFinanceiras);
+                AproveitamentoRecente(j.Competicao!, j.Mandante.Id, emAndamento.Rodada), RegrasFinanceiras);
+            Financas.Financas.ProcessarRodada(j.Mandante, j.Competicao!.Divisao, j.Competicao.RodadasRegulares, RegrasFinanceiras);
             Financas.Financas.ProcessarRodada(j.Visitante, j.Competicao.Divisao, j.Competicao.RodadasRegulares, RegrasFinanceiras);
         }
 
@@ -437,6 +520,95 @@ public sealed class Temporada
         var jogosDaCopa = JogarCopaDepoisDa(RodadaAtual);
         _escalacoesFixas = null;
         return new RelatorioRodada(emAndamento.Rodada, jogosPorDivisao, jogosDaCopa);
+    }
+
+    /// <summary>Monta a próxima data de estaduais: todos os estaduais que ainda têm jogo nela.</summary>
+    private RodadaEmAndamento IniciarDataEstadual(
+        IReadOnlyDictionary<string, TimeEscalado>? escalacoesFixas, IReadOnlySet<string>? clubesManuais)
+    {
+        var data = DataEstadualAtual + 1;
+        var jogos = new List<JogoEmAndamento>();
+        foreach (var estadual in Estaduais.Where(e => data <= e.TotalDatas))
+        {
+            var marcados = estadual.Jogos(data);
+            for (var i = 0; i < marcados.Count; i++)
+            {
+                var marcado = marcados[i];
+                var mandante = _mundo.Clube(marcado.MandanteId);
+                var visitante = _mundo.Clube(marcado.VisitanteId);
+                var em = EscalacaoDaRodada(mandante, escalacoesFixas);
+                var ev = EscalacaoDaRodada(visitante, escalacoesFixas);
+                var partida = MotorDePartida.Iniciar(em, ev,
+                    new GeradorAleatorio(Semente($"estadual-{estadual.Definicao.Id}", data, i + 1)), configuracao: Configuracao,
+                    mandanteAutomatico: clubesManuais?.Contains(mandante.Id) != true,
+                    visitanteAutomatico: clubesManuais?.Contains(visitante.Id) != true);
+                jogos.Add(new JogoEmAndamento(null, new JogoAgendado(data, mandante.Id, visitante.Id), mandante, visitante, em, ev,
+                    partida, estadual, marcado));
+            }
+        }
+
+        _escalacoesFixas = escalacoesFixas;
+        EmAndamento = new RodadaEmAndamento(0, jogos, data);
+        return EmAndamento;
+    }
+
+    /// <summary>
+    /// Fecha uma data de estaduais: registra os jogos (pênaltis quando o confronto pede), aplica o pós-jogo,
+    /// a bilheteria e a recuperação. Sem TV, patrocínio nem salários: as rodadas do Brasileirão já os cobrem (D-042).
+    /// </summary>
+    private RelatorioRodada ConcluirDataEstadual(RodadaEmAndamento emAndamento, int data)
+    {
+        var disputados = new List<JogoEstadualDisputado>();
+        var partidas = new List<(Clube Clube, TimeEscalado Escalacao, ResultadoPartida Resultado, Equipe Equipe)>();
+        foreach (var j in emAndamento.Jogos)
+        {
+            var estadual = j.Estadual!;
+            var marcado = j.JogoEstadual!;
+            var r = ResultadoPartida.De(j.Partida);
+            (int, int)? penaltis = null;
+            if (estadual.VaiParaOsPenaltis(marcado, r.GolsMandante, r.GolsVisitante))
+            {
+                var disputa = Copas.Penaltis.Disputar(j.EscalacaoMandante.Titulares, j.EscalacaoMandante.CobradorId,
+                    j.EscalacaoVisitante.Titulares, j.EscalacaoVisitante.CobradorId,
+                    new GeradorAleatorio(Semente($"estadual-penaltis-{estadual.Definicao.Id}", data, marcado.Confronto + 1)));
+                penaltis = (disputa.Mandante, disputa.Visitante);
+            }
+
+            var jogo = new Estaduais.JogoEstadual(marcado.Etapa, marcado.Confronto, marcado.Perna, data,
+                marcado.MandanteId, marcado.VisitanteId, r.GolsMandante, r.GolsVisitante,
+                r.EstatisticasMandante.Amarelos, r.EstatisticasVisitante.Amarelos,
+                r.EstatisticasMandante.Vermelhos, r.EstatisticasVisitante.Vermelhos,
+                penaltis?.Item1, penaltis?.Item2, r);
+            estadual.Registrar(jogo);
+            disputados.Add(new JogoEstadualDisputado(estadual.Definicao.Id, jogo));
+            partidas.Add((j.Mandante, j.EscalacaoMandante, r, Equipe.Mandante));
+            partidas.Add((j.Visitante, j.EscalacaoVisitante, r, Equipe.Visitante));
+        }
+
+        foreach (var jogador in _mundo.Clubes.SelectMany(c => c.Elenco))
+        {
+            jogador.CumprirRodada();
+        }
+
+        foreach (var (clube, escalacao, resultado, equipe) in partidas)
+        {
+            PosJogo.Aplicar(clube, escalacao, resultado, equipe, Regras);
+        }
+
+        foreach (var j in emAndamento.Jogos)
+        {
+            Financas.Financas.ProcessarJogoEmCasa(j.Mandante, j.Visitante, 0.5, RegrasFinanceiras);
+        }
+
+        foreach (var jogador in _mundo.Clubes.SelectMany(c => c.Elenco))
+        {
+            jogador.AjustarCondicao(Regras.RecuperacaoBase + (jogador.Atributos.Resistencia / 2));
+        }
+
+        DataEstadualAtual = data;
+        EmAndamento = null;
+        _escalacoesFixas = null;
+        return new RelatorioRodada(0, new Dictionary<string, IReadOnlyList<JogoDisputado>>(), null, data, disputados);
     }
 
     public void JogarAteOFim()

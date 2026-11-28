@@ -35,12 +35,63 @@ public class ApiJsonTestes
         return no["erros"]![0]!["mensagem"]!.GetValue<string>();
     }
 
-    private static ApiJson ComCarreira(string clube = "internacional")
+    /// <summary>Carreira nova; por padrão já com os estaduais jogados (a maioria dos testes é do Brasileirão).</summary>
+    private static ApiJson ComCarreira(string clube = "internacional", bool pularEstaduais = true)
     {
         var api = new ApiJson();
         Ok(api.CarregarDefinicoes(ArquivosDaBase));
         Ok(api.NovaCarreira(clube, "42"));
+        while (pularEstaduais && Ok(api.Estado())["estaduais"]?["emAndamento"]?.GetValue<bool>() == true)
+        {
+            Ok(api.AvancarRodada());
+        }
+
         return api;
+    }
+
+    [Fact]
+    public void Estaduais_ClubeDoPaulistao_JogaAsDatasAntesDoBrasileirao()
+    {
+        var api = ComCarreira("santos", pularEstaduais: false);
+        var estado = Ok(api.Estado());
+        Assert.Equal("paulista", estado["estaduais"]!["meu"]!["id"]!.GetValue<string>());
+        Assert.Equal(1, estado["estaduais"]!["meu"]!["proximoJogo"]!["data"]!.GetValue<int>());
+
+        var rodada = Ok(api.AvancarRodada());
+
+        Assert.Equal(1, rodada["dataEstadual"]!.GetValue<int>());
+        Assert.Equal(0, rodada["rodada"]!.GetValue<int>());
+        Assert.NotNull(rodada["minhaEstadual"]);
+        Assert.Equal(8, rodada["jogosEstaduais"]![0]!["jogos"]!.AsArray().Count);
+        var paulistao = Ok(api.Estaduais())["estaduais"]![0]!;
+        Assert.Equal(16, paulistao["grupos"]![0]!["linhas"]!.AsArray().Count);
+        Assert.True(paulistao["meu"]!.GetValue<bool>());
+    }
+
+    [Fact]
+    public void Estaduais_JogadosInteiros_TemCampeaoEDepoisRodada1()
+    {
+        var api = ComCarreira("santos", pularEstaduais: false);
+        for (var i = 0; i < 12; i++)
+        {
+            Ok(api.AvancarRodada());
+        }
+
+        var paulistao = Ok(api.Estaduais())["estaduais"]![0]!;
+        Assert.NotNull(paulistao["campeaoNome"]);
+        Assert.Equal(3, paulistao["etapas"]!.AsArray().Count);
+        Assert.Equal(2, paulistao["rebaixadosNomes"]!.AsArray().Count);
+        Assert.False(Ok(api.Estado())["estaduais"]!["emAndamento"]!.GetValue<bool>());
+        Assert.Equal(1, Ok(api.AvancarRodada())["rodada"]!.GetValue<int>());
+    }
+
+    [Fact]
+    public void NovaCarreira_ClubeSoDoEstadual_Recusa()
+    {
+        var api = new ApiJson();
+        Ok(api.CarregarDefinicoes(ArquivosDaBase));
+
+        Assert.Contains("só disputa o estadual", Falha(api.NovaCarreira("portuguesa", "1")), StringComparison.Ordinal);
     }
 
     [Fact]

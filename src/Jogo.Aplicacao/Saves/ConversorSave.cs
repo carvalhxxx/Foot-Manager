@@ -49,9 +49,20 @@ public static class ConversorSave
             })],
             Clubes = [.. mundo.Clubes.Select(ParaSave)],
             AgentesLivres = [.. mundo.AgentesLivres.Select(ParaSave)],
+            Estaduais = mundo.Estaduais.Count == 0 ? null : Dados.Definicoes.FormatoEstaduais.Escrever(mundo.Estaduais),
             Temporada = new TemporadaSave
             {
                 RodadaAtual = temporada.RodadaAtual,
+                DataEstadual = temporada.DataEstadualAtual == 0 ? null : temporada.DataEstadualAtual,
+                JogosEstaduais = temporada.Estaduais.Count == 0 ? null : [.. temporada.Estaduais.SelectMany(e => e.Disputados.Select(j =>
+                    new JogoEstadualSave
+                    {
+                        Estadual = e.Definicao.Id, Etapa = j.Etapa, Confronto = j.Confronto, Perna = j.Perna, Data = j.Data,
+                        Mandante = j.MandanteId, Visitante = j.VisitanteId, GolsMandante = j.GolsMandante, GolsVisitante = j.GolsVisitante,
+                        AmarelosMandante = Nulo(j.AmarelosMandante), AmarelosVisitante = Nulo(j.AmarelosVisitante),
+                        VermelhosMandante = Nulo(j.VermelhosMandante), VermelhosVisitante = Nulo(j.VermelhosVisitante),
+                        PenaltisMandante = j.PenaltisMandante, PenaltisVisitante = j.PenaltisVisitante,
+                    }))],
                 Copa = temporada.Copa is null ? null : [.. temporada.Copa.Disputados.Select(j => new JogoCopaSave
                 {
                     Fase = j.Fase.ToString(), Confronto = j.Confronto, Perna = j.Perna, Rodada = j.Rodada,
@@ -111,7 +122,8 @@ public static class ConversorSave
             var clubes = save.Clubes.Select(ParaDominio).ToArray();
             var divisoes = save.Divisoes.Select(d => new Divisao(d.Id!, d.Nome!, d.Nivel, d.Clubes ?? [], d.VagasAcesso, d.VagasRebaixamento, d.VagasDiretas));
             var livres = (save.AgentesLivres ?? []).Select(j => ParaDominio(j, ""));
-            var mundo = new Mundo(save.Ano, divisoes, clubes, livres);
+            var estaduais = save.Estaduais is null ? [] : Dados.Definicoes.FormatoEstaduais.Ler(save.Estaduais);
+            var mundo = new Mundo(save.Ano, divisoes, clubes, livres, estaduais);
 
             var tatica = new TaticaDoJogador(
                 FormacoesPadrao.Todas.FirstOrDefault(f => f.Nome == save.Tatica.Formacao)
@@ -131,6 +143,11 @@ public static class ConversorSave
                 ulong.Parse(save.Seed!, CultureInfo.InvariantCulture),
                 t =>
                 {
+                    t.RestaurarEstaduais(temporadaSave.DataEstadual ?? 0, (temporadaSave.JogosEstaduais ?? []).Select(j =>
+                        new JogoEstadualDisputado(j.Estadual!, new Simulacao.Estaduais.JogoEstadual(
+                            j.Etapa, j.Confronto, j.Perna, j.Data, j.Mandante!, j.Visitante!, j.GolsMandante, j.GolsVisitante,
+                            j.AmarelosMandante ?? 0, j.AmarelosVisitante ?? 0, j.VermelhosMandante ?? 0, j.VermelhosVisitante ?? 0,
+                            j.PenaltisMandante, j.PenaltisVisitante))));
                     t.Restaurar(temporadaSave.RodadaAtual, (temporadaSave.Jogos ?? []).Select(j => (j.Divisao!, ParaDominio(j))));
                     t.RestaurarCopa((temporadaSave.Copa ?? []).Select(j => new Simulacao.Copas.JogoCopa(
                         Enum.Parse<Simulacao.Copas.FaseCopa>(j.Fase!), j.Confronto, j.Perna, j.Rodada, j.Mandante!, j.Visitante!,
@@ -148,6 +165,8 @@ public static class ConversorSave
             throw new SaveInvalidoException($"O save está corrompido: {ex.Message}", ex);
         }
     }
+
+    private static int? Nulo(int valor) => valor == 0 ? null : valor;
 
     // ------------------------------------------------------------------ mundo
 

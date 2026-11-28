@@ -1,6 +1,6 @@
 # Definições do jogo base
 
-Ligas, clubes e jogadores **fictícios** em JSON: 40 clubes (Séries A e B) com elencos de 25 a 30 jogadores. O formato está documentado em [`docs/FORMATO_DADOS.md`](../../docs/FORMATO_DADOS.md).
+Ligas, clubes e jogadores **reais** em JSON (atributos estimados pelo jogo): 65 clubes, sendo 60 das Séries A, B e C e 5 que só jogam o Paulistão, com elencos de 25 a 30 jogadores, além dos estaduais em `estaduais.json`. O formato está documentado em [`docs/FORMATO_DADOS.md`](../../docs/FORMATO_DADOS.md).
 
 Estes arquivos são **gerados** pela ferramenta `tools/Jogo.GeradorDados` com a seed 2027:
 

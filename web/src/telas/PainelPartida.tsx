@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 import { Escudo } from '../componentes/Escudo'
-import type { CopaEstado, Estado } from '../nucleo/contrato'
+import type { CopaEstado, EstaduaisEstado, Estado } from '../nucleo/contrato'
 import { formatoDinheiro, textos } from '../textos'
 
 interface Props {
@@ -17,30 +17,35 @@ interface Props {
 export function PainelPartida({ estado, caixa, acoes }: Props) {
   const t = textos.inicio
   const proximo = estado.proximoJogo
+  const estaduais = estado.estaduais?.emAndamento ? estado.estaduais : undefined
 
   return (
     <div className="painel-partida">
-      <section className="cartao cartao-proximo" aria-label={t.proximoJogo}>
-        <h2>{estado.temporadaEncerrada ? t.temporada(estado.ano) : t.proximoJogo}</h2>
-        {proximo ? (
-          <>
-            <p className="proximo-jogo">
-              <Escudo corPrimaria={proximo.adversario.corPrimaria} corSecundaria={proximo.adversario.corSecundaria} tamanho="grande" />
-              <span>
-                <strong className="proximo-nome">{proximo.adversario.nome}</strong>
-                <span className="secundario">
-                  {estado.divisaoNome} · {proximo.emCasa ? t.emCasa : t.fora}
+      {estaduais ? (
+        <CartaoEstadual estaduais={estaduais} acoes={acoes} />
+      ) : (
+        <section className="cartao cartao-proximo" aria-label={t.proximoJogo}>
+          <h2>{estado.temporadaEncerrada ? t.temporada(estado.ano) : t.proximoJogo}</h2>
+          {proximo ? (
+            <>
+              <p className="proximo-jogo">
+                <Escudo corPrimaria={proximo.adversario.corPrimaria} corSecundaria={proximo.adversario.corSecundaria} tamanho="grande" />
+                <span>
+                  <strong className="proximo-nome">{proximo.adversario.nome}</strong>
+                  <span className="secundario">
+                    {estado.divisaoNome} · {proximo.emCasa ? t.emCasa : t.fora}
+                  </span>
+                  <span className="secundario">{textos.partida.rodada(proximo.rodada)}</span>
                 </span>
-                <span className="secundario">{textos.partida.rodada(proximo.rodada)}</span>
-              </span>
-            </p>
-            <p className="secundario">{t.forcaAdversario(proximo.adversario.forcaTop11.toFixed(1))}</p>
-          </>
-        ) : (
-          <p className="secundario">{estado.temporadaEncerrada ? t.fimDaTemporada : t.semJogoAgora}</p>
-        )}
-        <div className="acoes-painel">{acoes}</div>
-      </section>
+              </p>
+              <p className="secundario">{t.forcaAdversario(proximo.adversario.forcaTop11.toFixed(1))}</p>
+            </>
+          ) : (
+            <p className="secundario">{estado.temporadaEncerrada ? t.fimDaTemporada : t.semJogoAgora}</p>
+          )}
+          <div className="acoes-painel">{acoes}</div>
+        </section>
+      )}
 
       {estado.copa && <LinhaCopa copa={estado.copa} />}
 
@@ -87,6 +92,37 @@ export function PainelPartida({ estado, caixa, acoes }: Props) {
         </section>
       )}
     </div>
+  )
+}
+
+/** Próximo jogo nas datas dos estaduais (antes da 1ª rodada do Brasileirão). */
+function CartaoEstadual({ estaduais, acoes }: { estaduais: EstaduaisEstado; acoes: ReactNode }) {
+  const t = textos.estaduais
+  const meu = estaduais.meu
+  const p = meu?.proximoJogo
+  const proximaData = estaduais.dataAtual + 1
+  return (
+    <section className="cartao cartao-proximo" aria-label={textos.inicio.proximoJogo}>
+      <h2>{meu?.nome ?? t.titulo}</h2>
+      <p className="secundario">{t.datas(proximaData, estaduais.totalDatas)}</p>
+      {p && p.data === proximaData ? (
+        <>
+          <p className="proximo-jogo">
+            <Escudo corPrimaria={p.adversario.corPrimaria} corSecundaria={p.adversario.corSecundaria} tamanho="grande" />
+            <span>
+              <strong className="proximo-nome">{p.adversario.nome}</strong>
+              <span className="secundario">
+                {t.proximo(p.etapa, p.perna, p.data)} · {p.emCasa ? textos.inicio.emCasa : textos.inicio.fora}
+              </span>
+            </span>
+          </p>
+          <p className="secundario">{textos.inicio.forcaAdversario(p.adversario.forcaTop11.toFixed(1))}</p>
+        </>
+      ) : (
+        <p className="secundario">{!meu ? t.semEstadual : meu.situacao !== 'vivo' ? t.situacao[meu.situacao] : t.semJogoNaData}</p>
+      )}
+      <div className="acoes-painel">{acoes}</div>
+    </section>
   )
 }
 

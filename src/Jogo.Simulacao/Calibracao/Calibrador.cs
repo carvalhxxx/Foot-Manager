@@ -155,7 +155,7 @@ public static class Calibrador
                 })
                 .ToDictionary(x => x.ClubeId, x => x.Premio, StringComparer.Ordinal);
 
-            foreach (var clube in mundo.Clubes)
+            foreach (var clube in mundo.ClubesNacionais)
             {
                 var resultado = (double)(clube.Extrato.Values.Sum() + premios[clube.Id]) / 1_000_000;
                 if (clube.Reputacao >= 80)
@@ -221,7 +221,7 @@ public static class Calibrador
 
             campeoesDistintos += campeoes.Distinct(StringComparer.Ordinal).Count();
             maiorTitulos += campeoes.GroupBy(c => c, StringComparer.Ordinal).Max(g => g.Count());
-            var caixas = mundo.Clubes.Select(c => (double)c.Caixa).OrderByDescending(c => c).ToArray();
+            var caixas = mundo.ClubesNacionais.Select(c => (double)c.Caixa).OrderByDescending(c => c).ToArray();
             concentracao += caixas.Take(4).Sum() / Math.Max(1, caixas.Where(c => c > 0).Sum());
             vermelho += caixas.Count(c => c < 0);
             clubes += caixas.Length;

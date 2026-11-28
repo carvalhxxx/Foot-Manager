@@ -61,3 +61,9 @@ paysandu|Paysandu|PAY|Belém|PA|#4FA3DD|#FFFFFF|Curuzu|16200|3|62|50
 santa-cruz|Santa Cruz|STC|Recife|PE|#E30613|#111111|Arena de Pernambuco|45500|3|62|48
 volta-redonda|Volta Redonda|VRE|Volta Redonda|RJ|#F5C400|#111111|Raulino de Oliveira|18230|3|15|38
 ypiranga|Ypiranga|YPI|Erechim|RS|#00843D|#F5C400|Colosso da Lagoa|22000|3|12|34
+# Só estadual (divisão 0): clubes do Paulistão 2026 fora das Séries A, B e C (D-042). Cores do Capivariano e do Velo Clube: estimativa nossa.
+capivariano|Capivariano|CAP|Capivari|SP|#E30613|#FFFFFF|Arena Capivari|14651|0|5|28
+noroeste|Noroeste|NOR|Bauru|SP|#D62828|#FFFFFF|Alfredo de Castilho|18866|0|8|30
+portuguesa|Portuguesa|POR|São Paulo|SP|#D52B1E|#00733D|Canindé|22375|0|25|40
+primavera|Primavera|PRI|Indaiatuba|SP|#E30613|#000000|Ítalo Mário Limongi|10000|0|5|28
+velo-clube|Velo Clube|VEL|Rio Claro|SP|#00843D|#E30613|Benito Agnelo Castellano|8198|0|5|29

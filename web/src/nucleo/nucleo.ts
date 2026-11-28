@@ -2,6 +2,7 @@ import type {
   AoVivo,
   Classificacao,
   Copa,
+  Estaduais,
   Decisao,
   DefinicaoTatica,
   Estado,
@@ -42,6 +43,7 @@ export interface Nucleo {
   classificacao(divisaoId: string): Resposta<Classificacao>
   encerrarTemporada(): Resposta<FimDeTemporada>
   copa(): Resposta<Copa>
+  estaduais(): Resposta<Estaduais>
   iniciarAoVivo(): Resposta<AoVivo>
   aoVivo(): Resposta<AoVivo>
   avancarAoVivo(minutos: number): Resposta<AoVivo>
@@ -69,6 +71,7 @@ interface ApiBruta {
   Classificacao(divisaoId: string): string
   EncerrarTemporada(): string
   Copa(): string
+  Estaduais(): string
   IniciarAoVivo(): string
   AoVivo(): string
   AvancarAoVivo(minutos: number): string
@@ -144,6 +147,7 @@ function embrulhar(api: ApiBruta): Nucleo {
     classificacao: (divisaoId) => ler(api.Classificacao(divisaoId)),
     encerrarTemporada: () => ler(api.EncerrarTemporada()),
     copa: () => ler(api.Copa()),
+    estaduais: () => ler(api.Estaduais()),
     iniciarAoVivo: () => ler(api.IniciarAoVivo()),
     aoVivo: () => ler(api.AoVivo()),
     avancarAoVivo: (minutos) => ler(api.AvancarAoVivo(minutos)),

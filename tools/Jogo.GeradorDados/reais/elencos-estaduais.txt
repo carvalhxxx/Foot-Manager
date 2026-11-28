@@ -1,0 +1,102 @@
+# Elencos reais dos clubes que só jogam o estadual. Fonte: API-Football, uma única leitura em 28/11/2026 (D-042);
+# não é atualizado depois. Formato: clube|nome|posição|idade|valor em euros (a API não traz valor: fica vazio).
+capivariano|Guilherme|GOL|26|
+capivariano|Matheus Teixeira|GOL|26|
+capivariano|Tiago|GOL|21|
+capivariano|Marcos Moser|DEF|27|
+capivariano|Lailton Canabrava|DEF|24|
+capivariano|Matheus Montagnine|DEF|25|
+capivariano|Tarcísio Muniz|DEF|22|
+capivariano|Balão|MEI|22|
+capivariano|Bruno Silva|MEI|37|
+capivariano|Cássio Gabriel|MEI|33|
+capivariano|Octávio|MEI|24|
+capivariano|Vini Guedes|MEI|26|
+capivariano|Leandrinho|ATA|26|
+capivariano|Maranhao|ATA|20|
+capivariano|Mike|ATA|32|
+capivariano|Rodolfo|ATA|33|
+noroeste|Diogo Silva|GOL|39|
+noroeste|Lima Henrique|GOL|26|
+noroeste|Leocovick|DEF|26|
+noroeste|Lucas Costa|DEF|30|
+noroeste|Luiz Henrique|DEF|27|
+noroeste|Maycon|DEF|27|
+noroeste|Pacheco|DEF|34|
+noroeste|Araujo Renan|DEF|22|
+noroeste|Ronaldo Alves|DEF|36|
+noroeste|Yuri Ferraz|DEF|30|
+noroeste|Denner|MEI|26|
+noroeste|Igor|MEI|23|
+noroeste|Joao Prado|MEI|22|
+noroeste|Léo Ceará|MEI|26|
+noroeste|Tauã Belo|MEI|30|
+noroeste|Vini Guedes|MEI|26|
+noroeste|Bruno Lopes|ATA|31|
+noroeste|Cauã|ATA|24|
+noroeste|Elicley|ATA|26|
+noroeste|Lucas Douglas|ATA|31|
+noroeste|Matheus Goiás|ATA|21|
+noroeste|Pedro Felipe|ATA|28|
+noroeste|Rafael Silva|ATA|30|
+noroeste|Rodolfo|ATA|32|
+portuguesa|Batista Eduardo|GOL|21|
+portuguesa|Carlos Eduardo|DEF|24|
+portuguesa|Eduardo Biazus|DEF|24|
+portuguesa|Eric Botteghin|DEF|38|
+portuguesa|Gustavo Salomão|DEF|28|
+portuguesa|Gustavo Sciencia|DEF|22|
+portuguesa|Lucas Hipólito|DEF|30|
+portuguesa|Wellington|DEF|21|
+portuguesa|Denis|MEI|21|
+portuguesa|Tontini Felipe|MEI|30|
+portuguesa|Hudson|MEI|24|
+portuguesa|Thiaguinho|MEI|28|
+portuguesa|Cauari|ATA|23|
+portuguesa|Guilherme Henrique de Oliveira Morais|ATA|19|
+portuguesa|Igor Torres|ATA|25|
+portuguesa|João Diogo|ATA|26|
+portuguesa|Matheus Cadorini|ATA|23|
+primavera|Ariel|GOL|28|
+primavera|Levy|GOL|24|
+primavera|Andre|DEF|20|
+primavera|Gabriel Tobias|DEF|20|
+primavera|Guilherme Lacerda|DEF|25|
+primavera|João Gabriel|DEF|20|
+primavera|Kauan Martins|DEF|21|
+primavera|Pablo|DEF|19|
+primavera|Reginaldo|DEF|33|
+primavera|Tiago|DEF|24|
+primavera|Andre Klaus|MEI|22|
+primavera|Bruno Lima|MEI|33|
+primavera|Cerezo|MEI|25|
+primavera|P. Daltro|MEI|17|
+primavera|G. Nascimento|MEI|23|
+primavera|Marco Antônio|MEI|25|
+primavera|Paulinho|MEI|32|
+primavera|Jeferson Pires|MEI|19|
+primavera|Rafael Longuine|MEI|35|
+primavera|Wellington Oliveira|MEI|20|
+primavera|Alisson|ATA|23|
+primavera|Bahia|ATA|23|
+primavera|Henan|ATA|38|
+primavera|Kauan|ATA|19|
+primavera|H. Lopes de Paulo|ATA|19|
+primavera|Neto|ATA|21|
+primavera|Ze Eduardo|ATA|26|
+velo-clube|Léo Steffen|GOL|25|
+velo-clube|V. Paulo|GOL|34|
+velo-clube|Breno Lopes|DEF|19|
+velo-clube|Felipe Pacajus|DEF|33|
+velo-clube|Lucas Mingoti|DEF|25|
+velo-clube|Ruan|DEF|27|
+velo-clube|Thiago Timbo|DEF|20|
+velo-clube|Adriano Júnior|MEI|26|
+velo-clube|Jhoninha|MEI|24|
+velo-clube|Norton Mateus|MEI|29|
+velo-clube|Rair|MEI|17|
+velo-clube|Sillas|MEI|30|
+velo-clube|Toledo Vinicius|MEI|21|
+velo-clube|Lucas Duni|ATA|29|
+velo-clube|Matheus Firmino|ATA|26|
+velo-clube|Vitinho Santos|ATA|24|

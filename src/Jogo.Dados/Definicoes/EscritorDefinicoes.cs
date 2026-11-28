@@ -56,6 +56,16 @@ public static class EscritorDefinicoes
             })],
         }, contexto.DivisoesJson));
 
+        var arquivoEstaduais = Path.Combine(pasta, FormatoEstaduais.Arquivo);
+        if (mundo.Estaduais.Count > 0)
+        {
+            Gravar(arquivoEstaduais, FormatoEstaduais.Escrever(mundo.Estaduais));
+        }
+        else if (File.Exists(arquivoEstaduais))
+        {
+            File.Delete(arquivoEstaduais);
+        }
+
         foreach (var clube in mundo.Clubes)
         {
             Gravar(Path.Combine(pastaClubes, clube.Id + ".json"), JsonSerializer.Serialize(ParaJson(clube), contexto.ClubeJson));

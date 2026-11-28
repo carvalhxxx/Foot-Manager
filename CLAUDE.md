@@ -44,7 +44,7 @@ npm run lint && npm test && npm run build        # o que o CI roda
 ```
 src/Jogo.Dominio     Entidades e regras puras. Sem dependências.
 src/Jogo.Motor       Motor de partida. Puro, determinístico com seed. → Dominio
-src/Jogo.Simulacao   Rodadas, calendário, IA, mercado, Copa do Brasil (Copas/), fim de temporada, geração do mundo. → Dominio, Motor
+src/Jogo.Simulacao   Rodadas, calendário, IA, mercado, Copa do Brasil (Copas/), estaduais (Estaduais/), fim de temporada, geração do mundo. → Dominio, Motor
 src/Jogo.Dados       Leitura/gravação das definições JSON (de pasta ou da memória). → Dominio
 src/Jogo.Aplicacao   Casos de uso + DTOs + ApiJson (texto JSON entra e sai). → Dominio, Motor, Simulacao, Dados
 src/Jogo.Wasm        Casca WebAssembly: [JSExport] que repassa para ApiJson. → Aplicacao
@@ -58,7 +58,7 @@ web/                 Interface React + TypeScript (Vite).
   src/saves/         Armazenamento dos saves (IndexedDB; versão em memória para testes), salvar e baixar arquivo.
 tools/Jogo.Calibracao    CLI que simula milhares de partidas e temporadas e confere as metas.
 tools/Jogo.Simulador     CLI que simula temporadas completas (Séries A, B e C) sem interface.
-tools/Jogo.GeradorDados  Gera o mundo inicial (clubes e elencos reais de tools/Jogo.GeradorDados/reais/) em dados/definicoes.
+tools/Jogo.GeradorDados  Gera o mundo inicial (clubes, elencos e estaduais reais de tools/Jogo.GeradorDados/reais/) em dados/definicoes.
 tests/               Um projeto de testes por camada + Jogo.Arquitetura.Testes.
 dados/definicoes/    Ligas, clubes e jogadores em JSON (formato aberto). Entram no site em tempo de build.
 docs/                ROADMAP.md (kanban), DECISOES.md, FORMATO_DADOS.md.

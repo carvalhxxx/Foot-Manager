@@ -25,6 +25,9 @@ internal sealed class SaveJson
 
     /// <summary>Jogadores sem clube (versão 2 em diante; ausente = nenhum).</summary>
     public List<JogadorSave>? AgentesLivres { get; set; }
+
+    /// <summary>Definição dos estaduais, no mesmo texto de <c>estaduais.json</c> (ausente = mundo sem estaduais).</summary>
+    public string? Estaduais { get; set; }
 }
 
 internal sealed class DivisaoSave
@@ -97,6 +100,31 @@ internal sealed class TemporadaSave
 
     /// <summary>Jogos da Copa do Brasil (ausente em saves antigos = Copa ainda sem jogos).</summary>
     public List<JogoCopaSave>? Copa { get; set; }
+
+    /// <summary>Última data de estaduais jogada (ausente = nenhuma).</summary>
+    public int? DataEstadual { get; set; }
+
+    public List<JogoEstadualSave>? JogosEstaduais { get; set; }
+}
+
+/// <summary>Um jogo de estadual: o calendário e o chaveamento saem da seed e dos placares.</summary>
+internal sealed class JogoEstadualSave
+{
+    [JsonPropertyName("e")] public string? Estadual { get; set; }
+    [JsonPropertyName("et")] public int Etapa { get; set; }
+    [JsonPropertyName("c")] public int Confronto { get; set; }
+    [JsonPropertyName("p")] public int Perna { get; set; }
+    [JsonPropertyName("d")] public int Data { get; set; }
+    [JsonPropertyName("m")] public string? Mandante { get; set; }
+    [JsonPropertyName("v")] public string? Visitante { get; set; }
+    [JsonPropertyName("gm")] public int GolsMandante { get; set; }
+    [JsonPropertyName("gv")] public int GolsVisitante { get; set; }
+    [JsonPropertyName("am")] public int? AmarelosMandante { get; set; }
+    [JsonPropertyName("av")] public int? AmarelosVisitante { get; set; }
+    [JsonPropertyName("vm")] public int? VermelhosMandante { get; set; }
+    [JsonPropertyName("vv")] public int? VermelhosVisitante { get; set; }
+    [JsonPropertyName("pm")] public int? PenaltisMandante { get; set; }
+    [JsonPropertyName("pv")] public int? PenaltisVisitante { get; set; }
 }
 
 /// <summary>Um jogo da Copa: o sorteio é refeito pela seed, então basta o placar (e os pênaltis).</summary>

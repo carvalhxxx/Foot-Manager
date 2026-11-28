@@ -1,0 +1,64 @@
+{
+  "versaoFormato": 1,
+  "estaduais": [
+    {
+      "id": "paulista",
+      "uf": "SP",
+      "nome": "Paulistão",
+      "rebaixados": 2,
+      "liga": {
+        "nome": "Primeira fase",
+        "turnos": 1,
+        "modo": "Potes",
+        "jogosContraOutrosPotes": 5,
+        "grupos": [
+          [
+            "santos",
+            "palmeiras",
+            "sao-paulo",
+            "corinthians"
+          ],
+          [
+            "bragantino",
+            "novorizontino",
+            "mirassol",
+            "sao-bernardo"
+          ],
+          [
+            "velo-clube",
+            "guarani",
+            "portuguesa",
+            "ponte-preta"
+          ],
+          [
+            "noroeste",
+            "botafogo-sp",
+            "primavera",
+            "capivariano"
+          ]
+        ]
+      },
+      "mataMata": {
+        "nome": "Mata-mata",
+        "chaveamento": "Geral",
+        "etapas": [
+          {
+            "nome": "Quartas de final",
+            "idaEVolta": false,
+            "desempate": "Penaltis"
+          },
+          {
+            "nome": "Semifinal",
+            "idaEVolta": false,
+            "desempate": "Penaltis"
+          },
+          {
+            "nome": "Final",
+            "idaEVolta": true,
+            "desempate": "Penaltis"
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -69,6 +69,32 @@ export interface Estado {
   contratosAcabando: number
   /** Ausente quando a temporada não tem Copa do Brasil. */
   copa?: CopaEstado
+  /** Ausente quando o mundo não tem estaduais. */
+  estaduais?: EstaduaisEstado
+}
+
+/** Estaduais: jogados em datas antes da 1ª rodada do Brasileirão (D-042). */
+export interface EstaduaisEstado {
+  emAndamento: boolean
+  dataAtual: number
+  totalDatas: number
+  /** Ausente quando o meu clube não disputa estadual. */
+  meu?: EstadualEstado
+}
+
+export interface EstadualEstado {
+  id: string
+  nome: string
+  situacao: 'vivo' | 'eliminado' | 'nao-classificado' | 'campeao' | 'encerrado'
+  proximoJogo?: ProximoJogoEstadual
+}
+
+export interface ProximoJogoEstadual {
+  data: number
+  etapa: string
+  perna: number
+  adversario: ClubeResumo
+  emCasa: boolean
 }
 
 export type FaseCopa = 'PrimeiraFase' | 'SegundaFase' | 'Oitavas' | 'Quartas' | 'Semifinal' | 'Final'
@@ -228,6 +254,49 @@ export interface Rodada {
   transferencias: Transferencia[]
   minhaCopa?: JogoCopa
   jogosDaCopa?: Placar[]
+  /** Preenchida numa data de estadual (aí a rodada é 0). */
+  dataEstadual?: number
+  minhaEstadual?: JogoEstadual
+  jogosEstaduais?: RodadaDivisao[]
+}
+
+export interface JogoEstadual {
+  estadualNome: string
+  etapa: string
+  perna: number
+  partida: Partida
+  penaltisMandante?: number
+  penaltisVisitante?: number
+}
+
+export interface GrupoEstadual {
+  nome: string
+  linhas: LinhaTabela[]
+}
+
+export interface EtapaEstadual {
+  nome: string
+  idaEVolta: boolean
+  confrontos: ConfrontoCopa[]
+}
+
+export interface Estadual {
+  id: string
+  nome: string
+  uf: string
+  faseDeLiga: string
+  classificadosPorGrupo: number
+  rebaixados: number
+  grupos: GrupoEstadual[]
+  etapas: EtapaEstadual[]
+  campeaoNome?: string
+  viceNome?: string
+  rebaixadosNomes: string[]
+  meu: boolean
+}
+
+export interface Estaduais {
+  estaduais: Estadual[]
 }
 
 export interface JogoCopa {

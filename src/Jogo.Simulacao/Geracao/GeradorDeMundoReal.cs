@@ -36,7 +36,8 @@ public static class GeradorDeMundoReal
         return (int)Math.Round(Math.Clamp(baseForca + ajuste, 40, 88));
     }
 
-    public static Mundo Gerar(ulong seed, int temporada, IReadOnlyList<ClubeReal> clubes)
+    /// <param name="estaduais">Estaduais do mundo; clubes com divisão 0 só jogam o estadual (D-042).</param>
+    public static Mundo Gerar(ulong seed, int temporada, IReadOnlyList<ClubeReal> clubes, IReadOnlyList<Estadual>? estaduais = null)
     {
         ArgumentNullException.ThrowIfNull(clubes);
         var lista = new List<Clube>();
@@ -47,8 +48,9 @@ public static class GeradorDeMundoReal
             lista.Add(GerarClube(modelo, aleatorio, temporada, ref proximoId));
         }
 
-        var ultima = clubes.Max(c => c.Divisao);
-        var divisoes = clubes.GroupBy(c => c.Divisao).OrderBy(g => g.Key).Select(g =>
+        var nacionais = clubes.Where(c => c.Divisao > 0).ToArray();
+        var ultima = nacionais.Max(c => c.Divisao);
+        var divisoes = nacionais.GroupBy(c => c.Divisao).OrderBy(g => g.Key).Select(g =>
         {
             var letra = (char)('a' + g.Key - 1);
             return new Divisao($"serie-{letra}", $"Série {char.ToUpperInvariant(letra)}", g.Key, g.Select(c => c.Id),
@@ -59,7 +61,7 @@ public static class GeradorDeMundoReal
                 vagasDiretas: g.Key == 2 ? VagasDiretasNoAcesso : null);
         }).ToArray();
 
-        return new Mundo(temporada, divisoes, lista);
+        return new Mundo(temporada, divisoes, lista, estaduais: estaduais);
     }
 
     private static Clube GerarClube(ClubeReal modelo, GeradorAleatorio aleatorio, int temporada, ref int proximoId)

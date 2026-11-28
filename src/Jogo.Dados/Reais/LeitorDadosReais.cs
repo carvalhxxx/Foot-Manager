@@ -10,6 +10,13 @@ namespace Jogo.Dados.Reais;
 /// </summary>
 public static class LeitorDadosReais
 {
+    /// <summary>Estaduais definidos à mão em <c>estaduais.json</c> (vazio se o arquivo não existir).</summary>
+    public static IReadOnlyList<Jogo.Dominio.Competicoes.Estadual> CarregarEstaduais(string pasta)
+    {
+        var arquivo = Path.Combine(pasta, Definicoes.FormatoEstaduais.Arquivo);
+        return File.Exists(arquivo) ? Definicoes.FormatoEstaduais.Ler(File.ReadAllText(arquivo)) : [];
+    }
+
     public static List<ClubeReal> Carregar(string pasta)
     {
         var elencos = Directory.GetFiles(pasta, "elencos-*.txt").Order(StringComparer.Ordinal)

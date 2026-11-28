@@ -54,7 +54,7 @@ export function ChaveamentoCopa({ copa }: Props) {
   )
 }
 
-function LinhaConfronto({ c, jogoUnico }: { c: ConfrontoCopa; jogoUnico: boolean }) {
+export function LinhaConfronto({ c, jogoUnico }: { c: ConfrontoCopa; jogoUnico: boolean }) {
   const t = textos.copa
   const nome = (sigla: string, n: string) => (
     <span className={c.vencedorSigla === sigla ? 'vencedor' : c.vencedorSigla ? 'secundario' : undefined}>{n}</span>

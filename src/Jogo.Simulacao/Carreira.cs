@@ -72,7 +72,8 @@ public sealed class Carreira
         ArgumentNullException.ThrowIfNull(restaurarTemporada);
         var carreira = new Carreira(mundo, clubeId, seed, novaCarreira: false);
         restaurarTemporada(carreira.Temporada);
-        carreira.UltimaRodada = carreira.Temporada.RelatorioDaRodada(carreira.Temporada.RodadaAtual);
+        var t = carreira.Temporada;
+        carreira.UltimaRodada = t.RodadaAtual > 0 ? t.RelatorioDaRodada(t.RodadaAtual) : t.RelatorioDaDataEstadual(t.DataEstadualAtual);
         carreira.DefinirTatica(tatica);
         return carreira;
     }
@@ -99,6 +100,32 @@ public sealed class Carreira
             return Temporada.RodadaAtual < calendario.Count
                 ? calendario[Temporada.RodadaAtual].First(j => j.MandanteId == Clube.Id || j.VisitanteId == Clube.Id)
                 : null;
+        }
+    }
+
+    /// <summary>Estadual do clube do jogador nesta temporada (nulo se ele não joga estadual).</summary>
+    public Estaduais.EstadualDaTemporada? MeuEstadual =>
+        Temporada.Estaduais.FirstOrDefault(e => e.Definicao.ClubeIds.Contains(Clube.Id, StringComparer.Ordinal));
+
+    /// <summary>Próximo jogo do estadual (data e jogo), ou nulo se o clube não joga mais nele.</summary>
+    public (int Data, Estaduais.JogoEstadualMarcado Jogo)? ProximoJogoEstadual
+    {
+        get
+        {
+            if (MeuEstadual is not { } estadual)
+            {
+                return null;
+            }
+
+            for (var data = Temporada.DataEstadualAtual + 1; data <= estadual.TotalDatas; data++)
+            {
+                if (estadual.Jogos(data).FirstOrDefault(j => j.MandanteId == Clube.Id || j.VisitanteId == Clube.Id) is { } jogo)
+                {
+                    return (data, jogo);
+                }
+            }
+
+            return null;
         }
     }
 
@@ -304,7 +331,8 @@ public sealed class Carreira
     private void MercadoDaIa()
     {
         UltimasTransferencias = [];
-        if (Temporada.Encerrada)
+        // Nas datas de estaduais a IA não negocia: o ritmo do mercado segue o das rodadas do Brasileirão (D-042).
+        if (Temporada.Encerrada || Temporada.RodadaAtual == 0)
         {
             return;
         }

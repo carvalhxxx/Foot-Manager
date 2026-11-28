@@ -7,6 +7,8 @@ import type {
   Financas,
   Classificacao,
   Copa,
+  Estaduais,
+  EstaduaisEstado,
   Estado,
   FimDeTemporada,
   Jogador,
@@ -178,6 +180,33 @@ export const fimDeTemporada: FimDeTemporada = {
   meuResultadoFinanceiro: 4_500_000,
 }
 
+/** Um estadual de 3 clubes, já na final. */
+export const estaduais: Estaduais = {
+  estaduais: [
+    {
+      id: 'planalto',
+      nome: 'Campeonato do Planalto',
+      uf: 'XX',
+      faseDeLiga: 'Primeira fase',
+      classificadosPorGrupo: 2,
+      rebaixados: 1,
+      grupos: [
+        {
+          nome: 'Primeira fase',
+          linhas: [
+            { posicao: 1, clubeId: 'cerrado', nome: 'Cerrado EC', sigla: 'CER', corPrimaria: '#1f8a4c', corSecundaria: '#ffffff', jogos: 2, vitorias: 2, empates: 0, derrotas: 0, golsPro: 4, golsContra: 1, saldo: 3, pontos: 6 },
+            { posicao: 2, clubeId: 'serra', nome: 'Serra Azul', sigla: 'SER', corPrimaria: '#1f4fbf', corSecundaria: '#ffffff', jogos: 2, vitorias: 1, empates: 0, derrotas: 1, golsPro: 3, golsContra: 3, saldo: 0, pontos: 3 },
+            { posicao: 3, clubeId: 'vale', nome: 'Vale do Sol', sigla: 'VAL', corPrimaria: '#f5c400', corSecundaria: '#111111', jogos: 2, vitorias: 0, empates: 0, derrotas: 2, golsPro: 1, golsContra: 4, saldo: -3, pontos: 0 },
+          ],
+        },
+      ],
+      etapas: [{ nome: 'Final', idaEVolta: true, confrontos: [{ aNome: 'Serra Azul', aSigla: 'SER', bNome: 'Cerrado EC', bSigla: 'CER', idaGolsA: 1, idaGolsB: 2, meu: true }] }],
+      rebaixadosNomes: ['Vale do Sol'],
+      meu: true,
+    },
+  ],
+}
+
 export const copa: Copa = {
   cabecas: ['Pampa Sport Club'],
   fases: [
@@ -259,7 +288,7 @@ function financasFalsas(preco: number | undefined): Financas {
 const FIM_DO_JOGO_FALSO = 93
 
 /** Núcleo falso com estado mínimo: rodada atual, jogo ao vivo e fim de temporada. */
-export function criarNucleoFalso(opcoes: { totalRodadas?: number } = {}) {
+export function criarNucleoFalso(opcoes: { totalRodadas?: number; estaduais?: EstaduaisEstado } = {}) {
   const totalRodadas = opcoes.totalRodadas ?? 38
   let rodadaAtual = 0
   let taticaAtual = tatica
@@ -335,6 +364,7 @@ export function criarNucleoFalso(opcoes: { totalRodadas?: number } = {}) {
     rodadaAoVivo: aoVivo !== undefined,
     janelaAberta: rodadaAtual < 3,
     contratosAcabando: rodadaAtual >= totalRodadas - 8 ? 2 : 0,
+    estaduais: opcoes.estaduais,
     copa: { situacao: 'vivo', proximoJogo: { fase: 'SegundaFase', perna: 1, depoisDaRodada: 7, adversario: { ...cerrado, id: 'dunas', nome: 'Dunas FC', sigla: 'DUN' }, emCasa: false } },
   })
 
@@ -389,6 +419,7 @@ export function criarNucleoFalso(opcoes: { totalRodadas?: number } = {}) {
     ultimaRodada: vi.fn(() => ok(rodadaAtual > 0 ? rodada : { rodada: 0, divisoes: [], transferencias: [] })),
     classificacao: vi.fn((id: string) => ok(classificacao(id))),
     copa: vi.fn(() => ok(copa)),
+    estaduais: vi.fn(() => ok(estaduais)),
     encerrarTemporada: vi.fn(() => {
       rodadaAtual = 0
       return ok(fimDeTemporada)

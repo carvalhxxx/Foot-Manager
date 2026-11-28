@@ -53,7 +53,7 @@ var clubes = LeitorDadosReais.Carregar(pastaReais);
 var manifesto = new Manifesto(
     "Foot Manager BR · Brasileirão 2026",
     "Equipe Foot Manager BR",
-    "Clubes e elencos reais das Séries A e B de 2026 (fontes públicas, novembro de 2026). Atributos estimados pelo jogo.");
+    "Clubes e elencos reais das Séries A, B e C de 2026 e do Paulistão (fontes públicas e uma leitura da API-Football, novembro de 2026). Atributos estimados pelo jogo.");
 
 if (usarApi)
 {
@@ -95,12 +95,14 @@ if (usarApi)
     };
 }
 
-var mundo = GeradorDeMundoReal.Gerar(seed, temporada, clubes);
+var estaduais = LeitorDadosReais.CarregarEstaduais(pastaReais);
+var mundo = GeradorDeMundoReal.Gerar(seed, temporada, clubes, estaduais);
 
 EscritorDefinicoes.Salvar(mundo, manifesto, saida);
 
 Console.WriteLine($"Mundo gerado (seed {seed}, temporada {temporada}) em {Path.GetFullPath(saida)}");
-foreach (var divisao in mundo.Divisoes)
+foreach (var divisao in mundo.Divisoes.Select(d => (d.Nome, d.ClubeIds))
+    .Concat(mundo.Estaduais.Select(e => (Nome: e.Nome + " (só estadual)", ClubeIds: (IReadOnlyList<string>)[.. e.ClubeIds.Where(id => mundo.Divisoes.All(d => !d.ClubeIds.Contains(id)))]))))
 {
     Console.WriteLine();
     Console.WriteLine(divisao.Nome);

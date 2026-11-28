@@ -8,6 +8,7 @@ O jogo lê ligas, clubes e jogadores de arquivos JSON. A pasta padrão é `dados
 minha-pasta/
   manifesto.json        nome do pacote, autor e temporada inicial
   divisoes.json         divisões e quais clubes jogam em cada uma
+  estaduais.json        opcional: estaduais (formato, grupos e mata-mata)
   clubes/
     porto-alegre-fc.json   um arquivo por clube, com o elenco dentro
     uniao-paulista.json
@@ -71,6 +72,44 @@ Regras:
 - Cada clube aparece em **uma e só uma** divisão, e todo arquivo em `clubes/` precisa estar em alguma divisão.
 - Acesso e rebaixamento valem no máximo metade dos clubes da divisão.
 - `vagasDiretas` (opcional, padrão = `vagasAcesso`): quantas vagas de acesso vão direto pela tabela. Cada vaga restante vira um confronto de ida e volta logo depois da última rodada: o melhor colocado da faixa enfrenta o pior (com 2 diretas e 4 de acesso: 3º x 6º e 4º x 5º). A volta é na casa do melhor colocado e, com empate no agregado, ele se classifica.
+
+## estaduais.json (opcional)
+
+Estaduais jogados antes da 1ª rodada do Brasileirão. Sem o arquivo, o mundo não tem estaduais.
+
+```jsonc
+{
+  "versaoFormato": 1,
+  "estaduais": [
+    {
+      "id": "paulista",
+      "uf": "SP",
+      "nome": "Paulistão",
+      "rebaixados": 2,                 // últimos da campanha na fase de liga (informativo)
+      "liga": {
+        "nome": "Primeira fase",
+        "turnos": 1,                   // 1 ou 2
+        "modo": "Potes",               // DentroDoGrupo (padrão), Cruzado ou Potes
+        "jogosContraOutrosPotes": 5,   // só nos potes
+        "grupos": [["santos", "palmeiras", "sao-paulo", "corinthians"], ["..."]]
+      },
+      "mataMata": {                    // opcional
+        "nome": "Mata-mata",
+        "chaveamento": "Geral",        // Geral (1º x 8º, 4º x 5º...) ou CruzadoPorGrupo (1º do A x 2º do B)
+        "etapas": [
+          { "nome": "Quartas de final", "idaEVolta": false, "desempate": "Penaltis" },
+          { "nome": "Final", "idaEVolta": true, "desempate": "MelhorCampanha" }
+        ]
+      }
+    }
+  ]
+}
+```
+
+Regras:
+- Cada clube pode estar em **um** estadual, além da sua divisão. Um clube que não está em nenhuma divisão precisa estar em um estadual (joga só o estadual).
+- `DentroDoGrupo`: todos contra todos em cada grupo (com folga se o grupo for ímpar). `Cruzado`: cada clube enfrenta os dos outros grupos. `Potes`: todos do próprio pote e mais `jogosContraOutrosPotes` sorteados de outros potes, numa tabela só, em turno único.
+- O mata-mata tem 1 a 4 etapas e recebe 2, 4, 8 ou 16 clubes. O melhor colocado manda o jogo único ou a volta. `MelhorCampanha` dá a vaga ao melhor colocado quando o confronto termina empatado.
 
 ## clubes/&lt;id&gt;.json
 

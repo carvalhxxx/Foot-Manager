@@ -30,6 +30,20 @@ public static partial class LeitorDefinicoes
         var divisoesJson = Ler(fonte, FormatoDefinicoes.ArquivoDivisoes, FormatoDefinicoes.Contexto.DivisoesJson, j => j.VersaoFormato, erros);
         var divisoes = ConverterDivisoes(divisoesJson, new Contexto(FormatoDefinicoes.ArquivoDivisoes, erros));
 
+        // Opcional: mundos sem estaduais (patches antigos, testes) simplesmente não têm o arquivo.
+        IReadOnlyList<Estadual> estaduais = [];
+        if (fonte.LerTexto(FormatoEstaduais.Arquivo) is { } textoEstaduais)
+        {
+            try
+            {
+                estaduais = FormatoEstaduais.Ler(textoEstaduais);
+            }
+            catch (ArgumentException ex)
+            {
+                erros.Add(new(FormatoEstaduais.Arquivo, "", ex.Message));
+            }
+        }
+
         var clubes = new List<Clube>();
         if (!fonte.TemPastaDeClubes)
         {
@@ -57,7 +71,7 @@ public static partial class LeitorDefinicoes
                 .ToDictionary(x => x.id, x => x.i, StringComparer.Ordinal);
             clubes = [.. clubes.OrderBy(c => ordem.GetValueOrDefault(c.Id, int.MaxValue)).ThenBy(c => c.Id, StringComparer.Ordinal)];
 
-            erros.AddRange(Mundo.Inconsistencias(temporada.Value, divisoes, clubes)
+            erros.AddRange(Mundo.Inconsistencias(temporada.Value, divisoes, clubes, estaduais)
                 .Select(m => new ErroDefinicao("(conjunto)", "", m)));
         }
 
@@ -66,7 +80,7 @@ public static partial class LeitorDefinicoes
             throw new DefinicoesInvalidasException(erros);
         }
 
-        return new DefinicoesCarregadas(manifesto!, new Mundo(temporada!.Value, divisoes, clubes));
+        return new DefinicoesCarregadas(manifesto!, new Mundo(temporada!.Value, divisoes, clubes, estaduais: estaduais));
     }
 
     private static T? Ler<T>(IFonteDefinicoes fonte, string relativo, JsonTypeInfo<T> tipo, Func<T, int?> versao, List<ErroDefinicao> erros)

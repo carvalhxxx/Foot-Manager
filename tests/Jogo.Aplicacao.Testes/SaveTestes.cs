@@ -11,6 +11,21 @@ public class SaveTestes
 {
     private static Mundo NovoMundo() => GeradorDeMundo.Gerar(2027, 2027, CatalogoBase.Clubes);
 
+    /// <summary>Mundo de teste com um estadual de 8 clubes da Série A (turno único, semifinal e final).</summary>
+    private static Mundo MundoComEstadual()
+    {
+        var m = NovoMundo();
+        var estadual = new Dominio.Competicoes.Estadual("teste", "XX", "Estadual de Teste",
+            new Dominio.Competicoes.FaseDeLiga("Primeira fase", 1, [m.Divisoes[0].ClubeIds.Take(8).ToArray()]),
+            new Dominio.Competicoes.FaseMataMata("Mata-mata", Dominio.Competicoes.ChaveamentoMataMata.Geral,
+            [
+                new("Semifinal", false, Dominio.Competicoes.DesempateMataMata.Penaltis),
+                new("Final", true, Dominio.Competicoes.DesempateMataMata.Penaltis),
+            ]),
+            1);
+        return new Mundo(m.TemporadaAtual, m.Divisoes, m.Clubes, m.AgentesLivres, [estadual]);
+    }
+
     private static void JogarRodadas(Carreira carreira, int quantidade)
     {
         for (var i = 0; i < quantidade; i++)
@@ -46,6 +61,27 @@ public class SaveTestes
 
         Assert.Equal(2028, retomada.Mundo.TemporadaAtual);
         Assert.Equal(direto.Temporada.Tabela("serie-a"), retomada.Temporada.Tabela("serie-a"));
+        Assert.Equal(ConversorSave.Salvar(direto), ConversorSave.Salvar(retomada));
+    }
+
+    /// <summary>A mesma garantia com estaduais: salvando no meio da fase de liga e no meio do mata-mata.</summary>
+    [Fact]
+    public void SalvarNoMeioDoEstadual_ContinuaIgualAJogarDireto()
+    {
+        var clube = MundoComEstadual().Estaduais[0].ClubeIds[0];
+        var direto = new Carreira(MundoComEstadual(), clube, 31);
+        var comSave = new Carreira(MundoComEstadual(), clube, 31);
+
+        JogarRodadas(direto, 14);
+
+        JogarRodadas(comSave, 3);
+        var retomada = ConversorSave.Carregar(ConversorSave.Salvar(comSave));
+        Assert.Equal(3, retomada.UltimaRodada?.DataEstadual);
+        JogarRodadas(retomada, 6);
+        retomada = ConversorSave.Carregar(ConversorSave.Salvar(retomada));
+        JogarRodadas(retomada, 5);
+
+        Assert.Equal(direto.Temporada.Estadual("teste").Campeao, retomada.Temporada.Estadual("teste").Campeao);
         Assert.Equal(ConversorSave.Salvar(direto), ConversorSave.Salvar(retomada));
     }
 

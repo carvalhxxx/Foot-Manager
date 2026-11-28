@@ -20,7 +20,15 @@ const LINHAS_ESTATISTICAS: [keyof Estatisticas, string][] = [
 export function Partida({ rodada, meuClubeId }: Props) {
   const t = textos.partida
   const [todos, setTodos] = useState(false)
-  const p = rodada.minhaPartida
+  // Numa data de estadual, o meu jogo vem em minhaEstadual (e a rodada é 0).
+  const estadual = rodada.minhaPartida ? undefined : rodada.minhaEstadual
+  const p = rodada.minhaPartida ?? estadual?.partida
+  const te = textos.estaduais
+  const blocos = [...rodada.divisoes, ...(rodada.jogosEstaduais ?? [])]
+  const titulo = (n: number) => (rodada.dataEstadual !== undefined ? te.data(rodada.dataEstadual) : t.rodada(n))
+  const rotuloDoJogo = estadual
+    ? `${estadual.estadualNome} · ${estadual.etapa}${estadual.perna === 2 ? ` (${textos.classificacao.volta.toLowerCase()})` : ''}`
+    : undefined
   const tc = textos.copa
   const copa = rodada.minhaCopa
 
@@ -60,7 +68,9 @@ export function Partida({ rodada, meuClubeId }: Props) {
           .map((e, i) => (
             <li key={`${e.minuto}-${i}`}>
               {minutoDoEvento(e)}{' '}
-              {descreverEvento(e, (eq) => (eq === 'Mandante' ? copa.partida.mandante.nome : eq === 'Visitante' ? copa.partida.visitante.nome : ''))}
+              {descreverEvento(e, (eq) =>
+                eq === 'Mandante' ? copa.partida.mandante.nome : eq === 'Visitante' ? copa.partida.visitante.nome : '',
+              )}
             </li>
           ))}
       </ul>
@@ -70,71 +80,68 @@ export function Partida({ rodada, meuClubeId }: Props) {
   // Outros jogos e mercado da rodada: aparecem mesmo quando o time do jogador não jogou (ex.: playoff da Série B).
   const restoDaRodada = (
     <>
+      <section className="cartao">
+        <h2>{t.outrosJogos}</h2>
+        <div className="outros-jogos">
+          {blocos.map((d) => (
+            <div key={d.divisaoId}>
+              <h3>{d.divisaoNome}</h3>
+              <ul>
+                {d.jogos.map((j) => (
+                  <li key={j.mandanteId} className={j.mandanteId === meuClubeId || j.visitanteId === meuClubeId ? 'meu-jogo' : undefined}>
+                    <span title={j.mandanteNome}>{j.mandanteSigla}</span>
+                    <strong>
+                      {j.golsMandante} × {j.golsVisitante}
+                    </strong>
+                    <span title={j.visitanteNome}>{j.visitanteSigla}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {rodada.jogosDaCopa && rodada.jogosDaCopa.length > 0 && (
         <section className="cartao">
-          <h2>{t.outrosJogos}</h2>
-          <div className="outros-jogos">
-            {rodada.divisoes.map((d) => (
-              <div key={d.divisaoId}>
-                <h3>{d.divisaoNome}</h3>
-                <ul>
-                  {d.jogos.map((j) => (
-                    <li
-                      key={j.mandanteId}
-                      className={j.mandanteId === meuClubeId || j.visitanteId === meuClubeId ? 'meu-jogo' : undefined}
-                    >
-                      <span title={j.mandanteNome}>{j.mandanteSigla}</span>
-                      <strong>
-                        {j.golsMandante} × {j.golsVisitante}
-                      </strong>
-                      <span title={j.visitanteNome}>{j.visitanteSigla}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
+          <h2>{tc.outrosJogos}</h2>
+          <ul className="outros-jogos-copa">
+            {rodada.jogosDaCopa.map((j) => (
+              <li key={j.mandanteId} className={j.mandanteId === meuClubeId || j.visitanteId === meuClubeId ? 'meu-jogo' : undefined}>
+                <span title={j.mandanteNome}>{j.mandanteSigla}</span>
+                <strong>
+                  {j.golsMandante} × {j.golsVisitante}
+                </strong>
+                <span title={j.visitanteNome}>{j.visitanteSigla}</span>
+              </li>
             ))}
-          </div>
+          </ul>
         </section>
+      )}
 
-        {rodada.jogosDaCopa && rodada.jogosDaCopa.length > 0 && (
-          <section className="cartao">
-            <h2>{tc.outrosJogos}</h2>
-            <ul className="outros-jogos-copa">
-              {rodada.jogosDaCopa.map((j) => (
-                <li key={j.mandanteId} className={j.mandanteId === meuClubeId || j.visitanteId === meuClubeId ? 'meu-jogo' : undefined}>
-                  <span title={j.mandanteNome}>{j.mandanteSigla}</span>
-                  <strong>
-                    {j.golsMandante} × {j.golsVisitante}
-                  </strong>
-                  <span title={j.visitanteNome}>{j.visitanteSigla}</span>
-                </li>
-              ))}
-            </ul>
-          </section>
-        )}
-
-        {rodada.transferencias.length > 0 && (
-          <section className="cartao">
-            <h2>{t.mercado}</h2>
-            <ul className="lista-simples">
-              {rodada.transferencias.map((tr) => (
-                <li key={`${tr.jogador}-${tr.paraSigla}`}>
-                  <span title={tr.paraNome}>{t.transferencia(tr.jogador, tr.deSigla ?? t.agenteLivre, tr.paraSigla)}</span>
-                  {tr.valor > 0 && <span className="secundario"> · {formatoDinheiro.format(tr.valor)}</span>}
-                </li>
-              ))}
-            </ul>
-          </section>
-        )}
+      {rodada.transferencias.length > 0 && (
+        <section className="cartao">
+          <h2>{t.mercado}</h2>
+          <ul className="lista-simples">
+            {rodada.transferencias.map((tr) => (
+              <li key={`${tr.jogador}-${tr.paraSigla}`}>
+                <span title={tr.paraNome}>{t.transferencia(tr.jogador, tr.deSigla ?? t.agenteLivre, tr.paraSigla)}</span>
+                {tr.valor > 0 && <span className="secundario"> · {formatoDinheiro.format(tr.valor)}</span>}
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
     </>
   )
 
   if (!p) {
-    return rodada.divisoes.length === 0 && !copa ? (
+    return blocos.length === 0 && !copa ? (
       <p className="aviso">{t.semPartida}</p>
     ) : (
       <>
         <header className="cabecalho">
-          <h1>{t.rodada(rodada.rodada)}</h1>
+          <h1>{titulo(rodada.rodada)}</h1>
           <p>{t.semJogoMeu}</p>
         </header>
         {cartaoCopa}
@@ -149,8 +156,8 @@ export function Partida({ rodada, meuClubeId }: Props) {
 
   return (
     <>
-      <section className="cartao placar" aria-label={t.rodada(p.rodada)}>
-        <p className="secundario">{t.rodada(p.rodada)}</p>
+      <section className="cartao placar" aria-label={rotuloDoJogo ?? t.rodada(p.rodada)}>
+        <p className="secundario">{rotuloDoJogo ?? t.rodada(p.rodada)}</p>
         <div className="placar-linha">
           <span className="placar-time">
             <Escudo corPrimaria={p.mandante.corPrimaria} corSecundaria={p.mandante.corSecundaria} tamanho="grande" />
@@ -164,6 +171,11 @@ export function Partida({ rodada, meuClubeId }: Props) {
             <Escudo corPrimaria={p.visitante.corPrimaria} corSecundaria={p.visitante.corSecundaria} tamanho="grande" />
           </span>
         </div>
+        {estadual?.penaltisMandante !== undefined && estadual.penaltisVisitante !== undefined && (
+          <p>
+            <strong>{te.penaltisDisputa(estadual.penaltisMandante, estadual.penaltisVisitante)}</strong>
+          </p>
+        )}
       </section>
 
       <div className="grade-partida">
@@ -189,8 +201,20 @@ export function Partida({ rodada, meuClubeId }: Props) {
         <section className="cartao">
           <h2>{t.posse}</h2>
           <div className="barra-posse" aria-label={`${t.posse}: ${p.posseMandante}% × ${100 - p.posseMandante}%`}>
-            <span style={{ width: `${p.posseMandante}%`, background: p.mandante.corPrimaria }}>{p.posseMandante}%</span>
-            <span style={{ width: `${100 - p.posseMandante}%`, background: p.visitante.corPrimaria }}>
+            <span
+              style={{
+                width: `${p.posseMandante}%`,
+                background: p.mandante.corPrimaria,
+              }}
+            >
+              {p.posseMandante}%
+            </span>
+            <span
+              style={{
+                width: `${100 - p.posseMandante}%`,
+                background: p.visitante.corPrimaria,
+              }}
+            >
               {100 - p.posseMandante}%
             </span>
           </div>

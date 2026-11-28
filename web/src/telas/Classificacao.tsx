@@ -1,6 +1,7 @@
 import { Escudo } from '../componentes/Escudo'
-import type { Classificacao as ClassificacaoDto, Copa } from '../nucleo/contrato'
+import type { Classificacao as ClassificacaoDto, Copa, Estaduais as EstaduaisDto } from '../nucleo/contrato'
 import { ChaveamentoCopa } from './ChaveamentoCopa'
+import { Estaduais } from './Estaduais'
 import { textos } from '../textos'
 
 interface Props {
@@ -13,11 +14,18 @@ interface Props {
   copa?: Copa
   /** A temporada tem Copa do Brasil (mostra a aba). */
   temCopa?: boolean
+  /** Estaduais, quando a aba dos estaduais está aberta. */
+  estaduais?: EstaduaisDto
+  /** A temporada tem estaduais (mostra a aba). */
+  temEstaduais?: boolean
   meuClubeId: string
 }
 
 /** Id da aba da Copa na lista de abas da classificação. */
 export const ABA_COPA = 'copa'
+
+/** Id da aba dos estaduais. */
+export const ABA_ESTADUAIS = 'estaduais'
 
 /** Classe de cor da faixa em que a posição está (as faixas vêm do núcleo). */
 function zona(posicao: number, c: ClassificacaoDto): string | undefined {
@@ -25,7 +33,7 @@ function zona(posicao: number, c: ClassificacaoDto): string | undefined {
   return z ? `zona-${z.tipo}` : undefined
 }
 
-export function Classificacao({ divisoes, selecionada, aoSelecionar, classificacao, copa, temCopa, meuClubeId }: Props) {
+export function Classificacao({ divisoes, selecionada, aoSelecionar, classificacao, copa, temCopa, estaduais, temEstaduais, meuClubeId }: Props) {
   const t = textos.classificacao
 
   return (
@@ -56,10 +64,27 @@ export function Classificacao({ divisoes, selecionada, aoSelecionar, classificac
               {textos.copa.aba}
             </button>
           )}
+          {temEstaduais && (
+            <button
+              type="button"
+              role="tab"
+              aria-selected={selecionada === ABA_ESTADUAIS}
+              className={`pilula ${selecionada === ABA_ESTADUAIS ? 'pilula-ativa' : ''}`}
+              onClick={() => aoSelecionar(ABA_ESTADUAIS)}
+            >
+              {textos.estaduais.aba}
+            </button>
+          )}
         </div>
       </header>
 
-      {copa ? <ChaveamentoCopa copa={copa} /> : classificacao && <TabelaDivisao classificacao={classificacao} meuClubeId={meuClubeId} />}
+      {estaduais ? (
+        <Estaduais estaduais={estaduais} meuClubeId={meuClubeId} />
+      ) : copa ? (
+        <ChaveamentoCopa copa={copa} />
+      ) : (
+        classificacao && <TabelaDivisao classificacao={classificacao} meuClubeId={meuClubeId} />
+      )}
     </>
   )
 }

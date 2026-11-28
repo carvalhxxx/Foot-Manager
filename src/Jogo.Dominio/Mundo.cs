@@ -12,15 +12,21 @@ public sealed class Mundo
     private readonly Dictionary<string, Clube> _clubesPorId;
     private readonly List<Jogadores.Jogador> _agentesLivres = [];
 
-    public Mundo(int temporadaAtual, IEnumerable<Divisao> divisoes, IEnumerable<Clube> clubes, IEnumerable<Jogadores.Jogador>? agentesLivres = null)
+    public Mundo(
+        int temporadaAtual,
+        IEnumerable<Divisao> divisoes,
+        IEnumerable<Clube> clubes,
+        IEnumerable<Jogadores.Jogador>? agentesLivres = null,
+        IEnumerable<Estadual>? estaduais = null)
     {
         ArgumentNullException.ThrowIfNull(divisoes);
         ArgumentNullException.ThrowIfNull(clubes);
 
         var listaDivisoes = divisoes.OrderBy(d => d.Nivel).ToArray();
         var listaClubes = clubes.ToArray();
+        var listaEstaduais = (estaduais ?? []).ToArray();
 
-        var inconsistencias = Inconsistencias(temporadaAtual, listaDivisoes, listaClubes);
+        var inconsistencias = Inconsistencias(temporadaAtual, listaDivisoes, listaClubes, listaEstaduais);
         if (inconsistencias.Count > 0)
         {
             throw new ArgumentException("Mundo inconsistente:\n- " + string.Join("\n- ", inconsistencias));
@@ -29,6 +35,7 @@ public sealed class Mundo
         TemporadaAtual = temporadaAtual;
         Divisoes = listaDivisoes;
         Clubes = listaClubes;
+        Estaduais = listaEstaduais;
         _clubesPorId = listaClubes.ToDictionary(c => c.Id, StringComparer.Ordinal);
         foreach (var jogador in agentesLivres ?? [])
         {
@@ -59,6 +66,12 @@ public sealed class Mundo
 
     public int TemporadaAtual { get; private set; }
 
+    /// <summary>Campeonatos estaduais (disputados antes do Brasileirão; vazio em mundos sem estaduais).</summary>
+    public IReadOnlyList<Estadual> Estaduais { get; }
+
+    /// <summary>Clubes de alguma divisão nacional (os que só jogam o estadual ficam de fora).</summary>
+    public IEnumerable<Clube> ClubesNacionais => Divisoes.SelectMany(d => d.ClubeIds).Select(Clube);
+
     /// <summary>Divisões ordenadas por nível (Série A primeiro).</summary>
     public IReadOnlyList<Divisao> Divisoes { get; private set; }
 
@@ -67,7 +80,7 @@ public sealed class Mundo
     {
         ArgumentNullException.ThrowIfNull(novas);
         var lista = novas.OrderBy(d => d.Nivel).ToArray();
-        var inconsistencias = Inconsistencias(TemporadaAtual, lista, Clubes);
+        var inconsistencias = Inconsistencias(TemporadaAtual, lista, Clubes, Estaduais);
         if (inconsistencias.Count > 0)
         {
             throw new ArgumentException("Divisões inconsistentes:\n- " + string.Join("\n- ", inconsistencias));
@@ -94,8 +107,10 @@ public sealed class Mundo
     public static IReadOnlyList<string> Inconsistencias(
         int temporadaAtual,
         IReadOnlyList<Divisao> divisoes,
-        IReadOnlyList<Clube> clubes)
+        IReadOnlyList<Clube> clubes,
+        IReadOnlyList<Estadual>? estaduais = null)
     {
+        estaduais ??= [];
         ArgumentNullException.ThrowIfNull(divisoes);
         ArgumentNullException.ThrowIfNull(clubes);
 
@@ -138,9 +153,27 @@ public sealed class Mundo
             }
         }
 
+        problemas.AddRange(Repetidos(estaduais.Select(e => e.Id)).Select(id => $"Estadual \"{id}\" definido mais de uma vez."));
+        var estadualDoClube = new Dictionary<string, string>(StringComparer.Ordinal);
+        foreach (var estadual in estaduais)
+        {
+            foreach (var clubeId in estadual.ClubeIds)
+            {
+                if (!idsClubes.Contains(clubeId))
+                {
+                    problemas.Add($"O estadual \"{estadual.Id}\" cita o clube \"{clubeId}\", que não existe.");
+                }
+
+                if (!estadualDoClube.TryAdd(clubeId, estadual.Id))
+                {
+                    problemas.Add($"O clube \"{clubeId}\" está em mais de um estadual (\"{estadualDoClube[clubeId]}\" e \"{estadual.Id}\").");
+                }
+            }
+        }
+
         problemas.AddRange(clubes
-            .Where(c => !divisaoDoClube.ContainsKey(c.Id))
-            .Select(c => $"O clube \"{c.Id}\" não está em nenhuma divisão."));
+            .Where(c => !divisaoDoClube.ContainsKey(c.Id) && !estadualDoClube.ContainsKey(c.Id))
+            .Select(c => $"O clube \"{c.Id}\" não está em nenhuma divisão nem em nenhum estadual."));
 
         var ordenadas = divisoes.OrderBy(d => d.Nivel).ToArray();
         foreach (var (divisao, abaixo) in ordenadas.Zip(ordenadas.Skip(1)))

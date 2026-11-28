@@ -56,9 +56,11 @@ public sealed class ServicoDeJogo
         }
 
         var mundo = LeitorDefinicoes.Carregar(new FonteMemoria(_arquivos)).Mundo;
-        if (!mundo.Clubes.Any(c => c.Id == clubeId))
+        if (!mundo.ClubesNacionais.Any(c => c.Id == clubeId))
         {
-            return Resposta<EstadoDto>.Falha($"Clube \"{clubeId}\" não existe.");
+            return Resposta<EstadoDto>.Falha(mundo.Clubes.Any(c => c.Id == clubeId)
+                ? "Este clube só disputa o estadual: escolha um clube das Séries A, B ou C."
+                : $"Clube \"{clubeId}\" não existe.");
         }
 
         _carreira = new Carreira(mundo, clubeId, seed);
@@ -99,8 +101,105 @@ public sealed class ServicoDeJogo
             c.Temporada.RodadaAtual >= c.Temporada.TotalRodadas - 8
                 ? c.Clube.Elenco.Count(j => Contratos.PodeRenovar(j, c.Mundo.TemporadaAtual))
                 : 0,
-            CopaDe(c));
+            CopaDe(c),
+            EstaduaisDe(c));
     });
+
+    private static EstaduaisEstadoDto? EstaduaisDe(Carreira c)
+    {
+        var t = c.Temporada;
+        if (t.Estaduais.Count == 0)
+        {
+            return null;
+        }
+
+        EstadualEstadoDto? meu = null;
+        if (c.MeuEstadual is { } estadual)
+        {
+            ProximoJogoEstadualDto? proximo = null;
+            if (c.ProximoJogoEstadual is { } p)
+            {
+                var emCasa = p.Jogo.MandanteId == c.Clube.Id;
+                proximo = new ProximoJogoEstadualDto(p.Data, NomeDaEtapa(estadual, p.Jogo.Etapa), p.Jogo.Perna,
+                    Resumir(c.Mundo.Clube(emCasa ? p.Jogo.VisitanteId : p.Jogo.MandanteId)), emCasa);
+            }
+
+            var situacao = SituacaoNoEstadual(estadual, c.Clube.Id, proximo is not null);
+            meu = new EstadualEstadoDto(estadual.Definicao.Id, estadual.Definicao.Nome, situacao, proximo);
+        }
+
+        return new EstaduaisEstadoDto(t.EmEstaduais, t.DataEstadualAtual, t.DatasEstaduais, meu);
+    }
+
+    private static string SituacaoNoEstadual(Simulacao.Estaduais.EstadualDaTemporada e, string clubeId, bool temJogo)
+    {
+        if (e.Campeao == clubeId)
+        {
+            return "campeao";
+        }
+
+        if (temJogo || !e.LigaEncerrada)
+        {
+            return "vivo";
+        }
+
+        if (e.Definicao.MataMata is null || e.Etapas.Count == 0)
+        {
+            return e.Encerrado ? "encerrado" : "vivo";
+        }
+
+        if (!e.Etapas[0].Any(x => x.MelhorId == clubeId || x.PiorId == clubeId))
+        {
+            return "nao-classificado";
+        }
+
+        var perdeu = e.Etapas.SelectMany(x => x).Any(x => (x.MelhorId == clubeId || x.PiorId == clubeId) && x.Vencedor is { } v && v != clubeId);
+        return perdeu ? "eliminado" : e.Encerrado ? "encerrado" : "vivo";
+    }
+
+    private static string NomeDaEtapa(Simulacao.Estaduais.EstadualDaTemporada e, int etapa) =>
+        etapa == 0 ? e.Definicao.Liga.Nome : e.Definicao.MataMata!.Etapas[etapa - 1].Nome;
+
+    /// <summary>Tabelas e mata-mata de todos os estaduais da temporada.</summary>
+    public Resposta<EstaduaisDto> Estaduais() => ComCarreira(c => new EstaduaisDto([.. c.Temporada.Estaduais.Select(e =>
+    {
+        var def = e.Definicao;
+        var tabelas = e.Tabelas();
+        var nomesGrupos = def.Liga.TabelaUnica ? [def.Liga.Nome] : def.Liga.Grupos.Select((_, i) => $"Grupo {(char)('A' + i)}").ToArray();
+        var grupos = tabelas.Select((linhas, i) => new GrupoEstadualDto(nomesGrupos[i], [.. linhas.Select(l =>
+        {
+            var clube = c.Mundo.Clube(l.ClubeId);
+            return new LinhaTabelaDto(l.Posicao, clube.Id, clube.Nome, clube.Sigla, clube.Cores.Primaria, clube.Cores.Secundaria,
+                l.Jogos, l.Vitorias, l.Empates, l.Derrotas, l.GolsPro, l.GolsContra, l.Saldo, l.Pontos);
+        })])).ToArray();
+        var classificados = def.MataMata is null ? 0 : def.MataMata.Classificados / tabelas.Count;
+        var etapas = e.Etapas.Select((confrontos, i) =>
+        {
+            var regra = def.MataMata!.Etapas[i];
+            return new EtapaEstadualDto(regra.Nome, regra.IdaEVolta, [.. confrontos.Select(x =>
+            {
+                var (aId, bId) = x.Mando(1);
+                var a = c.Mundo.Clube(aId);
+                var b = c.Mundo.Clube(bId);
+                static int? Gols(Simulacao.Estaduais.JogoEstadual? j, string id) => j is null ? null : j.MandanteId == id ? j.GolsMandante : j.GolsVisitante;
+                int? penA = null, penB = null;
+                if (x.Decisivo is { PenaltisMandante: { } pm, PenaltisVisitante: { } pv } d)
+                {
+                    (penA, penB) = d.MandanteId == aId ? (pm, pv) : (pv, pm);
+                }
+
+                return new ConfrontoCopaDto(a.Nome, a.Sigla, b.Nome, b.Sigla,
+                    Gols(x.Primeiro, aId), Gols(x.Primeiro, bId), Gols(x.Volta, aId), Gols(x.Volta, bId),
+                    penA, penB, x.Vencedor is { } v ? c.Mundo.Clube(v).Sigla : null,
+                    aId == c.Clube.Id || bId == c.Clube.Id);
+            })]);
+        }).ToArray();
+        return new EstadualDto(def.Id, def.Nome, def.Uf, def.Liga.Nome, classificados, def.Rebaixados, grupos, etapas,
+            e.Campeao is { } campeao ? c.Mundo.Clube(campeao).Nome : null,
+            e.Vice is { } vice ? c.Mundo.Clube(vice).Nome : null,
+            [.. e.Rebaixados.Select(id => c.Mundo.Clube(id).Nome)],
+            def.ClubeIds.Contains(c.Clube.Id, StringComparer.Ordinal));
+    })]));
 
     private static CopaEstadoDto? CopaDe(Carreira c)
     {
@@ -491,8 +590,8 @@ public sealed class ServicoDeJogo
         }
 
         var placares = rodada.Jogos
-            .GroupBy(j => j.Competicao)
-            .Select(g => new RodadaDivisaoAoVivoDto(g.Key.Divisao.Id, g.Key.Divisao.Nome, [.. g.Select(j =>
+            .GroupBy(j => j.Competicao is { } comp ? (comp.Divisao.Id, comp.Divisao.Nome) : (j.Estadual!.Definicao.Id, j.Estadual.Definicao.Nome))
+            .Select(g => new RodadaDivisaoAoVivoDto(g.Key.Item1, g.Key.Item2, [.. g.Select(j =>
             {
                 var (m, a) = j.Partida.Relogio;
                 return new PlacarAoVivoDto(j.Mandante.Id, j.Mandante.Sigla, j.Partida.Mandante.Estatisticas.Gols,
@@ -693,11 +792,32 @@ public sealed class ServicoDeJogo
             }
         }
 
+        JogoEstadualDto? minhaEstadual = null;
+        var estaduais = new List<RodadaDivisaoDto>();
+        foreach (var grupo in rodada.JogosEstaduais.GroupBy(j => j.EstadualId))
+        {
+            var estadual = c.Temporada.Estadual(grupo.Key);
+            estaduais.Add(new RodadaDivisaoDto(grupo.Key, estadual.Definicao.Nome, [.. grupo.Select(x =>
+            {
+                var j = x.Jogo;
+                var mandante = c.Mundo.Clube(j.MandanteId);
+                var visitante = c.Mundo.Clube(j.VisitanteId);
+                if ((mandante.Id == c.Clube.Id || visitante.Id == c.Clube.Id) && j.Resultado is { } resultado)
+                {
+                    minhaEstadual = new JogoEstadualDto(estadual.Definicao.Nome, NomeDaEtapa(estadual, j.Etapa), j.Perna,
+                        ParaDto(0, mandante, visitante, resultado, nomes), j.PenaltisMandante, j.PenaltisVisitante);
+                }
+
+                return new PlacarDto(mandante.Id, mandante.Sigla, mandante.Nome, j.GolsMandante,
+                    visitante.Id, visitante.Sigla, visitante.Nome, j.GolsVisitante);
+            })]));
+        }
+
         return new RodadaDto(rodada.Rodada, minha, divisoes, [.. c.UltimasTransferencias.Select(t =>
         {
             var para = c.Mundo.Clube(t.ParaClubeId);
             return new TransferenciaDto(t.Jogador, t.DeClubeId is { } de ? c.Mundo.Clube(de).Sigla : null, para.Sigla, para.Nome, t.Valor);
-        })], minhaCopa, placaresCopa);
+        })], minhaCopa, placaresCopa, rodada.DataEstadual, minhaEstadual, estaduais);
     }
 
     private static PartidaDto ParaDto(int rodada, Clube mandante, Clube visitante, ResultadoPartida r, IReadOnlyDictionary<int, string> nomes) => new(

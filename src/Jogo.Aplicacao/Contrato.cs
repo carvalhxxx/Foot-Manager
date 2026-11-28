@@ -47,12 +47,23 @@ public sealed record EstadoDto(
     bool RodadaAoVivo,
     bool JanelaAberta,
     int ContratosAcabando,
-    CopaEstadoDto? Copa = null);
+    CopaEstadoDto? Copa = null,
+    EstaduaisEstadoDto? Estaduais = null);
 
 /// <summary>
 /// Situação do clube na Copa do Brasil: "vivo" (com próximo jogo), "eliminado" (fase em que caiu) ou "campeao".
 /// O jogo acontece no meio de semana, logo depois da rodada <see cref="ProximoJogoCopaDto.DepoisDaRodada"/>.
 /// </summary>
+/// <summary>
+/// Estaduais da temporada (jogados antes da 1ª rodada). Situação do meu clube: "vivo", "eliminado",
+/// "nao-classificado", "campeao" ou "encerrado" (o estadual acabou sem título).
+/// </summary>
+public sealed record EstaduaisEstadoDto(bool EmAndamento, int DataAtual, int TotalDatas, EstadualEstadoDto? Meu);
+
+public sealed record EstadualEstadoDto(string Id, string Nome, string Situacao, ProximoJogoEstadualDto? ProximoJogo);
+
+public sealed record ProximoJogoEstadualDto(int Data, string Etapa, int Perna, ClubeResumoDto Adversario, bool EmCasa);
+
 public sealed record CopaEstadoDto(string Situacao, string? FaseEliminado, ProximoJogoCopaDto? ProximoJogo);
 
 public sealed record ProximoJogoCopaDto(string Fase, int Perna, int DepoisDaRodada, ClubeResumoDto Adversario, bool EmCasa);
@@ -145,7 +156,11 @@ public sealed record RodadaDivisaoDto(string DivisaoId, string DivisaoNome, IRea
 public sealed record TransferenciaDto(string Jogador, string? DeSigla, string ParaSigla, string ParaNome, decimal Valor);
 
 public sealed record RodadaDto(int Rodada, PartidaDto? MinhaPartida, IReadOnlyList<RodadaDivisaoDto> Divisoes, IReadOnlyList<TransferenciaDto> Transferencias,
-    JogoCopaDto? MinhaCopa = null, IReadOnlyList<PlacarDto>? JogosDaCopa = null);
+    JogoCopaDto? MinhaCopa = null, IReadOnlyList<PlacarDto>? JogosDaCopa = null,
+    int? DataEstadual = null, JogoEstadualDto? MinhaEstadual = null, IReadOnlyList<RodadaDivisaoDto>? JogosEstaduais = null);
+
+/// <summary>Meu jogo numa data de estadual (pênaltis nulos se não houve disputa).</summary>
+public sealed record JogoEstadualDto(string EstadualNome, string Etapa, int Perna, PartidaDto Partida, int? PenaltisMandante, int? PenaltisVisitante);
 
 /// <summary>Meu jogo da Copa no meio de semana (pênaltis nulos se não houve disputa).</summary>
 public sealed record JogoCopaDto(string Fase, int Perna, PartidaDto Partida, int? PenaltisMandante, int? PenaltisVisitante, bool Classificado, bool ConfrontoEncerrado);
@@ -161,6 +176,21 @@ public sealed record ConfrontoCopaDto(
 public sealed record FaseCopaDto(string Fase, bool JogoUnico, int RodadaIda, int? RodadaVolta, IReadOnlyList<ConfrontoCopaDto> Confrontos);
 
 public sealed record CopaDto(IReadOnlyList<FaseCopaDto> Fases, IReadOnlyList<string> Cabecas, string? CampeaoNome);
+
+// ------------------------------------------------------------------ estaduais
+
+public sealed record GrupoEstadualDto(string Nome, IReadOnlyList<LinhaTabelaDto> Linhas);
+
+/// <summary>Etapa do mata-mata; nos confrontos, A manda a ida (ou o jogo único).</summary>
+public sealed record EtapaEstadualDto(string Nome, bool IdaEVolta, IReadOnlyList<ConfrontoCopaDto> Confrontos);
+
+/// <summary>Um estadual: tabelas da fase de liga (com as faixas de classificação e rebaixamento) e o mata-mata.</summary>
+public sealed record EstadualDto(
+    string Id, string Nome, string Uf, string FaseDeLiga, int ClassificadosPorGrupo, int Rebaixados,
+    IReadOnlyList<GrupoEstadualDto> Grupos, IReadOnlyList<EtapaEstadualDto> Etapas,
+    string? CampeaoNome, string? ViceNome, IReadOnlyList<string> RebaixadosNomes, bool Meu);
+
+public sealed record EstaduaisDto(IReadOnlyList<EstadualDto> Estaduais);
 
 // ------------------------------------------------------------------ ao vivo
 
@@ -306,4 +336,5 @@ public sealed record OfertaDto(int JogadorId, string? ClubeNome, decimal Valor, 
 [JsonSerializable(typeof(Resposta<ClassificacaoDto>))]
 [JsonSerializable(typeof(Resposta<FimDeTemporadaDto>))]
 [JsonSerializable(typeof(Resposta<CopaDto>))]
+[JsonSerializable(typeof(Resposta<EstaduaisDto>))]
 internal sealed partial class ContratoJson : JsonSerializerContext;

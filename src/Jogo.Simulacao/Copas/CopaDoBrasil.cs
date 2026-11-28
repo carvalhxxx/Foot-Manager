@@ -121,9 +121,10 @@ public sealed class CopaDoBrasil
     public CopaDoBrasil(Mundo mundo, ulong seed)
     {
         ArgumentNullException.ThrowIfNull(mundo);
-        if (!Cabe(mundo.Clubes.Count))
+        var nacionais = mundo.ClubesNacionais.ToArray();
+        if (!Cabe(nacionais.Length))
         {
-            throw new ArgumentException($"A Copa precisa de 33 a 64 clubes (o mundo tem {mundo.Clubes.Count}).", nameof(mundo));
+            throw new ArgumentException($"A Copa precisa de 33 a 64 clubes (o mundo tem {nacionais.Length}).", nameof(mundo));
         }
 
         _seed = seed;
@@ -133,11 +134,11 @@ public sealed class CopaDoBrasil
         // Cabeças: os de maior reputação, da divisão de cima para baixo, até a 2ª fase fechar 32 (60 clubes → 4).
         // Reputação (e não força do elenco) porque não muda durante a temporada: o sorteio refeito ao carregar
         // um save precisa sair igual mesmo depois de transferências.
-        var cabecas = (2 * ClubesNaSegundaFase) - mundo.Clubes.Count;
-        Cabecas = [.. mundo.Clubes.OrderBy(c => nivel[c.Id]).ThenByDescending(c => c.Reputacao).ThenBy(c => c.Id, StringComparer.Ordinal)
+        var cabecas = (2 * ClubesNaSegundaFase) - nacionais.Length;
+        Cabecas = [.. nacionais.OrderBy(c => nivel[c.Id]).ThenByDescending(c => c.Reputacao).ThenBy(c => c.Id, StringComparer.Ordinal)
             .Take(cabecas).Select(c => c.Id)];
 
-        var outros = mundo.Clubes.Select(c => c.Id).Where(id => !Cabecas.Contains(id)).Order(StringComparer.Ordinal).ToList();
+        var outros = nacionais.Select(c => c.Id).Where(id => !Cabecas.Contains(id)).Order(StringComparer.Ordinal).ToList();
         var sorteados = Sortear(outros, FaseCopa.PrimeiraFase);
         var primeira = new List<ConfrontoCopa>();
         for (var i = 0; i + 1 < sorteados.Count; i += 2)
