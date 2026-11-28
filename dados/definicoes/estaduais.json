@@ -271,6 +271,228 @@
         "turnos": 2,
         "rebaixados": 2
       }
+    },
+    {
+      "id": "paranaense",
+      "uf": "PR",
+      "nome": "Paranaense",
+      "rebaixados": 2,
+      "liga": {
+        "nome": "Primeira fase",
+        "turnos": 1,
+        "modo": "Cruzado",
+        "grupos": [
+          [
+            "londrina",
+            "foz-do-iguacu",
+            "athletico-pr",
+            "sao-joseense",
+            "maringa",
+            "cascavel"
+          ],
+          [
+            "azuriz",
+            "coritiba",
+            "cianorte",
+            "operario-pr",
+            "andraus",
+            "galo-maringa"
+          ]
+        ]
+      },
+      "mataMata": {
+        "nome": "Mata-mata",
+        "chaveamento": "DentroDoGrupoAteASemi",
+        "etapas": [
+          {
+            "nome": "Quartas de final",
+            "idaEVolta": true,
+            "desempate": "Penaltis"
+          },
+          {
+            "nome": "Semifinal",
+            "idaEVolta": true,
+            "desempate": "Penaltis"
+          },
+          {
+            "nome": "Final",
+            "idaEVolta": true,
+            "desempate": "Penaltis"
+          }
+        ]
+      },
+      "grupoDoRebaixamento": {
+        "nome": "Torneio da Morte",
+        "porGrupo": 2,
+        "turnos": 2,
+        "rebaixados": 2,
+        "mataMata": true
+      }
+    },
+    {
+      "id": "catarinense",
+      "uf": "SC",
+      "nome": "Catarinense",
+      "rebaixados": 3,
+      "liga": {
+        "nome": "Primeira fase",
+        "turnos": 1,
+        "modo": "Cruzado",
+        "grupos": [
+          [
+            "brusque",
+            "avai",
+            "camboriu",
+            "concordia",
+            "marcilio-dias",
+            "joinville"
+          ],
+          [
+            "santa-catarina",
+            "chapecoense",
+            "criciuma",
+            "barra-sc",
+            "figueirense",
+            "carlos-renaux"
+          ]
+        ]
+      },
+      "mataMata": {
+        "nome": "Mata-mata",
+        "chaveamento": "DentroDoGrupo",
+        "etapas": [
+          {
+            "nome": "Quartas de final",
+            "idaEVolta": true,
+            "desempate": "Penaltis"
+          },
+          {
+            "nome": "Semifinal",
+            "idaEVolta": true,
+            "desempate": "Penaltis"
+          },
+          {
+            "nome": "Final",
+            "idaEVolta": true,
+            "desempate": "Penaltis"
+          }
+        ]
+      },
+      "copa": {
+        "nome": "Taça ACESC",
+        "daEtapa": 1,
+        "reforcoDaEtapa": 2,
+        "etapas": [
+          {
+            "nome": "Repescagem",
+            "idaEVolta": true,
+            "desempate": "Penaltis"
+          },
+          {
+            "nome": "Semifinal",
+            "idaEVolta": false,
+            "desempate": "Penaltis"
+          },
+          {
+            "nome": "Final",
+            "idaEVolta": true,
+            "desempate": "Penaltis"
+          }
+        ]
+      },
+      "grupoDoRebaixamento": {
+        "nome": "Quadrangular do rebaixamento",
+        "porGrupo": 2,
+        "turnos": 2,
+        "rebaixados": 3,
+        "bonusAoMelhor": 1
+      }
+    },
+    {
+      "id": "baiano",
+      "uf": "BA",
+      "nome": "Baiano",
+      "rebaixados": 2,
+      "liga": {
+        "nome": "Primeira fase",
+        "turnos": 1,
+        "modo": "DentroDoGrupo",
+        "grupos": [
+          [
+            "bahia",
+            "vitoria",
+            "jacuipense",
+            "juazeirense",
+            "jequie",
+            "porto-ba",
+            "barcelona-ba",
+            "galicia",
+            "bahia-de-feira",
+            "alagoinhas"
+          ]
+        ]
+      },
+      "mataMata": {
+        "nome": "Mata-mata",
+        "chaveamento": "Geral",
+        "etapas": [
+          {
+            "nome": "Semifinal",
+            "idaEVolta": false,
+            "desempate": "Penaltis"
+          },
+          {
+            "nome": "Final",
+            "idaEVolta": false,
+            "desempate": "Penaltis"
+          }
+        ]
+      }
+    },
+    {
+      "id": "pernambucano",
+      "uf": "PE",
+      "nome": "Pernambucano",
+      "rebaixados": 1,
+      "liga": {
+        "nome": "Primeira fase",
+        "turnos": 1,
+        "modo": "DentroDoGrupo",
+        "grupos": [
+          [
+            "sport",
+            "nautico",
+            "santa-cruz",
+            "retro",
+            "vitoria-das-tabocas",
+            "maguary",
+            "decisao-goiana",
+            "jaguar"
+          ]
+        ]
+      },
+      "mataMata": {
+        "nome": "Mata-mata",
+        "chaveamento": "Geral",
+        "vagas": 6,
+        "etapas": [
+          {
+            "nome": "Segunda fase",
+            "idaEVolta": true,
+            "desempate": "Penaltis"
+          },
+          {
+            "nome": "Semifinal",
+            "idaEVolta": true,
+            "desempate": "Penaltis"
+          },
+          {
+            "nome": "Final",
+            "idaEVolta": true,
+            "desempate": "Penaltis"
+          }
+        ]
+      }
     }
   ]
 }

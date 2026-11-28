@@ -220,6 +220,7 @@ public sealed class ServicoDeJogo
         var etapas = Chave(e.Etapas, def.MataMata?.Etapas ?? []);
         var rebaixamento = def.GrupoDoRebaixamento;
         var zona = rebaixamento?.PorGrupo ?? (tabelas.Count == 1 ? def.Rebaixados : 0);
+        // Nas folgas a chave tem buracos: a 1ª etapa mostra só os jogos de verdade.
         GrupoEstadualDto? grupoX = rebaixamento is null || e.ClubesDoRebaixamento.Count == 0
             ? null
             : new GrupoEstadualDto(rebaixamento.Nome, [.. e.TabelaDoRebaixamento().Select(Linha)]);
@@ -230,7 +231,8 @@ public sealed class ServicoDeJogo
             def.ClubeIds.Contains(c.Clube.Id, StringComparer.Ordinal),
             zona, grupoX, [.. e.Repescagem.Select(id => c.Mundo.Clube(id).Nome)],
             def.Copa?.Nome, def.Copa is null ? null : Chave(e.EtapasDaCopa, def.Copa.Etapas),
-            e.CampeaoDaCopa is { } cc ? c.Mundo.Clube(cc).Nome : null);
+            e.CampeaoDaCopa is { } cc ? c.Mundo.Clube(cc).Nome : null,
+            e.ConfrontosDoRebaixamento.Count == 0 ? null : Chave([e.ConfrontosDoRebaixamento], [new(rebaixamento!.Nome, rebaixamento.Turnos == 2, Dominio.Competicoes.DesempateMataMata.Penaltis)])[0]);
     })]));
 
     private static CopaEstadoDto? CopaDe(Carreira c)

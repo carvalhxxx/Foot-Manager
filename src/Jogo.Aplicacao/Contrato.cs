@@ -193,7 +193,8 @@ public sealed record EstadualDto(
     IReadOnlyList<GrupoEstadualDto> Grupos, IReadOnlyList<EtapaEstadualDto> Etapas,
     string? CampeaoNome, string? ViceNome, IReadOnlyList<string> RebaixadosNomes, bool Meu,
     int ZonaDoRebaixamento = 0, GrupoEstadualDto? GrupoDoRebaixamento = null, IReadOnlyList<string>? RepescagemNomes = null,
-    string? CopaNome = null, IReadOnlyList<EtapaEstadualDto>? EtapasDaCopa = null, string? CampeaoDaCopaNome = null);
+    string? CopaNome = null, IReadOnlyList<EtapaEstadualDto>? EtapasDaCopa = null, string? CampeaoDaCopaNome = null,
+    EtapaEstadualDto? RebaixamentoMataMata = null);
 
 public sealed record EstaduaisDto(IReadOnlyList<EstadualDto> Estaduais);
 

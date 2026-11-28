@@ -64,6 +64,10 @@ export function Estaduais({ estaduais, meuClubeId }: Props) {
         />
       )}
 
+      {estadual.rebaixamentoMataMata && (
+        <Etapa etapa={estadual.rebaixamentoMataMata} titulo={`${estadual.nome} · ${estadual.rebaixamentoMataMata.nome}`} />
+      )}
+
       {(estadual.etapasDaCopa ?? []).map((etapa) => (
         <Etapa key={etapa.nome} etapa={etapa} titulo={`${estadual.copaNome ?? ''}: ${etapa.nome}`} />
       ))}

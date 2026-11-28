@@ -95,8 +95,9 @@ Estaduais jogados antes da 1ª rodada do Brasileirão. Sem o arquivo, o mundo n�
       },
       "mataMata": {                    // opcional
         "nome": "Mata-mata",
-        "chaveamento": "Geral",        // Geral (1º x 8º, 4º x 5º...), CruzadoPorGrupo (1º do A x 2º do B) ou DentroDoGrupo (A1 x A4, B2 x B3...)
+        "chaveamento": "Geral",        // Geral (1º x 8º, 4º x 5º...), CruzadoPorGrupo (1º do A x 2º do B) ou DentroDoGrupo (A1 x A4, B2 x B3...) ou DentroDoGrupoAteASemi
         "selecao": "PorGrupo",         // opcional: PorGrupo (padrão) ou LideresEMelhoresSegundos
+        "vagas": 6,                    // opcional: menos que a chave; os melhores folgam na 1ª etapa (só chave Geral)
         "etapas": [
           { "nome": "Quartas de final", "idaEVolta": false, "desempate": "Penaltis" },
           { "nome": "Semifinal", "idaEVolta": true, "desempate": "Penaltis", "sorteio": true },
@@ -106,6 +107,7 @@ Estaduais jogados antes da 1ª rodada do Brasileirão. Sem o arquivo, o mundo n�
       "copa": {                        // opcional: copa paralela
         "nome": "Taça Rio",
         "daEtapa": 1,                  // eliminados desta etapa do mata-mata; 0 = melhores fora do mata-mata
+        "reforcoDaEtapa": 2,           // opcional: eliminados desta etapa entram na 2ª etapa da copa
         "etapas": [{ "nome": "Final", "idaEVolta": false, "desempate": "Penaltis" }]
       },
       "grupoDoRebaixamento": {         // opcional: substitui "rebaixados" da fase de liga
@@ -113,7 +115,9 @@ Estaduais jogados antes da 1ª rodada do Brasileirão. Sem o arquivo, o mundo n�
         "porGrupo": 2,                 // últimos de cada grupo que vão para ele
         "turnos": 2,
         "rebaixados": 1,
-        "repescagem": 1                // opcional, informativo
+        "repescagem": 1,               // opcional, informativo
+        "mataMata": false,             // opcional: confrontos cruzados (5º A x 6º B...) em vez de grupo; cai quem perde
+        "bonusAoMelhor": 0             // opcional: pontos de saída para o melhor da faixa (o melhor 5º)
       }
     }
   ]

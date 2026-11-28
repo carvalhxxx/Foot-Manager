@@ -320,7 +320,7 @@ export const textos = {
       vivo: 'Aguardando a próxima etapa.',
     } as Record<string, string>,
     zonaClassificacao: (n: number) => `Os ${n} primeiros vão ao mata-mata`,
-    zonaRebaixamento: (n: number) => `Os ${n} últimos da campanha caem (informativo)`,
+    zonaRebaixamento: (n: number) => (n === 1 ? 'O último da campanha cai (informativo)' : `Os ${n} últimos da campanha caem (informativo)`),
     zonaGrupoRebaixamento: (n: number) => `Os ${n} últimos de cada grupo vão ao grupo do rebaixamento (informativo)`,
     campeaoDaCopa: (copa: string, nome: string) => `${copa}: ${nome}`,
     repescagem: (nomes: string) => `Repescagem: ${nomes}`,

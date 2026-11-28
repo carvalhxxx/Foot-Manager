@@ -230,3 +230,14 @@ Formato curto: contexto → decisão → consequência. Quando houver decisões 
   - **Save:** os números de etapa ganham faixas (0 liga, 1 a 9 mata-mata, 11 em diante copa, -1 rebaixamento). Saves antigos continuam valendo.
   - **Mercado:** os clubes que só jogam estadual não negociam por conta própria. Não pagam salário (D-042), por isso compravam sem parar e passavam a meta de transferências da IA. Os outros clubes ainda podem contratar jogadores deles.
 - **Consequência:** são 22 clubes novos, só do estadual, e o mundo passa a ter 87. Os elencos vieram da leitura única da API-Football em 28/11/2026. O Betim veio vazio da API e tem elenco gerado pelo jogo. As cores de oito clubes pequenos são estimativa nossa. Faltam 23 estaduais.
+
+### D-044 · Paranaense, Catarinense, Baiano e Pernambucano: folgas, Torneio da Morte e taça com reforço (2026-11-28)
+- **Contexto:** terceiro lote dos estaduais. Formatos lidos na Wikipédia (o Catarinense, na versão em inglês); onde a fonte não era clara, a regra é estimativa nossa.
+- **Decisão:**
+  - **Folgas no mata-mata:** com `vagas` menor que a chave, os de melhor campanha passam direto da 1ª etapa (Pernambucano: 1º e 2º vão à semifinal; 3º × 6º e 4º × 5º na 2ª fase).
+  - **Chave só no grupo até a semifinal** (Paranaense): quartas e semifinal dentro do grupo, a final junta os campeões dos grupos.
+  - **Rebaixamento em mata-mata** (Torneio da Morte do Paranaense): 5º do A × 6º do B e 6º do A × 5º do B, em ida e volta; cai quem perde.
+  - **Bônus no grupo do rebaixamento** (Catarinense): o melhor 5º começa o quadrangular com 1 ponto; caem 3 dos 4.
+  - **Copa com reforço** (Taça ACESC do Catarinense): os eliminados das quartas jogam uma repescagem e os vencedores enfrentam os eliminados das semifinais; a etapa espera as semifinais acabarem. Cada etapa de mata-mata agora tem a sua data de início.
+  - **Calibração:** com mais clubes da Série A jogando estadual (que serve de pré-temporada e dá entrosamento), a meta "campeão entre os 4 mais fortes" ficou mais perto do limite e oscilava cerca de 10 pontos com 30 temporadas. O padrão subiu para 90 temporadas (77% com a seed 1).
+- **Consequência:** são 26 clubes novos só do estadual, e o mundo passa a ter 113. O Galo Maringá veio vazio da API e tem elenco gerado. As cores dos clubes novos são estimativa nossa. Detalhes não confirmados na fonte: a final do Paranaense em ida e volta, o mando na Taça ACESC e o cruzamento da semifinal dela. Faltam 19 estaduais.

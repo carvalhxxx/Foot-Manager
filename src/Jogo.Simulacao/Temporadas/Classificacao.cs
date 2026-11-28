@@ -23,9 +23,11 @@ public sealed record LinhaTabela(
     int GolsPro,
     int GolsContra,
     int Amarelos,
-    int Vermelhos)
+    int Vermelhos,
+    int Bonus = 0)
 {
-    public int Pontos => (3 * Vitorias) + Empates;
+    /// <summary>Pontos dos jogos mais o bônus de saída (só em grupos de rebaixamento que o dão).</summary>
+    public int Pontos => (3 * Vitorias) + Empates + Bonus;
     public int Saldo => GolsPro - GolsContra;
 
     /// <summary>Aproveitamento de 0 a 1.</summary>

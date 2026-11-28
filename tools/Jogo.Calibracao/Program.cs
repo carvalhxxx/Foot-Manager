@@ -1,7 +1,7 @@
 ﻿// CLI de calibração do motor de partida.
 //
 // Uso:
-//   dotnet run --project tools/Jogo.Calibracao -- [--partidas 10000] [--por-formacao 1500] [--temporadas 30] [--carreiras 6] [--anos 5] [--seed 1]
+//   dotnet run --project tools/Jogo.Calibracao -- [--partidas 10000] [--por-formacao 1500] [--temporadas 90] [--carreiras 6] [--anos 5] [--seed 1]
 //
 // Carrega o mundo base (dados/definicoes), simula as partidas e confere as metas.
 // Sai com código 1 se alguma meta não for atingida: o CI usa isso para barrar regressões.
@@ -13,7 +13,7 @@ using Jogo.Simulacao.Calibracao;
 
 var partidas = 10_000;
 var porFormacao = 1_500;
-var temporadas = 30;
+var temporadas = 90; // 30 era pouco: a meta dos 4 mais fortes oscilava ~10 pontos entre seeds (D-044).
 var seed = 1UL;
 var carreiras = 6;
 var anos = 5;

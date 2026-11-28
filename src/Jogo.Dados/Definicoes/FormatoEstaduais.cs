@@ -39,9 +39,16 @@ public static class FormatoEstaduais
                     Nome = mm.Nome,
                     Chaveamento = mm.Chaveamento.ToString(),
                     Selecao = mm.Selecao == SelecaoDoMataMata.PorGrupo ? null : mm.Selecao.ToString(),
+                    Vagas = mm.Vagas == 0 ? null : mm.Vagas,
                     Etapas = Etapas(mm.Etapas),
                 },
-                Copa = e.Copa is not { } copa ? null : new CopaParalelaJson { Nome = copa.Nome, DaEtapa = copa.DaEtapa, Etapas = Etapas(copa.Etapas) },
+                Copa = e.Copa is not { } copa ? null : new CopaParalelaJson
+                {
+                    Nome = copa.Nome,
+                    DaEtapa = copa.DaEtapa,
+                    ReforcoDaEtapa = copa.ReforcoDaEtapa == 0 ? null : copa.ReforcoDaEtapa,
+                    Etapas = Etapas(copa.Etapas),
+                },
                 GrupoDoRebaixamento = e.GrupoDoRebaixamento is not { } g ? null : new GrupoDeRebaixamentoJson
                 {
                     Nome = g.Nome,
@@ -49,6 +56,8 @@ public static class FormatoEstaduais
                     Turnos = g.Turnos,
                     Rebaixados = g.Rebaixados,
                     Repescagem = g.Repescagem == 0 ? null : g.Repescagem,
+                    MataMata = g.MataMata ? true : null,
+                    BonusAoMelhor = g.BonusAoMelhor == 0 ? null : g.BonusAoMelhor,
                 },
             })],
         };
@@ -101,10 +110,11 @@ public static class FormatoEstaduais
                 mm.Nome ?? "Mata-mata",
                 Enum<ChaveamentoMataMata>(mm.Chaveamento ?? nameof(ChaveamentoMataMata.Geral), "chaveamento"),
                 Etapas(mm.Etapas),
-                Enum<SelecaoDoMataMata>(mm.Selecao ?? nameof(SelecaoDoMataMata.PorGrupo), "selecao"));
-            var copa = e.Copa is not { } cp ? null : new CopaParalela(cp.Nome ?? "Copa", cp.DaEtapa ?? 0, Etapas(cp.Etapas));
+                Enum<SelecaoDoMataMata>(mm.Selecao ?? nameof(SelecaoDoMataMata.PorGrupo), "selecao"),
+                mm.Vagas ?? 0);
+            var copa = e.Copa is not { } cp ? null : new CopaParalela(cp.Nome ?? "Copa", cp.DaEtapa ?? 0, Etapas(cp.Etapas), cp.ReforcoDaEtapa ?? 0);
             var grupo = e.GrupoDoRebaixamento is not { } g ? null : new GrupoDeRebaixamento(
-                g.Nome ?? "Rebaixamento", g.PorGrupo ?? 0, g.Turnos ?? 1, g.Rebaixados ?? 0, g.Repescagem ?? 0);
+                g.Nome ?? "Rebaixamento", g.PorGrupo ?? 0, g.Turnos ?? 1, g.Rebaixados ?? 0, g.Repescagem ?? 0, g.MataMata ?? false, g.BonusAoMelhor ?? 0);
             return new Estadual(e.Id ?? "", e.Uf ?? "", e.Nome ?? "", fase, mataMata, e.Rebaixados ?? 0, copa, grupo);
         })];
     }
@@ -138,6 +148,7 @@ internal sealed class CopaParalelaJson
 {
     public string? Nome { get; set; }
     public int? DaEtapa { get; set; }
+    public int? ReforcoDaEtapa { get; set; }
     public List<EtapaJson>? Etapas { get; set; }
 }
 
@@ -148,6 +159,8 @@ internal sealed class GrupoDeRebaixamentoJson
     public int? Turnos { get; set; }
     public int? Rebaixados { get; set; }
     public int? Repescagem { get; set; }
+    public bool? MataMata { get; set; }
+    public int? BonusAoMelhor { get; set; }
 }
 
 internal sealed class FaseDeLigaJson
@@ -164,6 +177,7 @@ internal sealed class FaseMataMataJson
     public string? Nome { get; set; }
     public string? Chaveamento { get; set; }
     public string? Selecao { get; set; }
+    public int? Vagas { get; set; }
     public List<EtapaJson>? Etapas { get; set; }
 }
 

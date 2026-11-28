@@ -571,7 +571,7 @@ public sealed class Temporada
             {
                 var disputa = Copas.Penaltis.Disputar(j.EscalacaoMandante.Titulares, j.EscalacaoMandante.CobradorId,
                     j.EscalacaoVisitante.Titulares, j.EscalacaoVisitante.CobradorId,
-                    new GeradorAleatorio(Semente($"estadual-penaltis-{estadual.Definicao.Id}", data, Jogo.Simulacao.Estaduais.EtapaEstadual.EhCopa(marcado.Etapa) ? 1000 + marcado.Confronto : marcado.Confronto + 1)));
+                    new GeradorAleatorio(Semente($"estadual-penaltis-{estadual.Definicao.Id}", data, marcado.Etapa < 0 ? 2000 + marcado.Confronto : Jogo.Simulacao.Estaduais.EtapaEstadual.EhCopa(marcado.Etapa) ? 1000 + marcado.Confronto : marcado.Confronto + 1)));
                 penaltis = (disputa.Mandante, disputa.Visitante);
             }
 

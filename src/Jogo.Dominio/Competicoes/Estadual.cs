@@ -39,6 +39,12 @@ public enum ChaveamentoMataMata
     /// o vencedor de A1 × A4 pega o de B2 × B3 e o de B1 × B4 pega o de A2 × A3.
     /// </summary>
     DentroDoGrupo,
+
+    /// <summary>
+    /// Dentro do grupo até a semifinal (Paranaense 2026): 1º × 4º e 2º × 3º de cada grupo, os vencedores se
+    /// enfrentam no próprio grupo e os campeões dos grupos fazem a final.
+    /// </summary>
+    DentroDoGrupoAteASemi,
 }
 
 /// <summary>Quem vai ao mata-mata.</summary>
@@ -75,26 +81,34 @@ public sealed record FaseDeLiga(
 public sealed record EtapaMataMata(string Nome, bool IdaEVolta, DesempateMataMata Desempate, bool Sorteio = false, bool CampoNeutro = false);
 
 /// <summary>
-/// Mata-mata depois da fase de liga: entram 2^etapas clubes. O de melhor campanha manda o jogo único
+/// Mata-mata depois da fase de liga: entram 2^etapas clubes, ou menos com <paramref name="Vagas"/> (os de melhor
+/// campanha folgam na 1ª etapa, como o 1º e o 2º no Pernambucano 2026). O de melhor campanha manda o jogo único
 /// (ou a volta) e, conforme a etapa, tem a vantagem do empate.
 /// </summary>
 public sealed record FaseMataMata(
     string Nome,
     ChaveamentoMataMata Chaveamento,
     IReadOnlyList<EtapaMataMata> Etapas,
-    SelecaoDoMataMata Selecao = SelecaoDoMataMata.PorGrupo) : FaseEstadual(Nome)
+    SelecaoDoMataMata Selecao = SelecaoDoMataMata.PorGrupo,
+    int Vagas = 0) : FaseEstadual(Nome)
 {
-    public int Classificados => 1 << Etapas.Count;
+    /// <summary>Tamanho da chave (2^etapas).</summary>
+    public int Chave => 1 << Etapas.Count;
+
+    /// <summary>Quantos vão ao mata-mata.</summary>
+    public int Classificados => Vagas > 0 ? Vagas : Chave;
 }
 
 /// <summary>
-/// Copa paralela (Taça Rio, Taça Farroupilha, Troféu Inconfidência): um mata-mata próprio com os eliminados
-/// de uma etapa do mata-mata principal (<paramref name="DaEtapa"/> ≥ 1) ou, com <paramref name="DaEtapa"/> = 0,
-/// com os de melhor campanha que não foram ao mata-mata.
+/// Copa paralela (Taça Rio, Taça Farroupilha, Troféu Inconfidência, Taça ACESC): um mata-mata próprio com os
+/// eliminados de uma etapa do mata-mata principal (<paramref name="DaEtapa"/> ≥ 1) ou, com <paramref name="DaEtapa"/> = 0,
+/// com os de melhor campanha que não foram ao mata-mata. Com <paramref name="ReforcoDaEtapa"/>, os eliminados dessa
+/// etapa do principal entram na 2ª etapa da copa contra os vencedores da 1ª (Catarinense 2026).
 /// </summary>
-public sealed record CopaParalela(string Nome, int DaEtapa, IReadOnlyList<EtapaMataMata> Etapas) : FaseEstadual(Nome)
+public sealed record CopaParalela(string Nome, int DaEtapa, IReadOnlyList<EtapaMataMata> Etapas, int ReforcoDaEtapa = 0) : FaseEstadual(Nome)
 {
-    public int Clubes => 1 << Etapas.Count;
+    /// <summary>Clubes na 1ª etapa (com reforço, ela tem o dobro dos que restam na 2ª menos o reforço).</summary>
+    public int Clubes => ReforcoDaEtapa > 0 ? 1 << (Etapas.Count - 1) : 1 << Etapas.Count;
 }
 
 /// <summary>
@@ -102,7 +116,13 @@ public sealed record CopaParalela(string Nome, int DaEtapa, IReadOnlyList<EtapaM
 /// sem levar os pontos da fase de liga; caem os <paramref name="Rebaixados"/> últimos, e os
 /// <paramref name="Repescagem"/> seguintes vão à repescagem contra a divisão de baixo (informativo).
 /// </summary>
-public sealed record GrupoDeRebaixamento(string Nome, int PorGrupo, int Turnos, int Rebaixados, int Repescagem = 0) : FaseEstadual(Nome);
+/// <remarks>
+/// Com <paramref name="MataMata"/> (Torneio da Morte do Paranaense), em vez de grupo há confrontos cruzados
+/// (5º do A × 6º do B, 6º do A × 5º do B) e cai quem perde. <paramref name="BonusAoMelhor"/>: pontos de saída para
+/// o de melhor campanha entre os primeiros da faixa de cada grupo (o melhor 5º no Catarinense 2026).
+/// </remarks>
+public sealed record GrupoDeRebaixamento(
+    string Nome, int PorGrupo, int Turnos, int Rebaixados, int Repescagem = 0, bool MataMata = false, int BonusAoMelhor = 0) : FaseEstadual(Nome);
 
 /// <summary>
 /// Um campeonato estadual: uma fase de liga e, opcionalmente, um mata-mata, uma copa paralela e um grupo do
@@ -216,10 +236,16 @@ public sealed class Estadual
                 problemas.Add("O chaveamento cruzado precisa de um número par de grupos e de 2 classificados por grupo.");
             }
 
-            if (mataMata.Chaveamento == ChaveamentoMataMata.DentroDoGrupo
+            if (mataMata.Chaveamento is ChaveamentoMataMata.DentroDoGrupo or ChaveamentoMataMata.DentroDoGrupoAteASemi
                 && (liga.TabelaUnica || liga.Grupos.Count != 2 || mataMata.Classificados != 8))
             {
                 problemas.Add("O chaveamento dentro do grupo precisa de 2 grupos e 4 classificados por grupo.");
+            }
+
+            if (mataMata.Vagas != 0 && (mataMata.Vagas <= mataMata.Chave / 2 || mataMata.Vagas > mataMata.Chave
+                || mataMata.Chaveamento != ChaveamentoMataMata.Geral || mataMata.Selecao != SelecaoDoMataMata.PorGrupo || !liga.TabelaUnica))
+            {
+                problemas.Add("Folgas no mata-mata: só na chave geral de tabela única, com mais da metade da chave classificada.");
             }
 
             if (mataMata.Selecao == SelecaoDoMataMata.PorGrupo && mataMata.Classificados % grupos != 0)
@@ -239,10 +265,16 @@ public sealed class Estadual
         {
             noRebaixamento = rebaixamento.PorGrupo * (liga.TabelaUnica ? 1 : liga.Grupos.Count);
             if (rebaixamento.PorGrupo < 1 || noRebaixamento < 2 || rebaixamento.Turnos is not (1 or 2)
-                || rebaixamento.Rebaixados < 0 || rebaixamento.Repescagem < 0
+                || rebaixamento.Rebaixados < 0 || rebaixamento.Repescagem < 0 || rebaixamento.BonusAoMelhor < 0
                 || rebaixamento.Rebaixados + rebaixamento.Repescagem > noRebaixamento)
             {
                 problemas.Add("Grupo do rebaixamento inválido.");
+            }
+
+            if (rebaixamento.MataMata && (liga.TabelaUnica || liga.Grupos.Count != 2 || rebaixamento.Rebaixados != rebaixamento.PorGrupo
+                || rebaixamento.Repescagem != 0 || rebaixamento.BonusAoMelhor != 0))
+            {
+                problemas.Add("Rebaixamento em mata-mata: 2 grupos, cruzando os últimos, e cai um por confronto.");
             }
         }
 
@@ -252,9 +284,15 @@ public sealed class Estadual
             {
                 problemas.Add("A copa paralela precisa do mata-mata principal e de 1 a 3 etapas.");
             }
+            else if (copa.ReforcoDaEtapa > 0
+                && (copa.Etapas.Count < 2 || copa.ReforcoDaEtapa <= copa.DaEtapa || copa.ReforcoDaEtapa > mataMata.Etapas.Count
+                    || mataMata.Chave >> copa.ReforcoDaEtapa != copa.Clubes / 2))
+            {
+                problemas.Add("O reforço da copa paralela precisa trazer tantos clubes quantos passam da 1ª etapa da copa.");
+            }
             else if (copa.DaEtapa > 0)
             {
-                var eliminados = copa.DaEtapa <= mataMata.Etapas.Count ? mataMata.Classificados >> copa.DaEtapa : 0;
+                var eliminados = copa.DaEtapa <= mataMata.Etapas.Count && mataMata.Vagas == 0 ? mataMata.Chave >> copa.DaEtapa : 0;
                 if (eliminados != copa.Clubes)
                 {
                     problemas.Add("A copa paralela precisa receber exatamente os eliminados da etapa indicada.");

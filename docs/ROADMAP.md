@@ -5,7 +5,7 @@ Cada entrega termina com testes passando, commit claro e este arquivo atualizado
 
 ## Em andamento
 
-- **Estaduais (D-042) · G:** os 27, no formato de cada federação, em lotes. Feito: motor de formatos (copas paralelas, grupo do rebaixamento, sorteio e campo neutro), calendário antes do Brasileirão, save, telas, Paulistão, Carioca, Mineiro e Gauchão. Faltam os outros 23 (pesquisa do formato e leitura única dos elencos novos na API).
+- **Estaduais (D-042) · G:** os 27, no formato de cada federação, em lotes. Feito: motor de formatos (copas paralelas, grupo ou mata-mata do rebaixamento, folgas, sorteio e campo neutro), calendário antes do Brasileirão, save, telas, Paulistão, Carioca, Mineiro, Gauchão, Paranaense, Catarinense, Baiano e Pernambucano. Faltam os outros 19 (pesquisa do formato e leitura única dos elencos novos na API).
 
 ## Refinando
 
@@ -29,6 +29,9 @@ _(nada)_
 Mobile, saves na nuvem, ligas online entre amigos, modelo freemium/assinatura.
 
 ## Feito
+
+### Estaduais, etapa 3: Paranaense, Catarinense, Baiano e Pernambucano · G
+- Folgas no mata-mata (Pernambucano), chave só no grupo até a semifinal e Torneio da Morte (Paranaense), Taça ACESC com reforço dos eliminados da semifinal e bônus ao melhor 5º no quadrangular (Catarinense), Baiano em pontos corridos com semifinal e final em jogo único (D-044). 26 clubes novos só do estadual, com elencos da leitura única da API-Football. Calibração com 90 temporadas.
 
 ### Estaduais, etapa 2: Carioca, Mineiro e Gauchão · G
 - Copas paralelas (Taça Rio, Taça Farroupilha, Troféu Inconfidência), Grupo X e quadrangular do rebaixamento, quartas dentro do grupo, líderes e melhor segundo, semifinais sorteadas e final do Mineiro em campo neutro (D-043). 22 clubes novos só do estadual, com elencos da leitura única da API-Football. A aba Estaduais mostra a copa paralela e o grupo do rebaixamento.

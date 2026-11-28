@@ -238,4 +238,89 @@ public class EstadualTestes
             new FaseMataMata("Mata-mata", ChaveamentoMataMata.Geral, [Etapa("Semi", false), Etapa("Final", false)]), 0,
             new CopaParalela("Copa", 2, [Etapa("Semi", false), Etapa("Final", false)])));
     }
+
+    [Fact]
+    public void Pernambucano_PrimeiroESegundoFolgam_TerceiroASextoJogamASegundaFase()
+    {
+        var definicao = new Estadual("pernambucano", "PE", "Pernambucano",
+            new FaseDeLiga("Primeira fase", 1, [Clubes("p", 8)]),
+            new FaseMataMata("Mata-mata", ChaveamentoMataMata.Geral,
+                [Etapa("Segunda fase", true), Etapa("Semifinal", true), Etapa("Final", true)], Vagas: 6),
+            1);
+
+        var estadual = JogarTudo(definicao, 21);
+
+        Assert.True(estadual.Encerrado);
+        var geral = estadual.TabelaGeral().Select(l => l.ClubeId).ToList();
+        Assert.Equal([geral[0], geral[1]], estadual.Folgados);
+        Assert.Equal([(geral[3], geral[4]), (geral[2], geral[5])], estadual.Etapas[0].Select(c => (c.MelhorId, c.PiorId)));
+        var semis = estadual.Etapas[1];
+        Assert.Equal(geral[0], semis[0].MelhorId);
+        Assert.Equal(estadual.Etapas[0][0].Vencedor, semis[0].PiorId);
+        Assert.Equal(geral[1], semis[1].MelhorId);
+        Assert.Equal(estadual.Etapas[0][1].Vencedor, semis[1].PiorId);
+        Assert.Equal(7 + 2 + 2 + 2, estadual.TotalDatas);
+    }
+
+    [Fact]
+    public void Paranaense_MataMataSoNoGrupoETorneioDaMorte()
+    {
+        var definicao = new Estadual("paranaense", "PR", "Paranaense",
+            new FaseDeLiga("Primeira fase", 1, [Clubes("a", 6), Clubes("b", 6)], ModoDeLiga.Cruzado),
+            new FaseMataMata("Mata-mata", ChaveamentoMataMata.DentroDoGrupoAteASemi,
+                [Etapa("Quartas", true), Etapa("Semifinal", true), Etapa("Final", true)]),
+            2,
+            grupoDoRebaixamento: new GrupoDeRebaixamento("Torneio da Morte", 2, 2, 2, MataMata: true));
+
+        var estadual = JogarTudo(definicao, 8);
+
+        Assert.True(estadual.Encerrado);
+        // Semifinais dentro do grupo: a final é entre um clube do A e um do B.
+        Assert.All(estadual.Etapas[1], c => Assert.Equal(c.MelhorId[0], c.PiorId[0]));
+        var final = estadual.Etapas[2][0];
+        Assert.NotEqual(final.MelhorId[0], final.PiorId[0]);
+        // Torneio da Morte: 5º do A × 6º do B e 6º do A × 5º do B; cai quem perde.
+        var (a, b) = (estadual.Tabelas()[0], estadual.Tabelas()[1]);
+        var confrontos = estadual.ConfrontosDoRebaixamento.Select(c => new[] { c.MelhorId, c.PiorId }.Order(StringComparer.Ordinal).ToArray()).ToList();
+        Assert.Contains(confrontos, c => c.SequenceEqual(new[] { a[4].ClubeId, b[5].ClubeId }.Order(StringComparer.Ordinal)));
+        Assert.Contains(confrontos, c => c.SequenceEqual(new[] { a[5].ClubeId, b[4].ClubeId }.Order(StringComparer.Ordinal)));
+        Assert.Equal(2, estadual.Rebaixados.Count);
+        Assert.All(estadual.ConfrontosDoRebaixamento, c => Assert.Contains(c.Vencedor == c.MelhorId ? c.PiorId : c.MelhorId, estadual.Rebaixados));
+        Assert.Empty(estadual.TabelaDoRebaixamento());
+    }
+
+    [Fact]
+    public void Catarinense_TacaComReforcoDaSemifinalEBonusAoMelhorQuinto()
+    {
+        var definicao = new Estadual("catarinense", "SC", "Catarinense",
+            new FaseDeLiga("Primeira fase", 1, [Clubes("a", 6), Clubes("b", 6)], ModoDeLiga.Cruzado),
+            new FaseMataMata("Mata-mata", ChaveamentoMataMata.DentroDoGrupo,
+                [Etapa("Quartas", true), Etapa("Semifinal", true), Etapa("Final", true)]),
+            3,
+            new CopaParalela("Taça", 1, [Etapa("Repescagem", true), Etapa("Semifinal", false), Etapa("Final", true)], ReforcoDaEtapa: 2),
+            new GrupoDeRebaixamento("Quadrangular", 2, 2, 3, BonusAoMelhor: 1));
+
+        var estadual = JogarTudo(definicao, 4);
+
+        Assert.True(estadual.Encerrado);
+        Assert.NotNull(estadual.CampeaoDaCopa);
+        // Semifinal da taça: os vencedores da repescagem contra os eliminados das semifinais do principal.
+        var eliminadosSemi = estadual.Etapas[1].Select(c => c.Vencedor == c.MelhorId ? c.PiorId : c.MelhorId).ToHashSet();
+        var vencedoresRepescagem = estadual.EtapasDaCopa[0].Select(c => c.Vencedor!).ToHashSet();
+        Assert.All(estadual.EtapasDaCopa[1], c =>
+            Assert.True(eliminadosSemi.Contains(c.MelhorId) ^ eliminadosSemi.Contains(c.PiorId)));
+        Assert.All(estadual.EtapasDaCopa[1], c =>
+            Assert.True(vencedoresRepescagem.Contains(c.MelhorId) || vencedoresRepescagem.Contains(c.PiorId)));
+        // A 2ª etapa da taça só começa depois das semifinais do principal.
+        var fimDaSemi = estadual.Etapas[1].Max(c => c.Volta!.Data);
+        Assert.All(estadual.EtapasDaCopa[1], c => Assert.True(c.Primeiro!.Data > fimDaSemi));
+        // Bônus: o melhor 5º começa com 1 ponto; caem 3.
+        var (a, b) = (estadual.Tabelas()[0], estadual.Tabelas()[1]);
+        var geral = estadual.TabelaGeral().Select(l => l.ClubeId).ToList();
+        var melhorQuinto = new[] { a[4].ClubeId, b[4].ClubeId }.OrderBy(geral.IndexOf).First();
+        var tabela = estadual.TabelaDoRebaixamento();
+        Assert.Equal(1, tabela.Single(l => l.ClubeId == melhorQuinto).Bonus);
+        Assert.Equal(1, tabela.Sum(l => l.Bonus));
+        Assert.Equal(tabela.Skip(1).Select(l => l.ClubeId), estadual.Rebaixados);
+    }
 }

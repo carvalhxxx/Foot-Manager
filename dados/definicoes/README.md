@@ -1,6 +1,6 @@
 # Definições do jogo base
 
-Ligas, clubes e jogadores **reais** em JSON (atributos estimados pelo jogo): 87 clubes, sendo 60 das Séries A, B e C e 27 que só jogam o estadual (Paulistão, Carioca, Mineiro e Gauchão), com elencos de 25 a 30 jogadores, além dos estaduais em `estaduais.json`. O formato está documentado em [`docs/FORMATO_DADOS.md`](../../docs/FORMATO_DADOS.md).
+Ligas, clubes e jogadores **reais** em JSON (atributos estimados pelo jogo): 113 clubes, sendo 60 das Séries A, B e C e 53 que só jogam o estadual, com elencos de 25 a 30 jogadores, além dos estaduais em `estaduais.json`. O formato está documentado em [`docs/FORMATO_DADOS.md`](../../docs/FORMATO_DADOS.md).
 
 Estes arquivos são **gerados** pela ferramenta `tools/Jogo.GeradorDados` com a seed 2027:
 

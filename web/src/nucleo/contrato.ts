@@ -301,6 +301,8 @@ export interface Estadual {
   copaNome?: string
   etapasDaCopa?: EtapaEstadual[]
   campeaoDaCopaNome?: string
+  /** Rebaixamento em mata-mata (Torneio da Morte): quem perde cai. */
+  rebaixamentoMataMata?: EtapaEstadual
 }
 
 export interface Estaduais {
