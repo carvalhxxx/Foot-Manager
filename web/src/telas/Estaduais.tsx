@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Escudo } from '../componentes/Escudo'
-import type { Estaduais as EstaduaisDto, GrupoEstadual } from '../nucleo/contrato'
+import type { EtapaEstadual, Estaduais as EstaduaisDto, GrupoEstadual } from '../nucleo/contrato'
 import { LinhaConfronto } from './ChaveamentoCopa'
 import { textos } from '../textos'
 
@@ -9,7 +9,7 @@ interface Props {
   meuClubeId: string
 }
 
-/** Estaduais da temporada: tabela(s) da fase de liga e o mata-mata. Abre no estadual do meu clube. */
+/** Estaduais da temporada: tabela(s) da fase de liga, mata-mata, grupo do rebaixamento e copa paralela. Abre no estadual do meu clube. */
 export function Estaduais({ estaduais, meuClubeId }: Props) {
   const t = textos.estaduais
   const lista = estaduais.estaduais
@@ -45,36 +45,67 @@ export function Estaduais({ estaduais, meuClubeId }: Props) {
           grupo={g}
           titulo={`${estadual.nome} · ${g.nome}`}
           classificados={estadual.classificadosPorGrupo}
-          rebaixados={estadual.grupos.length === 1 ? estadual.rebaixados : 0}
+          rebaixados={estadual.zonaDoRebaixamento}
           meuClubeId={meuClubeId}
         />
       ))}
 
       {estadual.etapas.map((etapa) => (
-        <section key={etapa.nome} className="cartao" aria-label={etapa.nome}>
-          <h2>{etapa.nome}</h2>
-          <ul className="lista-simples chaveamento">
-            {etapa.confrontos.map((c) => (
-              <LinhaConfronto key={`${c.aSigla}-${c.bSigla}`} c={c} jogoUnico={!etapa.idaEVolta} />
-            ))}
-          </ul>
-        </section>
+        <Etapa key={etapa.nome} etapa={etapa} titulo={etapa.nome} />
+      ))}
+
+      {estadual.grupoDoRebaixamento && (
+        <TabelaGrupo
+          grupo={estadual.grupoDoRebaixamento}
+          titulo={`${estadual.nome} · ${estadual.grupoDoRebaixamento.nome}`}
+          classificados={0}
+          rebaixados={estadual.rebaixados}
+          meuClubeId={meuClubeId}
+        />
+      )}
+
+      {(estadual.etapasDaCopa ?? []).map((etapa) => (
+        <Etapa key={etapa.nome} etapa={etapa} titulo={`${estadual.copaNome ?? ''}: ${etapa.nome}`} />
       ))}
 
       <section className="cartao regras-legenda">
         <h2>{estadual.nome}</h2>
         {estadual.campeaoNome && <p className="positivo">{t.campeao(estadual.campeaoNome)}</p>}
         {estadual.viceNome && <p>{t.vice(estadual.viceNome)}</p>}
+        {estadual.campeaoDaCopaNome && estadual.copaNome && <p>{t.campeaoDaCopa(estadual.copaNome, estadual.campeaoDaCopaNome)}</p>}
         {estadual.rebaixadosNomes.length > 0 && <p className="secundario">{t.rebaixados(estadual.rebaixadosNomes.join(', '))}</p>}
+        {(estadual.repescagemNomes ?? []).length > 0 && (
+          <p className="secundario">{t.repescagem((estadual.repescagemNomes ?? []).join(', '))}</p>
+        )}
         <ul className="legenda-lista">
           {estadual.classificadosPorGrupo > 0 && (
             <li className="legenda-zona zona-Acesso">{t.zonaClassificacao(estadual.classificadosPorGrupo)}</li>
           )}
-          {estadual.rebaixados > 0 && <li className="legenda-zona zona-Rebaixamento">{t.zonaRebaixamento(estadual.rebaixados)}</li>}
+          {estadual.zonaDoRebaixamento > 0 && (
+            <li className="legenda-zona zona-Rebaixamento">
+              {estadual.grupoDoRebaixamento || estadual.grupos.length > 1
+                ? t.zonaGrupoRebaixamento(estadual.zonaDoRebaixamento)
+                : t.zonaRebaixamento(estadual.zonaDoRebaixamento)}
+            </li>
+          )}
         </ul>
         <p className="secundario dica">{t.antesDoBrasileirao}</p>
       </section>
     </div>
+  )
+}
+
+/** Uma etapa de mata-mata (do principal ou da copa paralela). */
+function Etapa({ etapa, titulo }: { etapa: EtapaEstadual; titulo: string }) {
+  return (
+    <section className="cartao" aria-label={titulo}>
+      <h2>{titulo}</h2>
+      <ul className="lista-simples chaveamento">
+        {etapa.confrontos.map((c) => (
+          <LinhaConfronto key={`${c.aSigla}-${c.bSigla}`} c={c} jogoUnico={!etapa.idaEVolta} />
+        ))}
+      </ul>
+    </section>
   )
 }
 

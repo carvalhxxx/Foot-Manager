@@ -38,12 +38,37 @@ public static class FormatoEstaduais
                 {
                     Nome = mm.Nome,
                     Chaveamento = mm.Chaveamento.ToString(),
-                    Etapas = [.. mm.Etapas.Select(et => new EtapaJson { Nome = et.Nome, IdaEVolta = et.IdaEVolta, Desempate = et.Desempate.ToString() })],
+                    Selecao = mm.Selecao == SelecaoDoMataMata.PorGrupo ? null : mm.Selecao.ToString(),
+                    Etapas = Etapas(mm.Etapas),
+                },
+                Copa = e.Copa is not { } copa ? null : new CopaParalelaJson { Nome = copa.Nome, DaEtapa = copa.DaEtapa, Etapas = Etapas(copa.Etapas) },
+                GrupoDoRebaixamento = e.GrupoDoRebaixamento is not { } g ? null : new GrupoDeRebaixamentoJson
+                {
+                    Nome = g.Nome,
+                    PorGrupo = g.PorGrupo,
+                    Turnos = g.Turnos,
+                    Rebaixados = g.Rebaixados,
+                    Repescagem = g.Repescagem == 0 ? null : g.Repescagem,
                 },
             })],
         };
         return JsonSerializer.Serialize(json, Contexto.EstaduaisJson);
     }
+
+    private static List<EtapaJson> Etapas(IEnumerable<EtapaMataMata> etapas) =>
+        [.. etapas.Select(et => new EtapaJson
+        {
+            Nome = et.Nome,
+            IdaEVolta = et.IdaEVolta,
+            Desempate = et.Desempate.ToString(),
+            Sorteio = et.Sorteio ? true : null,
+            CampoNeutro = et.CampoNeutro ? true : null,
+        })];
+
+    private static List<EtapaMataMata> Etapas(List<EtapaJson>? etapas) =>
+        [.. (etapas ?? []).Select(et => new EtapaMataMata(et.Nome ?? "Etapa", et.IdaEVolta ?? false,
+            Enum<DesempateMataMata>(et.Desempate ?? nameof(DesempateMataMata.Penaltis), "desempate"),
+            et.Sorteio ?? false, et.CampoNeutro ?? false))];
 
     /// <summary>Lê os estaduais; lança <see cref="ArgumentException"/> se o texto for inválido.</summary>
     public static IReadOnlyList<Estadual> Ler(string texto)
@@ -75,9 +100,12 @@ public static class FormatoEstaduais
             var mataMata = e.MataMata is not { } mm ? null : new FaseMataMata(
                 mm.Nome ?? "Mata-mata",
                 Enum<ChaveamentoMataMata>(mm.Chaveamento ?? nameof(ChaveamentoMataMata.Geral), "chaveamento"),
-                [.. (mm.Etapas ?? []).Select(et => new EtapaMataMata(et.Nome ?? "Etapa", et.IdaEVolta ?? false,
-                    Enum<DesempateMataMata>(et.Desempate ?? nameof(DesempateMataMata.Penaltis), "desempate")))]);
-            return new Estadual(e.Id ?? "", e.Uf ?? "", e.Nome ?? "", fase, mataMata, e.Rebaixados ?? 0);
+                Etapas(mm.Etapas),
+                Enum<SelecaoDoMataMata>(mm.Selecao ?? nameof(SelecaoDoMataMata.PorGrupo), "selecao"));
+            var copa = e.Copa is not { } cp ? null : new CopaParalela(cp.Nome ?? "Copa", cp.DaEtapa ?? 0, Etapas(cp.Etapas));
+            var grupo = e.GrupoDoRebaixamento is not { } g ? null : new GrupoDeRebaixamento(
+                g.Nome ?? "Rebaixamento", g.PorGrupo ?? 0, g.Turnos ?? 1, g.Rebaixados ?? 0, g.Repescagem ?? 0);
+            return new Estadual(e.Id ?? "", e.Uf ?? "", e.Nome ?? "", fase, mataMata, e.Rebaixados ?? 0, copa, grupo);
         })];
     }
 
@@ -102,6 +130,24 @@ internal sealed class EstadualJson
     public int? Rebaixados { get; set; }
     public FaseDeLigaJson? Liga { get; set; }
     public FaseMataMataJson? MataMata { get; set; }
+    public CopaParalelaJson? Copa { get; set; }
+    public GrupoDeRebaixamentoJson? GrupoDoRebaixamento { get; set; }
+}
+
+internal sealed class CopaParalelaJson
+{
+    public string? Nome { get; set; }
+    public int? DaEtapa { get; set; }
+    public List<EtapaJson>? Etapas { get; set; }
+}
+
+internal sealed class GrupoDeRebaixamentoJson
+{
+    public string? Nome { get; set; }
+    public int? PorGrupo { get; set; }
+    public int? Turnos { get; set; }
+    public int? Rebaixados { get; set; }
+    public int? Repescagem { get; set; }
 }
 
 internal sealed class FaseDeLigaJson
@@ -117,6 +163,7 @@ internal sealed class FaseMataMataJson
 {
     public string? Nome { get; set; }
     public string? Chaveamento { get; set; }
+    public string? Selecao { get; set; }
     public List<EtapaJson>? Etapas { get; set; }
 }
 
@@ -125,6 +172,8 @@ internal sealed class EtapaJson
     public string? Nome { get; set; }
     public bool? IdaEVolta { get; set; }
     public string? Desempate { get; set; }
+    public bool? Sorteio { get; set; }
+    public bool? CampoNeutro { get; set; }
 }
 
 [JsonSerializable(typeof(EstaduaisJson))]

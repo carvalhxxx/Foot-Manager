@@ -149,7 +149,7 @@ public sealed class Temporada
             throw new ArgumentOutOfRangeException(nameof(dataAtual), dataAtual, "Data fora do calendário dos estaduais.");
         }
 
-        foreach (var j in jogos.OrderBy(j => j.Jogo.Data).ThenBy(j => j.EstadualId, StringComparer.Ordinal).ThenBy(j => j.Jogo.Confronto))
+        foreach (var j in jogos.OrderBy(j => j.Jogo.Data).ThenBy(j => j.EstadualId, StringComparer.Ordinal).ThenBy(j => j.Jogo.Etapa).ThenBy(j => j.Jogo.Confronto))
         {
             if (j.Jogo.Data > dataAtual)
             {
@@ -540,6 +540,7 @@ public sealed class Temporada
                 var ev = EscalacaoDaRodada(visitante, escalacoesFixas);
                 var partida = MotorDePartida.Iniciar(em, ev,
                     new GeradorAleatorio(Semente($"estadual-{estadual.Definicao.Id}", data, i + 1)), configuracao: Configuracao,
+                    condicoes: estadual.CampoNeutro(marcado.Etapa) ? new CondicoesPartida(CampoNeutro: true) : null,
                     mandanteAutomatico: clubesManuais?.Contains(mandante.Id) != true,
                     visitanteAutomatico: clubesManuais?.Contains(visitante.Id) != true);
                 jogos.Add(new JogoEmAndamento(null, new JogoAgendado(data, mandante.Id, visitante.Id), mandante, visitante, em, ev,
@@ -570,7 +571,7 @@ public sealed class Temporada
             {
                 var disputa = Copas.Penaltis.Disputar(j.EscalacaoMandante.Titulares, j.EscalacaoMandante.CobradorId,
                     j.EscalacaoVisitante.Titulares, j.EscalacaoVisitante.CobradorId,
-                    new GeradorAleatorio(Semente($"estadual-penaltis-{estadual.Definicao.Id}", data, marcado.Confronto + 1)));
+                    new GeradorAleatorio(Semente($"estadual-penaltis-{estadual.Definicao.Id}", data, Jogo.Simulacao.Estaduais.EtapaEstadual.EhCopa(marcado.Etapa) ? 1000 + marcado.Confronto : marcado.Confronto + 1)));
                 penaltis = (disputa.Mandante, disputa.Visitante);
             }
 
@@ -595,7 +596,7 @@ public sealed class Temporada
             PosJogo.Aplicar(clube, escalacao, resultado, equipe, Regras);
         }
 
-        foreach (var j in emAndamento.Jogos)
+        foreach (var j in emAndamento.Jogos.Where(x => !x.Estadual!.CampoNeutro(x.JogoEstadual!.Etapa)))
         {
             Financas.Financas.ProcessarJogoEmCasa(j.Mandante, j.Visitante, 0.5, RegrasFinanceiras);
         }

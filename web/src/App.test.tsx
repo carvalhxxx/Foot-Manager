@@ -246,6 +246,8 @@ describe('App', () => {
     expect(screen.getByRole('row', { name: /Vale do Sol/ })).toHaveClass('zona-Rebaixamento')
     expect(screen.getByRole('region', { name: 'Final' })).toHaveTextContent('Serra Azul × Cerrado EC')
     expect(screen.getByText(textos.estaduais.rebaixados('Vale do Sol'))).toBeInTheDocument()
+    expect(screen.getByRole('region', { name: 'Taça do Cerrado: Final' })).toHaveTextContent('Vale do Sol × Serra Azul')
+    expect(screen.getByText(textos.estaduais.campeaoDaCopa('Taça do Cerrado', 'Serra Azul'))).toBeInTheDocument()
   })
 
   it('classificação troca de divisão e destaca o clube do jogador', async () => {

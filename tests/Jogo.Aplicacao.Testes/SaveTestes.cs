@@ -1,3 +1,4 @@
+using Jogo.Dominio.Competicoes;
 using System.Text.Json.Nodes;
 using Jogo.Aplicacao.Saves;
 using Jogo.Dominio;
@@ -82,6 +83,46 @@ public class SaveTestes
         JogarRodadas(retomada, 5);
 
         Assert.Equal(direto.Temporada.Estadual("teste").Campeao, retomada.Temporada.Estadual("teste").Campeao);
+        Assert.Equal(ConversorSave.Salvar(direto), ConversorSave.Salvar(retomada));
+    }
+
+    /// <summary>
+    /// Com copa paralela e grupo do rebaixamento (formato do Carioca): salvando quando as três trilhas correm juntas.
+    /// </summary>
+    [Fact]
+    public void SalvarComCopaEGrupoDoRebaixamento_ContinuaIgualAJogarDireto()
+    {
+        static Mundo ComCarioca()
+        {
+            var m = NovoMundo();
+            var ids = m.Divisoes[0].ClubeIds.Take(12).ToArray();
+            static EtapaMataMata Etapa(string nome, bool idaEVolta, bool sorteio = false) => new(nome, idaEVolta, DesempateMataMata.Penaltis, sorteio);
+            var estadual = new Dominio.Competicoes.Estadual("teste", "XX", "Estadual de Teste",
+                new FaseDeLiga("Taça", 1, [ids[..6], ids[6..]], ModoDeLiga.Cruzado),
+                new FaseMataMata("Mata-mata", ChaveamentoMataMata.DentroDoGrupo,
+                    [Etapa("Quartas", false), Etapa("Semifinal", true, sorteio: true), Etapa("Final", false)]),
+                1,
+                new CopaParalela("Taça Rio", 1, [Etapa("Semifinal", true, sorteio: true), Etapa("Final", false)]),
+                new GrupoDeRebaixamento("Grupo X", 2, 2, 1, 1));
+            return new Mundo(m.TemporadaAtual, m.Divisoes, m.Clubes, m.AgentesLivres, [estadual]);
+        }
+
+        var clube = ComCarioca().Estaduais[0].ClubeIds[0];
+        var direto = new Carreira(ComCarioca(), clube, 9);
+        var comSave = new Carreira(ComCarioca(), clube, 9);
+
+        JogarRodadas(direto, 14);
+
+        JogarRodadas(comSave, 8);
+        var retomada = ConversorSave.Carregar(ConversorSave.Salvar(comSave));
+        JogarRodadas(retomada, 2);
+        retomada = ConversorSave.Carregar(ConversorSave.Salvar(retomada));
+        JogarRodadas(retomada, 4);
+
+        var estadual = retomada.Temporada.Estadual("teste");
+        Assert.True(estadual.Encerrado);
+        Assert.NotNull(estadual.CampeaoDaCopa);
+        Assert.Single(estadual.Rebaixados);
         Assert.Equal(ConversorSave.Salvar(direto), ConversorSave.Salvar(retomada));
     }
 

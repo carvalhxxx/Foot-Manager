@@ -54,7 +54,7 @@ public static class ConversorSave
             {
                 RodadaAtual = temporada.RodadaAtual,
                 DataEstadual = temporada.DataEstadualAtual == 0 ? null : temporada.DataEstadualAtual,
-                JogosEstaduais = temporada.Estaduais.Count == 0 ? null : [.. temporada.Estaduais.SelectMany(e => e.Disputados.Select(j =>
+                JogosEstaduais = temporada.Estaduais.Count == 0 ? null : [.. temporada.Estaduais.SelectMany(e => e.Disputados.OrderBy(j => j.Data).ThenBy(j => j.Etapa).ThenBy(j => j.Confronto).Select(j =>
                     new JogoEstadualSave
                     {
                         Estadual = e.Definicao.Id, Etapa = j.Etapa, Confronto = j.Confronto, Perna = j.Perna, Data = j.Data,

@@ -5,7 +5,7 @@ Cada entrega termina com testes passando, commit claro e este arquivo atualizado
 
 ## Em andamento
 
-- **Estaduais (D-042) · G:** os 27, no formato de cada federação, em lotes. Feito: motor de formatos, calendário antes do Brasileirão, save, telas e o Paulistão. Faltam os outros 26 (pesquisa do formato e leitura única dos elencos novos na API).
+- **Estaduais (D-042) · G:** os 27, no formato de cada federação, em lotes. Feito: motor de formatos (copas paralelas, grupo do rebaixamento, sorteio e campo neutro), calendário antes do Brasileirão, save, telas, Paulistão, Carioca, Mineiro e Gauchão. Faltam os outros 23 (pesquisa do formato e leitura única dos elencos novos na API).
 
 ## Refinando
 
@@ -29,6 +29,9 @@ _(nada)_
 Mobile, saves na nuvem, ligas online entre amigos, modelo freemium/assinatura.
 
 ## Feito
+
+### Estaduais, etapa 2: Carioca, Mineiro e Gauchão · G
+- Copas paralelas (Taça Rio, Taça Farroupilha, Troféu Inconfidência), Grupo X e quadrangular do rebaixamento, quartas dentro do grupo, líderes e melhor segundo, semifinais sorteadas e final do Mineiro em campo neutro (D-043). 22 clubes novos só do estadual, com elencos da leitura única da API-Football. A aba Estaduais mostra a copa paralela e o grupo do rebaixamento.
 
 ### Estaduais, etapa 1: Paulistão · G
 - Fase de liga (grupos, cruzado ou potes) e mata-mata (chave fixa ou cruzada, jogo único ou ida e volta, pênaltis ou vantagem de campanha), jogados em datas antes da 1ª rodada, ao vivo ou simulados. Painel com o próximo jogo do estadual, aba Estaduais na Classificação e cartão do jogo na Partida. Save com as datas jogadas. Paulistão 2026 com os 16 clubes reais; 5 clubes novos só do estadual, com elencos de uma leitura única da API-Football (D-042).

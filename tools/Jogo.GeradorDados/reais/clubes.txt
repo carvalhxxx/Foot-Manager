@@ -67,3 +67,27 @@ noroeste|Noroeste|NOR|Bauru|SP|#D62828|#FFFFFF|Alfredo de Castilho|18866|0|8|30
 portuguesa|Portuguesa|POR|São Paulo|SP|#D52B1E|#00733D|Canindé|22375|0|25|40
 primavera|Primavera|PRI|Indaiatuba|SP|#E30613|#000000|Ítalo Mário Limongi|10000|0|5|28
 velo-clube|Velo Clube|VEL|Rio Claro|SP|#00843D|#E30613|Benito Agnelo Castellano|8198|0|5|29
+# Só estadual (divisão 0): clubes do Carioca, do Mineiro e do Gaúcho 2026 fora das Séries A, B e C (D-043).
+# Cores de Maricá, Sampaio Corrêa-RJ, Betim, Itabirito, North, URT, Avenida e Monsoon: estimativa nossa.
+bangu|Bangu|BAN|Rio de Janeiro|RJ|#E30613|#FFFFFF|Moça Bonita|9024|0|8|30
+boavista|Boavista|BOA|Saquarema|RJ|#00843D|#FFFFFF|Elcyr Resende|4315|0|3|25
+madureira|Madureira|MAD|Rio de Janeiro|RJ|#F5C400|#1F3E9C|Conselheiro Galvão|5014|0|4|26
+marica|Maricá|MAR|Maricá|RJ|#0057B8|#F5C400|João Saldanha|1850|0|2|24
+nova-iguacu|Nova Iguaçu|NIG|Nova Iguaçu|RJ|#F28C00|#FFFFFF|Laranjão|1810|0|4|28
+portuguesa-rj|Portuguesa-RJ|PRJ|Rio de Janeiro|RJ|#D52B1E|#00733D|Luso-Brasileiro|5044|0|3|26
+sampaio-correa-rj|Sampaio Corrêa-RJ|SCR|Saquarema|RJ|#00843D|#F5C400|Lourivaldão|1800|0|2|24
+betim|Betim|BET|Betim|MG|#F5C400|#111111|Arena Urbsan|3600|0|2|22
+democrata|Democrata-GV|DEM|Governador Valadares|MG|#111111|#FFFFFF|Mamudão|8675|0|4|25
+itabirito|Itabirito|ITA|Itabirito|MG|#E30613|#FFFFFF|Castor Cifuentes|5160|0|2|22
+north|North|NTH|Montes Claros|MG|#111111|#FFFFFF|Arena Credinor|5000|0|2|22
+pouso-alegre|Pouso Alegre|POA|Pouso Alegre|MG|#E30613|#FFFFFF|Manduzão|26000|0|3|26
+tombense|Tombense|TOM|Tombos|MG|#E30613|#FFFFFF|Almeidão|6555|0|3|32
+uberlandia|Uberlândia|UBE|Uberlândia|MG|#00843D|#FFFFFF|Parque do Sabiá|53350|0|6|26
+urt|URT|URT|Patos de Minas|MG|#00843D|#FFFFFF|Arena DB|5000|0|2|22
+sao-jose-rs|São José-RS|SJO|Porto Alegre|RS|#0057B8|#FFFFFF|Passo d'Areia|10646|0|4|30
+sao-luiz|São Luiz|SLU|Ijuí|RS|#E30613|#FFFFFF|19 de Outubro|5217|0|3|26
+avenida|Avenida|AVE|Santa Cruz do Sul|RS|#00843D|#E30613|Eucaliptos|3600|0|2|24
+guarany-bage|Guarany de Bagé|GBA|Bagé|RS|#E30613|#FFFFFF|Estrela D'Alva|10000|0|3|24
+novo-hamburgo|Novo Hamburgo|NHA|Novo Hamburgo|RS|#1F3E9C|#FFFFFF|Estádio do Vale|5196|0|3|26
+monsoon|Monsoon|MON|Capão da Canoa|RS|#111111|#F5C400|Capão da Canoa|3000|0|1|20
+inter-sm|Inter de Santa Maria|ISM|Santa Maria|RS|#E30613|#FFFFFF|Presidente Vargas|6523|0|3|24

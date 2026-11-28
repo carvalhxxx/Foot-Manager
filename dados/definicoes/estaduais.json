@@ -59,6 +59,218 @@
           }
         ]
       }
+    },
+    {
+      "id": "carioca",
+      "uf": "RJ",
+      "nome": "Carioca",
+      "rebaixados": 1,
+      "liga": {
+        "nome": "Taça Guanabara",
+        "turnos": 1,
+        "modo": "Cruzado",
+        "grupos": [
+          [
+            "fluminense",
+            "vasco",
+            "volta-redonda",
+            "bangu",
+            "portuguesa-rj",
+            "sampaio-correa-rj"
+          ],
+          [
+            "botafogo",
+            "madureira",
+            "boavista",
+            "flamengo",
+            "nova-iguacu",
+            "marica"
+          ]
+        ]
+      },
+      "mataMata": {
+        "nome": "Mata-mata",
+        "chaveamento": "DentroDoGrupo",
+        "etapas": [
+          {
+            "nome": "Quartas de final",
+            "idaEVolta": false,
+            "desempate": "Penaltis"
+          },
+          {
+            "nome": "Semifinal",
+            "idaEVolta": true,
+            "desempate": "Penaltis",
+            "sorteio": true
+          },
+          {
+            "nome": "Final",
+            "idaEVolta": false,
+            "desempate": "Penaltis"
+          }
+        ]
+      },
+      "copa": {
+        "nome": "Taça Rio",
+        "daEtapa": 1,
+        "etapas": [
+          {
+            "nome": "Semifinal",
+            "idaEVolta": true,
+            "desempate": "Penaltis",
+            "sorteio": true
+          },
+          {
+            "nome": "Final",
+            "idaEVolta": false,
+            "desempate": "Penaltis"
+          }
+        ]
+      },
+      "grupoDoRebaixamento": {
+        "nome": "Grupo X",
+        "porGrupo": 2,
+        "turnos": 2,
+        "rebaixados": 1,
+        "repescagem": 1
+      }
+    },
+    {
+      "id": "mineiro",
+      "uf": "MG",
+      "nome": "Mineiro",
+      "rebaixados": 2,
+      "liga": {
+        "nome": "Primeira fase",
+        "turnos": 1,
+        "modo": "Cruzado",
+        "grupos": [
+          [
+            "atletico-mg",
+            "urt",
+            "uberlandia",
+            "democrata"
+          ],
+          [
+            "america-mg",
+            "pouso-alegre",
+            "tombense",
+            "betim"
+          ],
+          [
+            "cruzeiro",
+            "north",
+            "itabirito",
+            "athletic"
+          ]
+        ]
+      },
+      "mataMata": {
+        "nome": "Mata-mata",
+        "chaveamento": "Geral",
+        "selecao": "LideresEMelhoresSegundos",
+        "etapas": [
+          {
+            "nome": "Semifinal",
+            "idaEVolta": true,
+            "desempate": "Penaltis"
+          },
+          {
+            "nome": "Final",
+            "idaEVolta": false,
+            "desempate": "Penaltis",
+            "campoNeutro": true
+          }
+        ]
+      },
+      "copa": {
+        "nome": "Troféu Inconfidência",
+        "daEtapa": 0,
+        "etapas": [
+          {
+            "nome": "Semifinal",
+            "idaEVolta": true,
+            "desempate": "Penaltis"
+          },
+          {
+            "nome": "Final",
+            "idaEVolta": true,
+            "desempate": "Penaltis"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gaucho",
+      "uf": "RS",
+      "nome": "Gauchão",
+      "rebaixados": 2,
+      "liga": {
+        "nome": "Primeira fase",
+        "turnos": 1,
+        "modo": "Cruzado",
+        "grupos": [
+          [
+            "internacional",
+            "juventude",
+            "sao-jose-rs",
+            "sao-luiz",
+            "avenida",
+            "guarany-bage"
+          ],
+          [
+            "gremio",
+            "caxias",
+            "ypiranga",
+            "novo-hamburgo",
+            "monsoon",
+            "inter-sm"
+          ]
+        ]
+      },
+      "mataMata": {
+        "nome": "Mata-mata",
+        "chaveamento": "DentroDoGrupo",
+        "etapas": [
+          {
+            "nome": "Quartas de final",
+            "idaEVolta": false,
+            "desempate": "Penaltis"
+          },
+          {
+            "nome": "Semifinal",
+            "idaEVolta": true,
+            "desempate": "Penaltis"
+          },
+          {
+            "nome": "Final",
+            "idaEVolta": true,
+            "desempate": "Penaltis"
+          }
+        ]
+      },
+      "copa": {
+        "nome": "Taça Farroupilha",
+        "daEtapa": 1,
+        "etapas": [
+          {
+            "nome": "Semifinal",
+            "idaEVolta": true,
+            "desempate": "Penaltis"
+          },
+          {
+            "nome": "Final",
+            "idaEVolta": true,
+            "desempate": "Penaltis"
+          }
+        ]
+      },
+      "grupoDoRebaixamento": {
+        "nome": "Quadrangular do rebaixamento",
+        "porGrupo": 2,
+        "turnos": 2,
+        "rebaixados": 2
+      }
     }
   ]
 }

@@ -133,14 +133,39 @@ public sealed class ServicoDeJogo
 
     private static string SituacaoNoEstadual(Simulacao.Estaduais.EstadualDaTemporada e, string clubeId, bool temJogo)
     {
+        static bool Joga(Simulacao.Estaduais.ConfrontoEstadual x, string id) => x.MelhorId == id || x.PiorId == id;
+        static bool Perdeu(IReadOnlyList<IReadOnlyList<Simulacao.Estaduais.ConfrontoEstadual>> etapas, string id) =>
+            etapas.SelectMany(x => x).Any(x => Joga(x, id) && x.Vencedor is { } v && v != id);
+
         if (e.Campeao == clubeId)
         {
             return "campeao";
         }
 
+        if (e.CampeaoDaCopa == clubeId)
+        {
+            return "campeao-copa";
+        }
+
+        if (e.Rebaixados.Contains(clubeId))
+        {
+            return "rebaixado";
+        }
+
         if (temJogo || !e.LigaEncerrada)
         {
-            return "vivo";
+            return e.ClubesDoRebaixamento.Contains(clubeId) ? "grupo-rebaixamento" : "vivo";
+        }
+
+        var naCopa = e.EtapasDaCopa.Count > 0 && e.EtapasDaCopa[0].Any(x => Joga(x, clubeId));
+        if (naCopa)
+        {
+            return Perdeu(e.EtapasDaCopa, clubeId) ? "eliminado" : e.CampeaoDaCopa is null ? "vivo" : "encerrado";
+        }
+
+        if (e.ClubesDoRebaixamento.Contains(clubeId))
+        {
+            return e.RebaixamentoEncerrado ? "encerrado" : "grupo-rebaixamento";
         }
 
         if (e.Definicao.MataMata is null || e.Etapas.Count == 0)
@@ -148,17 +173,15 @@ public sealed class ServicoDeJogo
             return e.Encerrado ? "encerrado" : "vivo";
         }
 
-        if (!e.Etapas[0].Any(x => x.MelhorId == clubeId || x.PiorId == clubeId))
+        if (!e.Etapas[0].Any(x => Joga(x, clubeId)))
         {
             return "nao-classificado";
         }
 
-        var perdeu = e.Etapas.SelectMany(x => x).Any(x => (x.MelhorId == clubeId || x.PiorId == clubeId) && x.Vencedor is { } v && v != clubeId);
-        return perdeu ? "eliminado" : e.Encerrado ? "encerrado" : "vivo";
+        return Perdeu(e.Etapas, clubeId) ? "eliminado" : e.Encerrado ? "encerrado" : "vivo";
     }
 
-    private static string NomeDaEtapa(Simulacao.Estaduais.EstadualDaTemporada e, int etapa) =>
-        etapa == 0 ? e.Definicao.Liga.Nome : e.Definicao.MataMata!.Etapas[etapa - 1].Nome;
+    private static string NomeDaEtapa(Simulacao.Estaduais.EstadualDaTemporada e, int etapa) => e.NomeDaEtapa(etapa);
 
     /// <summary>Tabelas e mata-mata de todos os estaduais da temporada.</summary>
     public Resposta<EstaduaisDto> Estaduais() => ComCarreira(c => new EstaduaisDto([.. c.Temporada.Estaduais.Select(e =>
@@ -166,17 +189,17 @@ public sealed class ServicoDeJogo
         var def = e.Definicao;
         var tabelas = e.Tabelas();
         var nomesGrupos = def.Liga.TabelaUnica ? [def.Liga.Nome] : def.Liga.Grupos.Select((_, i) => $"Grupo {(char)('A' + i)}").ToArray();
-        var grupos = tabelas.Select((linhas, i) => new GrupoEstadualDto(nomesGrupos[i], [.. linhas.Select(l =>
+        LinhaTabelaDto Linha(LinhaTabela l)
         {
             var clube = c.Mundo.Clube(l.ClubeId);
             return new LinhaTabelaDto(l.Posicao, clube.Id, clube.Nome, clube.Sigla, clube.Cores.Primaria, clube.Cores.Secundaria,
                 l.Jogos, l.Vitorias, l.Empates, l.Derrotas, l.GolsPro, l.GolsContra, l.Saldo, l.Pontos);
-        })])).ToArray();
+        }
+
+        var grupos = tabelas.Select((linhas, i) => new GrupoEstadualDto(nomesGrupos[i], [.. linhas.Select(Linha)])).ToArray();
         var classificados = def.MataMata is null ? 0 : def.MataMata.Classificados / tabelas.Count;
-        var etapas = e.Etapas.Select((confrontos, i) =>
-        {
-            var regra = def.MataMata!.Etapas[i];
-            return new EtapaEstadualDto(regra.Nome, regra.IdaEVolta, [.. confrontos.Select(x =>
+        EtapaEstadualDto[] Chave(IReadOnlyList<IReadOnlyList<Simulacao.Estaduais.ConfrontoEstadual>> chave, IReadOnlyList<Dominio.Competicoes.EtapaMataMata> regras) =>
+            [.. chave.Select((confrontos, i) => new EtapaEstadualDto(regras[i].Nome, regras[i].IdaEVolta, [.. confrontos.Select(x =>
             {
                 var (aId, bId) = x.Mando(1);
                 var a = c.Mundo.Clube(aId);
@@ -192,13 +215,22 @@ public sealed class ServicoDeJogo
                     Gols(x.Primeiro, aId), Gols(x.Primeiro, bId), Gols(x.Volta, aId), Gols(x.Volta, bId),
                     penA, penB, x.Vencedor is { } v ? c.Mundo.Clube(v).Sigla : null,
                     aId == c.Clube.Id || bId == c.Clube.Id);
-            })]);
-        }).ToArray();
+            })]))];
+
+        var etapas = Chave(e.Etapas, def.MataMata?.Etapas ?? []);
+        var rebaixamento = def.GrupoDoRebaixamento;
+        var zona = rebaixamento?.PorGrupo ?? (tabelas.Count == 1 ? def.Rebaixados : 0);
+        GrupoEstadualDto? grupoX = rebaixamento is null || e.ClubesDoRebaixamento.Count == 0
+            ? null
+            : new GrupoEstadualDto(rebaixamento.Nome, [.. e.TabelaDoRebaixamento().Select(Linha)]);
         return new EstadualDto(def.Id, def.Nome, def.Uf, def.Liga.Nome, classificados, def.Rebaixados, grupos, etapas,
             e.Campeao is { } campeao ? c.Mundo.Clube(campeao).Nome : null,
             e.Vice is { } vice ? c.Mundo.Clube(vice).Nome : null,
             [.. e.Rebaixados.Select(id => c.Mundo.Clube(id).Nome)],
-            def.ClubeIds.Contains(c.Clube.Id, StringComparer.Ordinal));
+            def.ClubeIds.Contains(c.Clube.Id, StringComparer.Ordinal),
+            zona, grupoX, [.. e.Repescagem.Select(id => c.Mundo.Clube(id).Nome)],
+            def.Copa?.Nome, def.Copa is null ? null : Chave(e.EtapasDaCopa, def.Copa.Etapas),
+            e.CampeaoDaCopa is { } cc ? c.Mundo.Clube(cc).Nome : null);
     })]));
 
     private static CopaEstadoDto? CopaDe(Carreira c)

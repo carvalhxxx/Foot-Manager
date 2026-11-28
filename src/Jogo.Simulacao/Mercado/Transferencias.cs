@@ -136,7 +136,7 @@ public static class Transferencias
     /// <summary>
     /// IA na janela: clubes no vermelho vendem um reserva valioso; os outros, de vez em quando, reforçam a
     /// posição mais fraca com alguém de outro clube da IA ou um agente livre que caiba no orçamento.
-    /// Nunca mexe no elenco do jogador.
+    /// Nunca mexe no elenco do jogador; os clubes só do estadual não tomam iniciativa (D-043).
     /// </summary>
     public static IReadOnlyList<Transferencia> MovimentarIa(Mundo mundo, string clubeDoJogador, int rodadasDisputadas, IGeradorAleatorio aleatorio)
     {
@@ -148,7 +148,9 @@ public static class Transferencias
             return negocios;
         }
 
-        foreach (var clube in mundo.Clubes.Where(c => c.Id != clubeDoJogador).ToArray())
+        // Clubes que só jogam o estadual não negociam por conta própria: não pagam salário (D-042) e comprariam sem parar.
+        var nacionais = mundo.ClubesNacionais.Select(c => c.Id).ToHashSet(StringComparer.Ordinal);
+        foreach (var clube in mundo.Clubes.Where(c => c.Id != clubeDoJogador && nacionais.Contains(c.Id)).ToArray())
         {
             if (clube.Caixa < 0 && clube.Elenco.Count > 22)
             {

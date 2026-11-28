@@ -95,11 +95,25 @@ Estaduais jogados antes da 1ª rodada do Brasileirão. Sem o arquivo, o mundo n�
       },
       "mataMata": {                    // opcional
         "nome": "Mata-mata",
-        "chaveamento": "Geral",        // Geral (1º x 8º, 4º x 5º...) ou CruzadoPorGrupo (1º do A x 2º do B)
+        "chaveamento": "Geral",        // Geral (1º x 8º, 4º x 5º...), CruzadoPorGrupo (1º do A x 2º do B) ou DentroDoGrupo (A1 x A4, B2 x B3...)
+        "selecao": "PorGrupo",         // opcional: PorGrupo (padrão) ou LideresEMelhoresSegundos
         "etapas": [
           { "nome": "Quartas de final", "idaEVolta": false, "desempate": "Penaltis" },
-          { "nome": "Final", "idaEVolta": true, "desempate": "MelhorCampanha" }
+          { "nome": "Semifinal", "idaEVolta": true, "desempate": "Penaltis", "sorteio": true },
+          { "nome": "Final", "idaEVolta": false, "desempate": "MelhorCampanha", "campoNeutro": true }
         ]
+      },
+      "copa": {                        // opcional: copa paralela
+        "nome": "Taça Rio",
+        "daEtapa": 1,                  // eliminados desta etapa do mata-mata; 0 = melhores fora do mata-mata
+        "etapas": [{ "nome": "Final", "idaEVolta": false, "desempate": "Penaltis" }]
+      },
+      "grupoDoRebaixamento": {         // opcional: substitui "rebaixados" da fase de liga
+        "nome": "Grupo X",
+        "porGrupo": 2,                 // últimos de cada grupo que vão para ele
+        "turnos": 2,
+        "rebaixados": 1,
+        "repescagem": 1                // opcional, informativo
       }
     }
   ]
@@ -109,7 +123,8 @@ Estaduais jogados antes da 1ª rodada do Brasileirão. Sem o arquivo, o mundo n�
 Regras:
 - Cada clube pode estar em **um** estadual, além da sua divisão. Um clube que não está em nenhuma divisão precisa estar em um estadual (joga só o estadual).
 - `DentroDoGrupo`: todos contra todos em cada grupo (com folga se o grupo for ímpar). `Cruzado`: cada clube enfrenta os dos outros grupos. `Potes`: todos do próprio pote e mais `jogosContraOutrosPotes` sorteados de outros potes, numa tabela só, em turno único.
-- O mata-mata tem 1 a 4 etapas e recebe 2, 4, 8 ou 16 clubes. O melhor colocado manda o jogo único ou a volta. `MelhorCampanha` dá a vaga ao melhor colocado quando o confronto termina empatado.
+- O mata-mata tem 1 a 4 etapas e recebe 2, 4, 8 ou 16 clubes. O melhor colocado manda o jogo único ou a volta. `MelhorCampanha` dá a vaga ao melhor colocado quando o confronto termina empatado. `sorteio` sorteia os confrontos da etapa pela seed. `campoNeutro` tira a vantagem de mando e a bilheteria.
+- Depois da fase de liga, o mata-mata, a copa paralela e o grupo do rebaixamento correm em paralelo, cada um nas suas datas. A copa tem 1 a 3 etapas e recebe exatamente os eliminados da etapa `daEtapa` (ou, com 0, os melhores que não foram ao mata-mata nem ao grupo do rebaixamento).
 
 ## clubes/&lt;id&gt;.json
 

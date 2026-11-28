@@ -85,7 +85,7 @@ export interface EstaduaisEstado {
 export interface EstadualEstado {
   id: string
   nome: string
-  situacao: 'vivo' | 'eliminado' | 'nao-classificado' | 'campeao' | 'encerrado'
+  situacao: 'vivo' | 'eliminado' | 'nao-classificado' | 'campeao' | 'campeao-copa' | 'grupo-rebaixamento' | 'rebaixado' | 'encerrado'
   proximoJogo?: ProximoJogoEstadual
 }
 
@@ -293,6 +293,14 @@ export interface Estadual {
   viceNome?: string
   rebaixadosNomes: string[]
   meu: boolean
+  /** Quantos últimos de cada tabela da fase de liga ficam na faixa do rebaixamento (ou vão ao grupo do rebaixamento). */
+  zonaDoRebaixamento: number
+  grupoDoRebaixamento?: GrupoEstadual
+  repescagemNomes?: string[]
+  /** Copa paralela (Taça Rio, Taça Farroupilha, Troféu Inconfidência). */
+  copaNome?: string
+  etapasDaCopa?: EtapaEstadual[]
+  campeaoDaCopaNome?: string
 }
 
 export interface Estaduais {

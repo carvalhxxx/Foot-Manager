@@ -18,7 +18,7 @@ public static class CalendarioEstadual
         List<List<(string M, string V)>> datas = fase.Modo switch
         {
             ModoDeLiga.DentroDoGrupo => Juntar(fase.Grupos.Select(g => TodosContraTodos(g, aleatorio)).ToList()),
-            ModoDeLiga.Cruzado => PorCores(ParesCruzados(fase.Grupos), aleatorio),
+            ModoDeLiga.Cruzado => Cruzado(fase.Grupos, aleatorio),
             _ => Potes(fase, aleatorio),
         };
 
@@ -80,6 +80,41 @@ public static class CalendarioEstadual
         }
 
         return pares;
+    }
+
+    /// <summary>
+    /// Cruzado: com grupos do mesmo tamanho e número par de clubes, cada data é um emparelhamento perfeito sorteado
+    /// (todos jogam em todas as datas, no menor número de datas possível, como no Carioca e no Mineiro 2026).
+    /// Senão, distribui os pares por coloração gulosa.
+    /// </summary>
+    private static List<List<(string M, string V)>> Cruzado(IReadOnlyList<IReadOnlyList<string>> grupos, IGeradorAleatorio aleatorio)
+    {
+        var pares = ParesCruzados(grupos);
+        var clubes = grupos.SelectMany(g => g).Order(StringComparer.Ordinal).ToList();
+        if (clubes.Count % 2 == 0 && grupos.All(g => g.Count == grupos[0].Count))
+        {
+            var grupoDe = grupos.SelectMany((g, i) => g.Select(c => (c, i))).ToDictionary(x => x.c, x => x.i, StringComparer.Ordinal);
+            var datas = clubes.Count - grupos[0].Count;
+            var jogados = new HashSet<(string, string)>();
+            for (var tentativa = 0; tentativa < 200; tentativa++)
+            {
+                jogados.Clear();
+                var rodadas = new List<List<(string, string)>>();
+                while (rodadas.Count < datas
+                    && Emparelhar(clubes, (a, b) => grupoDe[a] != grupoDe[b] && !jogados.Contains(Par(a, b)), aleatorio) is { } emparelhamento)
+                {
+                    jogados.UnionWith(emparelhamento.Select(p => Par(p.Item1, p.Item2)));
+                    rodadas.Add(emparelhamento);
+                }
+
+                if (rodadas.Count == datas)
+                {
+                    return Mandos(rodadas, [], aleatorio);
+                }
+            }
+        }
+
+        return PorCores(pares, aleatorio);
     }
 
     /// <summary>
@@ -229,7 +264,7 @@ public static class CalendarioEstadual
 
     private static (string, string) Par(string a, string b) => string.CompareOrdinal(a, b) < 0 ? (a, b) : (b, a);
 
-    private static List<T> Embaralhar<T>(IEnumerable<T> itens, IGeradorAleatorio aleatorio)
+    internal static List<T> Embaralhar<T>(IEnumerable<T> itens, IGeradorAleatorio aleatorio)
     {
         var lista = itens.ToList();
         for (var i = lista.Count - 1; i > 0; i--)

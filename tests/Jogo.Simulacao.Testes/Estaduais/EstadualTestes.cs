@@ -145,4 +145,97 @@ public class EstadualTestes
         Assert.Equal([1, 8, 4, 5, 2, 7, 3, 6], EstadualDaTemporada.OrdemDaChave(8));
         Assert.Equal([1, 4, 2, 3], EstadualDaTemporada.OrdemDaChave(4));
     }
+
+    private static EtapaMataMata Etapa(string nome, bool idaEVolta, bool sorteio = false, bool neutro = false) =>
+        new(nome, idaEVolta, DesempateMataMata.Penaltis, sorteio, neutro);
+
+    /// <summary>O formato do Carioca 2026: Taça Guanabara cruzada, quartas no grupo, semis sorteadas, Taça Rio e Grupo X.</summary>
+    private static Estadual Carioca() => new(
+        "carioca", "RJ", "Carioca",
+        new FaseDeLiga("Taça Guanabara", 1, [Clubes("a", 6), Clubes("b", 6)], ModoDeLiga.Cruzado),
+        new FaseMataMata("Mata-mata", ChaveamentoMataMata.DentroDoGrupo,
+            [Etapa("Quartas", false), Etapa("Semifinal", true, sorteio: true), Etapa("Final", false)]),
+        1,
+        new CopaParalela("Taça Rio", 1, [Etapa("Semifinal", true, sorteio: true), Etapa("Final", false)]),
+        new GrupoDeRebaixamento("Grupo X", 2, 2, 1, 1));
+
+    /// <summary>O formato do Mineiro 2026: 3 grupos, líderes e o melhor segundo, final neutra e Troféu Inconfidência.</summary>
+    private static Estadual Mineiro() => new(
+        "mineiro", "MG", "Mineiro",
+        new FaseDeLiga("Primeira fase", 1, [Clubes("a", 4), Clubes("b", 4), Clubes("c", 4)], ModoDeLiga.Cruzado),
+        new FaseMataMata("Mata-mata", ChaveamentoMataMata.Geral, [Etapa("Semifinal", true), Etapa("Final", false, neutro: true)],
+            SelecaoDoMataMata.LideresEMelhoresSegundos),
+        2,
+        new CopaParalela("Troféu Inconfidência", 0, [Etapa("Semifinal", true), Etapa("Final", true)]));
+
+    [Fact]
+    public void Carioca_JogadoInteiro_QuartasNoGrupoTacaRioEGrupoX()
+    {
+        var estadual = JogarTudo(Carioca(), 11);
+
+        Assert.True(estadual.Encerrado);
+        var (a, b) = (estadual.Tabelas()[0], estadual.Tabelas()[1]);
+        var quartas = estadual.Etapas[0].Select(c => (c.MelhorId, c.PiorId)).ToList();
+        Assert.Equal([(a[0].ClubeId, a[3].ClubeId), (b[1].ClubeId, b[2].ClubeId), (b[0].ClubeId, b[3].ClubeId), (a[1].ClubeId, a[2].ClubeId)], quartas);
+        // Taça Rio com os 4 eliminados das quartas.
+        var eliminados = estadual.Etapas[0].Select(c => c.Vencedor == c.MelhorId ? c.PiorId : c.MelhorId).Order(StringComparer.Ordinal);
+        Assert.Equal(eliminados, estadual.EtapasDaCopa[0].SelectMany(c => new[] { c.MelhorId, c.PiorId }).Order(StringComparer.Ordinal));
+        Assert.NotNull(estadual.CampeaoDaCopa);
+        // Grupo X: os 2 últimos de cada grupo, ida e volta, sem os pontos da Taça Guanabara.
+        var grupoX = new[] { a[4], a[5], b[4], b[5] }.Select(l => l.ClubeId).Order(StringComparer.Ordinal);
+        Assert.Equal(grupoX, estadual.ClubesDoRebaixamento.Order(StringComparer.Ordinal));
+        Assert.All(estadual.TabelaDoRebaixamento(), l => Assert.Equal(6, l.Jogos));
+        Assert.Equal([estadual.TabelaDoRebaixamento()[3].ClubeId], estadual.Rebaixados);
+        Assert.Equal([estadual.TabelaDoRebaixamento()[2].ClubeId], estadual.Repescagem);
+        // As três trilhas correm juntas depois da liga: Grupo X (6 datas) é a mais longa.
+        Assert.Equal(6 + 6, estadual.TotalDatas);
+    }
+
+    [Fact]
+    public void Carioca_SemifinalSorteada_DependeDaSeed()
+    {
+        var semis = Enumerable.Range(1, 12).Select(s =>
+        {
+            var e = JogarTudo(Carioca(), (ulong)s);
+            var vencedores = e.Etapas[0].Select(c => c.Vencedor!).ToList();
+            // Sem sorteio, o vencedor do 1º confronto pegaria o do 2º.
+            return e.Etapas[1].Any(c => new[] { c.MelhorId, c.PiorId }.Order(StringComparer.Ordinal)
+                .SequenceEqual(new[] { vencedores[0], vencedores[1] }.Order(StringComparer.Ordinal)));
+        }).ToList();
+
+        Assert.Contains(true, semis);
+        Assert.Contains(false, semis);
+        Assert.Equal(JogarTudo(Carioca(), 5).Campeao, JogarTudo(Carioca(), 5).Campeao);
+    }
+
+    [Fact]
+    public void Mineiro_LideresEMelhorSegundoFinalNeutraEInconfidencia()
+    {
+        var estadual = JogarTudo(Mineiro(), 3);
+
+        Assert.True(estadual.Encerrado);
+        var tabelas = estadual.Tabelas();
+        var geral = estadual.TabelaGeral().Select(l => l.ClubeId).ToList();
+        var melhorSegundo = tabelas.Select(t => t[1].ClubeId).OrderBy(geral.IndexOf).First();
+        var classificados = tabelas.Select(t => t[0].ClubeId).Append(melhorSegundo).OrderBy(geral.IndexOf).ToList();
+        var semis = estadual.Etapas[0];
+        Assert.Equal((classificados[0], classificados[3]), (semis[0].MelhorId, semis[0].PiorId));
+        Assert.Equal((classificados[1], classificados[2]), (semis[1].MelhorId, semis[1].PiorId));
+        Assert.True(estadual.CampoNeutro(2));
+        Assert.False(estadual.CampoNeutro(1));
+        // Inconfidência: os 4 melhores que não foram ao mata-mata.
+        var inconfidencia = geral.Where(id => !classificados.Contains(id)).Take(4).Order(StringComparer.Ordinal);
+        Assert.Equal(inconfidencia, estadual.EtapasDaCopa[0].SelectMany(c => new[] { c.MelhorId, c.PiorId }).Order(StringComparer.Ordinal));
+        Assert.Equal(EtapaEstadual.Copa + 2, estadual.EtapasDaCopa[1][0].Etapa);
+        Assert.Equal(geral.TakeLast(2), estadual.Rebaixados);
+    }
+
+    [Fact]
+    public void Estadual_CopaDeEtapaQueNaoExiste_Recusa()
+    {
+        Assert.Throws<ArgumentException>(() => new Estadual(
+            "x", "XX", "X", new FaseDeLiga("Fase", 1, [Clubes("a", 8)]),
+            new FaseMataMata("Mata-mata", ChaveamentoMataMata.Geral, [Etapa("Semi", false), Etapa("Final", false)]), 0,
+            new CopaParalela("Copa", 2, [Etapa("Semi", false), Etapa("Final", false)])));
+    }
 }

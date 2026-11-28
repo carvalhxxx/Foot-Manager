@@ -184,11 +184,16 @@ public sealed record GrupoEstadualDto(string Nome, IReadOnlyList<LinhaTabelaDto>
 /// <summary>Etapa do mata-mata; nos confrontos, A manda a ida (ou o jogo único).</summary>
 public sealed record EtapaEstadualDto(string Nome, bool IdaEVolta, IReadOnlyList<ConfrontoCopaDto> Confrontos);
 
-/// <summary>Um estadual: tabelas da fase de liga (com as faixas de classificação e rebaixamento) e o mata-mata.</summary>
+/// <summary>
+/// Um estadual: tabelas da fase de liga (com as faixas de classificação e rebaixamento), o mata-mata e, se houver,
+/// a copa paralela e o grupo do rebaixamento. ZonaDoRebaixamento: quantos últimos de cada tabela ficam na faixa.
+/// </summary>
 public sealed record EstadualDto(
     string Id, string Nome, string Uf, string FaseDeLiga, int ClassificadosPorGrupo, int Rebaixados,
     IReadOnlyList<GrupoEstadualDto> Grupos, IReadOnlyList<EtapaEstadualDto> Etapas,
-    string? CampeaoNome, string? ViceNome, IReadOnlyList<string> RebaixadosNomes, bool Meu);
+    string? CampeaoNome, string? ViceNome, IReadOnlyList<string> RebaixadosNomes, bool Meu,
+    int ZonaDoRebaixamento = 0, GrupoEstadualDto? GrupoDoRebaixamento = null, IReadOnlyList<string>? RepescagemNomes = null,
+    string? CopaNome = null, IReadOnlyList<EtapaEstadualDto>? EtapasDaCopa = null, string? CampeaoDaCopaNome = null);
 
 public sealed record EstaduaisDto(IReadOnlyList<EstadualDto> Estaduais);
 

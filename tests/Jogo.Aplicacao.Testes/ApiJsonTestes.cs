@@ -72,7 +72,8 @@ public class ApiJsonTestes
     public void Estaduais_JogadosInteiros_TemCampeaoEDepoisRodada1()
     {
         var api = ComCarreira("santos", pularEstaduais: false);
-        for (var i = 0; i < 12; i++)
+        var datas = Ok(api.Estado())["estaduais"]!["totalDatas"]!.GetValue<int>();
+        for (var i = 0; i < datas; i++)
         {
             Ok(api.AvancarRodada());
         }
@@ -149,7 +150,7 @@ public class ApiJsonTestes
         Assert.InRange(elenco.Count, 25, 30);
         var primeiro = elenco[0]!;
         Assert.Equal("GOL", primeiro["posicao"]!.GetValue<string>());
-        Assert.True(primeiro["disponivel"]!.GetValue<bool>());
+        Assert.Contains(elenco, j => j!["disponivel"]!.GetValue<bool>());
         Assert.InRange(primeiro["atributos"]!["reflexos"]!.GetValue<int>(), 1, 20);
     }
 

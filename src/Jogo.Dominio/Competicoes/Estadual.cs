@@ -25,14 +25,30 @@ public enum DesempateMataMata
     MelhorCampanha,
 }
 
-/// <summary>De onde saem os confrontos do mata-mata.</summary>
+/// <summary>De onde saem os confrontos da 1ª etapa do mata-mata.</summary>
 public enum ChaveamentoMataMata
 {
-    /// <summary>Pela campanha geral na fase de liga: 1º × 8º, 4º × 5º, 2º × 7º, 3º × 6º (chave fixa até a final).</summary>
+    /// <summary>Pela campanha geral dos classificados: 1º × 8º, 4º × 5º, 2º × 7º, 3º × 6º (chave fixa até a final).</summary>
     Geral,
 
     /// <summary>Cruzando grupos pares: 1º do A × 2º do B, 1º do B × 2º do A (e assim com C e D).</summary>
     CruzadoPorGrupo,
+
+    /// <summary>
+    /// Dentro de cada grupo (Carioca e Gaúcho 2026): 1º × 4º e 2º × 3º do A e do B; na etapa seguinte,
+    /// o vencedor de A1 × A4 pega o de B2 × B3 e o de B1 × B4 pega o de A2 × A3.
+    /// </summary>
+    DentroDoGrupo,
+}
+
+/// <summary>Quem vai ao mata-mata.</summary>
+public enum SelecaoDoMataMata
+{
+    /// <summary>Os primeiros de cada grupo, em número igual (ou os primeiros da tabela única).</summary>
+    PorGrupo,
+
+    /// <summary>Os líderes de cada grupo e os melhores segundos colocados até completar a chave (Mineiro 2026).</summary>
+    LideresEMelhoresSegundos,
 }
 
 /// <summary>Uma fase de um estadual.</summary>
@@ -52,8 +68,11 @@ public sealed record FaseDeLiga(
     public bool TabelaUnica => Grupos.Count == 1 || Modo == ModoDeLiga.Potes;
 }
 
-/// <summary>Uma etapa do mata-mata (quartas, semifinal, final...).</summary>
-public sealed record EtapaMataMata(string Nome, bool IdaEVolta, DesempateMataMata Desempate);
+/// <summary>
+/// Uma etapa de mata-mata (quartas, semifinal, final...). Com <paramref name="Sorteio"/>, os confrontos
+/// saem de sorteio em vez da chave fixa; com <paramref name="CampoNeutro"/>, ninguém tem mando nem bilheteria.
+/// </summary>
+public sealed record EtapaMataMata(string Nome, bool IdaEVolta, DesempateMataMata Desempate, bool Sorteio = false, bool CampoNeutro = false);
 
 /// <summary>
 /// Mata-mata depois da fase de liga: entram 2^etapas clubes. O de melhor campanha manda o jogo único
@@ -62,18 +81,39 @@ public sealed record EtapaMataMata(string Nome, bool IdaEVolta, DesempateMataMat
 public sealed record FaseMataMata(
     string Nome,
     ChaveamentoMataMata Chaveamento,
-    IReadOnlyList<EtapaMataMata> Etapas) : FaseEstadual(Nome)
+    IReadOnlyList<EtapaMataMata> Etapas,
+    SelecaoDoMataMata Selecao = SelecaoDoMataMata.PorGrupo) : FaseEstadual(Nome)
 {
     public int Classificados => 1 << Etapas.Count;
 }
 
 /// <summary>
-/// Um campeonato estadual: uma fase de liga e, opcionalmente, um mata-mata. Os rebaixados são os últimos
-/// da campanha na fase de liga (informativo: não há segunda divisão estadual no jogo).
+/// Copa paralela (Taça Rio, Taça Farroupilha, Troféu Inconfidência): um mata-mata próprio com os eliminados
+/// de uma etapa do mata-mata principal (<paramref name="DaEtapa"/> ≥ 1) ou, com <paramref name="DaEtapa"/> = 0,
+/// com os de melhor campanha que não foram ao mata-mata.
+/// </summary>
+public sealed record CopaParalela(string Nome, int DaEtapa, IReadOnlyList<EtapaMataMata> Etapas) : FaseEstadual(Nome)
+{
+    public int Clubes => 1 << Etapas.Count;
+}
+
+/// <summary>
+/// Grupo do rebaixamento (Grupo X do Carioca, quadrangular do Gaúcho): os últimos de cada grupo jogam entre si,
+/// sem levar os pontos da fase de liga; caem os <paramref name="Rebaixados"/> últimos, e os
+/// <paramref name="Repescagem"/> seguintes vão à repescagem contra a divisão de baixo (informativo).
+/// </summary>
+public sealed record GrupoDeRebaixamento(string Nome, int PorGrupo, int Turnos, int Rebaixados, int Repescagem = 0) : FaseEstadual(Nome);
+
+/// <summary>
+/// Um campeonato estadual: uma fase de liga e, opcionalmente, um mata-mata, uma copa paralela e um grupo do
+/// rebaixamento. Sem grupo do rebaixamento, caem os últimos da campanha na fase de liga (informativo: não há
+/// segunda divisão estadual no jogo).
 /// </summary>
 public sealed class Estadual
 {
-    public Estadual(string id, string uf, string nome, FaseDeLiga liga, FaseMataMata? mataMata, int rebaixados)
+    public Estadual(
+        string id, string uf, string nome, FaseDeLiga liga, FaseMataMata? mataMata, int rebaixados,
+        CopaParalela? copa = null, GrupoDeRebaixamento? grupoDoRebaixamento = null)
     {
         ArgumentNullException.ThrowIfNull(liga);
 
@@ -82,15 +122,19 @@ public sealed class Estadual
         Nome = Validacao.Texto(nome, nameof(nome));
         Liga = liga;
         MataMata = mataMata;
+        Copa = copa;
+        GrupoDoRebaixamento = grupoDoRebaixamento;
 
-        var problemas = Problemas(liga, mataMata);
+        var problemas = Problemas(liga, mataMata, copa, grupoDoRebaixamento);
         if (problemas.Count > 0)
         {
             throw new ArgumentException($"Estadual \"{id}\" inválido: {string.Join(" ", problemas)}");
         }
 
         ClubeIds = [.. liga.Grupos.SelectMany(g => g)];
-        Rebaixados = Validacao.Faixa(rebaixados, 0, ClubeIds.Count / 2, nameof(rebaixados));
+        Rebaixados = grupoDoRebaixamento is null
+            ? Validacao.Faixa(rebaixados, 0, ClubeIds.Count / 2, nameof(rebaixados))
+            : grupoDoRebaixamento.Rebaixados;
     }
 
     public string Id { get; }
@@ -98,18 +142,23 @@ public sealed class Estadual
     public string Nome { get; }
     public FaseDeLiga Liga { get; }
     public FaseMataMata? MataMata { get; }
+    public CopaParalela? Copa { get; }
+    public GrupoDeRebaixamento? GrupoDoRebaixamento { get; }
+
+    /// <summary>Quantos caem (os últimos do grupo do rebaixamento, se houver; senão os últimos da campanha).</summary>
     public int Rebaixados { get; }
 
     /// <summary>Todos os participantes, na ordem dos grupos.</summary>
     public IReadOnlyList<string> ClubeIds { get; }
 
-    private static List<string> Problemas(FaseDeLiga liga, FaseMataMata? mataMata)
+    private static List<string> Problemas(FaseDeLiga liga, FaseMataMata? mataMata, CopaParalela? copa, GrupoDeRebaixamento? rebaixamento)
     {
         var problemas = new List<string>();
         var clubes = liga.Grupos.SelectMany(g => g).ToArray();
         if (liga.Grupos.Count == 0 || liga.Grupos.Any(g => g.Count == 0))
         {
             problemas.Add("A fase de liga precisa de grupos com clubes.");
+            return problemas;
         }
 
         foreach (var id in clubes)
@@ -147,8 +196,10 @@ public sealed class Estadual
             }
         }
 
+        var noMataMata = 0;
         if (mataMata is not null)
         {
+            noMataMata = mataMata.Classificados;
             if (mataMata.Etapas.Count is < 1 or > 4)
             {
                 problemas.Add("O mata-mata tem de 1 a 4 etapas.");
@@ -158,11 +209,66 @@ public sealed class Estadual
                 problemas.Add($"O mata-mata pede {mataMata.Classificados} classificados, mais do que os clubes.");
             }
 
+            var grupos = liga.TabelaUnica ? 1 : liga.Grupos.Count;
             if (mataMata.Chaveamento == ChaveamentoMataMata.CruzadoPorGrupo
                 && (liga.TabelaUnica || liga.Grupos.Count % 2 != 0 || mataMata.Classificados != 2 * liga.Grupos.Count))
             {
                 problemas.Add("O chaveamento cruzado precisa de um número par de grupos e de 2 classificados por grupo.");
             }
+
+            if (mataMata.Chaveamento == ChaveamentoMataMata.DentroDoGrupo
+                && (liga.TabelaUnica || liga.Grupos.Count != 2 || mataMata.Classificados != 8))
+            {
+                problemas.Add("O chaveamento dentro do grupo precisa de 2 grupos e 4 classificados por grupo.");
+            }
+
+            if (mataMata.Selecao == SelecaoDoMataMata.PorGrupo && mataMata.Classificados % grupos != 0)
+            {
+                problemas.Add("Com seleção por grupo, os classificados se dividem igualmente entre os grupos.");
+            }
+
+            if (mataMata.Selecao == SelecaoDoMataMata.LideresEMelhoresSegundos
+                && (liga.TabelaUnica || mataMata.Classificados <= grupos || mataMata.Classificados > 2 * grupos))
+            {
+                problemas.Add("Líderes e melhores segundos: mais classificados do que grupos, e no máximo 2 por grupo.");
+            }
+        }
+
+        var noRebaixamento = 0;
+        if (rebaixamento is not null)
+        {
+            noRebaixamento = rebaixamento.PorGrupo * (liga.TabelaUnica ? 1 : liga.Grupos.Count);
+            if (rebaixamento.PorGrupo < 1 || noRebaixamento < 2 || rebaixamento.Turnos is not (1 or 2)
+                || rebaixamento.Rebaixados < 0 || rebaixamento.Repescagem < 0
+                || rebaixamento.Rebaixados + rebaixamento.Repescagem > noRebaixamento)
+            {
+                problemas.Add("Grupo do rebaixamento inválido.");
+            }
+        }
+
+        if (copa is not null)
+        {
+            if (mataMata is null || copa.Etapas.Count is < 1 or > 3)
+            {
+                problemas.Add("A copa paralela precisa do mata-mata principal e de 1 a 3 etapas.");
+            }
+            else if (copa.DaEtapa > 0)
+            {
+                var eliminados = copa.DaEtapa <= mataMata.Etapas.Count ? mataMata.Classificados >> copa.DaEtapa : 0;
+                if (eliminados != copa.Clubes)
+                {
+                    problemas.Add("A copa paralela precisa receber exatamente os eliminados da etapa indicada.");
+                }
+            }
+            else if (copa.Clubes > clubes.Length - noMataMata - noRebaixamento)
+            {
+                problemas.Add("Não há clubes suficientes fora do mata-mata para a copa paralela.");
+            }
+        }
+
+        if (noMataMata + noRebaixamento > clubes.Length)
+        {
+            problemas.Add("Mata-mata e grupo do rebaixamento pedem mais clubes do que há.");
         }
 
         return problemas;
