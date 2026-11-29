@@ -211,6 +211,11 @@ public static class Calibrador
             {
                 while (!carreira.Temporada.Encerrada)
                 {
+                    if (carreira.Demitido)
+                    {
+                        carreira.AceitarProposta(carreira.Propostas[0]);
+                    }
+
                     carreira.AvancarRodada();
                     transferencias += carreira.UltimasTransferencias.Count;
                 }
