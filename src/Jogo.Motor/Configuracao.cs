@@ -3,9 +3,44 @@ namespace Jogo.Motor;
 /// <summary>
 /// Condições do jogo além dos times. No MVP só o mando; na Fase 2 entram gramado, clima e torcida (D-014).
 /// </summary>
-public sealed record CondicoesPartida(bool CampoNeutro = false)
+public enum Clima { Ameno, Chuva, Calor }
+
+public enum EstadoGramado { Bom, Pesado }
+
+/// <summary>Condições da partida: campo neutro, clima, gramado e altitude (D-056).</summary>
+public sealed record CondicoesPartida(
+    bool CampoNeutro = false,
+    Clima Clima = Clima.Ameno,
+    EstadoGramado Gramado = EstadoGramado.Bom,
+    int AltitudeMetros = 0)
 {
     public static CondicoesPartida Padrao { get; } = new();
+
+    /// <summary>Resumo curto para exibir na interface (nulo quando tudo está normal).</summary>
+    public string? Resumo()
+    {
+        var partes = new List<string>();
+        if (AltitudeMetros >= 2500)
+        {
+            partes.Add($"Altitude ({AltitudeMetros} m)");
+        }
+
+        if (Clima == Clima.Calor)
+        {
+            partes.Add("Calor forte");
+        }
+        else if (Clima == Clima.Chuva)
+        {
+            partes.Add("Chuva");
+        }
+
+        if (Gramado == EstadoGramado.Pesado)
+        {
+            partes.Add("Gramado pesado");
+        }
+
+        return partes.Count == 0 ? null : string.Join(" · ", partes);
+    }
 }
 
 /// <summary>

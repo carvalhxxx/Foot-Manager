@@ -515,7 +515,9 @@ public sealed class Temporada
                 var escalacaoVisitante = EscalacaoDaRodada(visitante, escalacoesFixas);
 
                 var partida = MotorDePartida.Iniciar(escalacaoMandante, escalacaoVisitante,
-                    new GeradorAleatorio(Semente(competicao.Divisao.Id, rodada, i + 1)), configuracao: Configuracao,
+                    new GeradorAleatorio(Semente(competicao.Divisao.Id, rodada, i + 1)),
+                    condicoes: ClimaEAltitude.ParaPartida(_seed, Ano, rodada, mandante.Id, mandante),
+                    configuracao: Configuracao,
                     mandanteAutomatico: clubesManuais?.Contains(mandante.Id) != true,
                     visitanteAutomatico: clubesManuais?.Contains(visitante.Id) != true);
 
@@ -645,7 +647,7 @@ public sealed class Temporada
 
                 var partida = MotorDePartida.Iniciar(em, ev,
                     new GeradorAleatorio(Semente($"cont-{cont.Tipo}", rodada, i + 1)),
-                    condicoes: confronto.JogoUnico ? new CondicoesPartida(CampoNeutro: true) : null,
+                    condicoes: ClimaEAltitude.ParaPartida(_seed, Ano, rodada, mandante.Id, mandante, confronto.JogoUnico),
                     configuracao: Configuracao,
                     mandanteAutomatico: clubesManuais?.Contains(mandante.Id) != true,
                     visitanteAutomatico: clubesManuais?.Contains(visitante.Id) != true);
@@ -726,7 +728,7 @@ public sealed class Temporada
                     : marcado.Confronto + 1);
                 var partida = MotorDePartida.Iniciar(em, ev,
                     new GeradorAleatorio(Semente($"estadual-{estadual.Definicao.Id}", data, i + 1)), configuracao: Configuracao,
-                    condicoes: estadual.CampoNeutro(marcado.Etapa) ? new CondicoesPartida(CampoNeutro: true) : null,
+                    condicoes: ClimaEAltitude.ParaPartida(_seed, Ano, data, mandante.Id, mandante, estadual.CampoNeutro(marcado.Etapa)),
                     mandanteAutomatico: clubesManuais?.Contains(mandante.Id) != true,
                     visitanteAutomatico: clubesManuais?.Contains(visitante.Id) != true);
                 jogos.Add(new JogoEmAndamento(null, new JogoAgendado(data, mandante.Id, visitante.Id), mandante, visitante, em, ev,
@@ -826,7 +828,9 @@ public sealed class Temporada
             var decide = confronto.JogoUnico || etapa.Perna == 2;
 
             var partida = MotorDePartida.Iniciar(em, ev,
-                new GeradorAleatorio(Semente("copa", rodada, i + 1)), configuracao: Configuracao,
+                new GeradorAleatorio(Semente("copa", rodada, i + 1)),
+                condicoes: ClimaEAltitude.ParaPartida(_seed, Ano, rodada, mandante.Id, mandante),
+                configuracao: Configuracao,
                 mandanteAutomatico: clubesManuais?.Contains(mandante.Id) != true,
                 visitanteAutomatico: clubesManuais?.Contains(visitante.Id) != true);
 

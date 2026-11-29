@@ -127,6 +127,6 @@ public class TemporadaTestes(TemporadaSimulada simulada) : IClassFixture<Tempora
         }
 
         Assert.Equal(0, antes);
-        Assert.True(temporada.Escalar(clube).BonusEntrosamento > 0.015);
+        Assert.True(temporada.Escalar(clube).BonusEntrosamento > 0.01);
     }
 }

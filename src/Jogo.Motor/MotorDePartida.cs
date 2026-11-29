@@ -221,8 +221,21 @@ public static class MotorDePartida
         return 1 + (cfg.ConcentracaoMaxima * Math.Clamp(vantagem / cfg.ConcentracaoReferencia, -1, 1));
     }
 
-    private static double Mando(Partida partida, TimeEmJogo time) =>
-        time.Equipe == Equipe.Mandante && !partida.Condicoes.CampoNeutro ? 1 + partida.Configuracao.BonusMando : 1;
+    private static double Mando(Partida partida, TimeEmJogo time)
+    {
+        if (partida.Condicoes.CampoNeutro)
+        {
+            return 1;
+        }
+
+        if (time.Equipe == Equipe.Mandante)
+        {
+            return 1 + partida.Configuracao.BonusMando;
+        }
+
+        // Visitante em altitude elevada (>= 2.500 m, ex.: La Paz ou Quito) perde rendimento (D-056).
+        return partida.Condicoes.AltitudeMetros >= 2500 ? 0.96 : 1;
+    }
 
     private static double FatorIndividual(ConfiguracaoMotor cfg, JogadorEmCampo j)
     {
@@ -241,7 +254,13 @@ public static class MotorDePartida
         {
             var resistencia = jogador.Jogador.Atributos.Resistencia;
             var marcacao = 1 + (cfg.MarcacaoDesgaste * (int)time.Marcacao);
-            jogador.Condicao = Math.Max(0, jogador.Condicao - (cfg.DesgastePorMinuto * (1.3 - (0.03 * resistencia)) * marcacao));
+            var climaFator = partida.Condicoes.Clima == Clima.Calor
+                ? 1.08
+                : partida.Condicoes.Gramado == EstadoGramado.Pesado ? 1.04 : 1.0;
+            var altitudeFator = time.Equipe == Equipe.Visitante && !partida.Condicoes.CampoNeutro && partida.Condicoes.AltitudeMetros >= 2500
+                ? 1.25
+                : 1.0;
+            jogador.Condicao = Math.Max(0, jogador.Condicao - (cfg.DesgastePorMinuto * (1.3 - (0.03 * resistencia)) * marcacao * climaFator * altitudeFator));
 
             var chanceLesao = cfg.ChanceLesaoPorMinuto * (jogador.Jogador.Ocultos.PropensaoLesao / 10.0)
                               * (1 + ((100 - jogador.Condicao) / 100));

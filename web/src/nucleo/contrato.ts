@@ -503,6 +503,7 @@ export interface MinhaPartidaAoVivo {
   agregadoMandante?: number
   agregadoVisitante?: number
   penaltis?: PenaltisAoVivo
+  condicoes?: string
 }
 
 export interface PlacarAoVivo {

@@ -316,3 +316,8 @@ Formato curto: contexto → decisão → consequência. Quando houver decisões 
 - **Contexto:** dar mais imersão à carreira sem adicionar complexidade de tela ou aumentar o tamanho do save.
 - **Decisão:** `PremiosDaTemporada` calcula deterministicamente 4 prêmios individuais da divisão do jogador no encerramento da temporada (Bola de Ouro, Artilheiro, Melhor Goleiro pela defesa menos vazada e Revelação ≤ 21 anos), exibidos na tela `FimDeTemporada`. `JornalDaRodada` gera até 4 manchetes curtas a partir da última rodada disputada, transferências e tabela (goleadas, zebras, grandes contratações, pressão em grandes no Z4 e liderança), exibidas no painel `Início`.
 - **Consequência:** zero impacto no formato de save e na calibração; 100% determinístico e testado em `PremiosEJornalTestes`.
+
+### D-056 · Clima, gramado e altitude (2026-11-29)
+- **Contexto:** dar mais tempero tático às partidas (principalmente jogos fora na Libertadores/Sul-Americana na altitude e jogos em regiões quentes ou sob chuva) sem quebrar a calibração nem complicar a interface.
+- **Decisão:** `CondicoesPartida` recebe `Clima` (`Ameno`, `Chuva`, `Calor`), `EstadoGramado` (`Bom`, `Pesado`) e `AltitudeMetros` (La Paz 3.640 m, Quito 2.850 m, Bogotá 2.640 m). `ClimaEAltitude.ParaPartida` gera as condições deterministicamente por UF/estádio e seed. No `MotorDePartida`, calor (`+8%`) e gramado pesado (`+4%`) aumentam o desgaste; altitude ≥ 2.500 m reduz o rendimento do visitante (`-4%`) e aumenta seu desgaste (`+25%`). Quando há condição especial, `AoVivo.tsx` exibe o resumo em 1 linha abaixo do placar.
+- **Consequência:** 100% determinístico, retrocompatível (`CondicoesPartida.Padrao` mantém os testes existentes e a calibração), coberto por `CondicoesPartidaTestes`.

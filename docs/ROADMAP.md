@@ -29,6 +29,10 @@ Mobile, saves na nuvem, ligas online entre amigos, modelo freemium/assinatura.
 
 ## Feito
 
+### Clima, gramado e altitude no motor (2E/2F) · P/M
+- `CondicoesPartida` expandido com `Clima` (`Ameno`, `Chuva`, `Calor`), `EstadoGramado` (`Bom`, `Pesado`) e `AltitudeMetros` (`>= 2.500 m` para clubes de La Paz, Quito e Bogotá em jogos continentais fora de casa).
+- `ClimaEAltitude.ParaPartida` gera condições determinísticas por região (UF) e seed; calor forte (`+8%`) e gramado pesado (`+4%`) aumentam desgaste, e altitude elevada penaliza o visitante (`-4%` de rendimento e `+25%` de desgaste). Resumo exibido no placar ao vivo (`AoVivo.tsx`) (D-056).
+
 ### Prêmios da temporada e Jornal da rodada (2A) · P/M
 - **Prêmios da temporada:** Bola de Ouro (Craque), Artilheiro, Melhor Goleiro (defesa menos vazada) e Revelação (≤ 21 anos) calculados deterministicamente no encerramento da temporada e exibidos na tela de Fim de Temporada (`PremiosDaTemporada.cs`).
 - **Jornal da rodada:** feed curto de manchetes automáticas no painel Início (goleadas, zebras, maiores contratações, crise em clubes grandes no Z4 e liderança da divisão), sem inflar o save (`JornalDaRodada.cs`) (D-055).

@@ -262,6 +262,7 @@ export function AoVivo({ inicial, formacoes, mentalidades, marcacoes, concentrac
         {p.agregadoMandante !== undefined && p.agregadoVisitante !== undefined && (
           <p className="secundario agregado-ao-vivo">{t.agregado(p.agregadoMandante, p.agregadoVisitante)}</p>
         )}
+        {p.condicoes && <p className="secundario agregado-ao-vivo">{p.condicoes}</p>}
         <p className="relogio" data-testid="relogio">
           {penaltis && !penaltis.encerrada ? t.penaltis.titulo : relogio}
         </p>

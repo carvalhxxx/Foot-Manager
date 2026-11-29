@@ -856,7 +856,8 @@ public sealed class ServicoDeJogo
                 competicao,
                 agregadoMandante,
                 agregadoVisitante,
-                penaltisDto);
+                penaltisDto,
+                p.Condicoes.Resumo());
         }
 
         var placares = rodada.Jogos

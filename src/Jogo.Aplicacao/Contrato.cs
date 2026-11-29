@@ -272,7 +272,8 @@ public sealed record MinhaPartidaAoVivoDto(
     string? Competicao = null,
     int? AgregadoMandante = null,
     int? AgregadoVisitante = null,
-    PenaltisAoVivoDto? Penaltis = null);
+    PenaltisAoVivoDto? Penaltis = null,
+    string? Condicoes = null);
 
 public sealed record PlacarAoVivoDto(
     string MandanteId, string MandanteSigla, int GolsMandante,
