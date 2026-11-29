@@ -17,13 +17,86 @@ const FOCOS = ['Equilibrado', 'Fisico', 'Ataque', 'Defesa'] as const
 export function Financas({ financas, erros, aoDefinirPreco, aoAmpliarEstadio, aoMelhorarCt, aoDefinirFocoTreino }: Props) {
   const t = textos.financas
   const [preco, setPreco] = useState(String(financas.precoIngresso))
+  const [aba, setAba] = useState<'resumo' | 'estrutura'>('resumo')
   const dinheiro = (v: number) => formatoDinheiro.format(v)
 
   return (
     <>
-      <header className="cabecalho">
+      <header className="cabecalho cabecalho-acoes">
         <h1>{t.titulo}</h1>
+        <div className="abas" role="tablist">
+          <button
+            type="button"
+            role="tab"
+            aria-selected={aba === 'resumo'}
+            className={`pilula ${aba === 'resumo' ? 'pilula-ativa' : ''}`}
+            onClick={() => setAba('resumo')}
+          >
+            Resumo e Extrato
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={aba === 'estrutura'}
+            className={`pilula ${aba === 'estrutura' ? 'pilula-ativa' : ''}`}
+            onClick={() => setAba('estrutura')}
+          >
+            {t.estrutura.titulo}
+          </button>
+        </div>
       </header>
+
+      {aba === 'estrutura' ? (
+        <section className="cartao">
+          <h2>{t.estrutura.titulo}</h2>
+          <p>{t.estrutura.estadio(formatoNumero.format(financas.capacidade))}</p>
+          {financas.custoAmpliacaoEstadio !== undefined && aoAmpliarEstadio ? (
+            <button
+              type="button"
+              className="botao botao-secundario"
+              disabled={financas.caixa < financas.custoAmpliacaoEstadio}
+              onClick={aoAmpliarEstadio}
+            >
+              {t.estrutura.ampliar(dinheiro(financas.custoAmpliacaoEstadio))}
+            </button>
+          ) : (
+            <p className="secundario">{t.estrutura.estadioMaximo}</p>
+          )}
+
+          <p style={{ marginTop: '0.75rem' }}>{t.estrutura.ct(financas.nivelCt ?? 1)}</p>
+          {financas.custoMelhoriaCt !== undefined && aoMelhorarCt ? (
+            <button
+              type="button"
+              className="botao botao-secundario"
+              disabled={financas.caixa < financas.custoMelhoriaCt}
+              onClick={aoMelhorarCt}
+            >
+              {t.estrutura.melhorarCt(dinheiro(financas.custoMelhoriaCt))}
+            </button>
+          ) : (
+            <p className="secundario">{t.estrutura.ctMaximo}</p>
+          )}
+          <p className="secundario dica">{t.estrutura.dicaCt}</p>
+
+          {aoDefinirFocoTreino && (
+            <fieldset className="mentalidades" style={{ marginTop: '0.75rem' }}>
+              <legend>{t.estrutura.treino}</legend>
+              {FOCOS.map((f) => (
+                <button
+                  key={f}
+                  type="button"
+                  className={`pilula ${(financas.focoTreino ?? 'Equilibrado') === f ? 'pilula-ativa' : ''}`}
+                  aria-pressed={(financas.focoTreino ?? 'Equilibrado') === f}
+                  onClick={() => aoDefinirFocoTreino(f)}
+                >
+                  {t.estrutura.focos[f] ?? f}
+                </button>
+              ))}
+            </fieldset>
+          )}
+        </section>
+      ) : (
+        <>
 
       <div className="painel">
         <section className="cartao">
@@ -95,55 +168,6 @@ export function Financas({ financas, erros, aoDefinirPreco, aoAmpliarEstadio, ao
             </ul>
           )}
         </section>
-
-        <section className="cartao">
-          <h2>{t.estrutura.titulo}</h2>
-          <p>{t.estrutura.estadio(formatoNumero.format(financas.capacidade))}</p>
-          {financas.custoAmpliacaoEstadio !== undefined && aoAmpliarEstadio ? (
-            <button
-              type="button"
-              className="botao botao-secundario"
-              disabled={financas.caixa < financas.custoAmpliacaoEstadio}
-              onClick={aoAmpliarEstadio}
-            >
-              {t.estrutura.ampliar(dinheiro(financas.custoAmpliacaoEstadio))}
-            </button>
-          ) : (
-            <p className="secundario">{t.estrutura.estadioMaximo}</p>
-          )}
-
-          <p style={{ marginTop: '0.75rem' }}>{t.estrutura.ct(financas.nivelCt ?? 1)}</p>
-          {financas.custoMelhoriaCt !== undefined && aoMelhorarCt ? (
-            <button
-              type="button"
-              className="botao botao-secundario"
-              disabled={financas.caixa < financas.custoMelhoriaCt}
-              onClick={aoMelhorarCt}
-            >
-              {t.estrutura.melhorarCt(dinheiro(financas.custoMelhoriaCt))}
-            </button>
-          ) : (
-            <p className="secundario">{t.estrutura.ctMaximo}</p>
-          )}
-          <p className="secundario dica">{t.estrutura.dicaCt}</p>
-
-          {aoDefinirFocoTreino && (
-            <fieldset className="mentalidades" style={{ marginTop: '0.75rem' }}>
-              <legend>{t.estrutura.treino}</legend>
-              {FOCOS.map((f) => (
-                <button
-                  key={f}
-                  type="button"
-                  className={`pilula ${(financas.focoTreino ?? 'Equilibrado') === f ? 'pilula-ativa' : ''}`}
-                  aria-pressed={(financas.focoTreino ?? 'Equilibrado') === f}
-                  onClick={() => aoDefinirFocoTreino(f)}
-                >
-                  {t.estrutura.focos[f] ?? f}
-                </button>
-              ))}
-            </fieldset>
-          )}
-        </section>
       </div>
 
       <section className="cartao">
@@ -163,6 +187,8 @@ export function Financas({ financas, erros, aoDefinirPreco, aoAmpliarEstadio, ao
           </table>
         )}
       </section>
+        </>
+      )}
     </>
   )
 }

@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import type { BuscaMercado, JogadorMercado, Mercado as MercadoDto, Olheiro } from '../nucleo/contrato'
+import type { BuscaMercado, JogadorMercado, Mercado as MercadoDto, Olheiro, PropostaRecebida } from '../nucleo/contrato'
 import { formatoDinheiro, textos } from '../textos'
 
 interface Props {
@@ -11,6 +11,8 @@ interface Props {
   aoEnviarOlheiro?: (regiao: string, perfil: string) => void
   aoContratarDescoberta?: (jogadorId: number) => void
   aoDescartarDescoberta?: (jogadorId: number) => void
+  propostasRecebidas?: PropostaRecebida[]
+  aoResponderProposta?: (jogadorId: number, acao: 'aceitar' | 'recusar' | 'contraproposta') => void
 }
 
 const dinheiro = (v: number) => formatoDinheiro.format(v)
@@ -58,9 +60,12 @@ export function Mercado({
   aoEnviarOlheiro,
   aoContratarDescoberta,
   aoDescartarDescoberta,
+  propostasRecebidas,
+  aoResponderProposta,
 }: Props) {
   const t = textos.mercado
   const bo = textos.baseOlheiro
+  const [aba, setAba] = useState<'buscar' | 'olheiros' | 'propostas'>('buscar')
   const [posicao, setPosicao] = useState('')
   const [forcaMinima, setForcaMinima] = useState('')
   const [precoMaximo, setPrecoMaximo] = useState('')
@@ -72,18 +77,91 @@ export function Mercado({
 
   const mercado = buscar(busca)
   const escolhido = mercado.jogadores.find((j) => j.id === selecionado)
+  const qtdPropostas = propostasRecebidas?.length ?? 0
 
   return (
     <>
-      <header className="cabecalho">
-        <h1>{t.titulo}</h1>
-        <p>
-          {mercado.janelaAberta ? t.janelaAberta : t.janelaFechada} · {t.caixa(dinheiro(mercado.caixa))}
-        </p>
+      <header className="cabecalho cabecalho-acoes">
+        <div>
+          <h1>{t.titulo}</h1>
+          <p>
+            {mercado.janelaAberta ? t.janelaAberta : t.janelaFechada} · {t.caixa(dinheiro(mercado.caixa))}
+          </p>
+        </div>
+        <div className="abas" role="tablist">
+          <button
+            type="button"
+            role="tab"
+            aria-selected={aba === 'buscar'}
+            className={`pilula ${aba === 'buscar' ? 'pilula-ativa' : ''}`}
+            onClick={() => setAba('buscar')}
+          >
+            Buscar
+          </button>
+          {olheiro && aoEnviarOlheiro && (
+            <button
+              type="button"
+              role="tab"
+              aria-selected={aba === 'olheiros'}
+              className={`pilula ${aba === 'olheiros' ? 'pilula-ativa' : ''}`}
+              onClick={() => setAba('olheiros')}
+            >
+              Olheiros{olheiro.descobertas.length > 0 ? ` (${olheiro.descobertas.length})` : ''}
+            </button>
+          )}
+          {aoResponderProposta && (
+            <button
+              type="button"
+              role="tab"
+              aria-selected={aba === 'propostas'}
+              className={`pilula ${aba === 'propostas' ? 'pilula-ativa' : ''}`}
+              onClick={() => setAba('propostas')}
+            >
+              Propostas{qtdPropostas > 0 ? ` (${qtdPropostas})` : ''}
+            </button>
+          )}
+        </div>
       </header>
 
-      {olheiro && aoEnviarOlheiro && (
-        <section className="cartao" style={{ marginBottom: '1rem' }}>
+      {aba === 'propostas' && aoResponderProposta ? (
+        <section className="cartao" aria-label={textos.diretoria.propostasRecebidas}>
+          <h2>{textos.diretoria.propostasRecebidas}</h2>
+          {qtdPropostas === 0 ? (
+            <p className="secundario">Nenhuma proposta recebida no momento.</p>
+          ) : (
+            <div className="lista-propostas">
+              {propostasRecebidas!.map((p) => (
+                <div key={p.jogadorId} className="proposta-item">
+                  <span>
+                    <strong>
+                      {p.jogadorPosicao} · {p.jogadorNome} ({p.jogadorForca})
+                    </strong>{' '}
+                    — {p.compradorNome} oferece <strong>{dinheiro(p.valor)}</strong>
+                  </span>
+                  <div className="acoes">
+                    <button type="button" className="botao" onClick={() => aoResponderProposta(p.jogadorId, 'aceitar')}>
+                      {textos.diretoria.aceitarOferta}
+                    </button>
+                    {!p.contrapropostaFeita && (
+                      <button
+                        type="button"
+                        className="botao botao-secundario"
+                        onClick={() => aoResponderProposta(p.jogadorId, 'contraproposta')}
+                      >
+                        {textos.diretoria.pedirMais}
+                      </button>
+                    )}
+                    <button type="button" className="botao botao-secundario" onClick={() => aoResponderProposta(p.jogadorId, 'recusar')}>
+                      {textos.diretoria.recusarOferta}
+                    </button>
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
+        </section>
+      ) : aba === 'olheiros' && olheiro && aoEnviarOlheiro ? (
+        <section className="cartao">
           <h2>{bo.olheirosTitulo}</h2>
           <p className="secundario dica">{bo.olheirosDica}</p>
           {olheiro.missao ? (
@@ -144,7 +222,8 @@ export function Mercado({
             </div>
           )}
         </section>
-      )}
+      ) : (
+        <>
 
       {mensagem && (
         <p className="aviso-destaque" aria-live="polite">
@@ -252,6 +331,8 @@ export function Mercado({
           </table>
         )}
       </div>
+        </>
+      )}
     </>
   )
 }

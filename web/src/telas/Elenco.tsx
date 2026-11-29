@@ -136,12 +136,59 @@ function situacao(j: Jogador): { texto: string; classe: string } {
 export function Elenco({ jogadores, erros, aoRenovar, aoDispensar, consultarOferta, aoVender, base, aoPromover }: Props) {
   const t = textos.elenco
   const [selecionado, setSelecionado] = useState<number>()
+  const [aba, setAba] = useState<'profissional' | 'base'>('profissional')
   const escolhido = jogadores.find((j) => j.id === selecionado)
+  const temBase = Boolean(base && base.length > 0 && aoPromover)
+
   return (
     <>
-      <header className="cabecalho">
+      <header className="cabecalho cabecalho-acoes">
         <h1>{t.titulo}</h1>
+        {temBase && (
+          <div className="abas" role="tablist">
+            <button
+              type="button"
+              role="tab"
+              aria-selected={aba === 'profissional'}
+              className={`pilula ${aba === 'profissional' ? 'pilula-ativa' : ''}`}
+              onClick={() => setAba('profissional')}
+            >
+              Profissional ({jogadores.length})
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={aba === 'base'}
+              className={`pilula ${aba === 'base' ? 'pilula-ativa' : ''}`}
+              onClick={() => setAba('base')}
+            >
+              Base ({base!.length})
+            </button>
+          </div>
+        )}
       </header>
+
+      {aba === 'base' && temBase ? (
+        <section className="cartao">
+          <h2>{textos.baseOlheiro.baseTitulo}</h2>
+          <p className="secundario dica">{textos.baseOlheiro.baseDica}</p>
+          <div className="lista-propostas">
+            {base!.map((b) => (
+              <div key={b.id} className="proposta-item">
+                <span>
+                  <span className={`sigla-posicao ${classeSetor(b.posicao)}`}>{b.posicao}</span> <strong>{b.nome}</strong> · {b.idade} anos ·{' '}
+                  {t.forca} {b.forca} · {textos.baseOlheiro.potencial}: {'★'.repeat(b.estrelasPotencial)}
+                  {'☆'.repeat(5 - b.estrelasPotencial)}
+                </span>
+                <button type="button" className="botao botao-secundario" onClick={() => aoPromover!(b.id)}>
+                  {textos.baseOlheiro.promover}
+                </button>
+              </div>
+            ))}
+          </div>
+        </section>
+      ) : (
+        <>
       {escolhido && (
         <CartaoContrato
           key={escolhido.id}
@@ -221,26 +268,7 @@ export function Elenco({ jogadores, erros, aoRenovar, aoDispensar, consultarOfer
           </tbody>
         </table>
       </div>
-
-      {base && base.length > 0 && aoPromover && (
-        <section className="cartao" style={{ marginTop: '1rem' }}>
-          <h2>{textos.baseOlheiro.baseTitulo}</h2>
-          <p className="secundario dica">{textos.baseOlheiro.baseDica}</p>
-          <div className="lista-propostas">
-            {base.map((b) => (
-              <div key={b.id} className="proposta-item">
-                <span>
-                  <span className="sigla-posicao">{b.posicao}</span> <strong>{b.nome}</strong> · {b.idade} anos · {t.forca} {b.forca} ·{' '}
-                  {textos.baseOlheiro.potencial}: {'★'.repeat(b.estrelasPotencial)}
-                  {'☆'.repeat(5 - b.estrelasPotencial)}
-                </span>
-                <button type="button" className="botao botao-secundario" onClick={() => aoPromover(b.id)}>
-                  {textos.baseOlheiro.promover}
-                </button>
-              </div>
-            ))}
-          </div>
-        </section>
+        </>
       )}
     </>
   )

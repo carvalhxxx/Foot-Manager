@@ -14,9 +14,9 @@ import { Mercado } from './telas/Mercado'
 import { PainelPartida } from './telas/PainelPartida'
 import { Partida } from './telas/Partida'
 import { Tatica } from './telas/Tatica'
-import { formatoDinheiro, textos } from './textos'
+import { textos } from './textos'
 
-type Tela = 'elenco' | 'tatica' | 'partida' | 'classificacao' | 'mercado' | 'financas' | 'aoVivo' | 'fim'
+type Tela = 'inicio' | 'elenco' | 'tatica' | 'partida' | 'classificacao' | 'mercado' | 'financas' | 'aoVivo' | 'fim'
 
 const MENU: { tela: Tela; rotulo: string }[] = [
   { tela: 'elenco', rotulo: textos.menu.elenco },
@@ -173,6 +173,8 @@ export function JogoEmAndamento({ nucleo, mundo, botaoTema, slotId, armazenament
 
   const conteudo = () => {
     switch (tela) {
+      case 'inicio':
+        return null
       case 'elenco':
         return (
           <Elenco
@@ -252,6 +254,14 @@ export function JogoEmAndamento({ nucleo, mundo, botaoTema, slotId, armazenament
             }}
             aoDescartarDescoberta={(id) => {
               nucleo.descartarDescoberta(id)
+              atualizar()
+            }}
+            propostasRecebidas={estado.propostasRecebidas}
+            aoResponderProposta={(jogadorId, acao) => {
+              const r = nucleo.responderPropostaRecebida(jogadorId, acao)
+              if (r.ok && acao === 'aceitar') {
+                salvar()
+              }
               atualizar()
             }}
           />
@@ -410,17 +420,29 @@ export function JogoEmAndamento({ nucleo, mundo, botaoTema, slotId, armazenament
           </span>
         </div>
         <nav aria-label={textos.menu.navegacao}>
-          {MENU.map((item) => (
-            <button
-              key={item.tela}
-              type="button"
-              className={`menu-item ${tela === item.tela ? 'ativo' : ''}`}
-              aria-current={tela === item.tela ? 'page' : undefined}
-              onClick={() => setTela(item.tela)}
-            >
-              {item.rotulo}
-            </button>
-          ))}
+          <button
+            type="button"
+            className={`menu-item so-celular ${tela === 'inicio' ? 'ativo' : ''}`}
+            aria-current={tela === 'inicio' ? 'page' : undefined}
+            onClick={() => setTela('inicio')}
+          >
+            Início
+          </button>
+          {MENU.map((item) => {
+            const qtdPropostas = item.tela === 'mercado' ? (estado.propostasRecebidas?.length ?? 0) : 0
+            return (
+              <button
+                key={item.tela}
+                type="button"
+                className={`menu-item ${tela === item.tela ? 'ativo' : ''}`}
+                aria-current={tela === item.tela ? 'page' : undefined}
+                onClick={() => setTela(item.tela)}
+              >
+                {item.rotulo}
+                {qtdPropostas > 0 ? ` (${qtdPropostas})` : ''}
+              </button>
+            )
+          })}
           {estado.rodadaAoVivo && (
             <button
               type="button"
@@ -447,7 +469,7 @@ export function JogoEmAndamento({ nucleo, mundo, botaoTema, slotId, armazenament
         </div>
       </header>
 
-      <div className={comPainel ? 'corpo-jogo' : 'corpo-jogo corpo-sem-painel'}>
+      <div className={comPainel ? 'corpo-jogo' : 'corpo-jogo corpo-sem-painel'} data-tela={tela}>
         {comPainel && financas && (
           <aside className="coluna-partida">
             <PainelPartida estado={estado} caixa={financas.caixa} acoes={acoesDaRodada} />
@@ -482,61 +504,7 @@ export function JogoEmAndamento({ nucleo, mundo, botaoTema, slotId, armazenament
               </div>
             </section>
           ) : (
-            <>
-              {comPainel && estado.propostasRecebidas && estado.propostasRecebidas.length > 0 && (
-                <section className="cartao" style={{ marginBottom: '1rem' }} aria-label={textos.diretoria.propostasRecebidas}>
-                  <h2>{textos.diretoria.propostasRecebidas}</h2>
-                  <div className="lista-propostas">
-                    {estado.propostasRecebidas.map((p) => (
-                      <div key={p.jogadorId} className="proposta-item">
-                        <span>
-                          <strong>
-                            {p.jogadorPosicao} · {p.jogadorNome} ({p.jogadorForca})
-                          </strong>{' '}
-                          — {p.compradorNome} oferece <strong>{formatoDinheiro.format(p.valor)}</strong>
-                        </span>
-                        <div className="acoes">
-                          <button
-                            type="button"
-                            className="botao"
-                            onClick={() => {
-                              const r = nucleo.responderPropostaRecebida(p.jogadorId, 'aceitar')
-                              if (r.ok) salvar()
-                              atualizar()
-                            }}
-                          >
-                            {textos.diretoria.aceitarOferta}
-                          </button>
-                          {!p.contrapropostaFeita && (
-                            <button
-                              type="button"
-                              className="botao botao-secundario"
-                              onClick={() => {
-                                nucleo.responderPropostaRecebida(p.jogadorId, 'contraproposta')
-                                atualizar()
-                              }}
-                            >
-                              {textos.diretoria.pedirMais}
-                            </button>
-                          )}
-                          <button
-                            type="button"
-                            className="botao botao-secundario"
-                            onClick={() => {
-                              nucleo.responderPropostaRecebida(p.jogadorId, 'recusar')
-                              atualizar()
-                            }}
-                          >
-                            {textos.diretoria.recusarOferta}
-                          </button>
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                </section>
-              )}
-              {conteudo()}
-            </>
+            conteudo()
           )}
         </main>
       </div>
