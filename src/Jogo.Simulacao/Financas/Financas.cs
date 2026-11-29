@@ -39,10 +39,15 @@ public sealed record RegrasFinanceiras
 
     public decimal FatorTv { get; init; } = 385m;
 
-    /// <summary>Fração da cota de TV da Série A paga na Série B (nível 2) e na Série C (nível 3 ou abaixo).</summary>
+    /// <summary>Fração da cota de TV da Série A paga nas divisões inferiores (níveis 2, 3 e 4+).</summary>
     public decimal FatorTvSerieB { get; init; } = 0.25m;
 
     public decimal FatorTvSerieC { get; init; } = 0.06m;
+
+    public decimal FatorTvSerieD { get; init; } = 0.06m;
+
+    /// <summary>Cota mínima anual da Série D (apoio de participação/viagens da CBF para clubes menores).</summary>
+    public decimal CotaTvMinimaSerieD { get; init; } = 7_500_000m;
 
     /// <summary>
     /// Patrocínio e receitas comerciais (inclui sócio-torcedor) = reputação ^ expoente × fator: de poucos milhões
@@ -102,9 +107,11 @@ public static class Financas
         {
             1 => 1m,
             2 => regras.FatorTvSerieB,
-            _ => regras.FatorTvSerieC,
+            3 => regras.FatorTvSerieC,
+            _ => regras.FatorTvSerieD,
         };
-        return Math.Round(cota * fator);
+        var valor = Math.Round(cota * fator);
+        return divisao.Nivel >= 4 ? Math.Max(valor, regras.CotaTvMinimaSerieD) : valor;
     }
 
     public static decimal PatrocinioAnual(Clube clube, RegrasFinanceiras regras) =>

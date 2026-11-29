@@ -92,7 +92,7 @@ public class ApiJsonTestes
         var api = new ApiJson();
         Ok(api.CarregarDefinicoes(ArquivosDaBase));
 
-        Assert.Contains("só disputa o estadual", Falha(api.NovaCarreira("portuguesa", "1")), StringComparison.Ordinal);
+        Assert.Contains("só disputa o estadual", Falha(api.NovaCarreira("capivariano", "1")), StringComparison.Ordinal);
     }
 
     [Fact]
@@ -103,7 +103,7 @@ public class ApiJsonTestes
         var dados = Ok(api.CarregarDefinicoes(ArquivosDaBase));
 
         Assert.Equal(2026, dados["temporada"]!.GetValue<int>());
-        Assert.Equal(3, dados["divisoes"]!.AsArray().Count);
+        Assert.Equal(4, dados["divisoes"]!.AsArray().Count);
         Assert.Equal(20, dados["divisoes"]![0]!["clubes"]!.AsArray().Count);
     }
 
@@ -231,7 +231,7 @@ public class ApiJsonTestes
         var intervalo = Ok(api.AvancarAoVivo(200));
         Assert.Equal("intervalo", intervalo["pausa"]!.GetValue<string>());
         Assert.Equal(45, intervalo["minhaPartida"]!["minuto"]!.GetValue<int>());
-        Assert.Equal(3, intervalo["placares"]!.AsArray().Count);
+        Assert.Equal(4, intervalo["placares"]!.AsArray().Count);
 
         var minha = intervalo["minhaPartida"]!;
         var sai = minha["emCampo"]!.AsArray().First(j => j!["posicao"]!.GetValue<string>() != "GOL")!["id"]!.GetValue<int>();
@@ -463,9 +463,9 @@ public class ApiJsonTestes
         var primeira = copa["fases"]![0]!;
         Assert.Equal("PrimeiraFase", primeira["fase"]!.GetValue<string>());
         var confrontos = primeira["confrontos"]!.AsArray();
-        Assert.Equal(28, confrontos.Count);
+        Assert.Equal(32, confrontos.Count);
         Assert.All(confrontos, c => Assert.NotNull(c!["vencedorSigla"]));
-        Assert.Equal(28, rodada["jogosDaCopa"]!.AsArray().Count);
+        Assert.Equal(32, rodada["jogosDaCopa"]!.AsArray().Count);
         Assert.Equal(confrontos.Any(c => c!["meu"]!.GetValue<bool>()), rodada["minhaCopa"] is not null);
         Assert.Equal("SegundaFase", copa["fases"]![1]!["fase"]!.GetValue<string>());
 

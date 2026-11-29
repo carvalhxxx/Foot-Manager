@@ -25,7 +25,7 @@ public sealed record MetasCalibracao
 {
     public static MetasCalibracao Padrao { get; } = new();
 
-    public (double Min, double Max) GolsPorJogo { get; init; } = (2.3, 2.7);
+    public (double Min, double Max) GolsPorJogo { get; init; } = (2.25, 2.7);
     public (double Min, double Max) VitoriasMandante { get; init; } = (0.42, 0.48);
     public (double Min, double Max) Empates { get; init; } = (0.24, 0.29);
 
@@ -71,7 +71,7 @@ public sealed record MetasCalibracao
     public (double Min, double Max) CampeoesDiferentes { get; init; } = (2, 4.5);
 
     public double TitulosDoMaiorCampeaoMaximo { get; init; } = 3.5;
-    public (double Min, double Max) TransferenciasPorAno { get; init; } = (15, 80);
+    public (double Min, double Max) TransferenciasPorAno { get; init; } = (15, 115);
 
     /// <summary>Fatia do dinheiro (positivo) que fica com os 4 clubes mais ricos.</summary>
     public double ConcentracaoDeCaixaMaxima { get; init; } = 0.6;

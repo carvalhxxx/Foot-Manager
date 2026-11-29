@@ -19,7 +19,7 @@ _(concluído!)_
 - **2.0 Calendário real:** datas, meses, jogos no meio de semana (pré-requisito do resto).
 - **2A Carreira:** notícias/jornal, prêmios da temporada, categorias de base. (Diretoria, metas, confiança, demissão, propostas e histórico: feito em D-049.)
 - **2B Editor** de ligas, clubes e jogadores + importação/exportação de patches.
-- **2C Competições:** Série D.
+- **2C Competições:** _(Série D concluída em D-054!)_
 - **2D Estádio e economia:** estado do gramado, empréstimo bancário. (Ampliação do estádio, CT/base e foco de treino simples: feito em D-050.)
 - **2E Refinos do motor:** modelo de zonas (corredores central/lados), estilos de jogo, mando decomposto (torcida, tipo de gramado, adaptação), clima (chuva/calor por região e mês), cansaço de viagem, torneio de calibração de táticas.
 - **2F Continental:** Libertadores, Sul-Americana, altitude.
@@ -28,6 +28,10 @@ _(concluído!)_
 Mobile, saves na nuvem, ligas online entre amigos, modelo freemium/assinatura.
 
 ## Feito
+
+### Série D (2C) · M
+- 20 clubes reais tradicionais dos 11 estados do jogo (Portuguesa, Joinville, Tombense, Bangu, Noroeste, São José-RS, Ferroviário, Velo Clube, Nova Iguaçu, FC Cascavel, Retrô, Aparecidense, Marcílio Dias, Jacuipense, Anapolina, Madureira, Pouso Alegre, Cianorte, Juazeirense e Águia de Marabá), com elencos reais já presentes nos dados dos Estaduais, em turno e returno; 4 sobem para a Série C e a Série C passa a rebaixar 4.
+- Copa do Brasil ajustada para selecionar os 64 melhores clubes nacionais (por divisão e reputação), resultando em 32 jogos na 1ª fase sem cabeças. Cota mínima de TV/participação da Série D calibrada para manter a economia saudável em carreiras de 5 anos (D-054).
 
 ### Base opcional, Olheiros pelo mundo e Dica do Analista · M
 - **Base opcional:** 4 garotos (16–18 anos) gerados por temporada conforme o nível do CT, exibidos na tela Elenco com potencial em estrelas (`★` a `★★★★★`) e botão **Promover** (não obrigatório para evoluir).

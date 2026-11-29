@@ -16,7 +16,7 @@ public class DadosBaseTestes
 
         Assert.Equal("Foot Manager BR · Brasileirão 2026", manifesto.Nome);
         Assert.Equal(138, mundo.Clubes.Count);
-        Assert.Equal(60, mundo.ClubesNacionais.Count());
+        Assert.Equal(80, mundo.ClubesNacionais.Count());
         Assert.Equal([16, 12, 12, 12, 12, 12, 10, 8, 10, 12, 12], mundo.Estaduais.Select(e => e.ClubeIds.Count));
         Assert.Equal(2026, mundo.TemporadaAtual);
         Assert.Contains(mundo.Clubes, c => c.Nome == "Flamengo");

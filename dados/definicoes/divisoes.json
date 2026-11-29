@@ -65,7 +65,7 @@
       "nome": "Série C",
       "nivel": 3,
       "vagasAcesso": 4,
-      "vagasRebaixamento": 0,
+      "vagasRebaixamento": 4,
       "clubes": [
         "amazonas",
         "anapolis",
@@ -87,6 +87,35 @@
         "santa-cruz",
         "volta-redonda",
         "ypiranga"
+      ]
+    },
+    {
+      "id": "serie-d",
+      "nome": "Série D",
+      "nivel": 4,
+      "vagasAcesso": 4,
+      "vagasRebaixamento": 0,
+      "clubes": [
+        "noroeste",
+        "portuguesa",
+        "velo-clube",
+        "bangu",
+        "madureira",
+        "nova-iguacu",
+        "pouso-alegre",
+        "tombense",
+        "sao-jose-rs",
+        "cascavel",
+        "cianorte",
+        "joinville",
+        "marcilio-dias",
+        "jacuipense",
+        "juazeirense",
+        "retro",
+        "ferroviario",
+        "anapolina",
+        "aparecidense",
+        "aguia"
       ]
     }
   ]

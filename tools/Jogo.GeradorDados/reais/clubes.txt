@@ -63,28 +63,28 @@ volta-redonda|Volta Redonda|VRE|Volta Redonda|RJ|#F5C400|#111111|Raulino de Oliv
 ypiranga|Ypiranga|YPI|Erechim|RS|#00843D|#F5C400|Colosso da Lagoa|22000|3|12|34
 # Só estadual (divisão 0): clubes do Paulistão 2026 fora das Séries A, B e C (D-042). Cores do Capivariano e do Velo Clube: estimativa nossa.
 capivariano|Capivariano|CAP|Capivari|SP|#E30613|#FFFFFF|Arena Capivari|14651|0|5|28
-noroeste|Noroeste|NOR|Bauru|SP|#D62828|#FFFFFF|Alfredo de Castilho|18866|0|8|30
-portuguesa|Portuguesa|POR|São Paulo|SP|#D52B1E|#00733D|Canindé|22375|0|25|40
+noroeste|Noroeste|NOR|Bauru|SP|#D62828|#FFFFFF|Alfredo de Castilho|18866|4|8|30
+portuguesa|Portuguesa|POR|São Paulo|SP|#D52B1E|#00733D|Canindé|22375|4|25|40
 primavera|Primavera|PRI|Indaiatuba|SP|#E30613|#000000|Ítalo Mário Limongi|10000|0|5|28
-velo-clube|Velo Clube|VEL|Rio Claro|SP|#00843D|#E30613|Benito Agnelo Castellano|8198|0|5|29
+velo-clube|Velo Clube|VEL|Rio Claro|SP|#00843D|#E30613|Benito Agnelo Castellano|8198|4|5|29
 # Só estadual (divisão 0): clubes do Carioca, do Mineiro e do Gaúcho 2026 fora das Séries A, B e C (D-043).
 # Cores de Maricá, Sampaio Corrêa-RJ, Betim, Itabirito, North, URT, Avenida e Monsoon: estimativa nossa.
-bangu|Bangu|BAN|Rio de Janeiro|RJ|#E30613|#FFFFFF|Moça Bonita|9024|0|8|30
+bangu|Bangu|BAN|Rio de Janeiro|RJ|#E30613|#FFFFFF|Moça Bonita|9024|4|8|30
 boavista|Boavista|BOA|Saquarema|RJ|#00843D|#FFFFFF|Elcyr Resende|4315|0|3|25
-madureira|Madureira|MAD|Rio de Janeiro|RJ|#F5C400|#1F3E9C|Conselheiro Galvão|5014|0|4|26
+madureira|Madureira|MAD|Rio de Janeiro|RJ|#F5C400|#1F3E9C|Conselheiro Galvão|5014|4|4|26
 marica|Maricá|MAR|Maricá|RJ|#0057B8|#F5C400|João Saldanha|1850|0|2|24
-nova-iguacu|Nova Iguaçu|NIG|Nova Iguaçu|RJ|#F28C00|#FFFFFF|Laranjão|1810|0|4|28
+nova-iguacu|Nova Iguaçu|NIG|Nova Iguaçu|RJ|#F28C00|#FFFFFF|Laranjão|1810|4|4|28
 portuguesa-rj|Portuguesa-RJ|PRJ|Rio de Janeiro|RJ|#D52B1E|#00733D|Luso-Brasileiro|5044|0|3|26
 sampaio-correa-rj|Sampaio Corrêa-RJ|SCR|Saquarema|RJ|#00843D|#F5C400|Lourivaldão|1800|0|2|24
 betim|Betim|BET|Betim|MG|#F5C400|#111111|Arena Urbsan|3600|0|2|22
 democrata|Democrata-GV|DEM|Governador Valadares|MG|#111111|#FFFFFF|Mamudão|8675|0|4|25
 itabirito|Itabirito|ITA|Itabirito|MG|#E30613|#FFFFFF|Castor Cifuentes|5160|0|2|22
 north|North|NTH|Montes Claros|MG|#111111|#FFFFFF|Arena Credinor|5000|0|2|22
-pouso-alegre|Pouso Alegre|POA|Pouso Alegre|MG|#E30613|#FFFFFF|Manduzão|26000|0|3|26
-tombense|Tombense|TOM|Tombos|MG|#E30613|#FFFFFF|Almeidão|6555|0|3|32
+pouso-alegre|Pouso Alegre|POA|Pouso Alegre|MG|#E30613|#FFFFFF|Manduzão|26000|4|3|26
+tombense|Tombense|TOM|Tombos|MG|#E30613|#FFFFFF|Almeidão|6555|4|3|32
 uberlandia|Uberlândia|UBE|Uberlândia|MG|#00843D|#FFFFFF|Parque do Sabiá|53350|0|6|26
 urt|URT|URT|Patos de Minas|MG|#00843D|#FFFFFF|Arena DB|5000|0|2|22
-sao-jose-rs|São José-RS|SJO|Porto Alegre|RS|#0057B8|#FFFFFF|Passo d'Areia|10646|0|4|30
+sao-jose-rs|São José-RS|SJO|Porto Alegre|RS|#0057B8|#FFFFFF|Passo d'Areia|10646|4|4|30
 sao-luiz|São Luiz|SLU|Ijuí|RS|#E30613|#FFFFFF|19 de Outubro|5217|0|3|26
 avenida|Avenida|AVE|Santa Cruz do Sul|RS|#00843D|#E30613|Eucaliptos|3600|0|2|24
 guarany-bage|Guarany de Bagé|GBA|Bagé|RS|#E30613|#FFFFFF|Estrela D'Alva|10000|0|3|24
@@ -94,34 +94,34 @@ inter-sm|Inter de Santa Maria|ISM|Santa Maria|RS|#E30613|#FFFFFF|Presidente Varg
 # Só estadual (divisão 0): clubes do Paranaense, do Catarinense, do Baiano e do Pernambucano 2026 fora das Séries A, B e C (D-044).
 # Cores de todos estes clubes são estimativa nossa; estádios e capacidades, quando a fonte não traz, também.
 azuriz|Azuriz|AZU|Pato Branco|PR|#F5C400|#0057B8|Os Pioneiros|8000|0|2|26
-cascavel|FC Cascavel|CAS|Cascavel|PR|#F5C400|#1F3E9C|Olímpico Regional|28125|0|4|28
-cianorte|Cianorte|CIA|Cianorte|PR|#0057B8|#FFFFFF|Albino Turbay|7000|0|3|26
+cascavel|FC Cascavel|CAS|Cascavel|PR|#F5C400|#1F3E9C|Olímpico Regional|28125|4|4|28
+cianorte|Cianorte|CIA|Cianorte|PR|#0057B8|#FFFFFF|Albino Turbay|7000|4|3|26
 foz-do-iguacu|Foz do Iguaçu|FOZ|Foz do Iguaçu|PR|#1F3E9C|#FFFFFF|Estádio do ABC|12565|0|2|25
 galo-maringa|Galo Maringá|GMA|Maringá|PR|#E30613|#111111|Willie Davids|16226|0|2|22
 andraus|Andraus|AND|Campo Largo|PR|#0057B8|#FFFFFF|Atílio Gionedis|2000|0|1|21
 sao-joseense|São Joseense|SJS|São José dos Pinhais|PR|#0057B8|#E30613|Cilmar Pedro Goergen|5200|0|2|24
-joinville|Joinville|JOI|Joinville|SC|#E30613|#111111|Arena Joinville|22400|0|18|34
+joinville|Joinville|JOI|Joinville|SC|#E30613|#111111|Arena Joinville|22400|4|18|34
 camboriu|Camboriú|CBU|Camboriú|SC|#F5C400|#111111|Robertão|4000|0|2|24
 concordia|Concórdia|CNC|Concórdia|SC|#1F3E9C|#FFFFFF|Domingos Machado de Lima|5000|0|2|24
-marcilio-dias|Marcílio Dias|MDI|Itajaí|SC|#1F3E9C|#E30613|Dr. Hercílio Luz|10000|0|5|27
+marcilio-dias|Marcílio Dias|MDI|Itajaí|SC|#1F3E9C|#E30613|Dr. Hercílio Luz|10000|4|5|27
 santa-catarina|Santa Catarina|SCA|Rio do Sul|SC|#00843D|#FFFFFF|Alfredo João Krieck|7000|0|2|24
 carlos-renaux|Carlos Renaux|REN|Brusque|SC|#0057B8|#FFFFFF|Augusto Bauer|5603|0|2|22
-jacuipense|Jacuipense|JAC|Riachão do Jacuípe|BA|#E30613|#FFFFFF|Pituaçu|32157|0|3|27
-juazeirense|Juazeirense|JUA|Juazeiro|BA|#0057B8|#FFFFFF|Adauto Moraes|8000|0|3|26
+jacuipense|Jacuipense|JAC|Riachão do Jacuípe|BA|#E30613|#FFFFFF|Pituaçu|32157|4|3|27
+juazeirense|Juazeirense|JUA|Juazeiro|BA|#0057B8|#FFFFFF|Adauto Moraes|8000|4|3|26
 jequie|Jequié|JEQ|Jequié|BA|#1F3E9C|#FFFFFF|Waldomirão|5000|0|2|24
 porto-ba|Porto|PSC|Porto Seguro|BA|#0057B8|#F5C400|Agnaldo Bento|4000|0|2|24
 barcelona-ba|Barcelona de Ilhéus|BAR|Ilhéus|BA|#1F3E9C|#E30613|Arena Cajueiro|5000|0|2|23
 galicia|Galícia|GAL|Salvador|BA|#1F3E9C|#FFFFFF|Pituaçu|32157|0|3|23
 bahia-de-feira|Bahia de Feira|BDF|Feira de Santana|BA|#E30613|#1F3E9C|Arena Cajueiro|5000|0|3|24
 alagoinhas|Atlético de Alagoinhas|ALA|Alagoinhas|BA|#E30613|#FFFFFF|Carneirão|16000|0|2|22
-retro|Retrô|RET|Camaragibe|PE|#E30613|#111111|Arena de Pernambuco|44300|0|3|28
+retro|Retrô|RET|Camaragibe|PE|#E30613|#111111|Arena de Pernambuco|44300|4|3|28
 vitoria-das-tabocas|Vitória das Tabocas|VTA|Vitória de Santo Antão|PE|#00843D|#FFFFFF|Arena de Pernambuco|44300|0|2|23
 maguary|Maguary|MAG|Bonito|PE|#1F3E9C|#FFFFFF|Arthur Tavares|4000|0|2|25
 decisao-goiana|Decisão Goiana|DEC|Goiana|PE|#1F3E9C|#F5C400|SESC Goiana|6100|0|2|24
 jaguar|Jaguar|JAG|Jaboatão dos Guararapes|PE|#F5C400|#111111|Arena de Pernambuco|44300|0|1|21
 # Só estadual (divisão 0): clubes do Cearense, do Goiano e do Paraense 2026 fora das Séries A, B e C (D-045).
 # Cores de todos estes clubes são estimativa nossa; estádios e capacidades da Wikipédia ou da API-Football.
-ferroviario|Ferroviário|FRR|Fortaleza|CE|#E30613|#111111|Presidente Vargas|20700|0|8|30
+ferroviario|Ferroviário|FRR|Fortaleza|CE|#E30613|#111111|Presidente Vargas|20700|4|8|30
 tirol|Tirol|TIR|Fortaleza|CE|#0057B8|#FFFFFF|Presidente Vargas|20700|0|1|21
 horizonte|Horizonte|HOR|Horizonte|CE|#E30613|#F5C400|Domingão|10500|0|2|24
 iguatu|Iguatu|IGU|Iguatu|CE|#00843D|#FFFFFF|Morenão|3300|0|2|25
@@ -129,8 +129,8 @@ maracana-ce|Maracanã-CE|MCN|Maracanaú|CE|#1F3E9C|#FFFFFF|Almir Dutra|18000|0|2
 maranguape|Maranguape|MGP|Maranguape|CE|#E30613|#FFFFFF|Moraisão|5000|0|1|22
 quixada|Quixadá|QUI|Quixadá|CE|#0057B8|#FFFFFF|Abilhão|5000|0|1|21
 abecat|ABECAT|ABE|Ouvidor|GO|#00843D|#FFFFFF|Luiz Benedito|2000|0|1|23
-anapolina|Anapolina|ANP|Anápolis|GO|#E30613|#FFFFFF|Jonas Duarte|10707|0|5|27
-aparecidense|Aparecidense|APA|Aparecida de Goiânia|GO|#0057B8|#FFFFFF|Aníbal Batista de Toledo|4800|0|3|28
+anapolina|Anapolina|ANP|Anápolis|GO|#E30613|#FFFFFF|Jonas Duarte|10707|4|5|27
+aparecidense|Aparecidense|APA|Aparecida de Goiânia|GO|#0057B8|#FFFFFF|Aníbal Batista de Toledo|4800|4|3|28
 centro-oeste|Centro Oeste|CEO|Nerópolis|GO|#00843D|#F5C400|Jaime Guerra|2500|0|1|20
 crac|CRAC|CRA|Catalão|GO|#0057B8|#FFFFFF|Genervino da Fonseca|8500|0|3|26
 goiatuba|Goiatuba|GTB|Goiatuba|GO|#00843D|#FFFFFF|Divino Garcia Rosa|15000|0|1|22
@@ -145,4 +145,4 @@ sao-francisco-pa|São Francisco-PA|SFR|Santarém|PA|#1F3E9C|#FFFFFF|Colosso do T
 bragantino-pa|Bragantino-PA|BPA|Bragança|PA|#E30613|#111111|Diogão|1500|0|1|21
 castanhal|Castanhal|CTL|Castanhal|PA|#F5C400|#111111|Maximino Porpino|8000|0|2|23
 amazonia|Amazônia|AMZ|Santarém|PA|#00843D|#F5C400|Colosso do Tapajós|19524|0|1|20
-aguia|Águia de Marabá|AGU|Marabá|PA|#0057B8|#FFFFFF|Zinho de Oliveira|4500|0|3|26
+aguia|Águia de Marabá|AGU|Marabá|PA|#0057B8|#FFFFFF|Zinho de Oliveira|4500|4|3|26

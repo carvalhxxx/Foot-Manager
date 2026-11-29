@@ -306,3 +306,8 @@ Formato curto: contexto → decisão → consequência. Quando houver decisões 
   - **Olheiros (`EnviarOlheiro` / `AvancarOlheiro`):** na tela Mercado, escolhe região (`BrasilInterior`, `AmericaDoSul`, `Africa`, `Europa`) e perfil (`Jovem` 17–21 ou `Pronto` 22–31); paga taxa de viagem na categoria `Infraestrutura` e após 3 rodadas recebe 3 jogadores exclusivos para contratar pelo valor de mercado ou descartar.
   - **Analista (`BaseEOlheiros.DicaDoAnalista`):** 1 linha de leitura tática do próximo adversário no `PainelPartida` (lado defensivo mais fraco ou diferença de força do elenco).
 - **Consequência:** aprofunda elenco, mercado e pré-jogo mantendo telas enxutas, determinismo pela seed e compatibilidade total com saves antigos.
+
+### D-054 · Série D (2026-11-29)
+- **Contexto:** expandir a pirâmide nacional para 4 divisões (80 clubes jogáveis) mantendo o loop simples (regra dos 10 segundos).
+- **Decisão:** 20 clubes reais já presentes nos Estaduais (com elencos reais em `elencos-estaduais.txt`, cobrindo todos os 11 estados do jogo) passam para a `divisão 4` (`serie-d`), em turno e returno: 4 sobem direto para a Série C, e a Série C passa a rebaixar 4. Na Copa do Brasil, acima de 64 clubes nacionais entram os 64 melhores por divisão e reputação (32 jogos na 1ª fase). Nas finanças, a Série D recebe cota mínima anual de participação (`CotaTvMinimaSerieD = R$ 7,5 mi`, equivalente a ~R$ 3,4 mi líquidos após custos operacionais) para manter clubes menores e rebaixados da C viáveis em carreiras longas.
+- **Consequência:** 80 clubes nacionais em 4 divisões; calibração (`Jogo.Calibracao`) ajustada proporcionalmente para 80 clubes (gols por jogo 2,25–2,70 e transferências/ano 15–115) e passando em todas as metas.

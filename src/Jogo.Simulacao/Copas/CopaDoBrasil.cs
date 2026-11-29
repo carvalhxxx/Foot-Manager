@@ -84,8 +84,8 @@ public sealed class CopaDoBrasil
     /// <summary>Clubes na 2ª fase (16 confrontos até a final, que fecha o calendário de 11 datas).</summary>
     public const int ClubesNaSegundaFase = 32;
 
-    /// <summary>A Copa precisa de mais de 32 e no máximo 64 clubes (com 60, 4 cabeças e 28 jogos na 1ª fase).</summary>
-    public static bool Cabe(int clubes) => clubes > ClubesNaSegundaFase && clubes <= 2 * ClubesNaSegundaFase;
+    /// <summary>A Copa precisa de mais de 32 clubes (acima de 64, entram os 64 melhores por divisão e reputação).</summary>
+    public static bool Cabe(int clubes) => clubes > ClubesNaSegundaFase;
 
     /// <summary>Depois de qual rodada do Brasileirão acontece cada jogo da Copa.</summary>
     public static IReadOnlyList<(int Rodada, FaseCopa Fase, int Perna)> Calendario { get; } =
@@ -124,21 +124,25 @@ public sealed class CopaDoBrasil
         var nacionais = mundo.ClubesNacionais.ToArray();
         if (!Cabe(nacionais.Length))
         {
-            throw new ArgumentException($"A Copa precisa de 33 a 64 clubes (o mundo tem {nacionais.Length}).", nameof(mundo));
+            throw new ArgumentException($"A Copa precisa de mais de {ClubesNaSegundaFase} clubes (o mundo tem {nacionais.Length}).", nameof(mundo));
         }
 
         _seed = seed;
         _ano = mundo.TemporadaAtual;
 
         var nivel = mundo.Divisoes.SelectMany(d => d.ClubeIds.Select(id => (id, d.Nivel))).ToDictionary(x => x.id, x => x.Nivel, StringComparer.Ordinal);
-        // Cabeças: os de maior reputação, da divisão de cima para baixo, até a 2ª fase fechar 32 (60 clubes → 4).
+        // Com mais de 64 clubes nacionais (ex.: Séries A, B, C e D = 80), entram os 64 melhores por divisão e reputação.
+        var participantes = nacionais
+            .OrderBy(c => nivel[c.Id]).ThenByDescending(c => c.Reputacao).ThenBy(c => c.Id, StringComparer.Ordinal)
+            .Take(2 * ClubesNaSegundaFase)
+            .ToArray();
+        // Cabeças: os de maior reputação, da divisão de cima para baixo, até a 2ª fase fechar 32 (60 clubes → 4; 64 → 0).
         // Reputação (e não força do elenco) porque não muda durante a temporada: o sorteio refeito ao carregar
         // um save precisa sair igual mesmo depois de transferências.
-        var cabecas = (2 * ClubesNaSegundaFase) - nacionais.Length;
-        Cabecas = [.. nacionais.OrderBy(c => nivel[c.Id]).ThenByDescending(c => c.Reputacao).ThenBy(c => c.Id, StringComparer.Ordinal)
-            .Take(cabecas).Select(c => c.Id)];
+        var cabecas = (2 * ClubesNaSegundaFase) - participantes.Length;
+        Cabecas = [.. participantes.Take(cabecas).Select(c => c.Id)];
 
-        var outros = nacionais.Select(c => c.Id).Where(id => !Cabecas.Contains(id)).Order(StringComparer.Ordinal).ToList();
+        var outros = participantes.Select(c => c.Id).Where(id => !Cabecas.Contains(id)).Order(StringComparer.Ordinal).ToList();
         var sorteados = Sortear(outros, FaseCopa.PrimeiraFase);
         var primeira = new List<ConfrontoCopa>();
         for (var i = 0; i + 1 < sorteados.Count; i += 2)

@@ -53,7 +53,7 @@ var clubes = LeitorDadosReais.Carregar(pastaReais);
 var manifesto = new Manifesto(
     "Foot Manager BR · Brasileirão 2026",
     "Equipe Foot Manager BR",
-    "Clubes e elencos reais das Séries A, B e C de 2026 e dos estaduais (fontes públicas e uma leitura da API-Football, novembro de 2026). Atributos estimados pelo jogo.");
+    "Clubes e elencos reais das Séries A, B, C e D de 2026 e dos estaduais (fontes públicas e uma leitura da API-Football, novembro de 2026). Atributos estimados pelo jogo.");
 
 if (usarApi)
 {
