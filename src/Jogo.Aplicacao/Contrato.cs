@@ -278,7 +278,9 @@ public sealed record MinhaPartidaAoVivoDto(
 public sealed record PlacarAoVivoDto(
     string MandanteId, string MandanteSigla, int GolsMandante,
     string VisitanteId, string VisitanteSigla, int GolsVisitante,
-    int Minuto, int Acrescimo, bool Encerrado);
+    int Minuto, int Acrescimo, bool Encerrado,
+    string? MandanteNome = null, string? MandanteCor = null,
+    string? VisitanteNome = null, string? VisitanteCor = null);
 
 public sealed record RodadaDivisaoAoVivoDto(string DivisaoId, string DivisaoNome, IReadOnlyList<PlacarAoVivoDto> Jogos);
 

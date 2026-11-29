@@ -411,6 +411,7 @@ export function JogoEmAndamento({ nucleo, mundo, botaoTema, slotId, armazenament
         } as CSSProperties
       }
     >
+      {tela !== 'aoVivo' && (
       <header className="barra-menu">
         <div className="marca">
           <Escudo corPrimaria={estado.clube.corPrimaria} corSecundaria={estado.clube.corSecundaria} />
@@ -440,8 +441,7 @@ export function JogoEmAndamento({ nucleo, mundo, botaoTema, slotId, armazenament
           {estado.rodadaAoVivo && (
             <button
               type="button"
-              className={`menu-item menu-ao-vivo ${tela === 'aoVivo' ? 'ativo' : ''}`}
-              aria-current={tela === 'aoVivo' ? 'page' : undefined}
+              className="menu-item menu-ao-vivo"
               onClick={() => setTela('aoVivo')}
             >
               ● {textos.aoVivo.menu}
@@ -462,6 +462,7 @@ export function JogoEmAndamento({ nucleo, mundo, botaoTema, slotId, armazenament
           {botaoTema}
         </div>
       </header>
+      )}
 
       <div className="corpo-jogo corpo-sem-painel" data-tela={tela}>
         <main className="conteudo">

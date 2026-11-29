@@ -43,7 +43,7 @@ describe('Rodada ao vivo', () => {
     expect(nucleo.avancarAoVivo).toHaveBeenCalledTimes(25)
     const narracao = screen.getByRole('heading', { name: t.narracao }).parentElement!
     expect(within(narracao).getByText(/Craque Silva/)).toBeInTheDocument()
-    expect(screen.getByRole('button', { name: textos.menu.elenco })).toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: textos.menu.elenco })).not.toBeInTheDocument()
   })
 
   it('pausa sozinho no intervalo, avisa e continua quando o jogador quiser', async () => {
@@ -112,14 +112,12 @@ describe('Rodada ao vivo', () => {
     expect(screen.getByRole('button', { name: textos.avancar.simularRapido })).toBeInTheDocument()
   })
 
-  it('sair da tela no meio do jogo deixa voltar pelo menu "Ao vivo"', async () => {
+  it('durante o jogo ao vivo a tela fica dedicada aos placares sem a barra de menu', async () => {
     await abrirAoVivo()
     passarMinutos(5)
 
-    fireEvent.click(screen.getByRole('button', { name: textos.menu.elenco }))
-    expect(screen.getByRole('button', { name: new RegExp(t.menu) })).toBeInTheDocument()
-
-    fireEvent.click(screen.getByRole('button', { name: new RegExp(t.menu) }))
+    expect(screen.queryByRole('button', { name: textos.menu.elenco })).not.toBeInTheDocument()
+    expect(screen.getByLabelText(t.placarDaRodada)).toBeInTheDocument()
     expect(screen.getByTestId('relogio')).toHaveTextContent("5'")
   })
 })

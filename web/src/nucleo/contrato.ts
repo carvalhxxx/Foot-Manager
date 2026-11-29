@@ -516,6 +516,10 @@ export interface PlacarAoVivo {
   minuto: number
   acrescimo: number
   encerrado: boolean
+  mandanteNome?: string
+  mandanteCor?: string
+  visitanteNome?: string
+  visitanteCor?: string
 }
 
 export interface RodadaDivisaoAoVivo {

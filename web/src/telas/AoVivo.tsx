@@ -146,33 +146,51 @@ export function AoVivo({ inicial, formacoes, mentalidades, marcacoes, concentrac
         </div>
   )
 
+  const corTextoBarra = (hex?: string) => {
+    if (!hex || !hex.startsWith('#') || hex.length < 7) return '#ffffff'
+    const r = Number.parseInt(hex.slice(1, 3), 16)
+    const g = Number.parseInt(hex.slice(3, 5), 16)
+    const b = Number.parseInt(hex.slice(5, 7), 16)
+    return 0.299 * r + 0.587 * g + 0.114 * b > 165 ? '#111111' : '#ffffff'
+  }
+
   const placarDaRodada = (
-        <section className="cartao">
-          <h2>{t.placarDaRodada}</h2>
-          <div className="outros-jogos placar-rodada-ao-vivo">
-            {dados.placares.map((d) => (
-              <div key={d.divisaoId}>
-                <h3>{d.divisaoNome}</h3>
-                <ul>
-                  {d.jogos.map((j) => (
-                    <li
-                      key={`${j.mandanteId}-${j.visitanteId}`}
-                      className={meuClubeId && (j.mandanteId === meuClubeId || j.visitanteId === meuClubeId) ? 'meu-jogo' : undefined}
-                    >
-                      <span>{j.mandanteSigla}</span>
-                      <strong>
-                        {j.golsMandante} × {j.golsVisitante}
-                      </strong>
-                      <span>{j.visitanteSigla}</span>
-                      <span className="minuto-placar">
-                        {j.encerrado ? t.encerrado : j.acrescimo > 0 ? `${j.minuto}+${j.acrescimo}'` : `${j.minuto}'`}
+        <section className="mesa-jogos" aria-label={t.placarDaRodada}>
+          {dados.placares.map((d) => (
+            <div key={d.divisaoId} className="mesa-divisao">
+              <h2 className="mesa-divisao-titulo">
+                <span>{d.divisaoNome}</span>
+                {dados.rodada > 0 ? ` · ${textos.partida.rodada(dados.rodada)}` : ''}
+              </h2>
+              <ul className="mesa-lista">
+                {d.jogos.map((j) => {
+                  const ehMeu = Boolean(meuClubeId && (j.mandanteId === meuClubeId || j.visitanteId === meuClubeId))
+                  const corM = j.mandanteCor ?? '#1e5631'
+                  const corV = j.visitanteCor ?? '#1e5631'
+                  return (
+                    <li key={`${j.mandanteId}-${j.visitanteId}`} className={`mesa-linha ${ehMeu ? 'mesa-linha-meu' : ''}`}>
+                      <span
+                        className="mesa-time mesa-mandante"
+                        style={{ backgroundColor: corM, color: corTextoBarra(corM) }}
+                      >
+                        {j.mandanteNome ?? j.mandanteSigla}
+                      </span>
+                      <span className="mesa-placar">
+                        <span className="mesa-gol">{j.golsMandante}</span>
+                        <span className="mesa-gol">{j.golsVisitante}</span>
+                      </span>
+                      <span
+                        className="mesa-time mesa-visitante"
+                        style={{ backgroundColor: corV, color: corTextoBarra(corV) }}
+                      >
+                        {j.visitanteNome ?? j.visitanteSigla}
                       </span>
                     </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </div>
+                  )
+                })}
+              </ul>
+            </div>
+          ))}
         </section>
   )
 

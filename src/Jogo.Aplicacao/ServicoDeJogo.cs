@@ -872,7 +872,8 @@ public sealed class ServicoDeJogo
             {
                 var (m, a) = j.Partida.Relogio;
                 return new PlacarAoVivoDto(j.Mandante.Id, j.Mandante.Sigla, j.Partida.Mandante.Estatisticas.Gols,
-                    j.Visitante.Id, j.Visitante.Sigla, j.Partida.Visitante.Estatisticas.Gols, m, a, j.Partida.Encerrada);
+                    j.Visitante.Id, j.Visitante.Sigla, j.Partida.Visitante.Estatisticas.Gols, m, a, j.Partida.Encerrada,
+                    j.Mandante.Nome, j.Mandante.Cores.Primaria, j.Visitante.Nome, j.Visitante.Cores.Primaria);
             })]))
             .ToArray();
 
