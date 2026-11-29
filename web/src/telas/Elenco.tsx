@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import type { Jogador, Oferta } from '../nucleo/contrato'
+import type { Jogador, JogadorBase, Oferta } from '../nucleo/contrato'
 import { formatoDinheiro, textos } from '../textos'
 
 interface Props {
@@ -9,6 +9,8 @@ interface Props {
   aoDispensar: (jogadorId: number) => void
   consultarOferta: (jogadorId: number) => Oferta | undefined
   aoVender: (jogadorId: number) => void
+  base?: JogadorBase[]
+  aoPromover?: (jogadorId: number) => void
 }
 
 const dinheiro = (v: number) => formatoDinheiro.format(v)
@@ -124,7 +126,7 @@ function situacao(j: Jogador): { texto: string; classe: string } {
   return { texto: t.disponivel, classe: 'situacao-ok' }
 }
 
-export function Elenco({ jogadores, erros, aoRenovar, aoDispensar, consultarOferta, aoVender }: Props) {
+export function Elenco({ jogadores, erros, aoRenovar, aoDispensar, consultarOferta, aoVender, base, aoPromover }: Props) {
   const t = textos.elenco
   const [selecionado, setSelecionado] = useState<number>()
   const escolhido = jogadores.find((j) => j.id === selecionado)
@@ -212,6 +214,27 @@ export function Elenco({ jogadores, erros, aoRenovar, aoDispensar, consultarOfer
           </tbody>
         </table>
       </div>
+
+      {base && base.length > 0 && aoPromover && (
+        <section className="cartao" style={{ marginTop: '1rem' }}>
+          <h2>{textos.baseOlheiro.baseTitulo}</h2>
+          <p className="secundario dica">{textos.baseOlheiro.baseDica}</p>
+          <div className="lista-propostas">
+            {base.map((b) => (
+              <div key={b.id} className="proposta-item">
+                <span>
+                  <span className="sigla-posicao">{b.posicao}</span> <strong>{b.nome}</strong> · {b.idade} anos · {t.forca} {b.forca} ·{' '}
+                  {textos.baseOlheiro.potencial}: {'★'.repeat(b.estrelasPotencial)}
+                  {'☆'.repeat(5 - b.estrelasPotencial)}
+                </span>
+                <button type="button" className="botao botao-secundario" onClick={() => aoPromover(b.id)}>
+                  {textos.baseOlheiro.promover}
+                </button>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
     </>
   )
 }

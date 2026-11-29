@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import type { BuscaMercado, JogadorMercado, Mercado as MercadoDto } from '../nucleo/contrato'
+import type { BuscaMercado, JogadorMercado, Mercado as MercadoDto, Olheiro } from '../nucleo/contrato'
 import { formatoDinheiro, textos } from '../textos'
 
 interface Props {
@@ -7,6 +7,10 @@ interface Props {
   erros: string[]
   mensagem?: string
   aoComprar: (jogador: JogadorMercado) => void
+  olheiro?: Olheiro
+  aoEnviarOlheiro?: (regiao: string, perfil: string) => void
+  aoContratarDescoberta?: (jogadorId: number) => void
+  aoDescartarDescoberta?: (jogadorId: number) => void
 }
 
 const dinheiro = (v: number) => formatoDinheiro.format(v)
@@ -45,14 +49,26 @@ function Negociacao({ jogador, aoConfirmar, aoCancelar }: PropsNegociacao) {
   )
 }
 
-export function Mercado({ buscar, erros, mensagem, aoComprar }: Props) {
+export function Mercado({
+  buscar,
+  erros,
+  mensagem,
+  aoComprar,
+  olheiro,
+  aoEnviarOlheiro,
+  aoContratarDescoberta,
+  aoDescartarDescoberta,
+}: Props) {
   const t = textos.mercado
+  const bo = textos.baseOlheiro
   const [posicao, setPosicao] = useState('')
   const [forcaMinima, setForcaMinima] = useState('')
   const [precoMaximo, setPrecoMaximo] = useState('')
   const [apenasLivres, setApenasLivres] = useState(false)
   const [busca, setBusca] = useState<BuscaMercado>({ forcaMinima: 0, apenasLivres: false })
   const [selecionado, setSelecionado] = useState<number>()
+  const [regiao, setRegiao] = useState('AmericaDoSul')
+  const [perfil, setPerfil] = useState('Jovem')
 
   const mercado = buscar(busca)
   const escolhido = mercado.jogadores.find((j) => j.id === selecionado)
@@ -65,6 +81,70 @@ export function Mercado({ buscar, erros, mensagem, aoComprar }: Props) {
           {mercado.janelaAberta ? t.janelaAberta : t.janelaFechada} · {t.caixa(dinheiro(mercado.caixa))}
         </p>
       </header>
+
+      {olheiro && aoEnviarOlheiro && (
+        <section className="cartao" style={{ marginBottom: '1rem' }}>
+          <h2>{bo.olheirosTitulo}</h2>
+          <p className="secundario dica">{bo.olheirosDica}</p>
+          {olheiro.missao ? (
+            <p className="aviso-destaque">
+              {bo.emMissao(
+                bo.regioes[olheiro.missao.regiao] ?? olheiro.missao.regiao,
+                bo.perfis[olheiro.missao.perfil] ?? olheiro.missao.perfil,
+                olheiro.missao.rodadasRestantes,
+              )}
+            </p>
+          ) : (
+            <div className="filtros-mercado">
+              <label>
+                {bo.regiao}
+                <select value={regiao} onChange={(e) => setRegiao(e.target.value)}>
+                  {Object.entries(bo.regioes).map(([k, v]) => (
+                    <option key={k} value={k}>
+                      {v}
+                    </option>
+                  ))}
+                </select>
+              </label>
+              <label>
+                {bo.perfil}
+                <select value={perfil} onChange={(e) => setPerfil(e.target.value)}>
+                  {Object.entries(bo.perfis).map(([k, v]) => (
+                    <option key={k} value={k}>
+                      {v}
+                    </option>
+                  ))}
+                </select>
+              </label>
+              <button type="button" className="botao" onClick={() => aoEnviarOlheiro(regiao, perfil)}>
+                {bo.enviar}
+              </button>
+            </div>
+          )}
+
+          {olheiro.descobertas.length > 0 && aoContratarDescoberta && aoDescartarDescoberta && (
+            <div className="lista-propostas" style={{ marginTop: '0.75rem' }}>
+              {olheiro.descobertas.map((d) => (
+                <div key={d.id} className="proposta-item">
+                  <span>
+                    <span className="sigla-posicao">{d.posicao}</span> <strong>{d.nome}</strong> · {d.idade} anos · Força {d.forca} ·{' '}
+                    {'★'.repeat(d.estrelasPotencial)}
+                    {'☆'.repeat(5 - d.estrelasPotencial)} · <strong>{dinheiro(d.preco)}</strong>
+                  </span>
+                  <div className="acoes">
+                    <button type="button" className="botao" onClick={() => aoContratarDescoberta(d.id)}>
+                      {bo.contratar}
+                    </button>
+                    <button type="button" className="botao botao-secundario" onClick={() => aoDescartarDescoberta(d.id)}>
+                      {bo.descartar}
+                    </button>
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
+        </section>
+      )}
 
       {mensagem && (
         <p className="aviso-destaque" aria-live="polite">

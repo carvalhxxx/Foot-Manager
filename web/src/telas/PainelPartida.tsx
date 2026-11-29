@@ -71,6 +71,7 @@ export function PainelPartida({ estado, caixa, acoes }: Props) {
                 </span>
               </p>
               <p className="secundario">{t.forcaAdversario(proximo.adversario.forcaTop11.toFixed(1))}</p>
+              {proximo.dicaAnalista && <p className="secundario dica">{proximo.dicaAnalista}</p>}
             </>
           ) : (
             <p className="secundario">{estado.temporadaEncerrada ? t.fimDaTemporada : t.semJogoAgora}</p>

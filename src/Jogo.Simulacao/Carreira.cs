@@ -57,6 +57,7 @@ public sealed class Carreira
         Temporada = NovaTemporada();
         Confianca = Diretoria.ConfiancaInicial;
         AtualizarMeta();
+        GerarBaseAtual();
         UsarEscalacaoAutomatica();
     }
 
@@ -472,10 +473,194 @@ public sealed class Carreira
     /// <summary>Negócios da IA logo depois da última rodada (só para exibir; não vai para o save).</summary>
     public IReadOnlyList<Mercado.Transferencia> UltimasTransferencias { get; private set; } = [];
 
+    private readonly List<Mercado.PropostaRecebida> _propostasRecebidas = [];
+
+    /// <summary>Propostas recebidas da IA ou do exterior por jogadores do seu elenco na janela atual (D-052).</summary>
+    public IReadOnlyList<Mercado.PropostaRecebida> PropostasRecebidas => _propostasRecebidas;
+
+    private List<Jogador> _base = [];
+    public IReadOnlyList<Jogador> Base => _base;
+
+    public Mercado.MissaoOlheiro? MissaoOlheiro { get; private set; }
+
+    private List<Jogador> _descobertas = [];
+    public IReadOnlyList<Jogador> DescobertasOlheiro => _descobertas;
+
+    private int _proximoIdExtra;
+
+    private void GerarBaseAtual()
+    {
+        _proximoIdExtra = Math.Max(_proximoIdExtra, Mundo.MaiorIdDeJogador + 1000);
+        var aleatorio = new Dominio.Aleatoriedade.GeradorAleatorio(
+            SementeDoAno(Temporada.Ano) ^ GeradorDeMundo.HashEstavel($"base/{Clube.Id}"));
+        _base = Mercado.BaseEOlheiros.GerarBase(Clube, Temporada.Ano, ref _proximoIdExtra, aleatorio);
+    }
+
+    /// <summary>Promove um garoto da base opcional para o elenco profissional (contrato de 4 anos, salário de base).</summary>
+    public void PromoverDaBase(int jogadorId)
+    {
+        ExigirForaDoAoVivo();
+        ExigirEmpregado();
+        if (Clube.Elenco.Count >= Mercado.Transferencias.ElencoMaximo)
+        {
+            throw new InvalidOperationException($"O elenco já tem {Mercado.Transferencias.ElencoMaximo} jogadores.");
+        }
+
+        var idx = _base.FindIndex(j => j.Id == jogadorId);
+        if (idx < 0)
+        {
+            throw new KeyNotFoundException("Jogador não encontrado na base.");
+        }
+
+        var jovem = _base[idx];
+        _base.RemoveAt(idx);
+        var salario = Math.Max(3_000m, Math.Round(Mercado.Valores.SalarioPedido(jovem) * 0.6m / 1_000m) * 1_000m);
+        jovem.AssinarContrato(new Contrato(Clube.Id, salario, Mundo.TemporadaAtual + 3));
+        Clube.AdicionarAoElenco(jovem);
+    }
+
+    /// <summary>Envia um olheiro para uma região do mundo (volta em 3 rodadas com 3 descobertas).</summary>
+    public void EnviarOlheiro(Mercado.RegiaoOlheiro regiao, Mercado.PerfilOlheiro perfil)
+    {
+        ExigirForaDoAoVivo();
+        ExigirEmpregado();
+        if (MissaoOlheiro is not null)
+        {
+            throw new InvalidOperationException("Já existe uma missão de olheiro em andamento.");
+        }
+
+        var custo = Mercado.BaseEOlheiros.CustoMissao(regiao);
+        if (Clube.Caixa < custo)
+        {
+            throw new InvalidOperationException("Caixa insuficiente para enviar o olheiro.");
+        }
+
+        Clube.Lancar(CategoriaFinanceira.Infraestrutura, -custo);
+        MissaoOlheiro = new Mercado.MissaoOlheiro(regiao, perfil, Mercado.BaseEOlheiros.DuracaoMissao);
+    }
+
+    /// <summary>Contrata um jogador descoberto pelo olheiro pelo valor de mercado.</summary>
+    public void ContratarDescoberta(int jogadorId)
+    {
+        ExigirForaDoAoVivo();
+        ExigirEmpregado();
+        if (Clube.Elenco.Count >= Mercado.Transferencias.ElencoMaximo)
+        {
+            throw new InvalidOperationException($"O elenco já tem {Mercado.Transferencias.ElencoMaximo} jogadores.");
+        }
+
+        var idx = _descobertas.FindIndex(j => j.Id == jogadorId);
+        if (idx < 0)
+        {
+            throw new KeyNotFoundException("Jogador não encontrado no relatório do olheiro.");
+        }
+
+        var jogador = _descobertas[idx];
+        var preco = Mercado.Valores.ValorDeMercado(jogador, Mundo.TemporadaAtual);
+        if (Clube.Caixa < preco)
+        {
+            throw new InvalidOperationException("Caixa insuficiente para contratar este jogador.");
+        }
+
+        _descobertas.RemoveAt(idx);
+        Clube.Lancar(CategoriaFinanceira.CompraDeJogadores, -preco);
+        var salario = Mercado.Valores.SalarioPedido(jogador);
+        var anos = Mercado.Transferencias.AnosDeContrato(jogador);
+        jogador.AssinarContrato(new Contrato(Clube.Id, salario, Mundo.TemporadaAtual + anos - 1));
+        Clube.AdicionarAoElenco(jogador);
+    }
+
+    public void DescartarDescoberta(int jogadorId)
+    {
+        ExigirForaDoAoVivo();
+        _descobertas.RemoveAll(j => j.Id == jogadorId);
+    }
+
+    private void AvancarOlheiro()
+    {
+        if (MissaoOlheiro is not { } missao)
+        {
+            return;
+        }
+
+        var restantes = missao.RodadasRestantes - 1;
+        if (restantes > 0)
+        {
+            MissaoOlheiro = missao with { RodadasRestantes = restantes };
+            return;
+        }
+
+        MissaoOlheiro = null;
+        _proximoIdExtra = Math.Max(_proximoIdExtra, Mundo.MaiorIdDeJogador + 1000);
+        var aleatorio = new Dominio.Aleatoriedade.GeradorAleatorio(
+            SementeDoAno(Temporada.Ano) ^ GeradorDeMundo.HashEstavel($"olheiro/{Temporada.RodadaAtual}/{missao.Regiao}/{missao.Perfil}"));
+        _descobertas = Mercado.BaseEOlheiros.GerarDescobertas(Clube, missao.Regiao, missao.Perfil, Temporada.Ano, ref _proximoIdExtra, aleatorio);
+    }
+
+    /// <summary>
+    /// Responde a uma proposta recebida: "aceitar", "recusar" ou "contraproposta" (+20%).
+    /// Devolve uma mensagem curta para exibir ao jogador (ou nulo).
+    /// </summary>
+    public string? ResponderPropostaRecebida(int jogadorId, string acao)
+    {
+        ExigirForaDoAoVivo();
+        var indice = _propostasRecebidas.FindIndex(p => p.JogadorId == jogadorId);
+        if (indice < 0)
+        {
+            throw new InvalidOperationException("Não há proposta pendente para esse jogador.");
+        }
+
+        var proposta = _propostasRecebidas[indice];
+        switch (acao)
+        {
+            case "recusar":
+                _propostasRecebidas.RemoveAt(indice);
+                return null;
+            case "aceitar":
+            {
+                var jogador = JogadorDoElenco(jogadorId);
+                Mercado.Transferencias.ConcluirPropostaRecebida(Mundo, Clube, jogador, proposta);
+                _propostasRecebidas.RemoveAt(indice);
+                if (Tatica.Titulares.Contains(jogadorId) || Tatica.Reservas.Contains(jogadorId))
+                {
+                    UsarEscalacaoAutomatica();
+                }
+
+                return $"{jogador.Nome} vendido para {proposta.CompradorNome}.";
+            }
+            case "contraproposta":
+            {
+                if (proposta.ContrapropostaFeita)
+                {
+                    throw new InvalidOperationException("Você já fez uma contraproposta para essa oferta.");
+                }
+
+                var aleatorio = new Dominio.Aleatoriedade.GeradorAleatorio(
+                    SementeDoAno(Temporada.Ano) ^ GeradorDeMundo.HashEstavel($"contra/{Temporada.RodadaAtual}/{jogadorId}"));
+                if (aleatorio.Chance(0.55))
+                {
+                    var novoValor = Math.Round(proposta.Valor * 1.2m / 50_000m) * 50_000m;
+                    _propostasRecebidas[indice] = proposta with { Valor = novoValor, ContrapropostaFeita = true };
+                    return $"{proposta.CompradorNome} aceitou subir a proposta em 20%!";
+                }
+
+                _propostasRecebidas.RemoveAt(indice);
+                return $"{proposta.CompradorNome} recusou a contraproposta e desistiu do negócio.";
+            }
+            default:
+                throw new ArgumentException($"Ação \"{acao}\" desconhecida.", nameof(acao));
+        }
+    }
+
     /// <summary>Depois de cada rodada do Brasileirão, com a janela aberta, a IA compra e vende (sorteio pela seed da rodada).</summary>
     private void MercadoDaIa(bool rodadaDoBrasileirao)
     {
         UltimasTransferencias = [];
+        if (!JanelaAberta)
+        {
+            _propostasRecebidas.Clear();
+        }
+
         // Nas datas de estaduais e na Copa a IA não negocia: o ritmo do mercado segue o das rodadas do Brasileirão (D-042).
         if (!rodadaDoBrasileirao || Temporada.Encerrada || Temporada.RodadaAtual == 0)
         {
@@ -485,6 +670,18 @@ public sealed class Carreira
         var aleatorio = new Dominio.Aleatoriedade.GeradorAleatorio(
             SementeDoAno(Temporada.Ano) ^ GeradorDeMundo.HashEstavel($"mercado/{Temporada.RodadaAtual}"));
         UltimasTransferencias = Mercado.Transferencias.MovimentarIa(Mundo, Clube.Id, Temporada.RodadaAtual, aleatorio);
+        AvancarOlheiro();
+
+        if (JanelaAberta && _propostasRecebidas.Count < 2)
+        {
+            var jaOfertados = _propostasRecebidas.Select(p => p.JogadorId).ToHashSet();
+            var seedProposta = new Dominio.Aleatoriedade.GeradorAleatorio(
+                SementeDoAno(Temporada.Ano) ^ GeradorDeMundo.HashEstavel($"proposta-recebida/{Temporada.RodadaAtual}"));
+            if (Mercado.Transferencias.GerarPropostaRecebida(Mundo, Clube, Temporada.RodadaAtual, jaOfertados, seedProposta) is { } nova)
+            {
+                _propostasRecebidas.Add(nova);
+            }
+        }
     }
 
     // ------------------------------------------------------------------ ao vivo
@@ -630,6 +827,7 @@ public sealed class Carreira
         Temporada = NovaTemporada();
         UltimaRodada = null;
         AtualizarMeta();
+        GerarBaseAtual();
 
         // Aposentados e novos jovens: refaz a escalação, mantendo a mentalidade.
         UsarEscalacaoAutomatica();

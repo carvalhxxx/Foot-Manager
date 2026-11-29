@@ -76,7 +76,8 @@ public sealed class ServicoDeJogo
         var proximo = c.ProximoJogo is { } jogo
             ? new ProximoJogoDto(jogo.Rodada,
                 Resumir(c.Mundo.Clube(jogo.MandanteId == c.Clube.Id ? jogo.VisitanteId : jogo.MandanteId)),
-                jogo.MandanteId == c.Clube.Id)
+                jogo.MandanteId == c.Clube.Id,
+                BaseEOlheiros.DicaDoAnalista(c.Clube, c.Mundo.Clube(jogo.MandanteId == c.Clube.Id ? jogo.VisitanteId : jogo.MandanteId)))
             : null;
 
         var ultimos = competicao.Disputados
@@ -105,8 +106,73 @@ public sealed class ServicoDeJogo
             EstaduaisDe(c),
             new DiretoriaDto(c.Confianca, c.MetaPosicao, c.MetaDescricao, c.Demitido,
                 [.. c.Propostas.Select(id => Resumir(c.Mundo.Clube(id)))]),
-            ContinentalDe(c));
+            ContinentalDe(c),
+            PropostasRecebidasDe(c));
     });
+
+    private static IReadOnlyList<PropostaRecebidaDto>? PropostasRecebidasDe(Carreira c)
+    {
+        if (c.PropostasRecebidas.Count == 0)
+        {
+            return null;
+        }
+
+        var porId = c.Clube.Elenco.ToDictionary(j => j.Id);
+        return [.. c.PropostasRecebidas
+            .Where(p => porId.ContainsKey(p.JogadorId))
+            .Select(p =>
+            {
+                var j = porId[p.JogadorId];
+                return new PropostaRecebidaDto(j.Id, j.Nome, j.PosicaoPrincipal.Sigla(), j.ForcaGeral,
+                    p.CompradorNome, p.Valor, p.ContrapropostaFeita);
+            })];
+    }
+
+    /// <summary>Responde a uma proposta recebida ("aceitar", "recusar" ou "contraproposta").</summary>
+    public Resposta<EstadoDto> ResponderPropostaRecebida(int jogadorId, string acao) => ComCarreira(c =>
+    {
+        c.ResponderPropostaRecebida(jogadorId, acao);
+        return Estado().Dados!;
+    });
+
+    /// <summary>Garotos da base opcional do clube.</summary>
+    public Resposta<IReadOnlyList<JogadorBaseDto>> Base() => ComCarreira<IReadOnlyList<JogadorBaseDto>>(c =>
+        [.. c.Base.Select(j => new JogadorBaseDto(
+            j.Id, j.Nome, j.Idade, j.PosicaoPrincipal.Sigla(), j.ForcaGeral,
+            BaseEOlheiros.EstrelasPotencial(j.Ocultos.Potencial)))]);
+
+    public Resposta<IReadOnlyList<JogadorBaseDto>> PromoverDaBase(int jogadorId) => ComCarreira<IReadOnlyList<JogadorBaseDto>>(c =>
+    {
+        c.PromoverDaBase(jogadorId);
+        return Base().Dados!;
+    });
+
+    public Resposta<OlheiroDto> Olheiro() => ComCarreira(OlheiroDe);
+
+    public Resposta<OlheiroDto> EnviarOlheiro(string regiao, string perfil) => ComCarreira(c =>
+    {
+        c.EnviarOlheiro(LerEnum<RegiaoOlheiro>(regiao, "Região"), LerEnum<PerfilOlheiro>(perfil, "Perfil"));
+        return OlheiroDe(c);
+    });
+
+    public Resposta<OlheiroDto> ContratarDescoberta(int jogadorId) => ComCarreira(c =>
+    {
+        c.ContratarDescoberta(jogadorId);
+        return OlheiroDe(c);
+    });
+
+    public Resposta<OlheiroDto> DescartarDescoberta(int jogadorId) => ComCarreira(c =>
+    {
+        c.DescartarDescoberta(jogadorId);
+        return OlheiroDe(c);
+    });
+
+    private static OlheiroDto OlheiroDe(Carreira c) => new(
+        c.MissaoOlheiro is { } m ? new MissaoOlheiroDto(m.Regiao.ToString(), m.Perfil.ToString(), m.RodadasRestantes) : null,
+        [.. c.DescobertasOlheiro.Select(j => new JogadorDescobertoDto(
+            j.Id, j.Nome, j.Idade, j.PosicaoPrincipal.Sigla(), j.ForcaGeral,
+            BaseEOlheiros.EstrelasPotencial(j.Ocultos.Potencial),
+            Valores.ValorDeMercado(j, c.Mundo.TemporadaAtual)))]);
 
     private static ContinentalEstadoDto? ContinentalDe(Carreira c)
     {

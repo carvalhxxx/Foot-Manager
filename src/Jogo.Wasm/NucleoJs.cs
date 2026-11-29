@@ -31,6 +31,27 @@ public static partial class NucleoJs
     internal static string AceitarProposta(string clubeId) => Api.AceitarProposta(clubeId);
 
     [JSExport]
+    internal static string ResponderPropostaRecebida(int jogadorId, string acao) => Api.ResponderPropostaRecebida(jogadorId, acao);
+
+    [JSExport]
+    internal static string Base() => Api.Base();
+
+    [JSExport]
+    internal static string PromoverDaBase(int jogadorId) => Api.PromoverDaBase(jogadorId);
+
+    [JSExport]
+    internal static string Olheiro() => Api.Olheiro();
+
+    [JSExport]
+    internal static string EnviarOlheiro(string regiao, string perfil) => Api.EnviarOlheiro(regiao, perfil);
+
+    [JSExport]
+    internal static string ContratarDescoberta(int jogadorId) => Api.ContratarDescoberta(jogadorId);
+
+    [JSExport]
+    internal static string DescartarDescoberta(int jogadorId) => Api.DescartarDescoberta(jogadorId);
+
+    [JSExport]
     internal static string Elenco() => Api.Elenco();
 
     [JSExport]

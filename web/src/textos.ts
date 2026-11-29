@@ -355,6 +355,35 @@ export const textos = {
     demitidoTitulo: 'Você foi demitido',
     demitidoTexto: (clube: string) =>
       `A diretoria do ${clube} perdeu a confiança no seu trabalho. Escolha uma das propostas abaixo para continuar sua carreira:`,
+    propostasRecebidas: 'Propostas pelos seus jogadores',
+    aceitarOferta: 'Aceitar',
+    pedirMais: 'Pedir +20%',
+    recusarOferta: 'Recusar',
+  },
+  baseOlheiro: {
+    baseTitulo: 'Categorias de Base (opcional)',
+    baseDica: 'A base evolui sozinha conforme o nível do CT. Promova quem quiser para o elenco profissional.',
+    promover: 'Promover',
+    potencial: 'Potencial',
+    olheirosTitulo: 'Olheiros pelo mundo',
+    olheirosDica: 'Envie um olheiro para descobrir 3 jogadores exclusivos (volta em 3 rodadas).',
+    regiao: 'Região',
+    perfil: 'Perfil',
+    enviar: 'Enviar olheiro',
+    emMissao: (regiao: string, perfil: string, rodadas: number) =>
+      `Olheiro em ${regiao} (${perfil}) — volta em ${rodadas} ${rodadas === 1 ? 'rodada' : 'rodadas'}.`,
+    contratar: 'Contratar',
+    descartar: 'Descartar',
+    regioes: {
+      BrasilInterior: 'Brasil · Interior (R$ 400 mil)',
+      AmericaDoSul: 'América do Sul (R$ 1 mi)',
+      Africa: 'África (R$ 1,2 mi)',
+      Europa: 'Europa (R$ 2,5 mi)',
+    } as Record<string, string>,
+    perfis: {
+      Jovem: 'Jovem promessa (17–21)',
+      Pronto: 'Jogador pronto (22–31)',
+    } as Record<string, string>,
   },
   estaduais: {
     titulo: 'Estaduais',

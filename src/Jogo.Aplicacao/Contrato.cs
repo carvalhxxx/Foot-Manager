@@ -27,13 +27,17 @@ public sealed record ResumoMundoDto(string Nome, int Temporada, int TotalJogador
 
 // ------------------------------------------------------------------ carreira
 
-public sealed record ProximoJogoDto(int Rodada, ClubeResumoDto Adversario, bool EmCasa);
+public sealed record ProximoJogoDto(int Rodada, ClubeResumoDto Adversario, bool EmCasa, string? DicaAnalista = null);
 
 public sealed record ResultadoRecenteDto(int Rodada, string AdversarioSigla, bool EmCasa, int GolsPro, int GolsContra);
 
 public sealed record DiretoriaDto(int Confianca, int MetaPosicao, string MetaDescricao, bool Demitido, IReadOnlyList<ClubeResumoDto> Propostas);
 
 public sealed record RegistroDeCarreiraDto(int Ano, string ClubeNome, string DivisaoNome, int Posicao, IReadOnlyList<string> Titulos);
+
+public sealed record PropostaRecebidaDto(
+    int JogadorId, string JogadorNome, string JogadorPosicao, int JogadorForca,
+    string CompradorNome, decimal Valor, bool ContrapropostaFeita);
 
 public sealed record ContinentalEstadoDto(string Nome, string Fase, int Perna, string AdversarioNome, bool EmCasa);
 
@@ -56,7 +60,8 @@ public sealed record EstadoDto(
     CopaEstadoDto? Copa = null,
     EstaduaisEstadoDto? Estaduais = null,
     DiretoriaDto? Diretoria = null,
-    ContinentalEstadoDto? Continental = null);
+    ContinentalEstadoDto? Continental = null,
+    IReadOnlyList<PropostaRecebidaDto>? PropostasRecebidas = null);
 
 /// <summary>
 /// Situação do clube na Copa do Brasil: "vivo" (com próximo jogo), "eliminado" (fase em que caiu) ou "campeao".
@@ -360,6 +365,14 @@ public sealed record MercadoDto(bool JanelaAberta, decimal Caixa, int ElencoAtua
 /// <summary>Proposta da IA por um jogador do elenco (nula quando ninguém quer).</summary>
 public sealed record OfertaDto(int JogadorId, string? ClubeNome, decimal Valor, bool JanelaAberta);
 
+public sealed record JogadorBaseDto(int Id, string Nome, int Idade, string Posicao, int Forca, int EstrelasPotencial);
+
+public sealed record JogadorDescobertoDto(int Id, string Nome, int Idade, string Posicao, int Forca, int EstrelasPotencial, decimal Preco);
+
+public sealed record MissaoOlheiroDto(string Regiao, string Perfil, int RodadasRestantes);
+
+public sealed record OlheiroDto(MissaoOlheiroDto? Missao, IReadOnlyList<JogadorDescobertoDto> Descobertas);
+
 [JsonSourceGenerationOptions(
     PropertyNamingPolicy = JsonKnownNamingPolicy.CamelCase,
     DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingNull)]
@@ -369,6 +382,8 @@ public sealed record OfertaDto(int JogadorId, string? ClubeNome, decimal Valor, 
 [JsonSerializable(typeof(BuscaMercadoDto))]
 [JsonSerializable(typeof(Resposta<MercadoDto>))]
 [JsonSerializable(typeof(Resposta<OfertaDto>))]
+[JsonSerializable(typeof(Resposta<IReadOnlyList<JogadorBaseDto>>))]
+[JsonSerializable(typeof(Resposta<OlheiroDto>))]
 [JsonSerializable(typeof(Resposta<AoVivoDto>))]
 [JsonSerializable(typeof(Resposta<SaveDto>))]
 [JsonSerializable(typeof(Resposta<FinancasDto>))]

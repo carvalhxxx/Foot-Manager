@@ -9,6 +9,9 @@ namespace Jogo.Simulacao.Mercado;
 /// <summary>Oferta de um clube por um jogador.</summary>
 public sealed record Oferta(Clube Clube, decimal Valor);
 
+/// <summary>Proposta recebida pela IA (ou clube do exterior) por um jogador do clube do jogador (D-052).</summary>
+public sealed record PropostaRecebida(int JogadorId, string CompradorId, string CompradorNome, decimal Valor, bool ContrapropostaFeita = false);
+
 /// <summary>Uma transferência concluída (origem nula = agente livre).</summary>
 public sealed record Transferencia(int JogadorId, string Jogador, string? DeClubeId, string ParaClubeId, decimal Valor);
 
@@ -87,6 +90,93 @@ public static class Transferencias
             comprador.Lancar(CategoriaFinanceira.CompraDeJogadores, -preco);
         }
 
+        Transferir(comprador, jogador, mundo.TemporadaAtual);
+    }
+
+    private static readonly string[] CompradoresExterior =
+    [
+        "Clube Europeu", "Clube da Premier League", "Clube Espanhol", "Clube Italiano", "Clube Árabe",
+    ];
+
+    /// <summary>
+    /// Na janela aberta, sorteia uma proposta de outro clube (ou do exterior, para destaques)
+    /// por um jogador do clube do jogador (D-052). Devolve nulo se ninguém ofertar nesta rodada.
+    /// </summary>
+    public static PropostaRecebida? GerarPropostaRecebida(
+        Mundo mundo, Clube meuClube, int rodadasDisputadas, IReadOnlySet<int> jaOfertados, IGeradorAleatorio aleatorio)
+    {
+        ArgumentNullException.ThrowIfNull(mundo);
+        ArgumentNullException.ThrowIfNull(meuClube);
+        ArgumentNullException.ThrowIfNull(jaOfertados);
+        ArgumentNullException.ThrowIfNull(aleatorio);
+
+        if (!JanelaAberta(rodadasDisputadas) || meuClube.Elenco.Count <= ElencoMinimoParaVender || !aleatorio.Chance(0.45))
+        {
+            return null;
+        }
+
+        var alvos = meuClube.Elenco
+            .Where(j => !jaOfertados.Contains(j.Id) && j.Idade <= 33)
+            .OrderByDescending(j => j.ForcaGeral)
+            .ThenBy(j => j.Id)
+            .Take(15)
+            .ToList();
+        if (alvos.Count == 0)
+        {
+            return null;
+        }
+
+        var jogador = alvos[aleatorio.Proximo(0, alvos.Count)];
+        var baseValor = Valores.ValorDeMercado(jogador, mundo.TemporadaAtual);
+        var multiplicador = 1.0m + (aleatorio.Proximo(0, 4) * 0.05m);
+        var valor = Math.Max(50_000m, Math.Round(baseValor * multiplicador / 50_000m) * 50_000m);
+
+        // Destaques (força >= 74) podem receber oferta do exterior; demais recebem de clubes nacionais com caixa.
+        if (jogador.ForcaGeral >= 74 && aleatorio.Chance(0.45))
+        {
+            var nomeExt = CompradoresExterior[aleatorio.Proximo(0, CompradoresExterior.Length)];
+            return new PropostaRecebida(jogador.Id, "exterior", nomeExt, valor);
+        }
+
+        var compradores = mundo.ClubesNacionais
+            .Where(c => c.Id != meuClube.Id && c.Elenco.Count < ElencoMaximo && c.Caixa >= valor)
+            .OrderByDescending(c => c.Caixa)
+            .ThenBy(c => c.Id, StringComparer.Ordinal)
+            .Take(8)
+            .ToList();
+        if (compradores.Count == 0)
+        {
+            return null;
+        }
+
+        var comprador = compradores[aleatorio.Proximo(0, compradores.Count)];
+        return new PropostaRecebida(jogador.Id, comprador.Id, comprador.Nome, valor);
+    }
+
+    /// <summary>Conclui a venda de um jogador para o comprador de uma proposta recebida.</summary>
+    public static void ConcluirPropostaRecebida(Mundo mundo, Clube vendedor, Jogador jogador, PropostaRecebida proposta)
+    {
+        ArgumentNullException.ThrowIfNull(mundo);
+        ArgumentNullException.ThrowIfNull(vendedor);
+        ArgumentNullException.ThrowIfNull(jogador);
+        ArgumentNullException.ThrowIfNull(proposta);
+
+        if (vendedor.Elenco.Count <= ElencoMinimoParaVender)
+        {
+            throw new InvalidOperationException($"Você não pode ficar com menos de {ElencoMinimoParaVender} jogadores.");
+        }
+
+        vendedor.RemoverDoElenco(jogador.Id);
+        vendedor.Lancar(CategoriaFinanceira.VendaDeJogadores, proposta.Valor);
+
+        if (proposta.CompradorId == "exterior")
+        {
+            jogador.EncerrarContrato();
+            return;
+        }
+
+        var comprador = mundo.Clube(proposta.CompradorId);
+        comprador.Lancar(CategoriaFinanceira.CompraDeJogadores, -proposta.Valor);
         Transferir(comprador, jogador, mundo.TemporadaAtual);
     }
 

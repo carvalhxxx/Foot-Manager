@@ -41,6 +41,7 @@ export interface ProximoJogo {
   rodada: number
   adversario: ClubeResumo
   emCasa: boolean
+  dicaAnalista?: string
 }
 
 export interface ResultadoRecente {
@@ -65,6 +66,16 @@ export interface RegistroDeCarreira {
   divisaoNome: string
   posicao: number
   titulos: string[]
+}
+
+export interface PropostaRecebida {
+  jogadorId: number
+  jogadorNome: string
+  jogadorPosicao: string
+  jogadorForca: number
+  compradorNome: string
+  valor: number
+  contrapropostaFeita: boolean
 }
 
 export interface ContinentalEstado {
@@ -99,6 +110,8 @@ export interface Estado {
   diretoria?: Diretoria
   /** Etapa continental (Libertadores/Sul-Americana) pendente agora (D-051). */
   continental?: ContinentalEstado
+  /** Propostas recebidas por jogadores do seu elenco na janela (D-052). */
+  propostasRecebidas?: PropostaRecebida[]
 }
 
 /** Estaduais: jogados em datas antes da 1ª rodada do Brasileirão (D-042). */
@@ -679,4 +692,34 @@ export interface Oferta {
   clubeNome?: string
   valor: number
   janelaAberta: boolean
+}
+
+export interface JogadorBase {
+  id: number
+  nome: string
+  idade: number
+  posicao: string
+  forca: number
+  estrelasPotencial: number
+}
+
+export interface JogadorDescoberto {
+  id: number
+  nome: string
+  idade: number
+  posicao: string
+  forca: number
+  estrelasPotencial: number
+  preco: number
+}
+
+export interface MissaoOlheiro {
+  regiao: 'BrasilInterior' | 'AmericaDoSul' | 'Africa' | 'Europa'
+  perfil: 'Jovem' | 'Pronto'
+  rodadasRestantes: number
+}
+
+export interface Olheiro {
+  missao?: MissaoOlheiro
+  descobertas: JogadorDescoberto[]
 }

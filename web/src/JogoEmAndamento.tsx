@@ -14,7 +14,7 @@ import { Mercado } from './telas/Mercado'
 import { PainelPartida } from './telas/PainelPartida'
 import { Partida } from './telas/Partida'
 import { Tatica } from './telas/Tatica'
-import { textos } from './textos'
+import { formatoDinheiro, textos } from './textos'
 
 type Tela = 'elenco' | 'tatica' | 'partida' | 'classificacao' | 'mercado' | 'financas' | 'aoVivo' | 'fim'
 
@@ -207,6 +207,15 @@ export function JogoEmAndamento({ nucleo, mundo, botaoTema, slotId, armazenament
               }
               atualizar()
             }}
+            base={dados(nucleo.base())}
+            aoPromover={(id) => {
+              const r = nucleo.promoverDaBase(id)
+              setErrosElenco(r.ok ? [] : descreverErros(r.erros))
+              if (r.ok) {
+                salvar()
+              }
+              atualizar()
+            }}
           />
         )
       case 'mercado':
@@ -222,6 +231,27 @@ export function JogoEmAndamento({ nucleo, mundo, botaoTema, slotId, armazenament
               if (r.ok) {
                 salvar()
               }
+              atualizar()
+            }}
+            olheiro={dados(nucleo.olheiro())}
+            aoEnviarOlheiro={(regiao, perfil) => {
+              const r = nucleo.enviarOlheiro(regiao, perfil)
+              setErrosMercado(r.ok ? [] : descreverErros(r.erros))
+              if (r.ok) {
+                salvar()
+              }
+              atualizar()
+            }}
+            aoContratarDescoberta={(id) => {
+              const r = nucleo.contratarDescoberta(id)
+              setErrosMercado(r.ok ? [] : descreverErros(r.erros))
+              if (r.ok) {
+                salvar()
+              }
+              atualizar()
+            }}
+            aoDescartarDescoberta={(id) => {
+              nucleo.descartarDescoberta(id)
               atualizar()
             }}
           />
@@ -444,7 +474,61 @@ export function JogoEmAndamento({ nucleo, mundo, botaoTema, slotId, armazenament
               </div>
             </section>
           ) : (
-            conteudo()
+            <>
+              {comPainel && estado.propostasRecebidas && estado.propostasRecebidas.length > 0 && (
+                <section className="cartao" style={{ marginBottom: '1rem' }} aria-label={textos.diretoria.propostasRecebidas}>
+                  <h2>{textos.diretoria.propostasRecebidas}</h2>
+                  <div className="lista-propostas">
+                    {estado.propostasRecebidas.map((p) => (
+                      <div key={p.jogadorId} className="proposta-item">
+                        <span>
+                          <strong>
+                            {p.jogadorPosicao} · {p.jogadorNome} ({p.jogadorForca})
+                          </strong>{' '}
+                          — {p.compradorNome} oferece <strong>{formatoDinheiro.format(p.valor)}</strong>
+                        </span>
+                        <div className="acoes">
+                          <button
+                            type="button"
+                            className="botao"
+                            onClick={() => {
+                              const r = nucleo.responderPropostaRecebida(p.jogadorId, 'aceitar')
+                              if (r.ok) salvar()
+                              atualizar()
+                            }}
+                          >
+                            {textos.diretoria.aceitarOferta}
+                          </button>
+                          {!p.contrapropostaFeita && (
+                            <button
+                              type="button"
+                              className="botao botao-secundario"
+                              onClick={() => {
+                                nucleo.responderPropostaRecebida(p.jogadorId, 'contraproposta')
+                                atualizar()
+                              }}
+                            >
+                              {textos.diretoria.pedirMais}
+                            </button>
+                          )}
+                          <button
+                            type="button"
+                            className="botao botao-secundario"
+                            onClick={() => {
+                              nucleo.responderPropostaRecebida(p.jogadorId, 'recusar')
+                              atualizar()
+                            }}
+                          >
+                            {textos.diretoria.recusarOferta}
+                          </button>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </section>
+              )}
+              {conteudo()}
+            </>
           )}
         </main>
       </div>

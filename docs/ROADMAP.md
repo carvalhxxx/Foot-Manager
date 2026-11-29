@@ -29,6 +29,14 @@ Mobile, saves na nuvem, ligas online entre amigos, modelo freemium/assinatura.
 
 ## Feito
 
+### Base opcional, Olheiros pelo mundo e Dica do Analista · M
+- **Base opcional:** 4 garotos (16–18 anos) gerados por temporada conforme o nível do CT, exibidos na tela Elenco com potencial em estrelas (`★` a `★★★★★`) e botão **Promover** (não obrigatório para evoluir).
+- **Olheiros pelo mundo:** na tela Mercado, envie um olheiro para *Brasil · Interior*, *América do Sul*, *África* ou *Europa* buscando *Jovem promessa (17–21)* ou *Jogador pronto (22–31)*; volta em 3 rodadas com 3 jogadores exclusivos para contratar ou descartar.
+- **Analista:** 1 linha de dica tática automática no painel do próximo jogo destacando ponto fraco ou superioridade do adversário (D-053).
+
+### Propostas da IA pelos jogadores do usuário (mercado vivo) · P
+- Com a janela de transferências aberta, clubes da IA (e clubes do exterior, para destaques com força ≥ 74) enviam propostas pelos jogadores do elenco. Cartão direto na tela principal com **Aceitar**, **Pedir +20%** (contraproposta com 55% de chance de aceitação) e **Recusar** (D-052).
+
 ### Libertadores e Sul-Americana ao vivo (2F) · P
 - Etapas continentais (`10, 12, 16, 18, 22, 24 e 35`) agora abrem como rodada própria quando o clube do jogador participa (simuladas automaticamente quando não participa), com cartão no painel lateral, placar agregado ao vivo e pênaltis lance a lance com o modal de ordem dos batedores (D-051).
 

@@ -13,6 +13,8 @@ import type {
   Mercado,
   Oferta,
   Jogador,
+  JogadorBase,
+  Olheiro,
   Resposta,
   ResumoMundo,
   Rodada,
@@ -31,6 +33,13 @@ export interface Nucleo {
   novaCarreira(clubeId: string, seed: string): Resposta<Estado>
   estado(): Resposta<Estado>
   aceitarProposta(clubeId: string): Resposta<Estado>
+  responderPropostaRecebida(jogadorId: number, acao: 'aceitar' | 'recusar' | 'contraproposta'): Resposta<Estado>
+  base(): Resposta<JogadorBase[]>
+  promoverDaBase(jogadorId: number): Resposta<JogadorBase[]>
+  olheiro(): Resposta<Olheiro>
+  enviarOlheiro(regiao: string, perfil: string): Resposta<Olheiro>
+  contratarDescoberta(jogadorId: number): Resposta<Olheiro>
+  descartarDescoberta(jogadorId: number): Resposta<Olheiro>
   elenco(): Resposta<Jogador[]>
   renovarContrato(jogadorId: number, anos: number): Resposta<Jogador[]>
   dispensar(jogadorId: number): Resposta<Jogador[]>
@@ -70,6 +79,13 @@ interface ApiBruta {
   NovaCarreira(clubeId: string, seed: string): string
   Estado(): string
   AceitarProposta(clubeId: string): string
+  ResponderPropostaRecebida(jogadorId: number, acao: string): string
+  Base(): string
+  PromoverDaBase(jogadorId: number): string
+  Olheiro(): string
+  EnviarOlheiro(regiao: string, perfil: string): string
+  ContratarDescoberta(jogadorId: number): string
+  DescartarDescoberta(jogadorId: number): string
   Elenco(): string
   Tatica(): string
   DefinirTatica(definicaoJson: string): string
@@ -146,6 +162,13 @@ function embrulhar(api: ApiBruta): Nucleo {
     novaCarreira: (clubeId, seed) => ler(api.NovaCarreira(clubeId, seed)),
     estado: () => ler(api.Estado()),
     aceitarProposta: (clubeId) => ler(api.AceitarProposta(clubeId)),
+    responderPropostaRecebida: (jogadorId, acao) => ler(api.ResponderPropostaRecebida(jogadorId, acao)),
+    base: () => ler(api.Base()),
+    promoverDaBase: (jogadorId) => ler(api.PromoverDaBase(jogadorId)),
+    olheiro: () => ler(api.Olheiro()),
+    enviarOlheiro: (regiao, perfil) => ler(api.EnviarOlheiro(regiao, perfil)),
+    contratarDescoberta: (jogadorId) => ler(api.ContratarDescoberta(jogadorId)),
+    descartarDescoberta: (jogadorId) => ler(api.DescartarDescoberta(jogadorId)),
     elenco: () => ler(api.Elenco()),
     renovarContrato: (jogadorId, anos) => ler(api.RenovarContrato(jogadorId, anos)),
     dispensar: (jogadorId) => ler(api.Dispensar(jogadorId)),

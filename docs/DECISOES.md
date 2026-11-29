@@ -293,3 +293,16 @@ Formato curto: contexto → decisão → consequência. Quando houver decisões 
 - **Contexto:** na D-048 as partidas continentais eram simuladas automaticamente no fim das rodadas `10, 12, 16, 18, 22, 24 e 35`.
 - **Decisão:** `Temporada.ContinentalPendente` abre a etapa continental como rodada própria (`IniciarEtapaContinental` / `ConcluirEtapaContinental`), no mesmo modelo da Copa do Brasil (D-047). Quando o clube do jogador não participa da etapa, `Carreira` simula automaticamente na virada da rodada; quando participa, o `PainelPartida` exibe o confronto e o jogador pode escalar e jogar ao vivo com agregado e pênaltis lance a lance (incluindo o modal de ordem dos batedores).
 - **Consequência:** todos os mata-matas do jogo (Estaduais, Copa do Brasil, Libertadores e Sul-Americana) são jogáveis ao vivo, sem alterar o formato do save.
+
+### D-052 · Propostas recebidas da IA e do exterior (2026-11-28)
+- **Contexto:** o mercado era unilateral (o jogador só vendia quando ia buscar oferta). Propostas chegando na janela criam decisões tensas e realistas.
+- **Decisão:** em cada rodada com a janela aberta, `Transferencias.GerarPropostaRecebida` tem 45% de chance (seed determinística) de gerar uma proposta por um dos 15 melhores jogadores do elenco (até 2 pendentes). Destaques (força ≥ 74) podem receber ofertas do exterior (`compradorId: "exterior"`, removendo o jogador do mundo nacional e creditando o valor no caixa). O jogador pode **Aceitar**, **Pedir +20%** (55% de chance de o comprador subir a oferta; senão desiste) ou **Recusar**. Quando a janela fecha, propostas pendentes expiram.
+- **Consequência:** mercado vivo nas janelas, sem alterar o formato do save nem quebrar a calibração.
+
+### D-053 · Base opcional, olheiros pelo mundo e dica do analista (2026-11-28)
+- **Contexto:** dar utilidade tangível ao nível do CT, permitir garimpar jovens e jogadores prontos fora do mercado comum e oferecer suporte tático rápido sem quebrar a regra dos 10 segundos.
+- **Decisão:**
+  - **Base opcional (`BaseEOlheiros.GerarBase`):** gera 4 garotos (16–18 anos) por temporada, escalando com `NivelCt`, exibidos na tela Elenco com potencial em 1–5 estrelas e botão **Promover** (contrato de 4 anos, salário reduzido). Opcional: ignorar a base não trava nada.
+  - **Olheiros (`EnviarOlheiro` / `AvancarOlheiro`):** na tela Mercado, escolhe região (`BrasilInterior`, `AmericaDoSul`, `Africa`, `Europa`) e perfil (`Jovem` 17–21 ou `Pronto` 22–31); paga taxa de viagem na categoria `Infraestrutura` e após 3 rodadas recebe 3 jogadores exclusivos para contratar pelo valor de mercado ou descartar.
+  - **Analista (`BaseEOlheiros.DicaDoAnalista`):** 1 linha de leitura tática do próximo adversário no `PainelPartida` (lado defensivo mais fraco ou diferença de força do elenco).
+- **Consequência:** aprofunda elenco, mercado e pré-jogo mantendo telas enxutas, determinismo pela seed e compatibilidade total com saves antigos.

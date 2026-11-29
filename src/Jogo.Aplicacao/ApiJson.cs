@@ -28,6 +28,20 @@ public sealed class ApiJson
 
     public string AceitarProposta(string clubeId) => Json(_servico.AceitarProposta(clubeId));
 
+    public string ResponderPropostaRecebida(int jogadorId, string acao) => Json(_servico.ResponderPropostaRecebida(jogadorId, acao));
+
+    public string Base() => JsonSerializer.Serialize(_servico.Base(), ContratoJson.Default.RespostaIReadOnlyListJogadorBaseDto);
+
+    public string PromoverDaBase(int jogadorId) => JsonSerializer.Serialize(_servico.PromoverDaBase(jogadorId), ContratoJson.Default.RespostaIReadOnlyListJogadorBaseDto);
+
+    public string Olheiro() => JsonSerializer.Serialize(_servico.Olheiro(), ContratoJson.Default.RespostaOlheiroDto);
+
+    public string EnviarOlheiro(string regiao, string perfil) => JsonSerializer.Serialize(_servico.EnviarOlheiro(regiao, perfil), ContratoJson.Default.RespostaOlheiroDto);
+
+    public string ContratarDescoberta(int jogadorId) => JsonSerializer.Serialize(_servico.ContratarDescoberta(jogadorId), ContratoJson.Default.RespostaOlheiroDto);
+
+    public string DescartarDescoberta(int jogadorId) => JsonSerializer.Serialize(_servico.DescartarDescoberta(jogadorId), ContratoJson.Default.RespostaOlheiroDto);
+
     public string Elenco() => Json(_servico.Elenco());
 
     public string Tatica() => Json(_servico.Tatica());
