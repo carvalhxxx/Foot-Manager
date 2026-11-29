@@ -1,6 +1,14 @@
 import { useState } from 'react'
 import { Escudo } from '../componentes/Escudo'
 import type { Calendario as CalendarioDto } from '../nucleo/contrato'
+import { textos } from '../textos'
+
+function formatarEtapa(etapa: string): string {
+  const volta = etapa.endsWith(' (volta)')
+  const base = volta ? etapa.slice(0, -' (volta)'.length) : etapa
+  const traduzida = textos.copa.fases[base] ?? base
+  return volta ? `${traduzida} (volta)` : traduzida
+}
 
 interface Props {
   calendario: CalendarioDto
@@ -84,7 +92,7 @@ export function Calendario({ calendario }: Props) {
                   return (
                     <tr key={`${j.competicao}-${j.etapa}-${idx}`} className={j.proximo ? 'minha-linha' : undefined}>
                       <td>
-                        {j.etapa}
+                        {formatarEtapa(j.etapa)}
                         {j.proximo && <span className="selo" style={{ marginLeft: 6 }}>Próx</span>}
                       </td>
                       <td>{j.competicao}</td>

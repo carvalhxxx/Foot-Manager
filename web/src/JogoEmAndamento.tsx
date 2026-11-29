@@ -56,6 +56,10 @@ type SituacaoSave = { tipo: 'salvo'; em: Date } | { tipo: 'erro'; mensagem: stri
 
 export function JogoEmAndamento({ nucleo, mundo, botaoTema, slotId, armazenamento, aoSairParaOMenu }: Props) {
   const [tela, setTela] = useState<Tela>('inicio')
+
+  useEffect(() => {
+    window.scrollTo({ top: 0 })
+  }, [tela])
   // O estado mora no núcleo C#: cada mudança só incrementa a versão e invalida as leituras memoizadas.
   const [versao, setVersao] = useState(0)
   const [simulando, setSimulando] = useState(false)

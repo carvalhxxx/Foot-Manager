@@ -38,7 +38,7 @@ export function PainelPartida({ estado, caixa, acoes }: Props) {
               </span>
             </span>
           </p>
-          <p className="secundario">{t.forcaAdversario(copaAgora.adversario.forcaTop11.toFixed(1))}</p>
+          <p className="secundario">{t.forcaAdversario(copaAgora.adversario.forcaTop11.toFixed(1).replace('.', ','))}</p>
           <div className="acoes-painel">{acoes}</div>
         </section>
       ) : continentalAgora ? (
@@ -70,7 +70,7 @@ export function PainelPartida({ estado, caixa, acoes }: Props) {
                   <span className="secundario">{textos.partida.rodada(proximo.rodada)}</span>
                 </span>
               </p>
-              <p className="secundario">{t.forcaAdversario(proximo.adversario.forcaTop11.toFixed(1))}</p>
+              <p className="secundario">{t.forcaAdversario(proximo.adversario.forcaTop11.toFixed(1).replace('.', ','))}</p>
               {proximo.dicaAnalista && <p className="secundario dica">{proximo.dicaAnalista}</p>}
             </>
           ) : (

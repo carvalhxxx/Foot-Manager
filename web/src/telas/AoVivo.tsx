@@ -154,9 +154,15 @@ export function AoVivo({ inicial, formacoes, mentalidades, marcacoes, concentrac
     return 0.299 * r + 0.587 * g + 0.114 * b > 165 ? '#111111' : '#ffffff'
   }
 
+  const placaresOrdenados = [...dados.placares].sort((a, b) => {
+    const aTem = meuClubeId ? a.jogos.some((j) => j.mandanteId === meuClubeId || j.visitanteId === meuClubeId) : false
+    const bTem = meuClubeId ? b.jogos.some((j) => j.mandanteId === meuClubeId || j.visitanteId === meuClubeId) : false
+    return aTem === bTem ? 0 : aTem ? -1 : 1
+  })
+
   const placarDaRodada = (
         <section className="mesa-jogos" aria-label={t.placarDaRodada}>
-          {dados.placares.map((d) => (
+          {placaresOrdenados.map((d) => (
             <div key={d.divisaoId} className="mesa-divisao">
               <h2 className="mesa-divisao-titulo">
                 <span>{d.divisaoNome}</span>
@@ -203,6 +209,8 @@ export function AoVivo({ inicial, formacoes, mentalidades, marcacoes, concentrac
           <p>{t.semJogoMeu}</p>
         </header>
         {controles}
+
+      {placarDaRodada}
         {aviso && (
           <p className="aviso-destaque" role="status">
             {aviso}
@@ -215,7 +223,6 @@ export function AoVivo({ inicial, formacoes, mentalidades, marcacoes, concentrac
             ))}
           </ul>
         )}
-        {placarDaRodada}
       </>
     )
   }
@@ -410,6 +417,8 @@ export function AoVivo({ inicial, formacoes, mentalidades, marcacoes, concentrac
 
       {controles}
 
+      {placarDaRodada}
+
       {aviso && (
         <p className="aviso-destaque" role="status">
           {aviso}
@@ -564,8 +573,6 @@ export function AoVivo({ inicial, formacoes, mentalidades, marcacoes, concentrac
           )}
         </section>
       </div>
-
-      {placarDaRodada}
     </>
   )
 }

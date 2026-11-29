@@ -2143,3 +2143,52 @@ select {
   border-radius: 2px;
   border: 1px solid rgb(255 255 255 / 18%);
 }
+
+/* ==========================================================================
+   Polimento de auditoria QA (contraste, alinhamento, inputs e responsividade)
+   ========================================================================== */
+
+.escudo {
+  flex-shrink: 0;
+}
+
+.painel-partida {
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.abas-divisao,
+.sub-abas {
+  flex-wrap: wrap;
+}
+
+.mesa-time {
+  border: 1px solid rgb(255 255 255 / 22%);
+}
+
+.selo {
+  display: inline-block;
+  padding: 1px 6px;
+  border-radius: 3px;
+  background: #f5c400;
+  color: #111111;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.jogador-campo strong,
+.jogador-campo .forca-campo {
+  color: #ffffff;
+  text-shadow: 0 1px 2px rgb(0 0 0 / 85%);
+}
+
+input[type='number'],
+input[type='text'],
+select {
+  background: var(--superficie);
+  color: var(--texto);
+  border: 1px solid var(--borda);
+  border-radius: 4px;
+  padding: 6px 8px;
+  font: inherit;
+}

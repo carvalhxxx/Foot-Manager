@@ -317,7 +317,7 @@ export const textos = {
       Final: 'Final',
     } as Record<string, string>,
     regra:
-      'Mata-mata com os 60 clubes. 1ª fase em jogo único, na casa do clube de divisão mais baixa; da 2ª fase à final, ida e volta. Empate no agregado vai para os pênaltis (gol fora não conta). Os jogos são no meio de semana.',
+      'Mata-mata com os 64 melhores clubes nacionais. 1ª fase em jogo único, na casa do clube de divisão mais baixa; da 2ª fase à final, ida e volta. Empate no agregado vai para os pênaltis (gol fora não conta). Os jogos são no meio de semana.',
     cabecas: (nomes: string) => `Entram direto na 2ª fase: ${nomes}.`,
     datas: (ida: number, volta?: number) =>
       volta === undefined ? `Depois da rodada ${ida}` : `Ida depois da rodada ${ida} · volta depois da rodada ${volta}`,
