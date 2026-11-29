@@ -86,6 +86,8 @@ public sealed class ApiJson
 
     public string Financas() => Json(_servico.Financas());
 
+    public string Calendario() => Json(_servico.Calendario());
+
     /// <summary>Preço em texto ("" volta ao sugerido): evita perder precisão de decimal no caminho JS → C#.</summary>
     public string DefinirPrecoIngresso(string preco) => Proteger(
         () => Json(_servico.DefinirPrecoIngresso(string.IsNullOrWhiteSpace(preco) ? null : decimal.Parse(preco, CultureInfo.InvariantCulture))),
@@ -127,6 +129,7 @@ public sealed class ApiJson
     private static string Json(Resposta<ClassificacaoDto> r) => JsonSerializer.Serialize(r, ContratoJson.Default.RespostaClassificacaoDto);
     private static string Json(Resposta<FimDeTemporadaDto> r) => JsonSerializer.Serialize(r, ContratoJson.Default.RespostaFimDeTemporadaDto);
     private static string Json(Resposta<EstaduaisDto> r) => JsonSerializer.Serialize(r, ContratoJson.Default.RespostaEstaduaisDto);
+    private static string Json(Resposta<CalendarioDto> r) => JsonSerializer.Serialize(r, ContratoJson.Default.RespostaCalendarioDto);
 
     private static string Json(Resposta<CopaDto> r) => JsonSerializer.Serialize(r, ContratoJson.Default.RespostaCopaDto);
     private static string Json(Resposta<ContinentaisDto> r) => JsonSerializer.Serialize(r, ContratoJson.Default.RespostaContinentaisDto);

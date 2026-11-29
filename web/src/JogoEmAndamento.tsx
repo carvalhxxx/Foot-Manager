@@ -6,6 +6,7 @@ import type { Nucleo } from './nucleo/nucleo'
 import type { ArmazenamentoSaves } from './saves/armazenamento'
 import { baixarSave, formatoHora, salvarCarreira } from './saves/salvar'
 import { AoVivo } from './telas/AoVivo'
+import { Calendario } from './telas/Calendario'
 import { ABA_CONTINENTAIS, ABA_COPA, ABA_ESTADUAIS, Classificacao } from './telas/Classificacao'
 import { Elenco } from './telas/Elenco'
 import { Financas } from './telas/Financas'
@@ -16,7 +17,7 @@ import { Partida } from './telas/Partida'
 import { Tatica } from './telas/Tatica'
 import { textos } from './textos'
 
-type Tela = 'inicio' | 'elenco' | 'tatica' | 'partida' | 'classificacao' | 'mercado' | 'financas' | 'aoVivo' | 'fim'
+type Tela = 'inicio' | 'elenco' | 'tatica' | 'partida' | 'classificacao' | 'calendario' | 'mercado' | 'financas' | 'aoVivo' | 'fim'
 
 const MENU: { tela: Tela; rotulo: string }[] = [
   { tela: 'inicio', rotulo: 'Início' },
@@ -24,6 +25,7 @@ const MENU: { tela: Tela; rotulo: string }[] = [
   { tela: 'tatica', rotulo: textos.menu.tatica },
   { tela: 'partida', rotulo: textos.menu.partida },
   { tela: 'classificacao', rotulo: textos.menu.classificacao },
+  { tela: 'calendario', rotulo: textos.menu.calendario },
   { tela: 'mercado', rotulo: textos.menu.mercado },
   { tela: 'financas', rotulo: textos.menu.financas },
 ]
@@ -276,6 +278,8 @@ export function JogoEmAndamento({ nucleo, mundo, botaoTema, slotId, armazenament
         )
       case 'partida':
         return <Partida rodada={rodada ?? dados(nucleo.ultimaRodada())} meuClubeId={estado.clube.id} />
+      case 'calendario':
+        return <Calendario calendario={dados(nucleo.calendario())} />
       case 'classificacao': {
         const selecionada = divisaoVista ?? estado.divisaoId
         return (

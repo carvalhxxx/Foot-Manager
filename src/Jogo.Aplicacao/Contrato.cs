@@ -387,6 +387,21 @@ public sealed record MissaoOlheiroDto(string Regiao, string Perfil, int RodadasR
 
 public sealed record OlheiroDto(MissaoOlheiroDto? Missao, IReadOnlyList<JogadorDescobertoDto> Descobertas);
 
+public sealed record JogoCalendarioDto(
+    string Competicao,
+    string Etapa,
+    bool EmCasa,
+    string AdversarioNome,
+    string AdversarioSigla,
+    string CorPrimaria,
+    string CorSecundaria,
+    bool Disputado,
+    int? GolsPro,
+    int? GolsContra,
+    bool Proximo);
+
+public sealed record CalendarioDto(int Ano, string ClubeNome, IReadOnlyList<JogoCalendarioDto> Jogos);
+
 [JsonSourceGenerationOptions(
     PropertyNamingPolicy = JsonKnownNamingPolicy.CamelCase,
     DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingNull)]
@@ -411,4 +426,5 @@ public sealed record OlheiroDto(MissaoOlheiroDto? Missao, IReadOnlyList<JogadorD
 [JsonSerializable(typeof(Resposta<CopaDto>))]
 [JsonSerializable(typeof(Resposta<ContinentaisDto>))]
 [JsonSerializable(typeof(Resposta<EstaduaisDto>))]
+[JsonSerializable(typeof(Resposta<CalendarioDto>))]
 internal sealed partial class ContratoJson : JsonSerializerContext;

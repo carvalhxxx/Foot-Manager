@@ -63,6 +63,7 @@ export interface Nucleo {
   decidirAoVivo(decisao: Decisao): Resposta<AoVivo>
   concluirAoVivo(): Resposta<Rodada>
   financas(): Resposta<Financas>
+  calendario(): Resposta<import('./contrato').Calendario>
   /** Preço do ingresso; undefined volta ao preço sugerido. */
   definirPrecoIngresso(preco: number | undefined): Resposta<Financas>
   ampliarEstadio(): Resposta<Financas>
@@ -103,6 +104,7 @@ interface ApiBruta {
   DecidirAoVivo(decisaoJson: string): string
   ConcluirAoVivo(): string
   Financas(): string
+  Calendario(): string
   RenovarContrato(jogadorId: number, anos: number): string
   Dispensar(jogadorId: number): string
   Mercado(buscaJson: string): string
@@ -192,6 +194,7 @@ function embrulhar(api: ApiBruta): Nucleo {
     decidirAoVivo: (decisao) => ler(api.DecidirAoVivo(JSON.stringify(decisao))),
     concluirAoVivo: () => ler(api.ConcluirAoVivo()),
     financas: () => ler(api.Financas()),
+    calendario: () => ler(api.Calendario()),
     definirPrecoIngresso: (preco) => ler(api.DefinirPrecoIngresso(preco === undefined ? '' : String(preco))),
     ampliarEstadio: () => ler(api.AmpliarEstadio()),
     melhorarCt: () => ler(api.MelhorarCt()),

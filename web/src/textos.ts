@@ -11,6 +11,7 @@ export const textos = {
     tatica: 'Tática',
     partida: 'Partida',
     classificacao: 'Classificação',
+    calendario: 'Calendário',
     financas: 'Finanças',
     mercado: 'Mercado',
   },

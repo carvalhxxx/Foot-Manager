@@ -746,3 +746,23 @@ export interface Olheiro {
   missao?: MissaoOlheiro
   descobertas: JogadorDescoberto[]
 }
+
+export interface JogoCalendario {
+  competicao: string
+  etapa: string
+  emCasa: boolean
+  adversarioNome: string
+  adversarioSigla: string
+  corPrimaria: string
+  corSecundaria: string
+  disputado: boolean
+  golsPro?: number
+  golsContra?: number
+  proximo: boolean
+}
+
+export interface Calendario {
+  ano: number
+  clubeNome: string
+  jogos: JogoCalendario[]
+}

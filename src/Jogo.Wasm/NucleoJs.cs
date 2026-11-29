@@ -103,6 +103,9 @@ public static partial class NucleoJs
     internal static string Financas() => Api.Financas();
 
     [JSExport]
+    internal static string Calendario() => Api.Calendario();
+
+    [JSExport]
     internal static string DefinirPrecoIngresso(string preco) => Api.DefinirPrecoIngresso(preco);
 
     [JSExport]

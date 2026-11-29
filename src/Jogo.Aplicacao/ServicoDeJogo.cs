@@ -916,6 +916,121 @@ public sealed class ServicoDeJogo
             ZonasDaTabela.CriteriosDeDesempate);
     });
 
+    public Resposta<CalendarioDto> Calendario() => ComCarreira(c =>
+    {
+        var meuId = c.Clube.Id;
+        var jogos = new List<JogoCalendarioDto>();
+        var marcouProximo = false;
+
+        JogoCalendarioDto CriarItem(
+            string competicao,
+            string etapa,
+            bool emCasa,
+            string adversarioId,
+            bool disputado,
+            int? golsPro,
+            int? golsContra)
+        {
+            var proximo = !disputado && !marcouProximo;
+            if (proximo)
+            {
+                marcouProximo = true;
+            }
+
+            if (Simulacao.Competicoes.CatalogoContinental.Buscar(adversarioId) is { } ext)
+            {
+                return new JogoCalendarioDto(competicao, etapa, emCasa, ext.Nome, ext.Sigla, "#186a3b", "#ffffff", disputado, golsPro, golsContra, proximo);
+            }
+
+            var adv = c.Mundo.Clube(adversarioId);
+            return new JogoCalendarioDto(competicao, etapa, emCasa, adv.Nome, adv.Sigla, adv.Cores.Primaria, adv.Cores.Secundaria, disputado, golsPro, golsContra, proximo);
+        }
+
+        // 1. Estadual (jogos disputados e agendados do clube)
+        var estadual = c.Temporada.Estaduais.FirstOrDefault(e => e.Definicao.ClubeIds.Contains(meuId));
+        if (estadual is not null)
+        {
+            var disputadosEst = estadual.Disputados.Where(j => j.MandanteId == meuId || j.VisitanteId == meuId).ToList();
+            foreach (var j in disputadosEst)
+            {
+                var emCasa = j.MandanteId == meuId;
+                var advId = emCasa ? j.VisitanteId : j.MandanteId;
+                var gp = emCasa ? j.GolsMandante : j.GolsVisitante;
+                var gc = emCasa ? j.GolsVisitante : j.GolsMandante;
+                jogos.Add(CriarItem(estadual.Definicao.Nome, $"Data {j.Data}", emCasa, advId, true, gp, gc));
+            }
+
+            var ultimaData = estadual.Disputados.Count == 0 ? 0 : estadual.Disputados.Max(j => j.Data);
+            for (var data = ultimaData + 1; data <= estadual.TotalDatas; data++)
+            {
+                var agendado = estadual.Jogos(data).FirstOrDefault(j => j.MandanteId == meuId || j.VisitanteId == meuId);
+                if (agendado is not null)
+                {
+                    var emCasa = agendado.MandanteId == meuId;
+                    var advId = emCasa ? agendado.VisitanteId : agendado.MandanteId;
+                    jogos.Add(CriarItem(estadual.Definicao.Nome, $"Data {data}", emCasa, advId, false, null, null));
+                }
+            }
+        }
+
+        // 2. Brasileirão (todas as rodadas) + Copa do Brasil e Continentais intercalados na rodada certa
+        var comp = c.MinhaCompeticao;
+        var placaresPorRodada = comp.Disputados
+            .Where(d => d.Placar.Jogo.MandanteId == meuId || d.Placar.Jogo.VisitanteId == meuId)
+            .ToDictionary(d => d.Placar.Jogo.Rodada, d => d.Placar);
+
+        var copaPorRodada = new Dictionary<int, List<JogoCalendarioDto>>();
+        if (c.Temporada.Copa is { } copa)
+        {
+            foreach (var (rodadaCopa, fase, perna) in Simulacao.Copas.CopaDoBrasil.Calendario)
+            {
+                var confronto = copa.Confrontos(fase).FirstOrDefault(x => x.ClubeA == meuId || x.ClubeB == meuId);
+                if (confronto is null)
+                {
+                    continue;
+                }
+
+                var jogo = perna == 1 ? confronto.Ida : confronto.Volta;
+                var mandanteId = perna == 1 ? confronto.ClubeA : confronto.ClubeB;
+                var visitanteId = perna == 1 ? confronto.ClubeB : confronto.ClubeA;
+                var emCasa = mandanteId == meuId;
+                var advId = emCasa ? visitanteId : mandanteId;
+                var etapa = perna == 2 ? $"{fase} (volta)" : fase.ToString();
+                var item = CriarItem("Copa do Brasil", etapa, emCasa, advId, jogo is not null,
+                    jogo is null ? null : (emCasa ? jogo.GolsMandante : jogo.GolsVisitante),
+                    jogo is null ? null : (emCasa ? jogo.GolsVisitante : jogo.GolsMandante));
+                if (!copaPorRodada.TryGetValue(rodadaCopa, out var lista))
+                {
+                    lista = [];
+                    copaPorRodada[rodadaCopa] = lista;
+                }
+
+                lista.Add(item);
+            }
+        }
+
+        for (var r = 1; r <= comp.Calendario.Count; r++)
+        {
+            var agendado = comp.Calendario[r - 1].FirstOrDefault(j => j.MandanteId == meuId || j.VisitanteId == meuId);
+            if (agendado is not null)
+            {
+                var emCasa = agendado.MandanteId == meuId;
+                var advId = emCasa ? agendado.VisitanteId : agendado.MandanteId;
+                var disputado = placaresPorRodada.TryGetValue(r, out var placar);
+                jogos.Add(CriarItem(comp.Divisao.Nome, $"Rodada {r}", emCasa, advId, disputado,
+                    disputado ? (emCasa ? placar!.GolsMandante : placar!.GolsVisitante) : null,
+                    disputado ? (emCasa ? placar!.GolsVisitante : placar!.GolsMandante) : null));
+            }
+
+            if (copaPorRodada.TryGetValue(r, out var jogosCopa))
+            {
+                jogos.AddRange(jogosCopa);
+            }
+        }
+
+        return new CalendarioDto(c.Temporada.Ano, c.Clube.Nome, jogos);
+    });
+
     public Resposta<FimDeTemporadaDto> EncerrarTemporada() => ComCarreira(c =>
     {
         if (!c.Temporada.Encerrada)
