@@ -15,6 +15,13 @@ interface Props {
 
 const dinheiro = (v: number) => formatoDinheiro.format(v)
 
+function classeSetor(posicao: string): string {
+  if (posicao === 'GOL') return 'pos-gol'
+  if (['ZAG', 'LD', 'LE', 'ALD', 'ALE'].includes(posicao)) return 'pos-def'
+  if (['VOL', 'MC', 'MD', 'ME', 'MO'].includes(posicao)) return 'pos-mei'
+  return 'pos-ata'
+}
+
 interface PropsContrato {
   jogador: Jogador
   erros: string[]
@@ -171,7 +178,7 @@ export function Elenco({ jogadores, erros, aoRenovar, aoDispensar, consultarOfer
               return (
                 <tr key={j.id} className={j.disponivel ? undefined : 'linha-indisponivel'}>
                   <td>
-                    <span className="sigla-posicao">{j.posicao}</span>
+                    <span className={`sigla-posicao ${classeSetor(j.posicao)}`}>{j.posicao}</span>
                   </td>
                   <td className="celula-nome">
                     <button type="button" className="link-jogador" aria-label={t.detalhes(j.nome)} onClick={() => setSelecionado(j.id)}>

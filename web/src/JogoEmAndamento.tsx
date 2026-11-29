@@ -1,4 +1,4 @@
-import { type ReactNode, useCallback, useEffect, useMemo, useState } from 'react'
+import { type CSSProperties, type ReactNode, useCallback, useEffect, useMemo, useState } from 'react'
 import { Escudo } from './componentes/Escudo'
 import type { DefinicaoTatica, FimDeTemporada as FimDto, Resposta, ResumoMundo, Rodada } from './nucleo/contrato'
 import { descreverErros } from './nucleo/iniciar'
@@ -390,7 +390,15 @@ export function JogoEmAndamento({ nucleo, mundo, botaoTema, slotId, armazenament
   )
 
   return (
-    <div className="casca casca-topo">
+    <div
+      className="casca casca-topo"
+      style={
+        {
+          '--clube-primaria': estado.clube.corPrimaria,
+          '--clube-secundaria': estado.clube.corSecundaria,
+        } as CSSProperties
+      }
+    >
       <header className="barra-menu">
         <div className="marca">
           <Escudo corPrimaria={estado.clube.corPrimaria} corSecundaria={estado.clube.corSecundaria} />

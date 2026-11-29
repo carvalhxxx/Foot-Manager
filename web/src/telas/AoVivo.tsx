@@ -265,6 +265,9 @@ export function AoVivo({ inicial, formacoes, mentalidades, marcacoes, concentrac
         <p className="relogio" data-testid="relogio">
           {penaltis && !penaltis.encerrada ? t.penaltis.titulo : relogio}
         </p>
+        <div className="barra-tempo" aria-hidden="true">
+          <span className="barra-tempo-progresso" style={{ width: `${Math.min(100, Math.round((p.minuto / 90) * 100))}%` }} />
+        </div>
       </section>
 
       {penaltis && !penaltis.aguardandoOrdem && (

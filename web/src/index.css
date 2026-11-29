@@ -1829,3 +1829,56 @@ select {
   flex-direction: column;
   gap: 0.35rem;
 }
+
+/* ------------------------------------------------------------------ polimento UI clássica */
+
+.casca-topo .barra-menu {
+  border-top: 4px solid var(--clube-primaria, var(--destaque));
+  box-shadow: inset 0 -2px 0 color-mix(in srgb, var(--clube-primaria, var(--destaque)) 28%, transparent);
+}
+
+.casca-topo .menu-item.ativo {
+  border-color: var(--clube-primaria, var(--destaque));
+}
+
+.sigla-posicao.pos-gol {
+  background: #d99b00;
+  color: #111;
+}
+
+.sigla-posicao.pos-def {
+  background: #2264b8;
+  color: #fff;
+}
+
+.sigla-posicao.pos-mei {
+  background: #1b804a;
+  color: #fff;
+}
+
+.sigla-posicao.pos-ata {
+  background: #c23636;
+  color: #fff;
+}
+
+.tabela-elenco th,
+.tabela-elenco td {
+  padding-top: 0.34rem;
+  padding-bottom: 0.34rem;
+}
+
+.barra-tempo {
+  width: 100%;
+  height: 6px;
+  margin-top: 0.5rem;
+  border-radius: 999px;
+  background: var(--borda);
+  overflow: hidden;
+}
+
+.barra-tempo-progresso {
+  display: block;
+  height: 100%;
+  background: var(--destaque);
+  transition: width 0.2s linear;
+}
