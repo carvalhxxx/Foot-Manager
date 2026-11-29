@@ -19,6 +19,7 @@ import { textos } from './textos'
 type Tela = 'inicio' | 'elenco' | 'tatica' | 'partida' | 'classificacao' | 'mercado' | 'financas' | 'aoVivo' | 'fim'
 
 const MENU: { tela: Tela; rotulo: string }[] = [
+  { tela: 'inicio', rotulo: 'Início' },
   { tela: 'elenco', rotulo: textos.menu.elenco },
   { tela: 'tatica', rotulo: textos.menu.tatica },
   { tela: 'partida', rotulo: textos.menu.partida },
@@ -52,7 +53,7 @@ function elementoEditavel(alvo: EventTarget | null): boolean {
 type SituacaoSave = { tipo: 'salvo'; em: Date } | { tipo: 'erro'; mensagem: string }
 
 export function JogoEmAndamento({ nucleo, mundo, botaoTema, slotId, armazenamento, aoSairParaOMenu }: Props) {
-  const [tela, setTela] = useState<Tela>('elenco')
+  const [tela, setTela] = useState<Tela>('inicio')
   // O estado mora no núcleo C#: cada mudança só incrementa a versão e invalida as leituras memoizadas.
   const [versao, setVersao] = useState(0)
   const [simulando, setSimulando] = useState(false)
@@ -66,9 +67,6 @@ export function JogoEmAndamento({ nucleo, mundo, botaoTema, slotId, armazenament
   const [divisaoVista, setDivisaoVista] = useState<string | undefined>()
   const [save, setSave] = useState<SituacaoSave | undefined>()
 
-  // Ao vivo e no resumo do fim da temporada, a tela ocupa a largura toda.
-  const comPainel = tela !== 'fim' && tela !== 'aoVivo'
-
   const estado = useMemo(() => {
     void versao
     return dados(nucleo.estado())
@@ -76,8 +74,8 @@ export function JogoEmAndamento({ nucleo, mundo, botaoTema, slotId, armazenament
 
   const financas = useMemo(() => {
     void versao
-    return comPainel ? dados(nucleo.financas()) : undefined
-  }, [nucleo, versao, comPainel])
+    return tela === 'inicio' || tela === 'financas' ? dados(nucleo.financas()) : undefined
+  }, [nucleo, versao, tela])
 
   const divisoes = useMemo(() => mundo.divisoes.map((d) => ({ id: d.id, nome: d.nome })), [mundo.divisoes])
 
@@ -174,7 +172,7 @@ export function JogoEmAndamento({ nucleo, mundo, botaoTema, slotId, armazenament
   const conteudo = () => {
     switch (tela) {
       case 'inicio':
-        return null
+        return financas ? <PainelPartida estado={estado} caixa={financas.caixa} acoes={acoesDaRodada} /> : null
       case 'elenco':
         return (
           <Elenco
@@ -361,14 +359,14 @@ export function JogoEmAndamento({ nucleo, mundo, botaoTema, slotId, armazenament
             aoContinuar={() => {
               setFim(undefined)
               setRodada(undefined)
-              setTela('elenco')
+              setTela('inicio')
               atualizar()
             }}
             aoAceitarProposta={(clubeId) => {
               dados(nucleo.aceitarProposta(clubeId))
               setFim(undefined)
               setRodada(undefined)
-              setTela('elenco')
+              setTela('inicio')
               salvar()
               atualizar()
             }}
@@ -420,14 +418,6 @@ export function JogoEmAndamento({ nucleo, mundo, botaoTema, slotId, armazenament
           </span>
         </div>
         <nav aria-label={textos.menu.navegacao}>
-          <button
-            type="button"
-            className={`menu-item so-celular ${tela === 'inicio' ? 'ativo' : ''}`}
-            aria-current={tela === 'inicio' ? 'page' : undefined}
-            onClick={() => setTela('inicio')}
-          >
-            Início
-          </button>
           {MENU.map((item) => {
             const qtdPropostas = item.tela === 'mercado' ? (estado.propostasRecebidas?.length ?? 0) : 0
             return (
@@ -469,12 +459,7 @@ export function JogoEmAndamento({ nucleo, mundo, botaoTema, slotId, armazenament
         </div>
       </header>
 
-      <div className={comPainel ? 'corpo-jogo' : 'corpo-jogo corpo-sem-painel'} data-tela={tela}>
-        {comPainel && financas && (
-          <aside className="coluna-partida">
-            <PainelPartida estado={estado} caixa={financas.caixa} acoes={acoesDaRodada} />
-          </aside>
-        )}
+      <div className="corpo-jogo corpo-sem-painel" data-tela={tela}>
         <main className="conteudo">
           {estado.diretoria?.demitido ? (
             <section className="cartao" role="alert">

@@ -108,6 +108,7 @@ describe('Rodada ao vivo', () => {
     fireEvent.click(screen.getByRole('button', { name: t.verResumo }))
     expect(nucleo.concluirAoVivo).toHaveBeenCalledTimes(1)
     expect(screen.getByText(textos.partida.outrosJogos)).toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button', { name: 'Início' }))
     expect(screen.getByRole('button', { name: textos.avancar.simularRapido })).toBeInTheDocument()
   })
 
@@ -116,7 +117,7 @@ describe('Rodada ao vivo', () => {
     passarMinutos(5)
 
     fireEvent.click(screen.getByRole('button', { name: textos.menu.elenco }))
-    expect(screen.getByRole('button', { name: new RegExp(textos.avancar.voltarAoJogo) })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: new RegExp(t.menu) })).toBeInTheDocument()
 
     fireEvent.click(screen.getByRole('button', { name: new RegExp(t.menu) }))
     expect(screen.getByTestId('relogio')).toHaveTextContent("5'")
