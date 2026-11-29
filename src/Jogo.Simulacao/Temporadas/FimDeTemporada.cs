@@ -27,7 +27,10 @@ public sealed record ResultadoTemporada(
     IReadOnlyList<int> Revelacoes,
     IReadOnlyDictionary<string, IReadOnlyDictionary<CategoriaFinanceira, decimal>> Extratos,
     string? CampeaoCopa = null,
-    string? ViceCopa = null);
+    string? ViceCopa = null,
+    string? CampeaoLibertadores = null,
+    string? CampeaoSulAmericana = null,
+    IReadOnlyList<Competicoes.VagaContinental>? VagasContinentais = null);
 
 /// <summary>
 /// Fecha a temporada: acesso e rebaixamento, evolução, aposentadorias, revelações da base,
@@ -113,9 +116,21 @@ public static class FimDeTemporada
             revelacoes.AddRange(RevelarJovens(clube, aleatorio, temporada.Ano + 1, ref proximoId));
         }
 
+        IReadOnlyList<Competicoes.VagaContinental>? vagas = null;
+        if (resumos.Count > 0 && resumos[0].TabelaFinal.Count >= 16)
+        {
+            var tabelaA = resumos[0].TabelaFinal.Select(l => l.ClubeId).ToArray();
+            var rebaixadosA = resumos[0].Rebaixados.ToHashSet(StringComparer.Ordinal);
+            var libBr = temporada.Libertadores?.Campeao is { } cl && mundo.Clubes.Any(c => c.Id == cl) ? cl : null;
+            var sulaBr = temporada.SulAmericana?.Campeao is { } cs && mundo.Clubes.Any(c => c.Id == cs) ? cs : null;
+            vagas = Competicoes.VagasContinentais.Distribuir(new Competicoes.EntradaDasVagas(
+                tabelaA, rebaixadosA, libBr, sulaBr, temporada.Copa?.Campeao, temporada.Copa?.Vice));
+        }
+
         mundo.AvancarTemporada();
         return new ResultadoTemporada(temporada.Ano, resumos, aposentados, revelacoes, extratos,
-            temporada.Copa?.Campeao, temporada.Copa?.Vice);
+            temporada.Copa?.Campeao, temporada.Copa?.Vice,
+            temporada.Libertadores?.Campeao, temporada.SulAmericana?.Campeao, vagas);
     }
 
     private static void PagarPremiacao(Temporada temporada, Mundo mundo)

@@ -101,6 +101,10 @@ internal sealed class TemporadaSave
     /// <summary>Jogos da Copa do Brasil (ausente em saves antigos = Copa ainda sem jogos).</summary>
     public List<JogoCopaSave>? Copa { get; set; }
 
+    /// <summary>Jogos da Libertadores e Sul-Americana (ausentes em saves antigos).</summary>
+    public List<JogoCopaSave>? Libertadores { get; set; }
+    public List<JogoCopaSave>? SulAmericana { get; set; }
+
     /// <summary>Última data de estaduais jogada (ausente = nenhuma).</summary>
     public int? DataEstadual { get; set; }
 

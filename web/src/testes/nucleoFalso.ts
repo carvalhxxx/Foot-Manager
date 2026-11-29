@@ -424,6 +424,7 @@ export function criarNucleoFalso(opcoes: { totalRodadas?: number; estaduais?: Es
     ultimaRodada: vi.fn(() => ok(rodadaAtual > 0 ? rodada : { rodada: 0, divisoes: [], transferencias: [] })),
     classificacao: vi.fn((id: string) => ok(classificacao(id))),
     copa: vi.fn(() => ok(copa)),
+    continentais: vi.fn(() => ok({})),
     estaduais: vi.fn(() => ok(estaduais)),
     encerrarTemporada: vi.fn(() => {
       rodadaAtual = 0

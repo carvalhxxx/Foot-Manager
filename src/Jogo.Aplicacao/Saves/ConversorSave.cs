@@ -69,6 +69,18 @@ public static class ConversorSave
                     Mandante = j.MandanteId, Visitante = j.VisitanteId, GolsMandante = j.GolsMandante, GolsVisitante = j.GolsVisitante,
                     PenaltisMandante = j.PenaltisMandante, PenaltisVisitante = j.PenaltisVisitante,
                 })],
+                Libertadores = temporada.Libertadores is null ? null : [.. temporada.Libertadores.Disputados.Select(j => new JogoCopaSave
+                {
+                    Fase = j.Fase.ToString(), Confronto = j.Confronto, Perna = j.Perna, Rodada = j.Rodada,
+                    Mandante = j.MandanteId, Visitante = j.VisitanteId, GolsMandante = j.GolsMandante, GolsVisitante = j.GolsVisitante,
+                    PenaltisMandante = j.PenaltisMandante, PenaltisVisitante = j.PenaltisVisitante,
+                })],
+                SulAmericana = temporada.SulAmericana is null ? null : [.. temporada.SulAmericana.Disputados.Select(j => new JogoCopaSave
+                {
+                    Fase = j.Fase.ToString(), Confronto = j.Confronto, Perna = j.Perna, Rodada = j.Rodada,
+                    Mandante = j.MandanteId, Visitante = j.VisitanteId, GolsMandante = j.GolsMandante, GolsVisitante = j.GolsVisitante,
+                    PenaltisMandante = j.PenaltisMandante, PenaltisVisitante = j.PenaltisVisitante,
+                })],
                 Jogos = [.. temporada.Competicoes.SelectMany(c => c.Disputados.Select(j =>
                     ParaSave(c.Divisao.Id, j, detalhado: j.Placar.Jogo.Rodada == temporada.RodadaAtual
                         && (j.Placar.Jogo.MandanteId == carreira.Clube.Id || j.Placar.Jogo.VisitanteId == carreira.Clube.Id))))],
@@ -152,6 +164,13 @@ public static class ConversorSave
                     t.RestaurarCopa((temporadaSave.Copa ?? []).Select(j => new Simulacao.Copas.JogoCopa(
                         Enum.Parse<Simulacao.Copas.FaseCopa>(j.Fase!), j.Confronto, j.Perna, j.Rodada, j.Mandante!, j.Visitante!,
                         j.GolsMandante, j.GolsVisitante, j.PenaltisMandante, j.PenaltisVisitante)));
+                    t.RestaurarContinentais(
+                        (temporadaSave.Libertadores ?? []).Select(j => new Simulacao.Competicoes.JogoContinental(
+                            Enum.Parse<Simulacao.Competicoes.FaseContinental>(j.Fase!), j.Confronto, j.Perna, j.Rodada, j.Mandante!, j.Visitante!,
+                            j.GolsMandante, j.GolsVisitante, j.PenaltisMandante, j.PenaltisVisitante)),
+                        (temporadaSave.SulAmericana ?? []).Select(j => new Simulacao.Competicoes.JogoContinental(
+                            Enum.Parse<Simulacao.Competicoes.FaseContinental>(j.Fase!), j.Confronto, j.Perna, j.Rodada, j.Mandante!, j.Visitante!,
+                            j.GolsMandante, j.GolsVisitante, j.PenaltisMandante, j.PenaltisVisitante)));
                 },
                 tatica);
         }

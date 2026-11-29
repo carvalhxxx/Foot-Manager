@@ -55,6 +55,9 @@ public static partial class NucleoJs
     internal static string Copa() => Api.Copa();
 
     [JSExport]
+    internal static string Continentais() => Api.Continentais();
+
+    [JSExport]
     internal static string Estaduais() => Api.Estaduais();
 
     [JSExport]

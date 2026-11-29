@@ -446,10 +446,13 @@ public sealed class Carreira
     private void FixarEscalacaoQueJogou(TimeEscalado escalacao) =>
         Tatica = (Tatica with { Titulares = [.. escalacao.Titulares.Select(j => j.Id)], Reservas = [.. escalacao.Reservas.Select(j => j.Id)] }).Normalizada();
 
+    private IReadOnlyList<Competicoes.VagaContinental>? _vagasProximoAno;
+
     /// <summary>Fecha a temporada (acesso, evolução, base...) e começa a próxima.</summary>
     public ResultadoTemporada EncerrarTemporada()
     {
         var resultado = FimDeTemporada.Encerrar(Temporada, Mundo, SementeDoAno(Temporada.Ano), Clube.Id);
+        _vagasProximoAno = resultado.VagasContinentais;
         Temporada = NovaTemporada();
         UltimaRodada = null;
 
@@ -458,7 +461,7 @@ public sealed class Carreira
         return resultado;
     }
 
-    private Temporada NovaTemporada() => new(Mundo, SementeDoAno(Mundo.TemporadaAtual));
+    private Temporada NovaTemporada() => new(Mundo, SementeDoAno(Mundo.TemporadaAtual), vagasContinentais: _vagasProximoAno);
 
     private ulong SementeDoAno(int ano) => Seed ^ GeradorDeMundo.HashEstavel($"temporada/{ano}");
 

@@ -6,7 +6,7 @@ import type { Nucleo } from './nucleo/nucleo'
 import type { ArmazenamentoSaves } from './saves/armazenamento'
 import { baixarSave, formatoHora, salvarCarreira } from './saves/salvar'
 import { AoVivo } from './telas/AoVivo'
-import { ABA_COPA, ABA_ESTADUAIS, Classificacao } from './telas/Classificacao'
+import { ABA_CONTINENTAIS, ABA_COPA, ABA_ESTADUAIS, Classificacao } from './telas/Classificacao'
 import { Elenco } from './telas/Elenco'
 import { Financas } from './telas/Financas'
 import { FimDeTemporada } from './telas/FimDeTemporada'
@@ -246,10 +246,14 @@ export function JogoEmAndamento({ nucleo, mundo, botaoTema, slotId, armazenament
             selecionada={selecionada}
             aoSelecionar={setDivisaoVista}
             classificacao={
-              selecionada === ABA_COPA || selecionada === ABA_ESTADUAIS ? undefined : dados(nucleo.classificacao(selecionada))
+              selecionada === ABA_COPA || selecionada === ABA_ESTADUAIS || selecionada === ABA_CONTINENTAIS
+                ? undefined
+                : dados(nucleo.classificacao(selecionada))
             }
             copa={selecionada === ABA_COPA ? dados(nucleo.copa()) : undefined}
             temCopa={estado.copa !== undefined}
+            continentais={selecionada === ABA_CONTINENTAIS ? dados(nucleo.continentais()) : undefined}
+            temContinentais={estado.copa !== undefined}
             estaduais={selecionada === ABA_ESTADUAIS ? dados(nucleo.estaduais()) : undefined}
             temEstaduais={estado.estaduais !== undefined}
             meuClubeId={estado.clube.id}

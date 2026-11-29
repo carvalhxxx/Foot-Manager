@@ -353,6 +353,18 @@ export interface Copa {
   campeaoNome?: string
 }
 
+export interface CompeticaoContinental {
+  tipo: 'Libertadores' | 'SulAmericana'
+  nome: string
+  fases: FaseCopaDto[]
+  campeaoNome?: string
+}
+
+export interface Continentais {
+  libertadores?: CompeticaoContinental
+  sulAmericana?: CompeticaoContinental
+}
+
 export interface Transferencia {
   jogador: string
   deSigla?: string
@@ -572,6 +584,12 @@ export interface ResumoDivisao {
   artilheiro?: Artilheiro
 }
 
+export interface VagaContinental {
+  clubeNome: string
+  destino: 'LibertadoresGrupos' | 'LibertadoresPreliminar' | 'SulAmericana'
+  origem: string
+}
+
 export interface FimDeTemporada {
   ano: number
   divisoes: ResumoDivisao[]
@@ -584,6 +602,9 @@ export interface FimDeTemporada {
   meuResultadoFinanceiro: number
   campeaoCopa?: string
   viceCopa?: string
+  campeaoLibertadores?: string
+  campeaoSulAmericana?: string
+  vagasContinentais?: VagaContinental[]
 }
 
 export interface BuscaMercado {

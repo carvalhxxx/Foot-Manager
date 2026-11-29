@@ -55,6 +55,36 @@ export function FimDeTemporada({ fim, aoContinuar }: Props) {
       </div>
 
       {fim.campeaoCopa && fim.viceCopa && <p>{textos.copa.fimCampeao(fim.campeaoCopa, fim.viceCopa)}</p>}
+      {fim.campeaoLibertadores && <p>{textos.continentais.fimLibertadores(fim.campeaoLibertadores)}</p>}
+      {fim.campeaoSulAmericana && <p>{textos.continentais.fimSulAmericana(fim.campeaoSulAmericana)}</p>}
+      {fim.vagasContinentais && fim.vagasContinentais.length > 0 && (
+        <section className="cartao">
+          <h2>{textos.continentais.vagasTitulo(fim.proximoAno)}</h2>
+          <dl className="resumo-fim">
+            <dt>{textos.continentais.libertadoresGrupos}</dt>
+            <dd>
+              {fim.vagasContinentais
+                .filter((v) => v.destino === 'LibertadoresGrupos')
+                .map((v) => v.clubeNome)
+                .join(', ')}
+            </dd>
+            <dt>{textos.continentais.libertadoresPreliminar}</dt>
+            <dd>
+              {fim.vagasContinentais
+                .filter((v) => v.destino === 'LibertadoresPreliminar')
+                .map((v) => v.clubeNome)
+                .join(', ')}
+            </dd>
+            <dt>{textos.continentais.sulAmericana}</dt>
+            <dd>
+              {fim.vagasContinentais
+                .filter((v) => v.destino === 'SulAmericana')
+                .map((v) => v.clubeNome)
+                .join(', ')}
+            </dd>
+          </dl>
+        </section>
+      )}
       <p className="secundario">{t.resultadoFinanceiro(formatoDinheiro.format(fim.meuResultadoFinanceiro))}</p>
       <p className="secundario">{t.viradaDeAno(fim.aposentados, fim.revelacoes)}</p>
       <button type="button" className="botao botao-grande" onClick={aoContinuar}>

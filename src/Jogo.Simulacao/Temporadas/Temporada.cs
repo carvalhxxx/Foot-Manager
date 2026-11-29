@@ -95,7 +95,8 @@ public sealed class Temporada
         ulong seed,
         RegrasTemporada? regras = null,
         ConfiguracaoMotor? configuracao = null,
-        RegrasFinanceiras? financas = null)
+        RegrasFinanceiras? financas = null,
+        IReadOnlyList<Competicoes.VagaContinental>? vagasContinentais = null)
     {
         ArgumentNullException.ThrowIfNull(mundo);
 
@@ -112,6 +113,39 @@ public sealed class Temporada
         Copa = Copas.CopaDoBrasil.Cabe(mundo.ClubesNacionais.Count())
             ? new Copas.CopaDoBrasil(mundo, _seed ^ GeradorDeMundo.HashEstavel($"{Ano}/copa"))
             : null;
+        if (mundo.Divisoes.Count > 0 && mundo.Divisoes[0].ClubeIds.Count >= 16)
+        {
+            IReadOnlyList<string> brLib, brSula;
+            if (vagasContinentais is { Count: > 0 })
+            {
+                brLib = [.. vagasContinentais
+                    .Where(v => v.Destino is Simulacao.Competicoes.DestinoContinental.LibertadoresGrupos or Simulacao.Competicoes.DestinoContinental.LibertadoresPreliminar)
+                    .Select(v => v.ClubeId)];
+                brSula = [.. vagasContinentais
+                    .Where(v => v.Destino == Simulacao.Competicoes.DestinoContinental.SulAmericana)
+                    .Select(v => v.ClubeId)];
+            }
+            else
+            {
+                var serieA = mundo.Divisoes[0].ClubeIds
+                    .Select(mundo.Clube)
+                    .OrderByDescending(c => c.Reputacao)
+                    .ThenBy(c => c.Id, StringComparer.Ordinal)
+                    .Select(c => c.Id)
+                    .ToArray();
+                brLib = serieA[..7];
+                brSula = serieA[7..13];
+            }
+
+            Libertadores = new Simulacao.Competicoes.CompeticaoContinental(
+                Simulacao.Competicoes.TipoContinental.Libertadores, Ano,
+                Simulacao.Competicoes.CompeticaoContinental.MontarParticipantes(Simulacao.Competicoes.TipoContinental.Libertadores, brLib),
+                _seed ^ GeradorDeMundo.HashEstavel($"{Ano}/libertadores"));
+            SulAmericana = new Simulacao.Competicoes.CompeticaoContinental(
+                Simulacao.Competicoes.TipoContinental.SulAmericana, Ano,
+                Simulacao.Competicoes.CompeticaoContinental.MontarParticipantes(Simulacao.Competicoes.TipoContinental.SulAmericana, brSula),
+                _seed ^ GeradorDeMundo.HashEstavel($"{Ano}/sulamericana"));
+        }
         Estaduais = [.. mundo.Estaduais.Select(e =>
             new Estaduais.EstadualDaTemporada(e, _seed ^ GeradorDeMundo.HashEstavel($"{Ano}/estadual/{e.Id}")))];
         DatasEstaduais = Estaduais.Count == 0 ? 0 : Estaduais.Max(e => e.TotalDatas);
@@ -192,6 +226,12 @@ public sealed class Temporada
     /// <summary>Copa do Brasil da temporada (nula em mundos pequenos demais, como alguns de teste).</summary>
     public Copas.CopaDoBrasil? Copa { get; }
 
+    /// <summary>Copa Libertadores da temporada (nula em mundos pequenos demais).</summary>
+    public Competicoes.CompeticaoContinental? Libertadores { get; }
+
+    /// <summary>Copa Sul-Americana da temporada (nula em mundos pequenos demais).</summary>
+    public Competicoes.CompeticaoContinental? SulAmericana { get; }
+
     /// <summary>Etapa da Copa do Brasil pendente depois da rodada atual do Brasileirão (nula se não houver).</summary>
     public (Copas.FaseCopa Fase, int Perna)? CopaPendente =>
         Copa is not null && !EmEstaduais && RodadaAtual > 0
@@ -207,6 +247,24 @@ public sealed class Temporada
         foreach (var jogo in jogos.OrderBy(j => j.Rodada).ThenBy(j => j.Confronto))
         {
             (Copa ?? throw new InvalidOperationException("Esta temporada não tem Copa do Brasil.")).Registrar(jogo);
+        }
+    }
+
+    /// <summary>Recoloca os jogos das competições continentais vindos de um save.</summary>
+    public void RestaurarContinentais(
+        IEnumerable<Competicoes.JogoContinental> libertadores,
+        IEnumerable<Competicoes.JogoContinental> sulAmericana)
+    {
+        ArgumentNullException.ThrowIfNull(libertadores);
+        ArgumentNullException.ThrowIfNull(sulAmericana);
+        foreach (var j in libertadores.OrderBy(j => j.Rodada).ThenBy(j => j.Confronto))
+        {
+            Libertadores?.Registrar(j);
+        }
+
+        foreach (var j in sulAmericana.OrderBy(j => j.Rodada).ThenBy(j => j.Confronto))
+        {
+            SulAmericana?.Registrar(j);
         }
     }
     public bool Encerrada => !EmEstaduais && CopaPendente is null && RodadaAtual >= TotalRodadas;
@@ -531,8 +589,65 @@ public sealed class Temporada
             DefinirPlayoffSePronto(competicao);
         }
 
+        JogarContinentaisDepoisDa(RodadaAtual);
         return new RelatorioRodada(emAndamento.Rodada, jogosPorDivisao);
     }
+
+    /// <summary>Simula a etapa das competições continentais (Libertadores e Sul-Americana) nas datas livres do calendário.</summary>
+    private void JogarContinentaisDepoisDa(int rodada)
+    {
+        if (Simulacao.Competicoes.CompeticaoContinental.EtapaDepoisDa(rodada) is not { } etapa)
+        {
+            return;
+        }
+
+        foreach (var cont in new[] { Libertadores, SulAmericana })
+        {
+            if (cont is null)
+            {
+                continue;
+            }
+
+            var jogos = cont.Jogos(etapa.Fase, etapa.Perna);
+            for (var i = 0; i < jogos.Count; i++)
+            {
+                var (confronto, mandanteId, visitanteId) = jogos[i];
+                var mandante = ObterClubeContinental(mandanteId);
+                var visitante = ObterClubeContinental(visitanteId);
+                var em = Escalar(mandante);
+                var ev = Escalar(visitante);
+                var resultado = MotorDePartida.SimularRapido(em, ev,
+                    new GeradorAleatorio(Semente($"cont-{cont.Tipo}", rodada, i + 1)),
+                    condicoes: confronto.JogoUnico ? new CondicoesPartida(CampoNeutro: true) : null,
+                    configuracao: Configuracao);
+
+                var decide = confronto.JogoUnico || etapa.Perna == 2;
+                var empatado = etapa.Perna == 1
+                    ? resultado.GolsMandante == resultado.GolsVisitante
+                    : confronto.Ida!.GolsMandante + resultado.GolsVisitante == confronto.Ida.GolsVisitante + resultado.GolsMandante;
+                (int, int)? penaltis = null;
+                if (decide && empatado)
+                {
+                    var disputa = Copas.Penaltis.Disputar(em.Titulares, em.CobradorId, ev.Titulares, ev.CobradorId,
+                        new GeradorAleatorio(Semente($"cont-pen-{cont.Tipo}", rodada, i + 1)));
+                    penaltis = (disputa.Mandante, disputa.Visitante);
+                }
+
+                cont.Registrar(new Simulacao.Competicoes.JogoContinental(etapa.Fase, confronto.Indice, etapa.Perna, rodada,
+                    mandanteId, visitanteId, resultado.GolsMandante, resultado.GolsVisitante, penaltis?.Item1, penaltis?.Item2));
+
+                if (confronto.Vencedor is { } vencedor && _mundo.Clubes.Any(c => c.Id == vencedor))
+                {
+                    _mundo.Clube(vencedor).Lancar(CategoriaFinanceira.Premiacao, cont.PremioPorAvancar(etapa.Fase));
+                }
+            }
+        }
+    }
+
+    private Clube ObterClubeContinental(string id) =>
+        Simulacao.Competicoes.CatalogoContinental.Buscar(id) is { } ext
+            ? Simulacao.Competicoes.CatalogoContinental.CriarClubeTemporario(ext, Ano, _seed)
+            : _mundo.Clube(id);
 
     /// <summary>Monta a próxima data de estaduais: todos os estaduais que ainda têm jogo nela.</summary>
     private RodadaEmAndamento IniciarDataEstadual(

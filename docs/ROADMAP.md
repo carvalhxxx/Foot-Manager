@@ -13,7 +13,7 @@ _(nada)_
 
 ## Backlog (MVP · Fase 1)
 
-- **Competições continentais:** Libertadores e Sul-Americana disputadas, usando `VagasContinentais` (D-037) com o campeão e o vice da Copa do Brasil para classificar os brasileiros a cada ano.
+_(concluído!)_
 
 ## Fase 2 (depois do lançamento do MVP)
 - **2.0 Calendário real:** datas, meses, jogos no meio de semana (pré-requisito do resto).
@@ -28,6 +28,9 @@ _(nada)_
 Mobile, saves na nuvem, ligas online entre amigos, modelo freemium/assinatura.
 
 ## Feito
+
+### Competições continentais (Libertadores e Sul-Americana) · M
+- Libertadores e Sul-Americana em chave de 16 clubes (Oitavas, Quartas e Semifinal em ida e volta + Final em jogo único campo neutro, com pênaltis no empate do agregado), completadas por 19 clubes sul-americanos gerados pela seed. Disputadas nas datas livres do meio de semana (`10, 12, 16, 18, 22, 24 e 35`), com premiação em escala real. Na virada de temporada, `VagasContinentais` (D-037) distribui as vagas do ano seguinte usando a tabela da Série A, Copa do Brasil e campeões continentais. Aba "Continentais" na Classificação e resumo de campeões e classificados no Fim de Temporada (D-048).
 
 ### Copa do Brasil ao vivo e pênaltis lance a lance · M
 - Copa do Brasil jogada em etapa própria no meio de semana (quando o clube do jogador participa; quando não participa, simulada automaticamente na virada da rodada), com escalação/tática antes do jogo, placar agregado ao vivo e pênaltis cobrança a cobrança. Modal próprio para reordenar os batedores em campo antes da disputa (também disponível nos mata-matas dos Estaduais) (D-047).

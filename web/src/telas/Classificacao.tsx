@@ -1,5 +1,5 @@
 import { Escudo } from '../componentes/Escudo'
-import type { Classificacao as ClassificacaoDto, Copa, Estaduais as EstaduaisDto } from '../nucleo/contrato'
+import type { Classificacao as ClassificacaoDto, Continentais, Copa, Estaduais as EstaduaisDto } from '../nucleo/contrato'
 import { ChaveamentoCopa } from './ChaveamentoCopa'
 import { Estaduais } from './Estaduais'
 import { textos } from '../textos'
@@ -14,6 +14,10 @@ interface Props {
   copa?: Copa
   /** A temporada tem Copa do Brasil (mostra a aba). */
   temCopa?: boolean
+  /** Competições continentais (Libertadores e Sul-Americana), quando a aba está aberta. */
+  continentais?: Continentais
+  /** A temporada tem competições continentais (mostra a aba). */
+  temContinentais?: boolean
   /** Estaduais, quando a aba dos estaduais está aberta. */
   estaduais?: EstaduaisDto
   /** A temporada tem estaduais (mostra a aba). */
@@ -24,6 +28,9 @@ interface Props {
 /** Id da aba da Copa na lista de abas da classificação. */
 export const ABA_COPA = 'copa'
 
+/** Id da aba das competições continentais. */
+export const ABA_CONTINENTAIS = 'continentais'
+
 /** Id da aba dos estaduais. */
 export const ABA_ESTADUAIS = 'estaduais'
 
@@ -33,7 +40,19 @@ function zona(posicao: number, c: ClassificacaoDto): string | undefined {
   return z ? `zona-${z.tipo}` : undefined
 }
 
-export function Classificacao({ divisoes, selecionada, aoSelecionar, classificacao, copa, temCopa, estaduais, temEstaduais, meuClubeId }: Props) {
+export function Classificacao({
+  divisoes,
+  selecionada,
+  aoSelecionar,
+  classificacao,
+  copa,
+  temCopa,
+  continentais,
+  temContinentais,
+  estaduais,
+  temEstaduais,
+  meuClubeId,
+}: Props) {
   const t = textos.classificacao
 
   return (
@@ -64,6 +83,17 @@ export function Classificacao({ divisoes, selecionada, aoSelecionar, classificac
               {textos.copa.aba}
             </button>
           )}
+          {temContinentais && (
+            <button
+              type="button"
+              role="tab"
+              aria-selected={selecionada === ABA_CONTINENTAIS}
+              className={`pilula ${selecionada === ABA_CONTINENTAIS ? 'pilula-ativa' : ''}`}
+              onClick={() => aoSelecionar(ABA_CONTINENTAIS)}
+            >
+              {textos.continentais.aba}
+            </button>
+          )}
           {temEstaduais && (
             <button
               type="button"
@@ -80,6 +110,21 @@ export function Classificacao({ divisoes, selecionada, aoSelecionar, classificac
 
       {estaduais ? (
         <Estaduais estaduais={estaduais} meuClubeId={meuClubeId} />
+      ) : continentais ? (
+        <div className="continentais">
+          {continentais.libertadores && (
+            <section className="cartao">
+              <h2>{continentais.libertadores.nome}</h2>
+              <ChaveamentoCopa copa={{ fases: continentais.libertadores.fases, cabecas: [], campeaoNome: continentais.libertadores.campeaoNome }} />
+            </section>
+          )}
+          {continentais.sulAmericana && (
+            <section className="cartao">
+              <h2>{continentais.sulAmericana.nome}</h2>
+              <ChaveamentoCopa copa={{ fases: continentais.sulAmericana.fases, cabecas: [], campeaoNome: continentais.sulAmericana.campeaoNome }} />
+            </section>
+          )}
+        </div>
       ) : copa ? (
         <ChaveamentoCopa copa={copa} />
       ) : (

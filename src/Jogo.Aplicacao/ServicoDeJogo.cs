@@ -289,6 +289,48 @@ public sealed class ServicoDeJogo
             copa.Campeao is { } campeao ? c.Mundo.Clube(campeao).Nome : null);
     });
 
+    /// <summary>Chaveamentos da Libertadores e da Sul-Americana da temporada.</summary>
+    public Resposta<ContinentaisDto> Continentais() => ComCarreira(c =>
+    {
+        (string Nome, string Sigla) Info(string id) =>
+            Simulacao.Competicoes.CatalogoContinental.Buscar(id) is { } ext
+                ? (ext.Nome, ext.Sigla)
+                : (c.Mundo.Clube(id).Nome, c.Mundo.Clube(id).Sigla);
+
+        CompeticaoContinentalDto? Converter(Simulacao.Competicoes.CompeticaoContinental? cont)
+        {
+            if (cont is null)
+            {
+                return null;
+            }
+
+            var fases = cont.FasesDefinidas.Select(f => new FaseCopaDto(
+                f.ToString(), f == Simulacao.Competicoes.FaseContinental.Final,
+                Simulacao.Competicoes.CompeticaoContinental.RodadaDaEtapa(f, 1),
+                f == Simulacao.Competicoes.FaseContinental.Final ? null : Simulacao.Competicoes.CompeticaoContinental.RodadaDaEtapa(f, 2),
+                [.. cont.Confrontos(f).Select(x =>
+                {
+                    var (aNome, aSigla) = Info(x.ClubeA);
+                    var (bNome, bSigla) = Info(x.ClubeB);
+                    var decisivo = x.JogoUnico ? x.Ida : x.Volta;
+                    int? penA = null, penB = null;
+                    if (decisivo?.PenaltisMandante is { } pm && decisivo.PenaltisVisitante is { } pv)
+                    {
+                        (penA, penB) = decisivo.MandanteId == x.ClubeA ? (pm, pv) : (pv, pm);
+                    }
+
+                    return new ConfrontoCopaDto(aNome, aSigla, bNome, bSigla,
+                        x.Ida?.GolsMandante, x.Ida?.GolsVisitante, x.Volta?.GolsVisitante, x.Volta?.GolsMandante,
+                        penA, penB, x.Vencedor is { } v ? Info(v).Sigla : null,
+                        x.ClubeA == c.Clube.Id || x.ClubeB == c.Clube.Id);
+                })])).ToArray();
+            return new CompeticaoContinentalDto(cont.Tipo.ToString(), cont.Nome, fases,
+                cont.Campeao is { } camp ? Info(camp).Nome : null);
+        }
+
+        return new ContinentaisDto(Converter(c.Temporada.Libertadores), Converter(c.Temporada.SulAmericana));
+    });
+
     public Resposta<IReadOnlyList<JogadorDto>> Elenco() => ComCarreira<IReadOnlyList<JogadorDto>>(c =>
     {
         var numeros = NumerosDaTemporada(c);
@@ -750,6 +792,9 @@ public sealed class ServicoDeJogo
             : meuResumo.CampeaoId == c.Clube.Id ? "titulo"
             : null;
 
+        string NomeClubeOuExt(string id) =>
+            Simulacao.Competicoes.CatalogoContinental.Buscar(id) is { } ext ? ext.Nome : c.Mundo.Clube(id).Nome;
+
         return new FimDeTemporadaDto(
             resultado.Ano,
             [.. resultado.Divisoes.Select(d => new ResumoDivisaoDto(
@@ -766,7 +811,11 @@ public sealed class ServicoDeJogo
             c.Mundo.TemporadaAtual,
             resultado.Extratos[c.Clube.Id].Values.Sum(),
             resultado.CampeaoCopa is { } cc ? c.Mundo.Clube(cc).Nome : null,
-            resultado.ViceCopa is { } vc ? c.Mundo.Clube(vc).Nome : null);
+            resultado.ViceCopa is { } vc ? c.Mundo.Clube(vc).Nome : null,
+            resultado.CampeaoLibertadores is { } cl ? NomeClubeOuExt(cl) : null,
+            resultado.CampeaoSulAmericana is { } cs ? NomeClubeOuExt(cs) : null,
+            resultado.VagasContinentais is null ? null : [.. resultado.VagasContinentais.Select(v =>
+                new VagaContinentalDto(c.Mundo.Clube(v.ClubeId).Nome, v.Destino.ToString(), v.Origem.ToString()))]);
     });
 
     // ------------------------------------------------------------------ apoio

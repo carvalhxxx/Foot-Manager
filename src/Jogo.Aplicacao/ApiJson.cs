@@ -49,6 +49,8 @@ public sealed class ApiJson
 
     public string Copa() => Json(_servico.Copa());
 
+    public string Continentais() => Json(_servico.Continentais());
+
     public string Estaduais() => Json(_servico.Estaduais());
 
     public string IniciarAoVivo() => Json(_servico.IniciarAoVivo());
@@ -105,6 +107,7 @@ public sealed class ApiJson
     private static string Json(Resposta<EstaduaisDto> r) => JsonSerializer.Serialize(r, ContratoJson.Default.RespostaEstaduaisDto);
 
     private static string Json(Resposta<CopaDto> r) => JsonSerializer.Serialize(r, ContratoJson.Default.RespostaCopaDto);
+    private static string Json(Resposta<ContinentaisDto> r) => JsonSerializer.Serialize(r, ContratoJson.Default.RespostaContinentaisDto);
     private static string Json(Resposta<AoVivoDto> r) => JsonSerializer.Serialize(r, ContratoJson.Default.RespostaAoVivoDto);
     private static string Json(Resposta<FinancasDto> r) => JsonSerializer.Serialize(r, ContratoJson.Default.RespostaFinancasDto);
     private static string Json(Resposta<SaveDto> r) => JsonSerializer.Serialize(r, ContratoJson.Default.RespostaSaveDto);

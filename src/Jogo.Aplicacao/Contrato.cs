@@ -177,6 +177,10 @@ public sealed record FaseCopaDto(string Fase, bool JogoUnico, int RodadaIda, int
 
 public sealed record CopaDto(IReadOnlyList<FaseCopaDto> Fases, IReadOnlyList<string> Cabecas, string? CampeaoNome);
 
+public sealed record CompeticaoContinentalDto(string Tipo, string Nome, IReadOnlyList<FaseCopaDto> Fases, string? CampeaoNome);
+
+public sealed record ContinentaisDto(CompeticaoContinentalDto? Libertadores, CompeticaoContinentalDto? SulAmericana);
+
 // ------------------------------------------------------------------ estaduais
 
 public sealed record GrupoEstadualDto(string Nome, IReadOnlyList<LinhaTabelaDto> Linhas);
@@ -319,10 +323,14 @@ public sealed record ZonaDto(string Tipo, int De, int Ate);
 
 public sealed record ResumoDivisaoDto(string Nome, string Campeao, IReadOnlyList<string> Promovidos, IReadOnlyList<string> Rebaixados, ArtilheiroDto? Artilheiro);
 
+public sealed record VagaContinentalDto(string ClubeNome, string Destino, string Origem);
+
 public sealed record FimDeTemporadaDto(
     int Ano, IReadOnlyList<ResumoDivisaoDto> Divisoes, int MinhaPosicao, string MinhaDivisao,
     string? Movimento, int Aposentados, int Revelacoes, int ProximoAno, decimal MeuResultadoFinanceiro,
-    string? CampeaoCopa = null, string? ViceCopa = null);
+    string? CampeaoCopa = null, string? ViceCopa = null,
+    string? CampeaoLibertadores = null, string? CampeaoSulAmericana = null,
+    IReadOnlyList<VagaContinentalDto>? VagasContinentais = null);
 
 /// <summary>Filtros da busca no mercado (todos opcionais).</summary>
 public sealed record BuscaMercadoDto(string? Posicao, int ForcaMinima, decimal? PrecoMaximo, bool ApenasLivres);
@@ -357,5 +365,6 @@ public sealed record OfertaDto(int JogadorId, string? ClubeNome, decimal Valor, 
 [JsonSerializable(typeof(Resposta<ClassificacaoDto>))]
 [JsonSerializable(typeof(Resposta<FimDeTemporadaDto>))]
 [JsonSerializable(typeof(Resposta<CopaDto>))]
+[JsonSerializable(typeof(Resposta<ContinentaisDto>))]
 [JsonSerializable(typeof(Resposta<EstaduaisDto>))]
 internal sealed partial class ContratoJson : JsonSerializerContext;

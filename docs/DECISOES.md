@@ -262,3 +262,11 @@ Formato curto: contexto → decisão → consequência. Quando houver decisões 
   - **Pênaltis ao vivo (`DisputaPenaltisEmAndamento`):** compartilha a lógica e a seed de `Penaltis.cs` (mesmo resultado no modo rápido e ao vivo com a ordem padrão). Quando um jogo decisivo do jogador empata no agregado (na Copa ou nos Estaduais), o jogo pausa (`pausa: 'penaltis'`) e abre um modal listando os jogadores em campo (posição, finalização, condição) na ordem sugerida, permitindo subir/descer batedores antes de iniciar as cobranças lance a lance.
   - **Save:** `CopaPendente` é derivável de `RodadaAtual` + `Copa.Disputados`; o formato do save não muda.
 - **Consequência:** o jogador escala e decide a Copa do Brasil ao vivo com placar agregado em tempo real e disputa de pênaltis interativa, sem quebrar saves antigos nem a calibração.
+
+### D-048 · Competições continentais: Libertadores e Sul-Americana (2026-11-28)
+- **Contexto:** o último item do backlog do MVP era disputar Libertadores e Sul-Americana e ligar `VagasContinentais` (D-037) na virada de temporada.
+- **Decisão:**
+  - **Formato:** chave de 16 clubes em cada torneio (Oitavas, Quartas e Semifinal em ida e volta; Final em jogo único e campo neutro; pênaltis no empate do agregado, sem gol fora). Os brasileiros classificados são completados por 19 clubes sul-americanos de `CatalogoContinental`, com elencos gerados deterministicamente pela seed em memória (sem aumentar `dados/definicoes` nem o save).
+  - **Calendário:** 7 datas livres da Copa do Brasil (depois das rodadas `10, 12, 16, 18, 22, 24 e 35`), simuladas deterministicamente com `MotorDePartida` + `Penaltis`, pagando premiação aos brasileiros que avançam.
+  - **Classificação anual:** na 1ª temporada entram pela reputação na Série A (top 7 Libertadores, 8º–13º Sul-Americana). Na virada de temporada, `FimDeTemporada` chama `VagasContinentais.Distribuir` com Série A, rebaixados, campeões continentais brasileiros e finalistas da Copa do Brasil, alimentando a temporada seguinte e exibindo o quadro de classificados no Fim de Temporada.
+- **Consequência:** fecha o backlog do MVP (Fase 1). A aba "Continentais" na Classificação mostra os dois chaveamentos. Jogar partidas continentais ao vivo e altitude ficam para a Fase 2F.

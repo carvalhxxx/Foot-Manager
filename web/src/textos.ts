@@ -317,6 +317,15 @@ export const textos = {
     aba: 'Copa do Brasil',
     fimCampeao: (campeao: string, vice: string) => `Copa do Brasil: ${campeao} campeão, ${vice} vice.`,
   },
+  continentais: {
+    aba: 'Continentais',
+    fimLibertadores: (campeao: string) => `🏆 Libertadores: ${campeao} campeão.`,
+    fimSulAmericana: (campeao: string) => `🏆 Sul-Americana: ${campeao} campeão.`,
+    vagasTitulo: (ano: number) => `Classificados para ${ano}`,
+    libertadoresGrupos: 'Libertadores (grupos)',
+    libertadoresPreliminar: 'Libertadores (preliminar)',
+    sulAmericana: 'Sul-Americana',
+  },
   estaduais: {
     titulo: 'Estaduais',
     aba: 'Estaduais',
