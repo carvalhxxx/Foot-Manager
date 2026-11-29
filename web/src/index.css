@@ -1,33 +1,33 @@
 /* Tema: variáveis de cor. Claro por padrão; escuro via [data-tema='escuro'] (ver src/tema.ts). */
 :root {
-  --fundo: #f4f6f3;
-  --superficie: #ffffff;
-  --superficie-2: #eef2ec;
-  --texto: #18211b;
-  --texto-suave: #5b665e;
-  --borda: #dbe2d8;
-  --destaque: #1f8a4c;
+  --fundo: #0e3d20;
+  --superficie: #f7faf7;
+  --superficie-2: #e5efe6;
+  --texto: #102016;
+  --texto-suave: #3e5746;
+  --borda: #9fb8a5;
+  --destaque: #186a3b;
   --destaque-texto: #ffffff;
   --perigo: #b42318;
-  --sombra: 0 1px 2px rgb(16 24 18 / 6%), 0 4px 16px rgb(16 24 18 / 6%);
+  --sombra: 0 2px 0 rgb(0 0 0 / 28%), 0 6px 18px rgb(0 0 0 / 25%);
 
   color-scheme: light;
-  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-  line-height: 1.5;
+  font-family: Tahoma, Verdana, 'Segoe UI', Arial, sans-serif;
+  line-height: 1.4;
   -webkit-font-smoothing: antialiased;
 }
 
 :root[data-tema='escuro'] {
-  --fundo: #0f1411;
-  --superficie: #171e19;
-  --superficie-2: #1e2721;
-  --texto: #e6ede7;
-  --texto-suave: #97a39a;
-  --borda: #2a352d;
-  --destaque: #3fbf73;
-  --destaque-texto: #0b1a10;
+  --fundo: #081f11;
+  --superficie: #112218;
+  --superficie-2: #183022;
+  --texto: #e7f2ea;
+  --texto-suave: #99b5a2;
+  --borda: #2d4e39;
+  --destaque: #2ca85d;
+  --destaque-texto: #07190d;
   --perigo: #f97066;
-  --sombra: 0 1px 2px rgb(0 0 0 / 40%);
+  --sombra: 0 2px 0 rgb(0 0 0 / 55%), 0 6px 18px rgb(0 0 0 / 45%);
 
   color-scheme: dark;
 }
@@ -38,7 +38,15 @@
 
 body {
   margin: 0;
-  background: var(--fundo);
+  background-color: var(--fundo);
+  background-image:
+    repeating-linear-gradient(
+      90deg,
+      rgb(255 255 255 / 2.5%) 0,
+      rgb(255 255 255 / 2.5%) 48px,
+      transparent 48px,
+      transparent 96px
+    );
   color: var(--texto);
 }
 
@@ -1899,4 +1907,141 @@ select {
   padding-left: 0.6rem;
   border-left: 3px solid var(--destaque);
   line-height: 1.35;
+}
+
+/* ==========================================================================
+   Estilo Clássico Nostálgico de Mesa (Anos 2000)
+   ========================================================================== */
+
+.cartao {
+  border-radius: 4px;
+  border: 2px solid var(--borda);
+  box-shadow: var(--sombra);
+}
+
+.cartao > h2 {
+  background: linear-gradient(180deg, #1d6f3f 0%, #124d2b 100%);
+  color: #ffffff;
+  font-size: 0.82rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 6px 10px;
+  margin: -14px -14px 12px;
+  border-bottom: 2px solid #0b331c;
+  border-radius: 2px 2px 0 0;
+  text-shadow: 0 1px 1px rgb(0 0 0 / 45%);
+}
+
+:root[data-tema='escuro'] .cartao > h2 {
+  background: linear-gradient(180deg, #1b5c36 0%, #0f3a21 100%);
+  border-bottom-color: #071e11;
+}
+
+.tabela {
+  border-collapse: collapse;
+  font-size: 0.84rem;
+  font-variant-numeric: tabular-nums;
+  border: 1px solid var(--borda);
+}
+
+.tabela thead th {
+  background: linear-gradient(180deg, #215e38 0%, #144024 100%);
+  color: #ffffff;
+  font-size: 0.74rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 6px 8px;
+  border-bottom: 2px solid #0b2916;
+  border-right: 1px solid rgb(255 255 255 / 15%);
+}
+
+.tabela tbody td {
+  padding: 5px 8px;
+  border-bottom: 1px solid var(--borda);
+  border-right: 1px solid rgb(0 0 0 / 6%);
+}
+
+.tabela tbody tr:nth-child(even) {
+  background: var(--superficie-2);
+}
+
+.tabela tbody tr:hover {
+  background: #fff7cc;
+}
+
+:root[data-tema='escuro'] .tabela tbody tr:hover {
+  background: #234530;
+}
+
+.botao {
+  border-radius: 4px;
+  border: 1px solid #0d4023;
+  background: linear-gradient(180deg, #258d51 0%, #166537 100%);
+  color: #ffffff;
+  font-weight: 700;
+  text-shadow: 0 1px 1px rgb(0 0 0 / 35%);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 28%), 0 2px 0 rgb(0 0 0 / 25%);
+}
+
+.botao:hover:not(:disabled) {
+  filter: brightness(1.07);
+}
+
+.botao:active:not(:disabled) {
+  transform: translateY(1px);
+  box-shadow: inset 0 1px 2px rgb(0 0 0 / 30%);
+}
+
+.botao-secundario {
+  background: linear-gradient(180deg, var(--superficie) 0%, var(--superficie-2) 100%);
+  color: var(--texto);
+  border-color: var(--borda);
+  text-shadow: none;
+}
+
+.pilula {
+  border-radius: 3px;
+  border: 1px solid var(--borda);
+  font-weight: 600;
+  font-size: 0.8rem;
+}
+
+.pilula-ativa {
+  background: linear-gradient(180deg, #f5c400 0%, #d4a300 100%);
+  color: #111111;
+  border-color: #9e7800;
+  text-shadow: none;
+}
+
+.barra-topo {
+  border-bottom: 3px solid #f5c400;
+  box-shadow: 0 3px 10px rgb(0 0 0 / 35%);
+}
+
+.aba {
+  border-radius: 4px 4px 0 0;
+  border: 1px solid transparent;
+  font-weight: 700;
+  font-size: 0.84rem;
+}
+
+.aba-ativa {
+  background: #f5c400;
+  color: #111111;
+  border-color: #b89100;
+}
+
+.cabecalho h1 {
+  color: #ffffff;
+  text-shadow: 0 2px 3px rgb(0 0 0 / 50%);
+}
+
+.cabecalho p {
+  color: #d6eadb;
+}
+
+.numero-destaque {
+  border-radius: 4px;
+  border: 2px solid var(--borda);
+  box-shadow: var(--sombra);
 }
