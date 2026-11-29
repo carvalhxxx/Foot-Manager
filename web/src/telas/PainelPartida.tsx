@@ -128,6 +128,17 @@ export function PainelPartida({ estado, caixa, acoes }: Props) {
         )}
       </section>
 
+      {estado.noticias && estado.noticias.length > 0 && (
+        <section className="cartao" aria-label={t.jornal}>
+          <h2>{t.jornal}</h2>
+          <ul className="lista-noticias">
+            {estado.noticias.map((n, i) => (
+              <li key={`${n.categoria}-${i}`}>{n.manchete}</li>
+            ))}
+          </ul>
+        </section>
+      )}
+
       {estado.janelaAberta && <p className="aviso-destaque">{t.janelaAberta}</p>}
       {estado.contratosAcabando > 0 && <p className="aviso-destaque">{t.contratosAcabando(estado.contratosAcabando)}</p>}
       {estado.ajustesNaEscalacao.length > 0 && (

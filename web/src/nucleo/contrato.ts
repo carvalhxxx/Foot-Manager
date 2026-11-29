@@ -112,6 +112,27 @@ export interface Estado {
   continental?: ContinentalEstado
   /** Propostas recebidas por jogadores do seu elenco na janela (D-052). */
   propostasRecebidas?: PropostaRecebida[]
+  /** Manchetes curtas geradas na última rodada (2A). */
+  noticias?: Noticia[]
+}
+
+export interface Noticia {
+  categoria: string
+  manchete: string
+}
+
+export interface PremioJogador {
+  jogadorNome: string
+  clubeSigla: string
+  detalhe: string
+}
+
+export interface PremiosDivisao {
+  divisaoNome: string
+  craque?: PremioJogador
+  artilheiro?: PremioJogador
+  melhorGoleiro?: PremioJogador
+  revelacao?: PremioJogador
 }
 
 /** Estaduais: jogados em datas antes da 1ª rodada do Brasileirão (D-042). */
@@ -653,6 +674,7 @@ export interface FimDeTemporada {
   metaCumprida?: boolean
   propostas?: ClubeResumo[]
   historico?: RegistroDeCarreira[]
+  premios?: PremiosDivisao
 }
 
 export interface BuscaMercado {

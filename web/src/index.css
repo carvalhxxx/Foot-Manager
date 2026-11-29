@@ -1884,3 +1884,19 @@ select {
 }
 
 /* ------------------------------------------------------------------ layout limpo por aba */
+
+.lista-noticias {
+  list-style: none;
+  padding: 0;
+  margin: 0.4rem 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  font-size: 0.9rem;
+}
+
+.lista-noticias li {
+  padding-left: 0.6rem;
+  border-left: 3px solid var(--destaque);
+  line-height: 1.35;
+}

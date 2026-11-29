@@ -17,7 +17,7 @@ _(concluído!)_
 
 ## Fase 2 (depois do lançamento do MVP)
 - **2.0 Calendário real:** datas, meses, jogos no meio de semana (pré-requisito do resto).
-- **2A Carreira:** notícias/jornal, prêmios da temporada, categorias de base. (Diretoria, metas, confiança, demissão, propostas e histórico: feito em D-049.)
+- **2A Carreira:** _(concluído! Diretoria em D-049, Base em D-053, Prêmios e Jornal em D-055.)_
 - **2B Editor** de ligas, clubes e jogadores + importação/exportação de patches.
 - **2C Competições:** _(Série D concluída em D-054!)_
 - **2D Estádio e economia:** estado do gramado, empréstimo bancário. (Ampliação do estádio, CT/base e foco de treino simples: feito em D-050.)
@@ -28,6 +28,10 @@ _(concluído!)_
 Mobile, saves na nuvem, ligas online entre amigos, modelo freemium/assinatura.
 
 ## Feito
+
+### Prêmios da temporada e Jornal da rodada (2A) · P/M
+- **Prêmios da temporada:** Bola de Ouro (Craque), Artilheiro, Melhor Goleiro (defesa menos vazada) e Revelação (≤ 21 anos) calculados deterministicamente no encerramento da temporada e exibidos na tela de Fim de Temporada (`PremiosDaTemporada.cs`).
+- **Jornal da rodada:** feed curto de manchetes automáticas no painel Início (goleadas, zebras, maiores contratações, crise em clubes grandes no Z4 e liderança da divisão), sem inflar o save (`JornalDaRodada.cs`) (D-055).
 
 ### Série D (2C) · M
 - 20 clubes reais tradicionais dos 11 estados do jogo (Portuguesa, Joinville, Tombense, Bangu, Noroeste, São José-RS, Ferroviário, Velo Clube, Nova Iguaçu, FC Cascavel, Retrô, Aparecidense, Marcílio Dias, Jacuipense, Anapolina, Madureira, Pouso Alegre, Cianorte, Juazeirense e Águia de Marabá), com elencos reais já presentes nos dados dos Estaduais, em turno e returno; 4 sobem para a Série C e a Série C passa a rebaixar 4.

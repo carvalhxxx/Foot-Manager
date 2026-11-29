@@ -107,7 +107,9 @@ public sealed class ServicoDeJogo
             new DiretoriaDto(c.Confianca, c.MetaPosicao, c.MetaDescricao, c.Demitido,
                 [.. c.Propostas.Select(id => Resumir(c.Mundo.Clube(id)))]),
             ContinentalDe(c),
-            PropostasRecebidasDe(c));
+            PropostasRecebidasDe(c),
+            [.. JornalDaRodada.Gerar(c.Temporada, c.Mundo, c.UltimasTransferencias, competicao.Divisao.Id)
+                .Select(n => new NoticiaDto(n.Categoria, n.Manchete))]);
     });
 
     private static IReadOnlyList<PropostaRecebidaDto>? PropostasRecebidasDe(Carreira c)
@@ -923,6 +925,7 @@ public sealed class ServicoDeJogo
         var nomes = NomesDosJogadores(c.Mundo);
         var minha = c.MinhaCompeticao;
         var minhaLinha = c.Temporada.Tabela(minha.Divisao.Id).First(l => l.ClubeId == c.Clube.Id);
+        var premios = PremiosDaTemporada.Calcular(c.Temporada, c.Mundo, minha.Divisao.Id);
         var metaAntes = c.MetaPosicao;
         var resultado = c.EncerrarTemporada();
 
@@ -958,7 +961,13 @@ public sealed class ServicoDeJogo
                 new VagaContinentalDto(c.Mundo.Clube(v.ClubeId).Nome, v.Destino.ToString(), v.Origem.ToString()))],
             minhaLinha.Posicao <= metaAntes,
             [.. c.Propostas.Select(id => Resumir(c.Mundo.Clube(id)))],
-            [.. c.Historico.Select(h => new RegistroDeCarreiraDto(h.Ano, h.ClubeNome, h.DivisaoNome, h.Posicao, h.Titulos))]);
+            [.. c.Historico.Select(h => new RegistroDeCarreiraDto(h.Ano, h.ClubeNome, h.DivisaoNome, h.Posicao, h.Titulos))],
+            new PremiosDivisaoDto(
+                premios.DivisaoNome,
+                premios.Craque is { } cr ? new PremioJogadorDto(cr.JogadorNome, cr.ClubeSigla, cr.Detalhe) : null,
+                premios.Artilheiro is { } ar ? new PremioJogadorDto(ar.JogadorNome, ar.ClubeSigla, ar.Detalhe) : null,
+                premios.MelhorGoleiro is { } mg ? new PremioJogadorDto(mg.JogadorNome, mg.ClubeSigla, mg.Detalhe) : null,
+                premios.Revelacao is { } rv ? new PremioJogadorDto(rv.JogadorNome, rv.ClubeSigla, rv.Detalhe) : null));
     });
 
     // ------------------------------------------------------------------ apoio

@@ -56,6 +56,46 @@ export function FimDeTemporada({ fim, aoContinuar, aoAceitarProposta }: Props) {
         ))}
       </div>
 
+      {fim.premios && (
+        <section className="cartao">
+          <h2>{t.premiosTitulo(fim.premios.divisaoNome)}</h2>
+          <dl className="resumo-fim">
+            {fim.premios.craque && (
+              <>
+                <dt>{t.premioCraque}</dt>
+                <dd>
+                  <strong>{fim.premios.craque.jogadorNome}</strong> ({fim.premios.craque.clubeSigla}) · {fim.premios.craque.detalhe}
+                </dd>
+              </>
+            )}
+            {fim.premios.artilheiro && (
+              <>
+                <dt>{t.premioArtilheiro}</dt>
+                <dd>
+                  <strong>{fim.premios.artilheiro.jogadorNome}</strong> ({fim.premios.artilheiro.clubeSigla}) · {fim.premios.artilheiro.detalhe}
+                </dd>
+              </>
+            )}
+            {fim.premios.melhorGoleiro && (
+              <>
+                <dt>{t.premioGoleiro}</dt>
+                <dd>
+                  <strong>{fim.premios.melhorGoleiro.jogadorNome}</strong> ({fim.premios.melhorGoleiro.clubeSigla}) · {fim.premios.melhorGoleiro.detalhe}
+                </dd>
+              </>
+            )}
+            {fim.premios.revelacao && (
+              <>
+                <dt>{t.premioRevelacao}</dt>
+                <dd>
+                  <strong>{fim.premios.revelacao.jogadorNome}</strong> ({fim.premios.revelacao.clubeSigla}) · {fim.premios.revelacao.detalhe}
+                </dd>
+              </>
+            )}
+          </dl>
+        </section>
+      )}
+
       {fim.campeaoCopa && fim.viceCopa && <p>{textos.copa.fimCampeao(fim.campeaoCopa, fim.viceCopa)}</p>}
       {fim.campeaoLibertadores && <p>{textos.continentais.fimLibertadores(fim.campeaoLibertadores)}</p>}
       {fim.campeaoSulAmericana && <p>{textos.continentais.fimSulAmericana(fim.campeaoSulAmericana)}</p>}

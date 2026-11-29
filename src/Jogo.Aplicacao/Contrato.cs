@@ -61,7 +61,19 @@ public sealed record EstadoDto(
     EstaduaisEstadoDto? Estaduais = null,
     DiretoriaDto? Diretoria = null,
     ContinentalEstadoDto? Continental = null,
-    IReadOnlyList<PropostaRecebidaDto>? PropostasRecebidas = null);
+    IReadOnlyList<PropostaRecebidaDto>? PropostasRecebidas = null,
+    IReadOnlyList<NoticiaDto>? Noticias = null);
+
+public sealed record NoticiaDto(string Categoria, string Manchete);
+
+public sealed record PremioJogadorDto(string JogadorNome, string ClubeSigla, string Detalhe);
+
+public sealed record PremiosDivisaoDto(
+    string DivisaoNome,
+    PremioJogadorDto? Craque,
+    PremioJogadorDto? Artilheiro,
+    PremioJogadorDto? MelhorGoleiro,
+    PremioJogadorDto? Revelacao);
 
 /// <summary>
 /// Situação do clube na Copa do Brasil: "vivo" (com próximo jogo), "eliminado" (fase em que caiu) ou "campeao".
@@ -350,7 +362,8 @@ public sealed record FimDeTemporadaDto(
     IReadOnlyList<VagaContinentalDto>? VagasContinentais = null,
     bool? MetaCumprida = null,
     IReadOnlyList<ClubeResumoDto>? Propostas = null,
-    IReadOnlyList<RegistroDeCarreiraDto>? Historico = null);
+    IReadOnlyList<RegistroDeCarreiraDto>? Historico = null,
+    PremiosDivisaoDto? Premios = null);
 
 /// <summary>Filtros da busca no mercado (todos opcionais).</summary>
 public sealed record BuscaMercadoDto(string? Posicao, int ForcaMinima, decimal? PrecoMaximo, bool ApenasLivres);
