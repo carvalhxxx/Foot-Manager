@@ -259,7 +259,7 @@ public sealed class ServicoDeJogo
             ? new ProximoJogoCopaDto(p.Fase.ToString(), p.Perna, CopaDoBrasil.RodadaDaEtapa(p.Fase, p.Perna),
                 Resumir(c.Mundo.Clube(p.Adversario)), p.EmCasa)
             : null;
-        return new CopaEstadoDto("vivo", null, proximo);
+        return new CopaEstadoDto("vivo", null, proximo, c.MeuClubeNaCopaPendente);
     }
 
     /// <summary>Chaveamento da Copa do Brasil da temporada, fase a fase.</summary>
@@ -514,12 +514,23 @@ public sealed class ServicoDeJogo
         var rodada = c.AoVivo ?? throw new InvalidOperationException("Não há rodada ao vivo.");
         string? pausa = null;
 
+        if (c.MeuJogoAoVivo?.Penaltis is { AguardandoOrdem: true })
+        {
+            return FotoAoVivo(c, "penaltis");
+        }
+
         for (var i = 0; i < Math.Clamp(minutos, 1, 300) && pausa is null && !rodada.Encerrada; i++)
         {
-            var meuJogoJaAcabou = c.MeuJogoAoVivo?.Partida.Encerrada ?? true;
+            var meuJogoJaAcabou = c.MeuJogoAoVivo?.Encerrado ?? true;
             var novos = c.AvancarMinutoAoVivo();
+            if (c.MeuJogoAoVivo?.Penaltis is { AguardandoOrdem: true })
+            {
+                pausa = "penaltis";
+                break;
+            }
+
             pausa = MotivoDePausa(c, novos)
-                    ?? (!meuJogoJaAcabou && c.MeuJogoAoVivo!.Partida.Encerrada ? "fim" : null);
+                    ?? (!meuJogoJaAcabou && c.MeuJogoAoVivo!.Encerrado ? "fim" : null);
         }
 
         return FotoAoVivo(c, pausa ?? (rodada.Encerrada ? "fim" : null));
@@ -548,6 +559,9 @@ public sealed class ServicoDeJogo
                 case "formacao":
                     c.TrocarFormacaoAoVivo(FormacoesPadrao.Todas.FirstOrDefault(f => f.Nome == decisao.Formacao)
                         ?? throw new ArgumentException($"Formação \"{decisao.Formacao}\" desconhecida."));
+                    break;
+                case "ordemPenaltis":
+                    c.DefinirOrdemPenaltis(decisao.Batedores ?? []);
                     break;
                 default:
                     throw new ArgumentException($"Decisão \"{decisao.Tipo}\" desconhecida.");
@@ -601,16 +615,50 @@ public sealed class ServicoDeJogo
             var p = jogo.Partida;
             var (minuto, acrescimo) = p.Relogio;
             var posseTotal = p.Mandante.Estatisticas.MinutosComPosse + p.Visitante.Estatisticas.MinutosComPosse;
+            var souMandante = jogo.Mandante.Id == c.Clube.Id;
+            string? competicao = null;
+            int? agregadoMandante = null;
+            int? agregadoVisitante = null;
+            if (jogo.ConfrontoCopa is { } cc && jogo.FaseCopa is { } faseCopa)
+            {
+                competicao = $"Copa do Brasil · {faseCopa}{(cc.JogoUnico ? "" : jogo.PernaCopa == 1 ? " · Ida" : " · Volta")}";
+                if (jogo.PernaCopa == 2 && cc.Ida is { } ida)
+                {
+                    agregadoMandante = ida.GolsVisitante + p.Mandante.Estatisticas.Gols;
+                    agregadoVisitante = ida.GolsMandante + p.Visitante.Estatisticas.Gols;
+                }
+            }
+            else if (jogo.Estadual is { } est && jogo.JogoEstadual is { } je)
+            {
+                competicao = $"{est.Definicao.Nome} · {est.NomeDaEtapa(je.Etapa)}";
+            }
+
+            PenaltisAoVivoDto? penaltisDto = null;
+            if (jogo.Penaltis is { } pen)
+            {
+                var ordemMeus = souMandante ? pen.BatedoresMandante : pen.BatedoresVisitante;
+                penaltisDto = new PenaltisAoVivoDto(
+                    pen.AguardandoOrdem,
+                    pen.Encerrada,
+                    pen.GolsMandante,
+                    pen.GolsVisitante,
+                    [.. ordemMeus.Select(j => j.Id)],
+                    [.. pen.Cobrancas.Select(cb => new CobrancaPenaltiDto(
+                        cb.Equipe.ToString(),
+                        nomes.GetValueOrDefault(cb.JogadorId) ?? "",
+                        cb.Gol))]);
+            }
+
             minha = new MinhaPartidaAoVivoDto(
                 Resumir(jogo.Mandante),
                 Resumir(jogo.Visitante),
-                jogo.Mandante.Id == c.Clube.Id,
+                souMandante,
                 p.Mandante.Estatisticas.Gols,
                 p.Visitante.Estatisticas.Gols,
                 p.Tempo,
                 minuto,
                 acrescimo,
-                p.Encerrada,
+                jogo.Encerrado,
                 posseTotal == 0 ? 50 : (int)Math.Round(100.0 * p.Mandante.Estatisticas.MinutosComPosse / posseTotal),
                 ParaDto(p.Mandante.Estatisticas),
                 ParaDto(p.Visitante.Estatisticas),
@@ -620,14 +668,22 @@ public sealed class ServicoDeJogo
                 time.Concentracao.ToString(),
                 p.Configuracao.MaximoSubstituicoes - time.SubstituicoesFeitas,
                 [.. time.EmCampo.Select(j => new JogadorEmCampoDto(j.Jogador.Id, j.Jogador.Nome, j.Posicao.Sigla(),
-                    (int)Math.Round(j.ForcaBase), (int)Math.Round(j.Condicao), j.Amarelos, j.Gols))],
+                    (int)Math.Round(j.ForcaBase), (int)Math.Round(j.Condicao), j.Amarelos, j.Gols, j.Jogador.Atributos.Finalizacao))],
                 [.. time.Reservas.Select(r => new ReservaDto(r.Id, r.Nome, r.PosicaoPrincipal.Sigla(), r.ForcaGeral, r.Condicao))],
                 [.. time.VagasEmAberto.Select(v => new VagaDto(v.JogadorId, nomes.GetValueOrDefault(v.JogadorId) ?? "", v.Posicao.Sigla()))],
-                [.. p.Eventos.Select(e => ParaDto(e, nomes))]);
+                [.. p.Eventos.Select(e => ParaDto(e, nomes))],
+                competicao,
+                agregadoMandante,
+                agregadoVisitante,
+                penaltisDto);
         }
 
         var placares = rodada.Jogos
-            .GroupBy(j => j.Competicao is { } comp ? (comp.Divisao.Id, comp.Divisao.Nome) : (j.Estadual!.Definicao.Id, j.Estadual.Definicao.Nome))
+            .GroupBy(j => j.Competicao is { } comp
+                ? (comp.Divisao.Id, comp.Divisao.Nome)
+                : j.ConfrontoCopa is not null
+                    ? ("copa", "Copa do Brasil")
+                    : (j.Estadual!.Definicao.Id, j.Estadual.Definicao.Nome))
             .Select(g => new RodadaDivisaoAoVivoDto(g.Key.Item1, g.Key.Item2, [.. g.Select(j =>
             {
                 var (m, a) = j.Partida.Relogio;

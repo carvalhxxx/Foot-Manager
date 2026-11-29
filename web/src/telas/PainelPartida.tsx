@@ -18,11 +18,28 @@ export function PainelPartida({ estado, caixa, acoes }: Props) {
   const t = textos.inicio
   const proximo = estado.proximoJogo
   const estaduais = estado.estaduais?.emAndamento ? estado.estaduais : undefined
+  const copaAgora = !estaduais && estado.copa?.emAndamento && estado.copa.proximoJogo ? estado.copa.proximoJogo : undefined
 
   return (
     <div className="painel-partida">
       {estaduais ? (
         <CartaoEstadual estaduais={estaduais} acoes={acoes} />
+      ) : copaAgora ? (
+        <section className="cartao cartao-proximo" aria-label={textos.copa.titulo}>
+          <h2>{textos.copa.titulo}</h2>
+          <p className="proximo-jogo">
+            <Escudo corPrimaria={copaAgora.adversario.corPrimaria} corSecundaria={copaAgora.adversario.corSecundaria} tamanho="grande" />
+            <span>
+              <strong className="proximo-nome">{copaAgora.adversario.nome}</strong>
+              <span className="secundario">
+                {textos.copa.fases[copaAgora.fase] ?? copaAgora.fase}
+                {copaAgora.perna === 2 ? ' (volta)' : ''} · {copaAgora.emCasa ? t.emCasa : t.fora}
+              </span>
+            </span>
+          </p>
+          <p className="secundario">{t.forcaAdversario(copaAgora.adversario.forcaTop11.toFixed(1))}</p>
+          <div className="acoes-painel">{acoes}</div>
+        </section>
       ) : (
         <section className="cartao cartao-proximo" aria-label={t.proximoJogo}>
           <h2>{estado.temporadaEncerrada ? t.temporada(estado.ano) : t.proximoJogo}</h2>

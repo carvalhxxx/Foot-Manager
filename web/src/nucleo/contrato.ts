@@ -112,6 +112,8 @@ export interface CopaEstado {
   situacao: 'vivo' | 'eliminado' | 'campeao'
   faseEliminado?: FaseCopa
   proximoJogo?: ProximoJogoCopa
+  /** Verdadeiro quando a próxima rodada a jogar é a etapa pendente da Copa do Brasil. */
+  emAndamento?: boolean
 }
 
 export interface Atributos {
@@ -369,6 +371,7 @@ export interface JogadorEmCampo {
   condicao: number
   amarelos: number
   gols: number
+  finalizacao?: number
 }
 
 export interface Reserva {
@@ -383,6 +386,21 @@ export interface Vaga {
   jogadorId: number
   nome: string
   posicao: string
+}
+
+export interface CobrancaPenalti {
+  equipe: 'Mandante' | 'Visitante'
+  jogador: string
+  gol: boolean
+}
+
+export interface PenaltisAoVivo {
+  aguardandoOrdem: boolean
+  encerrada: boolean
+  golsMandante: number
+  golsVisitante: number
+  ordemMeusBatedores: number[]
+  cobrancas: CobrancaPenalti[]
 }
 
 export interface MinhaPartidaAoVivo {
@@ -407,6 +425,10 @@ export interface MinhaPartidaAoVivo {
   reservas: Reserva[]
   vagasAbertas: Vaga[]
   eventos: EventoPartida[]
+  competicao?: string
+  agregadoMandante?: number
+  agregadoVisitante?: number
+  penaltis?: PenaltisAoVivo
 }
 
 export interface PlacarAoVivo {
@@ -427,7 +449,7 @@ export interface RodadaDivisaoAoVivo {
   jogos: PlacarAoVivo[]
 }
 
-export type MotivoPausa = 'intervalo' | 'lesao' | 'expulsao' | 'fim'
+export type MotivoPausa = 'intervalo' | 'lesao' | 'expulsao' | 'penaltis' | 'fim'
 
 export interface AoVivo {
   rodada: number
@@ -442,6 +464,7 @@ export type Decisao =
   | { tipo: 'mentalidade'; mentalidade: string }
   | { tipo: 'formacao'; formacao: string }
   | { tipo: 'estilo'; marcacao: string; concentracao: string }
+  | { tipo: 'ordemPenaltis'; batedores: number[] }
 
 // ---------------------------------------------------------------- finanças
 

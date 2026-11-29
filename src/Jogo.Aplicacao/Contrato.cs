@@ -64,7 +64,7 @@ public sealed record EstadualEstadoDto(string Id, string Nome, string Situacao, 
 
 public sealed record ProximoJogoEstadualDto(int Data, string Etapa, int Perna, ClubeResumoDto Adversario, bool EmCasa);
 
-public sealed record CopaEstadoDto(string Situacao, string? FaseEliminado, ProximoJogoCopaDto? ProximoJogo);
+public sealed record CopaEstadoDto(string Situacao, string? FaseEliminado, ProximoJogoCopaDto? ProximoJogo, bool EmAndamento = false);
 
 public sealed record ProximoJogoCopaDto(string Fase, int Perna, int DepoisDaRodada, ClubeResumoDto Adversario, bool EmCasa);
 
@@ -201,12 +201,22 @@ public sealed record EstaduaisDto(IReadOnlyList<EstadualDto> Estaduais);
 
 // ------------------------------------------------------------------ ao vivo
 
-public sealed record JogadorEmCampoDto(int Id, string Nome, string Posicao, int Forca, int Condicao, int Amarelos, int Gols);
+public sealed record JogadorEmCampoDto(int Id, string Nome, string Posicao, int Forca, int Condicao, int Amarelos, int Gols, int Finalizacao = 0);
 
 public sealed record ReservaDto(int Id, string Nome, string Posicao, int Forca, int Condicao);
 
 /// <summary>Posição deixada por um lesionado, à espera de substituição.</summary>
 public sealed record VagaDto(int JogadorId, string Nome, string Posicao);
+
+public sealed record CobrancaPenaltiDto(string Equipe, string Jogador, bool Gol);
+
+public sealed record PenaltisAoVivoDto(
+    bool AguardandoOrdem,
+    bool Encerrada,
+    int GolsMandante,
+    int GolsVisitante,
+    IReadOnlyList<int> OrdemMeusBatedores,
+    IReadOnlyList<CobrancaPenaltiDto> Cobrancas);
 
 public sealed record MinhaPartidaAoVivoDto(
     ClubeResumoDto Mandante,
@@ -229,7 +239,11 @@ public sealed record MinhaPartidaAoVivoDto(
     IReadOnlyList<JogadorEmCampoDto> EmCampo,
     IReadOnlyList<ReservaDto> Reservas,
     IReadOnlyList<VagaDto> VagasAbertas,
-    IReadOnlyList<EventoDto> Eventos);
+    IReadOnlyList<EventoDto> Eventos,
+    string? Competicao = null,
+    int? AgregadoMandante = null,
+    int? AgregadoVisitante = null,
+    PenaltisAoVivoDto? Penaltis = null);
 
 public sealed record PlacarAoVivoDto(
     string MandanteId, string MandanteSigla, int GolsMandante,
@@ -249,10 +263,10 @@ public sealed record AoVivoDto(
     MinhaPartidaAoVivoDto? MinhaPartida,
     IReadOnlyList<RodadaDivisaoAoVivoDto> Placares);
 
-/// <summary>Decisão do jogador durante o jogo: "substituicao", "mentalidade" ou "formacao".</summary>
+/// <summary>Decisão do jogador durante o jogo: "substituicao", "mentalidade", "formacao", "estilo" ou "ordemPenaltis".</summary>
 public sealed record DecisaoDto(
     string Tipo, int? SaiId = null, int? EntraId = null, string? Mentalidade = null, string? Formacao = null,
-    string? Marcacao = null, string? Concentracao = null);
+    string? Marcacao = null, string? Concentracao = null, IReadOnlyList<int>? Batedores = null);
 
 // ------------------------------------------------------------------ finanças
 

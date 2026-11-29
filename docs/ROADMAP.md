@@ -14,7 +14,6 @@ _(nada)_
 ## Backlog (MVP · Fase 1)
 
 - **Competições continentais:** Libertadores e Sul-Americana disputadas, usando `VagasContinentais` (D-037) com o campeão e o vice da Copa do Brasil para classificar os brasileiros a cada ano.
-- **Copa do Brasil ao vivo:** jogar o jogo da Copa na tela ao vivo, com decisões e pênaltis lance a lance.
 
 ## Fase 2 (depois do lançamento do MVP)
 - **2.0 Calendário real:** datas, meses, jogos no meio de semana (pré-requisito do resto).
@@ -29,6 +28,9 @@ _(nada)_
 Mobile, saves na nuvem, ligas online entre amigos, modelo freemium/assinatura.
 
 ## Feito
+
+### Copa do Brasil ao vivo e pênaltis lance a lance · M
+- Copa do Brasil jogada em etapa própria no meio de semana (quando o clube do jogador participa; quando não participa, simulada automaticamente na virada da rodada), com escalação/tática antes do jogo, placar agregado ao vivo e pênaltis cobrança a cobrança. Modal próprio para reordenar os batedores em campo antes da disputa (também disponível nos mata-matas dos Estaduais) (D-047).
 
 ### Estaduais, etapa 4: Cearense, Goiano e Paraense · G
 - Segunda fase de grupos com os 3 primeiros de cada grupo e semifinal no grupo novo, quadrangular da permanência (Cearense); grupos só para o cruzamento com tabela única (Goiano e Paraense) (D-045). 25 clubes novos só do estadual, com elencos da leitura única da API-Football.

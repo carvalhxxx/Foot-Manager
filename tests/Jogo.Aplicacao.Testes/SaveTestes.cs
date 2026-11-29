@@ -142,11 +142,26 @@ public class SaveTestes
         var direto = new Carreira(ComPlayoff(), "serra-gaucha", 11);
         var comSave = new Carreira(ComPlayoff(), "serra-gaucha", 11);
 
-        JogarRodadas(direto, 42);
-        JogarRodadas(comSave, 39);
+        while (comSave.Temporada.RodadaAtual < 39)
+        {
+            comSave.AvancarRodada();
+        }
+
         var retomada = ConversorSave.Carregar(ConversorSave.Salvar(comSave));
         Assert.Equal(comSave.Temporada.Playoff("serie-b"), retomada.Temporada.Playoff("serie-b"));
-        JogarRodadas(retomada, 3);
+        while (!retomada.Temporada.Encerrada)
+        {
+            retomada.AvancarRodada();
+        }
+        retomada.EncerrarTemporada();
+        JogarRodadas(retomada, 2);
+
+        while (!direto.Temporada.Encerrada)
+        {
+            direto.AvancarRodada();
+        }
+        direto.EncerrarTemporada();
+        JogarRodadas(direto, 2);
 
         Assert.Equal(2028, retomada.Mundo.TemporadaAtual);
         Assert.Equal(2, retomada.Mundo.Divisoes[1].VagasDiretas);
@@ -169,7 +184,10 @@ public class SaveTestes
     public void Carregar_RestauraEstadoDeCarreiraDosJogadores()
     {
         var carreira = new Carreira(NovoMundo(), "pampa", 3);
-        JogarRodadas(carreira, 8);
+        while (carreira.Temporada.RodadaAtual < 8)
+        {
+            carreira.AvancarRodada();
+        }
         var antes = carreira.Mundo.Clubes.SelectMany(c => c.Elenco)
             .Select(j => (j.Id, j.Condicao, j.Moral, j.RodadasLesionado, j.RodadasSuspenso, j.AmarelosAcumulados, j.SequenciaComoTitular, j.Atributos))
             .ToArray();

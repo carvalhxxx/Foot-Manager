@@ -192,8 +192,13 @@ public sealed class Temporada
     /// <summary>Copa do Brasil da temporada (nula em mundos pequenos demais, como alguns de teste).</summary>
     public Copas.CopaDoBrasil? Copa { get; }
 
-    /// <summary>Escalações escolhidas fora da IA na rodada em andamento (reaproveitadas na Copa do meio de semana).</summary>
-    private IReadOnlyDictionary<string, TimeEscalado>? _escalacoesFixas;
+    /// <summary>Etapa da Copa do Brasil pendente depois da rodada atual do Brasileirão (nula se não houver).</summary>
+    public (Copas.FaseCopa Fase, int Perna)? CopaPendente =>
+        Copa is not null && !EmEstaduais && RodadaAtual > 0
+        && Copas.CopaDoBrasil.EtapaDepoisDa(RodadaAtual) is { } etapa
+        && Copa.Jogos(etapa.Fase, etapa.Perna).Count > 0
+            ? etapa
+            : null;
 
     /// <summary>Recoloca os jogos da Copa vindos de um save (sem reaplicar pós-jogo nem dinheiro).</summary>
     public void RestaurarCopa(IEnumerable<Copas.JogoCopa> jogos)
@@ -204,7 +209,7 @@ public sealed class Temporada
             (Copa ?? throw new InvalidOperationException("Esta temporada não tem Copa do Brasil.")).Registrar(jogo);
         }
     }
-    public bool Encerrada => !EmEstaduais && RodadaAtual >= TotalRodadas;
+    public bool Encerrada => !EmEstaduais && CopaPendente is null && RodadaAtual >= TotalRodadas;
 
     /// <summary>
     /// Recoloca as rodadas já disputadas (vindas de um save). O calendário é recalculado pela seed,
@@ -418,6 +423,11 @@ public sealed class Temporada
             return IniciarDataEstadual(escalacoesFixas, clubesManuais);
         }
 
+        if (CopaPendente is { } etapaCopa)
+        {
+            return IniciarEtapaCopa(etapaCopa, escalacoesFixas, clubesManuais);
+        }
+
         var rodada = RodadaAtual + 1;
         var jogos = new List<JogoEmAndamento>();
 
@@ -441,7 +451,6 @@ public sealed class Temporada
             }
         }
 
-        _escalacoesFixas = escalacoesFixas;
         EmAndamento = new RodadaEmAndamento(rodada, jogos);
         return EmAndamento;
     }
@@ -458,6 +467,11 @@ public sealed class Temporada
         if (emAndamento.DataEstadual is { } data)
         {
             return ConcluirDataEstadual(emAndamento, data);
+        }
+
+        if (emAndamento.EtapaCopa is { } etapaCopa)
+        {
+            return ConcluirEtapaCopa(emAndamento, etapaCopa);
         }
 
         var jogosPorDivisao = new Dictionary<string, IReadOnlyList<JogoDisputado>>(StringComparer.Ordinal);
@@ -517,9 +531,7 @@ public sealed class Temporada
             DefinirPlayoffSePronto(competicao);
         }
 
-        var jogosDaCopa = JogarCopaDepoisDa(RodadaAtual);
-        _escalacoesFixas = null;
-        return new RelatorioRodada(emAndamento.Rodada, jogosPorDivisao, jogosDaCopa);
+        return new RelatorioRodada(emAndamento.Rodada, jogosPorDivisao);
     }
 
     /// <summary>Monta a próxima data de estaduais: todos os estaduais que ainda têm jogo nela.</summary>
@@ -538,17 +550,28 @@ public sealed class Temporada
                 var visitante = _mundo.Clube(marcado.VisitanteId);
                 var em = EscalacaoDaRodada(mandante, escalacoesFixas);
                 var ev = EscalacaoDaRodada(visitante, escalacoesFixas);
+                var ehManual = clubesManuais?.Contains(mandante.Id) == true || clubesManuais?.Contains(visitante.Id) == true;
+                var sementePenaltis = Semente($"estadual-penaltis-{estadual.Definicao.Id}", data,
+                    marcado.Etapa < 0 ? 2000 + marcado.Confronto
+                    : Jogo.Simulacao.Estaduais.EtapaEstadual.EhCopa(marcado.Etapa) ? 1000 + marcado.Confronto
+                    : marcado.Confronto + 1);
                 var partida = MotorDePartida.Iniciar(em, ev,
                     new GeradorAleatorio(Semente($"estadual-{estadual.Definicao.Id}", data, i + 1)), configuracao: Configuracao,
                     condicoes: estadual.CampoNeutro(marcado.Etapa) ? new CondicoesPartida(CampoNeutro: true) : null,
                     mandanteAutomatico: clubesManuais?.Contains(mandante.Id) != true,
                     visitanteAutomatico: clubesManuais?.Contains(visitante.Id) != true);
                 jogos.Add(new JogoEmAndamento(null, new JogoAgendado(data, mandante.Id, visitante.Id), mandante, visitante, em, ev,
-                    partida, estadual, marcado));
+                    partida, estadual, marcado,
+                    CriarPenaltis: p => estadual.VaiParaOsPenaltis(marcado, p.Mandante.Estatisticas.Gols, p.Visitante.Estatisticas.Gols)
+                        ? new Copas.DisputaPenaltisEmAndamento(
+                            [.. p.Mandante.EmCampo.Select(x => x.Jogador)], em.CobradorId,
+                            [.. p.Visitante.EmCampo.Select(x => x.Jogador)], ev.CobradorId,
+                            new GeradorAleatorio(sementePenaltis),
+                            aguardarOrdem: ehManual)
+                        : null));
             }
         }
 
-        _escalacoesFixas = escalacoesFixas;
         EmAndamento = new RodadaEmAndamento(0, jogos, data);
         return EmAndamento;
     }
@@ -566,14 +589,7 @@ public sealed class Temporada
             var estadual = j.Estadual!;
             var marcado = j.JogoEstadual!;
             var r = ResultadoPartida.De(j.Partida);
-            (int, int)? penaltis = null;
-            if (estadual.VaiParaOsPenaltis(marcado, r.GolsMandante, r.GolsVisitante))
-            {
-                var disputa = Copas.Penaltis.Disputar(j.EscalacaoMandante.Titulares, j.EscalacaoMandante.CobradorId,
-                    j.EscalacaoVisitante.Titulares, j.EscalacaoVisitante.CobradorId,
-                    new GeradorAleatorio(Semente($"estadual-penaltis-{estadual.Definicao.Id}", data, marcado.Etapa < 0 ? 2000 + marcado.Confronto : Jogo.Simulacao.Estaduais.EtapaEstadual.EhCopa(marcado.Etapa) ? 1000 + marcado.Confronto : marcado.Confronto + 1)));
-                penaltis = (disputa.Mandante, disputa.Visitante);
-            }
+            (int, int)? penaltis = j.Penaltis is { } disputa ? (disputa.GolsMandante, disputa.GolsVisitante) : null;
 
             var jogo = new Estaduais.JogoEstadual(marcado.Etapa, marcado.Confronto, marcado.Perna, data,
                 marcado.MandanteId, marcado.VisitanteId, r.GolsMandante, r.GolsVisitante,
@@ -608,7 +624,6 @@ public sealed class Temporada
 
         DataEstadualAtual = data;
         EmAndamento = null;
-        _escalacoesFixas = null;
         return new RelatorioRodada(0, new Dictionary<string, IReadOnlyList<JogoDisputado>>(), null, data, disputados);
     }
 
@@ -620,50 +635,74 @@ public sealed class Temporada
         }
     }
 
-    /// <summary>
-    /// Jogos da Copa do Brasil do meio de semana (depois da rodada <paramref name="rodada"/> do Brasileirão),
-    /// simulados de uma vez, com pós-jogo, bilheteria e prêmio por fase (D-040).
-    /// </summary>
-    private List<Copas.JogoCopa> JogarCopaDepoisDa(int rodada)
+    /// <summary>Monta os jogos da etapa pendente da Copa do Brasil para serem jogados ao vivo ou simulados.</summary>
+    private RodadaEmAndamento IniciarEtapaCopa(
+        (Copas.FaseCopa Fase, int Perna) etapa,
+        IReadOnlyDictionary<string, TimeEscalado>? escalacoesFixas,
+        IReadOnlySet<string>? clubesManuais)
     {
-        var jogados = new List<Copas.JogoCopa>();
-        if (Copa is null || Copas.CopaDoBrasil.EtapaDepoisDa(rodada) is not { } etapa)
-        {
-            return jogados;
-        }
+        var rodada = RodadaAtual;
+        var jogosCopa = Copa!.Jogos(etapa.Fase, etapa.Perna);
+        var jogos = new List<JogoEmAndamento>(jogosCopa.Count);
 
-        var jogos = Copa.Jogos(etapa.Fase, etapa.Perna);
-        for (var i = 0; i < jogos.Count; i++)
+        for (var i = 0; i < jogosCopa.Count; i++)
         {
-            var (confronto, mandanteId, visitanteId) = jogos[i];
+            var (confronto, mandanteId, visitanteId) = jogosCopa[i];
             var mandante = _mundo.Clube(mandanteId);
             var visitante = _mundo.Clube(visitanteId);
-            var em = EscalacaoDaCopa(mandante);
-            var ev = EscalacaoDaCopa(visitante);
-            var resultado = MotorDePartida.SimularRapido(em, ev,
-                new GeradorAleatorio(Semente("copa", rodada, i + 1)), configuracao: Configuracao);
-
-            // Pênaltis no jogo que decide, se o confronto terminou empatado.
+            var em = EscalacaoDaRodada(mandante, escalacoesFixas);
+            var ev = EscalacaoDaRodada(visitante, escalacoesFixas);
+            var ehManual = clubesManuais?.Contains(mandante.Id) == true || clubesManuais?.Contains(visitante.Id) == true;
+            var sementePenaltis = Semente("copa-penaltis", rodada, i + 1);
             var decide = confronto.JogoUnico || etapa.Perna == 2;
-            var empatado = etapa.Perna == 1
-                ? resultado.GolsMandante == resultado.GolsVisitante
-                : confronto.Ida!.GolsMandante + resultado.GolsVisitante == confronto.Ida.GolsVisitante + resultado.GolsMandante;
-            (int, int)? penaltis = null;
-            if (decide && empatado)
-            {
-                var disputa = Copas.Penaltis.Disputar(em.Titulares, em.CobradorId, ev.Titulares, ev.CobradorId,
-                    new GeradorAleatorio(Semente("copa-penaltis", rodada, i + 1)));
-                penaltis = (disputa.Mandante, disputa.Visitante);
-            }
 
-            var jogo = new Copas.JogoCopa(etapa.Fase, confronto.Indice, etapa.Perna, rodada, mandanteId, visitanteId,
-                resultado.GolsMandante, resultado.GolsVisitante, penaltis?.Item1, penaltis?.Item2, resultado);
-            Copa.Registrar(jogo);
+            var partida = MotorDePartida.Iniciar(em, ev,
+                new GeradorAleatorio(Semente("copa", rodada, i + 1)), configuracao: Configuracao,
+                mandanteAutomatico: clubesManuais?.Contains(mandante.Id) != true,
+                visitanteAutomatico: clubesManuais?.Contains(visitante.Id) != true);
+
+            jogos.Add(new JogoEmAndamento(null, new JogoAgendado(rodada, mandante.Id, visitante.Id), mandante, visitante, em, ev,
+                partida, ConfrontoCopa: confronto, FaseCopa: etapa.Fase, PernaCopa: etapa.Perna,
+                CriarPenaltis: !decide ? null : p =>
+                {
+                    var gm = p.Mandante.Estatisticas.Gols;
+                    var gv = p.Visitante.Estatisticas.Gols;
+                    var empatado = etapa.Perna == 1
+                        ? gm == gv
+                        : confronto.Ida!.GolsMandante + gv == confronto.Ida.GolsVisitante + gm;
+                    return empatado
+                        ? new Copas.DisputaPenaltisEmAndamento(
+                            [.. p.Mandante.EmCampo.Select(x => x.Jogador)], em.CobradorId,
+                            [.. p.Visitante.EmCampo.Select(x => x.Jogador)], ev.CobradorId,
+                            new GeradorAleatorio(sementePenaltis),
+                            aguardarOrdem: ehManual)
+                        : null;
+                }));
+        }
+
+        EmAndamento = new RodadaEmAndamento(rodada, jogos, etapaCopa: etapa);
+        return EmAndamento;
+    }
+
+    /// <summary>Fecha uma etapa da Copa do Brasil: registra placares/pênaltis, pós-jogo, renda dividida e prêmio.</summary>
+    private RelatorioRodada ConcluirEtapaCopa(RodadaEmAndamento emAndamento, (Copas.FaseCopa Fase, int Perna) etapa)
+    {
+        var jogados = new List<Copas.JogoCopa>(emAndamento.Jogos.Count);
+        foreach (var j in emAndamento.Jogos)
+        {
+            var confronto = j.ConfrontoCopa!;
+            var resultado = ResultadoPartida.De(j.Partida);
+            (int, int)? penaltis = j.Penaltis is { } disputa ? (disputa.GolsMandante, disputa.GolsVisitante) : null;
+
+            var jogo = new Copas.JogoCopa(etapa.Fase, confronto.Indice, etapa.Perna, emAndamento.Rodada,
+                j.Mandante.Id, j.Visitante.Id, resultado.GolsMandante, resultado.GolsVisitante,
+                penaltis?.Item1, penaltis?.Item2, resultado);
+            Copa!.Registrar(jogo);
             jogados.Add(jogo);
 
-            PosJogo.Aplicar(mandante, em, resultado, Equipe.Mandante, Regras);
-            PosJogo.Aplicar(visitante, ev, resultado, Equipe.Visitante, Regras);
-            Financas.Financas.ProcessarJogoEmCasa(mandante, visitante, 0.5, RegrasFinanceiras, parteDoMandante: 0.5m);
+            PosJogo.Aplicar(j.Mandante, j.EscalacaoMandante, resultado, Equipe.Mandante, Regras);
+            PosJogo.Aplicar(j.Visitante, j.EscalacaoVisitante, resultado, Equipe.Visitante, Regras);
+            Financas.Financas.ProcessarJogoEmCasa(j.Mandante, j.Visitante, 0.5, RegrasFinanceiras, parteDoMandante: 0.5m);
 
             if (confronto.Vencedor is { } vencedor)
             {
@@ -671,14 +710,9 @@ public sealed class Temporada
             }
         }
 
-        return jogados;
+        EmAndamento = null;
+        return new RelatorioRodada(emAndamento.Rodada, new Dictionary<string, IReadOnlyList<JogoDisputado>>(), jogados);
     }
-
-    /// <summary>A escalação do jogador vale na Copa se ninguém se machucou ou foi suspenso; senão a IA escala.</summary>
-    private TimeEscalado EscalacaoDaCopa(Clube clube) =>
-        _escalacoesFixas is not null && _escalacoesFixas.TryGetValue(clube.Id, out var fixa) && fixa.Titulares.All(j => j.Disponivel)
-            ? fixa.ComEntrosamento(PosJogo.BonusEntrosamento(fixa.Titulares, Regras))
-            : Escalar(clube);
 
     private TimeEscalado EscalacaoDaRodada(Clube clube, IReadOnlyDictionary<string, TimeEscalado>? fixas) =>
         fixas is not null && fixas.TryGetValue(clube.Id, out var fixa)

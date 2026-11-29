@@ -277,14 +277,31 @@ public sealed class Carreira
         return new EscalacaoDaRodada(escalacao, ajustes);
     }
 
+    /// <summary>O clube do jogador disputa a etapa da Copa do Brasil pendente agora?</summary>
+    public bool MeuClubeNaCopaPendente =>
+        Temporada.CopaPendente is { } etapa
+        && Temporada.Copa!.Jogos(etapa.Fase, etapa.Perna).Any(j => j.Mandante == Clube.Id || j.Visitante == Clube.Id);
+
     /// <summary>Joga a próxima rodada de uma vez (modo rápido) com a escalação do jogador (ajustada se preciso).</summary>
     public RelatorioRodada AvancarRodada()
     {
         var (escalacao, _) = MontarEscalacao();
-        UltimaRodada = Temporada.JogarRodada(new Dictionary<string, TimeEscalado>(StringComparer.Ordinal) { [Clube.Id] = escalacao });
+        var relatorio = Temporada.JogarRodada(new Dictionary<string, TimeEscalado>(StringComparer.Ordinal) { [Clube.Id] = escalacao });
+        UltimaRodada = SimularCopaSeSemMeuClube(relatorio);
         FixarEscalacaoQueJogou(escalacao);
-        MercadoDaIa();
+        MercadoDaIa(relatorio.JogosPorDivisao.Count > 0);
         return UltimaRodada;
+    }
+
+    private RelatorioRodada SimularCopaSeSemMeuClube(RelatorioRodada relatorio)
+    {
+        if (Temporada.CopaPendente is null || MeuClubeNaCopaPendente)
+        {
+            return relatorio;
+        }
+
+        var copa = Temporada.JogarRodada();
+        return new RelatorioRodada(relatorio.Rodada, relatorio.JogosPorDivisao, copa.JogosDaCopa, relatorio.DataEstadual, relatorio.JogosEstaduais);
     }
 
     // ------------------------------------------------------------------ mercado
@@ -327,12 +344,12 @@ public sealed class Carreira
     /// <summary>Negócios da IA logo depois da última rodada (só para exibir; não vai para o save).</summary>
     public IReadOnlyList<Mercado.Transferencia> UltimasTransferencias { get; private set; } = [];
 
-    /// <summary>Depois de cada rodada, com a janela aberta, a IA compra e vende (sorteio pela seed da rodada).</summary>
-    private void MercadoDaIa()
+    /// <summary>Depois de cada rodada do Brasileirão, com a janela aberta, a IA compra e vende (sorteio pela seed da rodada).</summary>
+    private void MercadoDaIa(bool rodadaDoBrasileirao)
     {
         UltimasTransferencias = [];
-        // Nas datas de estaduais a IA não negocia: o ritmo do mercado segue o das rodadas do Brasileirão (D-042).
-        if (Temporada.Encerrada || Temporada.RodadaAtual == 0)
+        // Nas datas de estaduais e na Copa a IA não negocia: o ritmo do mercado segue o das rodadas do Brasileirão (D-042).
+        if (!rodadaDoBrasileirao || Temporada.Encerrada || Temporada.RodadaAtual == 0)
         {
             return;
         }
@@ -400,6 +417,15 @@ public sealed class Carreira
         return DecidirAoVivo(new TrocaDeFormacao(formacao, [.. ordem.Select(j => j.Id)]));
     }
 
+    /// <summary>Define a ordem dos batedores do clube do jogador nos pênaltis e libera a disputa.</summary>
+    public void DefinirOrdemPenaltis(IReadOnlyList<int> ordemIds)
+    {
+        var jogo = MeuJogoAoVivo ?? throw new InvalidOperationException("Não há jogo ao vivo.");
+        var penaltis = jogo.Penaltis ?? throw new InvalidOperationException("Não há disputa de pênaltis em andamento.");
+        var equipe = jogo.Mandante.Id == Clube.Id ? Equipe.Mandante : Equipe.Visitante;
+        penaltis.DefinirOrdem(equipe, ordemIds);
+    }
+
     /// <summary>Fecha a rodada ao vivo (todos os jogos precisam ter acabado) e aplica o pós-jogo.</summary>
     public RelatorioRodada ConcluirRodadaAoVivo()
     {
@@ -407,11 +433,12 @@ public sealed class Carreira
         var mentalidadeFinal = MeuTimeAoVivo?.Mentalidade ?? Tatica.Mentalidade;
         var marcacaoFinal = MeuTimeAoVivo?.Marcacao ?? Tatica.Marcacao;
         var concentracaoFinal = MeuTimeAoVivo?.Concentracao ?? Tatica.Concentracao;
-        UltimaRodada = Temporada.ConcluirRodada();
+        var relatorio = Temporada.ConcluirRodada();
+        UltimaRodada = SimularCopaSeSemMeuClube(relatorio);
         _escalacaoAoVivo = null;
         FixarEscalacaoQueJogou(escalacao);
         Tatica = Tatica with { Mentalidade = mentalidadeFinal, Marcacao = marcacaoFinal, Concentracao = concentracaoFinal };
-        MercadoDaIa();
+        MercadoDaIa(relatorio.JogosPorDivisao.Count > 0);
         return UltimaRodada;
     }
 

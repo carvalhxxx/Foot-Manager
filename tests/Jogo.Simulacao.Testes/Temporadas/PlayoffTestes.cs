@@ -39,7 +39,7 @@ public class PlayoffTestes
     public void FimDosPontosCorridos_DefineOsJogosComMandoDoMelhorNaVolta()
     {
         var temporada = new Temporada(MundoComPlayoff(), 3);
-        for (var r = 0; r < 38; r++)
+        while (temporada.RodadaAtual < 38)
         {
             temporada.JogarRodada();
         }
@@ -86,7 +86,7 @@ public class PlayoffTestes
     public void Restaurar_NoMeioDoPlayoff_RecriaOsConfrontos()
     {
         var temporada = new Temporada(MundoComPlayoff(), 3);
-        for (var r = 0; r < 39; r++)
+        while (temporada.RodadaAtual < 39)
         {
             temporada.JogarRodada();
         }

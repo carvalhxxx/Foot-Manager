@@ -373,7 +373,7 @@ public class ApiJsonTestes
     public void AoVivo_RodadaSemJogoDoMeuClube_MostraOsOutrosJogos()
     {
         var api = ComCarreira("bahia");
-        for (var r = 0; r < 38; r++)
+        while (Ok(api.Estado())["rodadaAtual"]!.GetValue<int>() < 38)
         {
             Ok(api.AvancarRodada());
         }
@@ -394,7 +394,7 @@ public class ApiJsonTestes
     public void AoVivo_DepoisDeCarregarNoMeioDoPlayoff_Funciona()
     {
         var api = ComCarreira("bahia");
-        for (var r = 0; r < 39; r++)
+        while (Ok(api.Estado())["rodadaAtual"]!.GetValue<int>() < 39)
         {
             Ok(api.AvancarRodada());
         }
@@ -420,8 +420,8 @@ public class ApiJsonTestes
     public void TemporadaInteira_EncerrarEComecarAProxima()
     {
         var api = ComCarreira("bahia");
-        // 38 rodadas de pontos corridos + ida e volta do playoff de acesso da Série B.
-        for (var r = 0; r < 40; r++)
+        // 38 rodadas de pontos corridos + etapas da Copa + ida e volta do playoff de acesso da Série B.
+        while (!Ok(api.Estado())["temporadaEncerrada"]!.GetValue<bool>())
         {
             Ok(api.AvancarRodada());
         }
@@ -448,7 +448,13 @@ public class ApiJsonTestes
     {
         var api = ComCarreira();
         JsonNode rodada = null!;
-        for (var r = 0; r < 3; r++)
+        while (Ok(api.Estado())["rodadaAtual"]!.GetValue<int>() < 3)
+        {
+            rodada = Ok(api.AvancarRodada());
+        }
+
+        // Se o meu clube joga a 1ª fase, ela vira etapa própria (pode jogar ao vivo ou simular rápido).
+        if (Ok(api.Estado())["copa"]!["emAndamento"]?.GetValue<bool>() == true)
         {
             rodada = Ok(api.AvancarRodada());
         }

@@ -76,14 +76,40 @@ public class CopaDoBrasilTestes
     public void Temporada_RelatorioDaRodadaTrazOsJogosDaCopa()
     {
         var temporada = new Temporada(NovoMundo(), 5);
-        RelatorioRodada? terceira = null;
-        for (var r = 0; r < 3; r++)
+        while (temporada.RodadaAtual < 3)
         {
-            terceira = temporada.JogarRodada();
+            temporada.JogarRodada();
         }
 
-        Assert.Equal(temporada.Copa!.Confrontos(FaseCopa.PrimeiraFase).Count, terceira!.JogosDaCopa.Count);
-        Assert.Equal(terceira.JogosDaCopa.Count, temporada.RelatorioDaRodada(3)!.JogosDaCopa.Count);
+        Assert.NotNull(temporada.CopaPendente);
+        var copa = temporada.JogarRodada();
+
+        Assert.Equal(temporada.Copa!.Confrontos(FaseCopa.PrimeiraFase).Count, copa.JogosDaCopa.Count);
+        Assert.Equal(copa.JogosDaCopa.Count, temporada.RelatorioDaRodada(3)!.JogosDaCopa.Count);
+    }
+
+    [Fact]
+    public void DisputaPenaltisEmAndamento_OrdemCustomizadaEAoVivo_RespeitaBatedores()
+    {
+        var mundo = NovoMundo();
+        var a = mundo.Clubes[0].Elenco.Take(11).ToArray();
+        var b = mundo.Clubes[1].Elenco.Take(11).ToArray();
+
+        var disputa = new DisputaPenaltisEmAndamento(a, null, b, null, new GeradorAleatorio(7), aguardarOrdem: true);
+        Assert.True(disputa.AguardandoOrdem);
+        Assert.Null(disputa.AvancarCobranca());
+
+        var invertida = disputa.BatedoresMandante.Reverse().Select(j => j.Id).ToArray();
+        disputa.DefinirOrdem(Motor.Equipe.Mandante, invertida);
+        Assert.False(disputa.AguardandoOrdem);
+
+        var primeira = disputa.AvancarCobranca();
+        Assert.NotNull(primeira);
+        Assert.Equal(invertida[0], primeira.JogadorId);
+
+        disputa.AvancarAteOFim();
+        Assert.True(disputa.Encerrada);
+        Assert.NotEqual(disputa.GolsMandante, disputa.GolsVisitante);
     }
 
     [Fact]

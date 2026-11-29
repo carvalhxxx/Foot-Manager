@@ -34,6 +34,7 @@ export function AoVivo({ inicial, formacoes, mentalidades, marcacoes, concentrac
   const [erros, setErros] = useState<string[]>([])
   const [sai, setSai] = useState<number | undefined>()
   const [entra, setEntra] = useState<number | undefined>()
+  const [ordemBatedores, setOrdemBatedores] = useState<number[] | undefined>()
 
   // Trava síncrona: depois de uma pausa nenhum minuto extra escapa, mesmo que o relógio dispare
   // de novo antes de a tela atualizar (na velocidade 10× isso acontece).
@@ -215,9 +216,36 @@ export function AoVivo({ inicial, formacoes, mentalidades, marcacoes, concentrac
   const saiEscolhido = opcoesSai.some((o) => o.id === sai) ? sai : p.vagasAbertas[0]?.jogadorId
   const entraEscolhido = p.reservas.some((r) => r.id === entra) ? entra : undefined
 
+  const penaltis = p.penaltis
+  const ordemAtual =
+    penaltis?.aguardandoOrdem
+      ? ordemBatedores && ordemBatedores.length === penaltis.ordemMeusBatedores.length
+        ? ordemBatedores
+        : penaltis.ordemMeusBatedores
+      : undefined
+  const emCampoPorId = new Map(p.emCampo.map((j) => [j.id, j]))
+
+  const moverBatedor = (indice: number, delta: number) => {
+    if (!ordemAtual) return
+    const alvo = indice + delta
+    if (alvo < 0 || alvo >= ordemAtual.length) return
+    const copia = [...ordemAtual]
+    ;[copia[indice], copia[alvo]] = [copia[alvo], copia[indice]]
+    setOrdemBatedores(copia)
+  }
+
+  const confirmarBatedores = () => {
+    if (!ordemAtual) return
+    setOrdemBatedores(undefined)
+    setAviso(undefined)
+    aplicar(decidir({ tipo: 'ordemPenaltis', batedores: ordemAtual }), false)
+    setRodando(true)
+  }
+
   return (
     <>
       <section className="cartao placar placar-ao-vivo" aria-live="polite">
+        {p.competicao && <p className="secundario competicao-ao-vivo">{p.competicao}</p>}
         <div className="placar-linha">
           <span className="placar-time">
             <Escudo corPrimaria={p.mandante.corPrimaria} corSecundaria={p.mandante.corSecundaria} tamanho="grande" />
@@ -231,10 +259,132 @@ export function AoVivo({ inicial, formacoes, mentalidades, marcacoes, concentrac
             <Escudo corPrimaria={p.visitante.corPrimaria} corSecundaria={p.visitante.corSecundaria} tamanho="grande" />
           </span>
         </div>
+        {p.agregadoMandante !== undefined && p.agregadoVisitante !== undefined && (
+          <p className="secundario agregado-ao-vivo">{t.agregado(p.agregadoMandante, p.agregadoVisitante)}</p>
+        )}
         <p className="relogio" data-testid="relogio">
-          {relogio}
+          {penaltis && !penaltis.encerrada ? t.penaltis.titulo : relogio}
         </p>
       </section>
+
+      {penaltis && !penaltis.aguardandoOrdem && (
+        <section className="cartao penaltis-painel" aria-live="polite">
+          <h2>{t.penaltis.titulo}</h2>
+          <div className="penaltis-placar">
+            <div className="penaltis-time">
+              <strong>
+                {p.mandante.sigla} ({penaltis.golsMandante})
+              </strong>
+              <span className="penaltis-bolinhas">
+                {penaltis.cobrancas
+                  .filter((c) => c.equipe === 'Mandante')
+                  .map((c, idx) => (
+                    <span
+                      key={idx}
+                      className={`penalti-bolinha ${c.gol ? 'penalti-gol' : 'penalti-erro'}`}
+                      title={c.gol ? t.penaltis.gol(c.jogador) : t.penaltis.errou(c.jogador)}
+                    >
+                      {c.gol ? '●' : '✕'}
+                    </span>
+                  ))}
+              </span>
+            </div>
+            <div className="penaltis-time">
+              <strong>
+                {p.visitante.sigla} ({penaltis.golsVisitante})
+              </strong>
+              <span className="penaltis-bolinhas">
+                {penaltis.cobrancas
+                  .filter((c) => c.equipe === 'Visitante')
+                  .map((c, idx) => (
+                    <span
+                      key={idx}
+                      className={`penalti-bolinha ${c.gol ? 'penalti-gol' : 'penalti-erro'}`}
+                      title={c.gol ? t.penaltis.gol(c.jogador) : t.penaltis.errou(c.jogador)}
+                    >
+                      {c.gol ? '●' : '✕'}
+                    </span>
+                  ))}
+              </span>
+            </div>
+          </div>
+          {penaltis.cobrancas.length > 0 && (
+            <ol className="penaltis-lista" reversed>
+              {[...penaltis.cobrancas].reverse().map((c, idx) => (
+                <li key={penaltis.cobrancas.length - idx} className={c.gol ? 'positivo' : 'negativo'}>
+                  <span>{c.equipe === 'Mandante' ? p.mandante.sigla : p.visitante.sigla}</span>
+                  <span>{c.gol ? t.penaltis.gol(c.jogador) : t.penaltis.errou(c.jogador)}</span>
+                </li>
+              ))}
+            </ol>
+          )}
+        </section>
+      )}
+
+      {ordemAtual && (
+        <div className="modal-fundo" role="dialog" aria-modal="true" aria-labelledby="titulo-modal-penaltis">
+          <div className="cartao modal-penaltis">
+            <h2 id="titulo-modal-penaltis">{t.penaltis.modalTitulo}</h2>
+            <p className="secundario">{t.penaltis.modalSubtitulo}</p>
+            <div className="tabela-wrap">
+              <table className="tabela tabela-compacta">
+                <thead>
+                  <tr>
+                    <th>{t.penaltis.ordem}</th>
+                    <th>{t.penaltis.pos}</th>
+                    <th>{t.penaltis.jogador}</th>
+                    <th>{t.penaltis.finalizacao}</th>
+                    <th>{t.penaltis.condicao}</th>
+                    <th aria-label="Mover" />
+                  </tr>
+                </thead>
+                <tbody>
+                  {ordemAtual.map((id, i) => {
+                    const j = emCampoPorId.get(id)
+                    if (!j) return null
+                    return (
+                      <tr key={id} className={i < 5 ? 'batedor-principal' : undefined}>
+                        <td>{i + 1}º</td>
+                        <td>
+                          <span className="sigla-posicao">{j.posicao}</span>
+                        </td>
+                        <td>{j.nome}</td>
+                        <td>{j.finalizacao ?? '–'}</td>
+                        <td>{j.condicao}%</td>
+                        <td className="mover-batedor">
+                          <button
+                            type="button"
+                            className="botao-mini"
+                            disabled={i === 0}
+                            aria-label={t.penaltis.subir(j.nome)}
+                            onClick={() => moverBatedor(i, -1)}
+                          >
+                            ↑
+                          </button>
+                          <button
+                            type="button"
+                            className="botao-mini"
+                            disabled={i === ordemAtual.length - 1}
+                            aria-label={t.penaltis.descer(j.nome)}
+                            onClick={() => moverBatedor(i, 1)}
+                          >
+                            ↓
+                          </button>
+                        </td>
+                      </tr>
+                    )
+                  })}
+                </tbody>
+              </table>
+            </div>
+            <div className="acoes">
+              <button type="button" className="botao botao-grande" onClick={confirmarBatedores}>
+                {t.penaltis.bater}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
 
       {controles}
 

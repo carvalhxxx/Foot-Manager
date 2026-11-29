@@ -461,7 +461,7 @@ export function criarNucleoFalso(opcoes: { totalRodadas?: number; estaduais?: Es
       } else if (d.tipo === 'estilo') {
         v.marcacao = d.marcacao
         v.concentracao = d.concentracao
-      } else {
+      } else if (d.tipo === 'substituicao') {
         v.emCampo = v.emCampo.map((id) => (id === d.saiId ? d.entraId : id))
         v.reservas = v.reservas.filter((id) => id !== d.entraId)
         v.trocas++
