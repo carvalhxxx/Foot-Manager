@@ -26,6 +26,8 @@ public sealed class ApiJson
 
     public string Estado() => Json(_servico.Estado());
 
+    public string AceitarProposta(string clubeId) => Json(_servico.AceitarProposta(clubeId));
+
     public string Elenco() => Json(_servico.Elenco());
 
     public string Tatica() => Json(_servico.Tatica());

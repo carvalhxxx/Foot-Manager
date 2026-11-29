@@ -378,6 +378,7 @@ export function criarNucleoFalso(opcoes: { totalRodadas?: number; estaduais?: Es
     carregarDefinicoes: vi.fn(() => ok(mundo)),
     novaCarreira: vi.fn(() => ok(estado())),
     estado: vi.fn(() => ok(estado())),
+    aceitarProposta: vi.fn(() => ok(estado())),
     elenco: vi.fn(() => ok(elenco)),
     renovarContrato: vi.fn((jogadorId: number, anos: number) =>
       ok(elenco.map((j) => (j.id === jogadorId ? { ...j, podeRenovar: false, contratoAte: 2027 + anos, salario: j.salarioPedido } : j))),

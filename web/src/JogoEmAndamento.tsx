@@ -300,6 +300,14 @@ export function JogoEmAndamento({ nucleo, mundo, botaoTema, slotId, armazenament
               setTela('elenco')
               atualizar()
             }}
+            aoAceitarProposta={(clubeId) => {
+              dados(nucleo.aceitarProposta(clubeId))
+              setFim(undefined)
+              setRodada(undefined)
+              setTela('elenco')
+              salvar()
+              atualizar()
+            }}
           />
         ) : null
     }
@@ -383,7 +391,38 @@ export function JogoEmAndamento({ nucleo, mundo, botaoTema, slotId, armazenament
             <PainelPartida estado={estado} caixa={financas.caixa} acoes={acoesDaRodada} />
           </aside>
         )}
-        <main className="conteudo">{conteudo()}</main>
+        <main className="conteudo">
+          {estado.diretoria?.demitido ? (
+            <section className="cartao" role="alert">
+              <h1>{textos.diretoria.demitidoTitulo}</h1>
+              <p>{textos.diretoria.demitidoTexto(estado.clube.nome)}</p>
+              <div className="lista-propostas">
+                {estado.diretoria.propostas.map((c) => (
+                  <div key={c.id} className="proposta-item">
+                    <Escudo corPrimaria={c.corPrimaria} corSecundaria={c.corSecundaria} />
+                    <span>
+                      <strong>{c.nome}</strong> ({c.cidade}/{c.uf}) · {textos.escolher.forca}: {c.forcaTop11.toFixed(1)}
+                    </span>
+                    <button
+                      type="button"
+                      className="botao"
+                      onClick={() => {
+                        dados(nucleo.aceitarProposta(c.id))
+                        setTela('elenco')
+                        salvar()
+                        atualizar()
+                      }}
+                    >
+                      {textos.diretoria.assumir}
+                    </button>
+                  </div>
+                ))}
+              </div>
+            </section>
+          ) : (
+            conteudo()
+          )}
+        </main>
       </div>
     </div>
   )

@@ -28,6 +28,9 @@ public static partial class NucleoJs
     internal static string Estado() => Api.Estado();
 
     [JSExport]
+    internal static string AceitarProposta(string clubeId) => Api.AceitarProposta(clubeId);
+
+    [JSExport]
     internal static string Elenco() => Api.Elenco();
 
     [JSExport]

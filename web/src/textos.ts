@@ -326,6 +326,18 @@ export const textos = {
     libertadoresPreliminar: 'Libertadores (preliminar)',
     sulAmericana: 'Sul-Americana',
   },
+  diretoria: {
+    meta: 'Meta',
+    confianca: 'Confiança',
+    metaCumprida: '✓ Meta da diretoria cumprida!',
+    metaNaoCumprida: '✖ Meta da diretoria não atingida.',
+    propostasFim: 'Propostas de outros clubes',
+    assumir: 'Assumir clube',
+    historico: 'Histórico da carreira',
+    demitidoTitulo: 'Você foi demitido',
+    demitidoTexto: (clube: string) =>
+      `A diretoria do ${clube} perdeu a confiança no seu trabalho. Escolha uma das propostas abaixo para continuar sua carreira:`,
+  },
   estaduais: {
     titulo: 'Estaduais',
     aba: 'Estaduais',

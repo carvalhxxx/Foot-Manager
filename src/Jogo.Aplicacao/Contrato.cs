@@ -31,6 +31,10 @@ public sealed record ProximoJogoDto(int Rodada, ClubeResumoDto Adversario, bool 
 
 public sealed record ResultadoRecenteDto(int Rodada, string AdversarioSigla, bool EmCasa, int GolsPro, int GolsContra);
 
+public sealed record DiretoriaDto(int Confianca, int MetaPosicao, string MetaDescricao, bool Demitido, IReadOnlyList<ClubeResumoDto> Propostas);
+
+public sealed record RegistroDeCarreiraDto(int Ano, string ClubeNome, string DivisaoNome, int Posicao, IReadOnlyList<string> Titulos);
+
 public sealed record EstadoDto(
     int Ano,
     int RodadaAtual,
@@ -48,7 +52,8 @@ public sealed record EstadoDto(
     bool JanelaAberta,
     int ContratosAcabando,
     CopaEstadoDto? Copa = null,
-    EstaduaisEstadoDto? Estaduais = null);
+    EstaduaisEstadoDto? Estaduais = null,
+    DiretoriaDto? Diretoria = null);
 
 /// <summary>
 /// Situação do clube na Copa do Brasil: "vivo" (com próximo jogo), "eliminado" (fase em que caiu) ou "campeao".
@@ -330,7 +335,10 @@ public sealed record FimDeTemporadaDto(
     string? Movimento, int Aposentados, int Revelacoes, int ProximoAno, decimal MeuResultadoFinanceiro,
     string? CampeaoCopa = null, string? ViceCopa = null,
     string? CampeaoLibertadores = null, string? CampeaoSulAmericana = null,
-    IReadOnlyList<VagaContinentalDto>? VagasContinentais = null);
+    IReadOnlyList<VagaContinentalDto>? VagasContinentais = null,
+    bool? MetaCumprida = null,
+    IReadOnlyList<ClubeResumoDto>? Propostas = null,
+    IReadOnlyList<RegistroDeCarreiraDto>? Historico = null);
 
 /// <summary>Filtros da busca no mercado (todos opcionais).</summary>
 public sealed record BuscaMercadoDto(string? Posicao, int ForcaMinima, decimal? PrecoMaximo, bool ApenasLivres);

@@ -94,6 +94,11 @@ public class CarreiraTestes
         var carreira = Nova("cerrado");
         while (!carreira.Temporada.Encerrada)
         {
+            if (carreira.Demitido)
+            {
+                carreira.AceitarProposta(carreira.Propostas[0]);
+            }
+
             carreira.AvancarRodada();
         }
 

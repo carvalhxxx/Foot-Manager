@@ -30,6 +30,7 @@ export interface Nucleo {
   carregarDefinicoes(arquivos: Record<string, string> | string): Resposta<ResumoMundo>
   novaCarreira(clubeId: string, seed: string): Resposta<Estado>
   estado(): Resposta<Estado>
+  aceitarProposta(clubeId: string): Resposta<Estado>
   elenco(): Resposta<Jogador[]>
   renovarContrato(jogadorId: number, anos: number): Resposta<Jogador[]>
   dispensar(jogadorId: number): Resposta<Jogador[]>
@@ -65,6 +66,7 @@ interface ApiBruta {
   CarregarDefinicoes(arquivosJson: string): string
   NovaCarreira(clubeId: string, seed: string): string
   Estado(): string
+  AceitarProposta(clubeId: string): string
   Elenco(): string
   Tatica(): string
   DefinirTatica(definicaoJson: string): string
@@ -137,6 +139,7 @@ function embrulhar(api: ApiBruta): Nucleo {
       ler(api.CarregarDefinicoes(typeof arquivos === 'string' ? arquivos : JSON.stringify(arquivos))),
     novaCarreira: (clubeId, seed) => ler(api.NovaCarreira(clubeId, seed)),
     estado: () => ler(api.Estado()),
+    aceitarProposta: (clubeId) => ler(api.AceitarProposta(clubeId)),
     elenco: () => ler(api.Elenco()),
     renovarContrato: (jogadorId, anos) => ler(api.RenovarContrato(jogadorId, anos)),
     dispensar: (jogadorId) => ler(api.Dispensar(jogadorId)),

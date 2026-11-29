@@ -28,6 +28,22 @@ internal sealed class SaveJson
 
     /// <summary>Definição dos estaduais, no mesmo texto de <c>estaduais.json</c> (ausente = mundo sem estaduais).</summary>
     public string? Estaduais { get; set; }
+
+    /// <summary>Estado da diretoria e histórico da carreira (D-049; ausentes em saves antigos).</summary>
+    public int? Confianca { get; set; }
+    public bool? Demitido { get; set; }
+    public List<string>? Propostas { get; set; }
+    public List<RegistroDeCarreiraSave>? Historico { get; set; }
+}
+
+internal sealed class RegistroDeCarreiraSave
+{
+    public int Ano { get; set; }
+    public string? ClubeId { get; set; }
+    public string? ClubeNome { get; set; }
+    public string? DivisaoNome { get; set; }
+    public int Posicao { get; set; }
+    public List<string>? Titulos { get; set; }
 }
 
 internal sealed class DivisaoSave

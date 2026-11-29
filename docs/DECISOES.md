@@ -270,3 +270,12 @@ Formato curto: contexto → decisão → consequência. Quando houver decisões 
   - **Calendário:** 7 datas livres da Copa do Brasil (depois das rodadas `10, 12, 16, 18, 22, 24 e 35`), simuladas deterministicamente com `MotorDePartida` + `Penaltis`, pagando premiação aos brasileiros que avançam.
   - **Classificação anual:** na 1ª temporada entram pela reputação na Série A (top 7 Libertadores, 8º–13º Sul-Americana). Na virada de temporada, `FimDeTemporada` chama `VagasContinentais.Distribuir` com Série A, rebaixados, campeões continentais brasileiros e finalistas da Copa do Brasil, alimentando a temporada seguinte e exibindo o quadro de classificados no Fim de Temporada.
 - **Consequência:** fecha o backlog do MVP (Fase 1). A aba "Continentais" na Classificação mostra os dois chaveamentos. Jogar partidas continentais ao vivo e altitude ficam para a Fase 2F.
+
+### D-049 · Diretoria: metas, confiança, demissão, propostas e histórico (2026-11-28)
+- **Contexto:** primeira entrega da Fase 2A (Carreira), dando consequência real às campanhas sem sair da regra dos 10 segundos.
+- **Decisão:**
+  - **Meta:** definida automaticamente pela reputação relativa do clube na divisão (`Diretoria.DefinirMeta`).
+  - **Confiança (0–100):** começa em 65 (70 em clube novo), varia a cada rodada do Brasileirão por resultado e posição frente à meta (a partir da rodada 8). Confiança ≤ 10 a partir da rodada 8 gera demissão com 3 propostas imediatas de clubes disponíveis (sorteadas pela seed).
+  - **Propostas no fim de ano:** cumprir a meta ou conquistar título gera até 3 propostas de clubes maiores na tela de Fim de Temporada; `AceitarProposta` troca o clube da carreira e recalcula meta/tática.
+  - **Save:** `Confianca`, `Demitido`, `Propostas` e `Historico` entram como campos opcionais em `SaveJson`, mantendo compatibilidade com saves antigos.
+- **Consequência:** o jogador tem progressão de carreira (subir para clubes maiores ou se recuperar após demissão) com barra de confiança sempre visível no painel lateral.

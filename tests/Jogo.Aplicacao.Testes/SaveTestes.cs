@@ -36,6 +36,11 @@ public class SaveTestes
                 carreira.EncerrarTemporada();
             }
 
+            if (carreira.Demitido)
+            {
+                carreira.AceitarProposta(carreira.Propostas[0]);
+            }
+
             carreira.AvancarRodada();
         }
     }
@@ -186,6 +191,11 @@ public class SaveTestes
         var carreira = new Carreira(NovoMundo(), "pampa", 3);
         while (carreira.Temporada.RodadaAtual < 8)
         {
+            if (carreira.Demitido)
+            {
+                carreira.AceitarProposta(carreira.Propostas[0]);
+            }
+
             carreira.AvancarRodada();
         }
         var antes = carreira.Mundo.Clubes.SelectMany(c => c.Elenco)

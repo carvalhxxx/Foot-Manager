@@ -51,6 +51,22 @@ export interface ResultadoRecente {
   golsContra: number
 }
 
+export interface Diretoria {
+  confianca: number
+  metaPosicao: number
+  metaDescricao: string
+  demitido: boolean
+  propostas: ClubeResumo[]
+}
+
+export interface RegistroDeCarreira {
+  ano: number
+  clubeNome: string
+  divisaoNome: string
+  posicao: number
+  titulos: string[]
+}
+
 export interface Estado {
   ano: number
   rodadaAtual: number
@@ -71,6 +87,8 @@ export interface Estado {
   copa?: CopaEstado
   /** Ausente quando o mundo não tem estaduais. */
   estaduais?: EstaduaisEstado
+  /** Meta, confiança e propostas da diretoria (D-049). */
+  diretoria?: Diretoria
 }
 
 /** Estaduais: jogados em datas antes da 1ª rodada do Brasileirão (D-042). */
@@ -605,6 +623,9 @@ export interface FimDeTemporada {
   campeaoLibertadores?: string
   campeaoSulAmericana?: string
   vagasContinentais?: VagaContinental[]
+  metaCumprida?: boolean
+  propostas?: ClubeResumo[]
+  historico?: RegistroDeCarreira[]
 }
 
 export interface BuscaMercado {

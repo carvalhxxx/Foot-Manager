@@ -50,6 +50,14 @@ public static class ConversorSave
             Clubes = [.. mundo.Clubes.Select(ParaSave)],
             AgentesLivres = [.. mundo.AgentesLivres.Select(ParaSave)],
             Estaduais = mundo.Estaduais.Count == 0 ? null : Dados.Definicoes.FormatoEstaduais.Escrever(mundo.Estaduais),
+            Confianca = carreira.Confianca,
+            Demitido = carreira.Demitido ? true : null,
+            Propostas = carreira.Propostas.Count == 0 ? null : [.. carreira.Propostas],
+            Historico = carreira.Historico.Count == 0 ? null : [.. carreira.Historico.Select(h => new RegistroDeCarreiraSave
+            {
+                Ano = h.Ano, ClubeId = h.ClubeId, ClubeNome = h.ClubeNome, DivisaoNome = h.DivisaoNome,
+                Posicao = h.Posicao, Titulos = [.. h.Titulos],
+            })],
             Temporada = new TemporadaSave
             {
                 RodadaAtual = temporada.RodadaAtual,
@@ -172,7 +180,12 @@ public static class ConversorSave
                             Enum.Parse<Simulacao.Competicoes.FaseContinental>(j.Fase!), j.Confronto, j.Perna, j.Rodada, j.Mandante!, j.Visitante!,
                             j.GolsMandante, j.GolsVisitante, j.PenaltisMandante, j.PenaltisVisitante)));
                 },
-                tatica);
+                tatica,
+                save.Confianca,
+                save.Demitido ?? false,
+                save.Propostas,
+                save.Historico?.Select(h => new RegistroDeCarreira(
+                    h.Ano, h.ClubeId ?? "", h.ClubeNome ?? "", h.DivisaoNome ?? "", h.Posicao, h.Titulos ?? [])).ToArray());
         }
         catch (SaveInvalidoException)
         {

@@ -76,6 +76,22 @@ export function PainelPartida({ estado, caixa, acoes }: Props) {
           <dd>{t.rodada(estado.rodadaAtual, estado.totalRodadas)}</dd>
           <dt>{t.caixa}</dt>
           <dd className={caixa < 0 ? 'negativo' : undefined}>{formatoDinheiro.format(caixa)}</dd>
+          {estado.diretoria && (
+            <>
+              <dt>{textos.diretoria.meta}</dt>
+              <dd>{estado.diretoria.metaDescricao}</dd>
+              <dt>{textos.diretoria.confianca}</dt>
+              <dd>
+                <span className="barra" aria-label={`${estado.diretoria.confianca}%`}>
+                  <span
+                    className={`barra-preenchida ${estado.diretoria.confianca < 35 ? 'barra-baixa' : ''}`}
+                    style={{ width: `${estado.diretoria.confianca}%` }}
+                  />
+                </span>{' '}
+                {estado.diretoria.confianca}%
+              </dd>
+            </>
+          )}
         </dl>
 
         <h3 className="subtitulo-painel">{t.ultimos}</h3>

@@ -55,6 +55,8 @@ public sealed class Carreira
         }
 
         Temporada = NovaTemporada();
+        Confianca = Diretoria.ConfiancaInicial;
+        AtualizarMeta();
         UsarEscalacaoAutomatica();
     }
 
@@ -67,7 +69,11 @@ public sealed class Carreira
         string clubeId,
         ulong seed,
         Action<Temporada> restaurarTemporada,
-        TaticaDoJogador tatica)
+        TaticaDoJogador tatica,
+        int? confianca = null,
+        bool demitido = false,
+        IReadOnlyList<string>? propostas = null,
+        IReadOnlyList<RegistroDeCarreira>? historico = null)
     {
         ArgumentNullException.ThrowIfNull(restaurarTemporada);
         var carreira = new Carreira(mundo, clubeId, seed, novaCarreira: false);
@@ -75,14 +81,64 @@ public sealed class Carreira
         var t = carreira.Temporada;
         carreira.UltimaRodada = t.RodadaAtual > 0 ? t.RelatorioDaRodada(t.RodadaAtual) : t.RelatorioDaDataEstadual(t.DataEstadualAtual);
         carreira.DefinirTatica(tatica);
+        if (confianca is { } cf)
+        {
+            carreira.Confianca = Math.Clamp(cf, 0, 100);
+        }
+
+        carreira.Demitido = demitido;
+        carreira._propostas = propostas is null ? [] : [.. propostas];
+        if (historico is not null)
+        {
+            carreira._historico.AddRange(historico);
+        }
+
         return carreira;
     }
 
     public Mundo Mundo { get; }
-    public Clube Clube { get; }
+    public Clube Clube { get; private set; }
     public ulong Seed { get; }
     public Temporada Temporada { get; private set; }
     public TaticaDoJogador Tatica { get; private set; } = null!;
+
+    /// <summary>Confiança da diretoria (0 a 100).</summary>
+    public int Confianca { get; private set; }
+
+    /// <summary>Posição alvo definida pela diretoria para a temporada atual.</summary>
+    public int MetaPosicao { get; private set; }
+
+    /// <summary>Descrição curta da meta da diretoria.</summary>
+    public string MetaDescricao { get; private set; } = "";
+
+    /// <summary>Verdadeiro quando a diretoria demitiu o treinador e ele precisa aceitar uma proposta.</summary>
+    public bool Demitido { get; private set; }
+
+    private List<string> _propostas = [];
+    public IReadOnlyList<string> Propostas => _propostas;
+
+    private readonly List<RegistroDeCarreira> _historico = [];
+    public IReadOnlyList<RegistroDeCarreira> Historico => _historico;
+
+    private void AtualizarMeta() =>
+        (MetaPosicao, MetaDescricao) = Diretoria.DefinirMeta(Mundo, Clube, MinhaCompeticao.Divisao);
+
+    /// <summary>Aceita a proposta de outro clube (após demissão ou na virada de temporada).</summary>
+    public void AceitarProposta(string clubeId)
+    {
+        ExigirForaDoAoVivo();
+        if (!_propostas.Contains(clubeId, StringComparer.Ordinal))
+        {
+            throw new InvalidOperationException("Não há proposta desse clube agora.");
+        }
+
+        Clube = Mundo.Clube(clubeId);
+        Demitido = false;
+        _propostas = [];
+        Confianca = Diretoria.ConfiancaNovoClube;
+        AtualizarMeta();
+        UsarEscalacaoAutomatica();
+    }
 
     /// <summary>Relatório da última rodada jogada (nulo no começo da temporada).</summary>
     public RelatorioRodada? UltimaRodada { get; private set; }
@@ -285,12 +341,50 @@ public sealed class Carreira
     /// <summary>Joga a próxima rodada de uma vez (modo rápido) com a escalação do jogador (ajustada se preciso).</summary>
     public RelatorioRodada AvancarRodada()
     {
+        ExigirEmpregado();
         var (escalacao, _) = MontarEscalacao();
         var relatorio = Temporada.JogarRodada(new Dictionary<string, TimeEscalado>(StringComparer.Ordinal) { [Clube.Id] = escalacao });
         UltimaRodada = SimularCopaSeSemMeuClube(relatorio);
         FixarEscalacaoQueJogou(escalacao);
+        AvaliarDiretoria(relatorio);
         MercadoDaIa(relatorio.JogosPorDivisao.Count > 0);
         return UltimaRodada;
+    }
+
+    private void ExigirEmpregado()
+    {
+        if (Demitido)
+        {
+            throw new InvalidOperationException("Você foi demitido: aceite uma proposta para continuar.");
+        }
+    }
+
+    private void AvaliarDiretoria(RelatorioRodada relatorio)
+    {
+        if (relatorio.JogosPorDivisao.Count == 0 || !relatorio.JogosPorDivisao.TryGetValue(MinhaCompeticao.Divisao.Id, out var jogos))
+        {
+            return;
+        }
+
+        var meu = jogos.FirstOrDefault(j => j.Placar.Jogo.MandanteId == Clube.Id || j.Placar.Jogo.VisitanteId == Clube.Id);
+        if (meu is null)
+        {
+            return;
+        }
+
+        var emCasa = meu.Placar.Jogo.MandanteId == Clube.Id;
+        var pro = emCasa ? meu.Placar.GolsMandante : meu.Placar.GolsVisitante;
+        var contra = emCasa ? meu.Placar.GolsVisitante : meu.Placar.GolsMandante;
+        var posicao = Temporada.Tabela(MinhaCompeticao.Divisao.Id).First(l => l.ClubeId == Clube.Id).Posicao;
+
+        Confianca = Diretoria.AtualizarConfianca(Confianca, pro, contra, posicao, MetaPosicao, Temporada.RodadaAtual);
+        if (!Temporada.Encerrada && Diretoria.DeveDemitir(Confianca, Temporada.RodadaAtual))
+        {
+            Demitido = true;
+            var aleatorio = new Dominio.Aleatoriedade.GeradorAleatorio(
+                SementeDoAno(Temporada.Ano) ^ GeradorDeMundo.HashEstavel($"demissao/{Temporada.RodadaAtual}"));
+            _propostas = [.. Diretoria.GerarPropostas(Mundo, Clube, porDemissao: true, aleatorio)];
+        }
     }
 
     private RelatorioRodada SimularCopaSeSemMeuClube(RelatorioRodada relatorio)
@@ -378,6 +472,7 @@ public sealed class Carreira
     /// </summary>
     public RodadaEmAndamento IniciarRodadaAoVivo()
     {
+        ExigirEmpregado();
         var (escalacao, _) = MontarEscalacao();
         _escalacaoAoVivo = escalacao;
         return Temporada.IniciarRodada(
@@ -438,6 +533,7 @@ public sealed class Carreira
         _escalacaoAoVivo = null;
         FixarEscalacaoQueJogou(escalacao);
         Tatica = Tatica with { Mentalidade = mentalidadeFinal, Marcacao = marcacaoFinal, Concentracao = concentracaoFinal };
+        AvaliarDiretoria(relatorio);
         MercadoDaIa(relatorio.JogosPorDivisao.Count > 0);
         return UltimaRodada;
     }
@@ -451,10 +547,55 @@ public sealed class Carreira
     /// <summary>Fecha a temporada (acesso, evolução, base...) e começa a próxima.</summary>
     public ResultadoTemporada EncerrarTemporada()
     {
+        var minhaDivisao = MinhaCompeticao.Divisao;
+        var posicaoFinal = Temporada.Tabela(minhaDivisao.Id).First(l => l.ClubeId == Clube.Id).Posicao;
+        var metaCumprida = posicaoFinal <= MetaPosicao;
+        var titulos = new List<string>();
+        if (posicaoFinal == 1)
+        {
+            titulos.Add(minhaDivisao.Nome);
+        }
+
+        if (Temporada.Copa?.Campeao == Clube.Id)
+        {
+            titulos.Add("Copa do Brasil");
+        }
+
+        if (Temporada.Libertadores?.Campeao == Clube.Id)
+        {
+            titulos.Add("Libertadores");
+        }
+
+        if (Temporada.SulAmericana?.Campeao == Clube.Id)
+        {
+            titulos.Add("Sul-Americana");
+        }
+
+        if (MeuEstadual?.Campeao == Clube.Id)
+        {
+            titulos.Add(MeuEstadual.Definicao.Nome);
+        }
+
+        _historico.Add(new RegistroDeCarreira(Temporada.Ano, Clube.Id, Clube.Nome, minhaDivisao.Nome, posicaoFinal, titulos));
+
         var resultado = FimDeTemporada.Encerrar(Temporada, Mundo, SementeDoAno(Temporada.Ano), Clube.Id);
         _vagasProximoAno = resultado.VagasContinentais;
+
+        if (metaCumprida || titulos.Count > 0)
+        {
+            var aleatorio = new Dominio.Aleatoriedade.GeradorAleatorio(
+                SementeDoAno(resultado.Ano) ^ GeradorDeMundo.HashEstavel("propostas-fim"));
+            _propostas = [.. Diretoria.GerarPropostas(Mundo, Clube, porDemissao: false, aleatorio)];
+        }
+        else
+        {
+            _propostas = [];
+        }
+
+        Confianca = Math.Clamp(Confianca + (titulos.Count > 0 ? 20 : metaCumprida ? 10 : -15), 35, 85);
         Temporada = NovaTemporada();
         UltimaRodada = null;
+        AtualizarMeta();
 
         // Aposentados e novos jovens: refaz a escalação, mantendo a mentalidade.
         UsarEscalacaoAutomatica();

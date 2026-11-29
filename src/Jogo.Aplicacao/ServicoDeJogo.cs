@@ -102,7 +102,16 @@ public sealed class ServicoDeJogo
                 ? c.Clube.Elenco.Count(j => Contratos.PodeRenovar(j, c.Mundo.TemporadaAtual))
                 : 0,
             CopaDe(c),
-            EstaduaisDe(c));
+            EstaduaisDe(c),
+            new DiretoriaDto(c.Confianca, c.MetaPosicao, c.MetaDescricao, c.Demitido,
+                [.. c.Propostas.Select(id => Resumir(c.Mundo.Clube(id)))]));
+    });
+
+    /// <summary>Aceita a proposta de outro clube (após demissão ou na virada de temporada).</summary>
+    public Resposta<EstadoDto> AceitarProposta(string clubeId) => ComCarreira(c =>
+    {
+        c.AceitarProposta(clubeId);
+        return Estado().Dados!;
     });
 
     private static EstaduaisEstadoDto? EstaduaisDe(Carreira c)
@@ -784,6 +793,7 @@ public sealed class ServicoDeJogo
         var nomes = NomesDosJogadores(c.Mundo);
         var minha = c.MinhaCompeticao;
         var minhaLinha = c.Temporada.Tabela(minha.Divisao.Id).First(l => l.ClubeId == c.Clube.Id);
+        var metaAntes = c.MetaPosicao;
         var resultado = c.EncerrarTemporada();
 
         var meuResumo = resultado.Divisoes.First(d => d.DivisaoId == minha.Divisao.Id);
@@ -815,7 +825,10 @@ public sealed class ServicoDeJogo
             resultado.CampeaoLibertadores is { } cl ? NomeClubeOuExt(cl) : null,
             resultado.CampeaoSulAmericana is { } cs ? NomeClubeOuExt(cs) : null,
             resultado.VagasContinentais is null ? null : [.. resultado.VagasContinentais.Select(v =>
-                new VagaContinentalDto(c.Mundo.Clube(v.ClubeId).Nome, v.Destino.ToString(), v.Origem.ToString()))]);
+                new VagaContinentalDto(c.Mundo.Clube(v.ClubeId).Nome, v.Destino.ToString(), v.Origem.ToString()))],
+            minhaLinha.Posicao <= metaAntes,
+            [.. c.Propostas.Select(id => Resumir(c.Mundo.Clube(id)))],
+            [.. c.Historico.Select(h => new RegistroDeCarreiraDto(h.Ano, h.ClubeNome, h.DivisaoNome, h.Posicao, h.Titulos))]);
     });
 
     // ------------------------------------------------------------------ apoio

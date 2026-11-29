@@ -17,7 +17,7 @@ _(concluído!)_
 
 ## Fase 2 (depois do lançamento do MVP)
 - **2.0 Calendário real:** datas, meses, jogos no meio de semana (pré-requisito do resto).
-- **2A Carreira:** diretoria (metas, confiança, demissão, propostas), notícias/jornal, prêmios da temporada, categorias de base.
+- **2A Carreira:** notícias/jornal, prêmios da temporada, categorias de base. (Diretoria, metas, confiança, demissão, propostas e histórico: feito em D-049.)
 - **2B Editor** de ligas, clubes e jogadores + importação/exportação de patches.
 - **2C Competições:** Série D.
 - **2D Estádio e economia:** ampliação, melhorias, estado do gramado, empréstimo bancário, treino simples.
@@ -28,6 +28,9 @@ _(concluído!)_
 Mobile, saves na nuvem, ligas online entre amigos, modelo freemium/assinatura.
 
 ## Feito
+
+### Diretoria, metas, confiança, demissão, propostas e histórico (2A) · M
+- Meta da temporada automática pela reputação do clube na divisão; confiança da diretoria (0–100) atualizada a cada rodada do Brasileirão e exibida no painel lateral; demissão automática se a confiança cair para ≤ 10 a partir da rodada 8 com 3 propostas imediatas para continuar a carreira; propostas de clubes maiores no Fim de Temporada quando cumpre a meta ou ganha título; histórico de temporadas e títulos salvo com a carreira (D-049).
 
 ### Competições continentais (Libertadores e Sul-Americana) · M
 - Libertadores e Sul-Americana em chave de 16 clubes (Oitavas, Quartas e Semifinal em ida e volta + Final em jogo único campo neutro, com pênaltis no empate do agregado), completadas por 19 clubes sul-americanos gerados pela seed. Disputadas nas datas livres do meio de semana (`10, 12, 16, 18, 22, 24 e 35`), com premiação em escala real. Na virada de temporada, `VagasContinentais` (D-037) distribui as vagas do ano seguinte usando a tabela da Série A, Copa do Brasil e campeões continentais. Aba "Continentais" na Classificação e resumo de campeões e classificados no Fim de Temporada (D-048).

@@ -1,12 +1,14 @@
+import { Escudo } from '../componentes/Escudo'
 import type { FimDeTemporada as FimDto } from '../nucleo/contrato'
 import { formatoDinheiro, textos } from '../textos'
 
 interface Props {
   fim: FimDto
   aoContinuar: () => void
+  aoAceitarProposta?: (clubeId: string) => void
 }
 
-export function FimDeTemporada({ fim, aoContinuar }: Props) {
+export function FimDeTemporada({ fim, aoContinuar, aoAceitarProposta }: Props) {
   const t = textos.fim
   const destaque =
     fim.movimento === 'titulo' ? t.conquistouTitulo
@@ -85,8 +87,47 @@ export function FimDeTemporada({ fim, aoContinuar }: Props) {
           </dl>
         </section>
       )}
+      {fim.metaCumprida !== undefined && (
+        <p className={fim.metaCumprida ? 'positivo' : 'negativo'}>
+          {fim.metaCumprida ? textos.diretoria.metaCumprida : textos.diretoria.metaNaoCumprida}
+        </p>
+      )}
       <p className="secundario">{t.resultadoFinanceiro(formatoDinheiro.format(fim.meuResultadoFinanceiro))}</p>
       <p className="secundario">{t.viradaDeAno(fim.aposentados, fim.revelacoes)}</p>
+
+      {fim.propostas && fim.propostas.length > 0 && aoAceitarProposta && (
+        <section className="cartao">
+          <h2>{textos.diretoria.propostasFim}</h2>
+          <div className="lista-propostas">
+            {fim.propostas.map((c) => (
+              <div key={c.id} className="proposta-item">
+                <Escudo corPrimaria={c.corPrimaria} corSecundaria={c.corSecundaria} />
+                <span>
+                  <strong>{c.nome}</strong> ({c.cidade}/{c.uf}) · {textos.escolher.forca}: {c.forcaTop11.toFixed(1)}
+                </span>
+                <button type="button" className="botao botao-secundario" onClick={() => aoAceitarProposta(c.id)}>
+                  {textos.diretoria.assumir}
+                </button>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {fim.historico && fim.historico.length > 0 && (
+        <section className="cartao">
+          <h2>{textos.diretoria.historico}</h2>
+          <ul className="lista-historico">
+            {[...fim.historico].reverse().map((h) => (
+              <li key={`${h.ano}-${h.clubeNome}`}>
+                <strong>{h.ano}</strong> · {h.clubeNome} ({h.divisaoNome}) · {h.posicao}º
+                {h.titulos.length > 0 && ` · 🏆 ${h.titulos.join(', ')}`}
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
       <button type="button" className="botao botao-grande" onClick={aoContinuar}>
         {t.comecar(fim.proximoAno)}
       </button>
