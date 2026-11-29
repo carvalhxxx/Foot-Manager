@@ -20,7 +20,7 @@ _(concluído!)_
 - **2A Carreira:** notícias/jornal, prêmios da temporada, categorias de base. (Diretoria, metas, confiança, demissão, propostas e histórico: feito em D-049.)
 - **2B Editor** de ligas, clubes e jogadores + importação/exportação de patches.
 - **2C Competições:** Série D.
-- **2D Estádio e economia:** ampliação, melhorias, estado do gramado, empréstimo bancário, treino simples.
+- **2D Estádio e economia:** estado do gramado, empréstimo bancário. (Ampliação do estádio, CT/base e foco de treino simples: feito em D-050.)
 - **2E Refinos do motor:** modelo de zonas (corredores central/lados), estilos de jogo, mando decomposto (torcida, tipo de gramado, adaptação), clima (chuva/calor por região e mês), cansaço de viagem, torneio de calibração de táticas.
 - **2F Continental:** Libertadores, Sul-Americana, altitude.
 
@@ -28,6 +28,12 @@ _(concluído!)_
 Mobile, saves na nuvem, ligas online entre amigos, modelo freemium/assinatura.
 
 ## Feito
+
+### Libertadores e Sul-Americana ao vivo (2F) · P
+- Etapas continentais (`10, 12, 16, 18, 22, 24 e 35`) agora abrem como rodada própria quando o clube do jogador participa (simuladas automaticamente quando não participa), com cartão no painel lateral, placar agregado ao vivo e pênaltis lance a lance com o modal de ordem dos batedores (D-051).
+
+### Estádio, CT/base e foco de treino simples (2D) · P
+- Ampliação de estádio (+5.000 lugares por obra, custo proporcional à capacidade), melhoria de CT/base (níveis 1 a 5, acelerando a recuperação física entre rodadas e melhorando revelações da base) e foco de treino semanal (Equilibrado, Físico, Ataque, Defesa). Integrado na tela Finanças (seção "Estrutura e Treino"), nova categoria `Infraestrutura` no extrato e campos opcionais no save (D-050).
 
 ### Diretoria, metas, confiança, demissão, propostas e histórico (2A) · M
 - Meta da temporada automática pela reputação do clube na divisão; confiança da diretoria (0–100) atualizada a cada rodada do Brasileirão e exibida no painel lateral; demissão automática se a confiança cair para ≤ 10 a partir da rodada 8 com 3 propostas imediatas para continuar a carreira; propostas de clubes maiores no Fim de Temporada quando cumpre a meta ou ganha título; histórico de temporadas e títulos salvo com a carreira (D-049).

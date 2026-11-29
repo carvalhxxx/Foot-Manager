@@ -85,6 +85,15 @@ public static partial class NucleoJs
     internal static string DefinirPrecoIngresso(string preco) => Api.DefinirPrecoIngresso(preco);
 
     [JSExport]
+    internal static string AmpliarEstadio() => Api.AmpliarEstadio();
+
+    [JSExport]
+    internal static string MelhorarCt() => Api.MelhorarCt();
+
+    [JSExport]
+    internal static string DefinirFocoDeTreino(string foco) => Api.DefinirFocoDeTreino(foco);
+
+    [JSExport]
     internal static string Mercado(string buscaJson) => Api.Mercado(buscaJson);
 
     [JSExport]

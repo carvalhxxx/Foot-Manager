@@ -35,6 +35,8 @@ public sealed record DiretoriaDto(int Confianca, int MetaPosicao, string MetaDes
 
 public sealed record RegistroDeCarreiraDto(int Ano, string ClubeNome, string DivisaoNome, int Posicao, IReadOnlyList<string> Titulos);
 
+public sealed record ContinentalEstadoDto(string Nome, string Fase, int Perna, string AdversarioNome, bool EmCasa);
+
 public sealed record EstadoDto(
     int Ano,
     int RodadaAtual,
@@ -53,7 +55,8 @@ public sealed record EstadoDto(
     int ContratosAcabando,
     CopaEstadoDto? Copa = null,
     EstaduaisEstadoDto? Estaduais = null,
-    DiretoriaDto? Diretoria = null);
+    DiretoriaDto? Diretoria = null,
+    ContinentalEstadoDto? Continental = null);
 
 /// <summary>
 /// Situação do clube na Copa do Brasil: "vivo" (com próximo jogo), "eliminado" (fase em que caiu) ou "campeao".
@@ -293,7 +296,11 @@ public sealed record FinancasDto(
     bool PrecoPersonalizado,
     int Capacidade,
     int? UltimoPublico,
-    decimal? UltimaRenda);
+    decimal? UltimaRenda,
+    int NivelCt = 1,
+    string FocoTreino = "Equilibrado",
+    decimal? CustoAmpliacaoEstadio = null,
+    decimal? CustoMelhoriaCt = null);
 
 // ------------------------------------------------------------------ saves
 

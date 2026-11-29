@@ -14,4 +14,7 @@ public enum CategoriaFinanceira
     CustosOperacionais,
     CompraDeJogadores,
     Rescisoes,
+
+    /// <summary>Ampliação de estádio e melhorias do CT/base (D-050).</summary>
+    Infraestrutura,
 }

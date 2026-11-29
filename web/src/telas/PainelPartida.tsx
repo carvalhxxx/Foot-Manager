@@ -19,6 +19,7 @@ export function PainelPartida({ estado, caixa, acoes }: Props) {
   const proximo = estado.proximoJogo
   const estaduais = estado.estaduais?.emAndamento ? estado.estaduais : undefined
   const copaAgora = !estaduais && estado.copa?.emAndamento && estado.copa.proximoJogo ? estado.copa.proximoJogo : undefined
+  const continentalAgora = !estaduais && !copaAgora ? estado.continental : undefined
 
   return (
     <div className="painel-partida">
@@ -38,6 +39,20 @@ export function PainelPartida({ estado, caixa, acoes }: Props) {
             </span>
           </p>
           <p className="secundario">{t.forcaAdversario(copaAgora.adversario.forcaTop11.toFixed(1))}</p>
+          <div className="acoes-painel">{acoes}</div>
+        </section>
+      ) : continentalAgora ? (
+        <section className="cartao cartao-proximo" aria-label={continentalAgora.nome}>
+          <h2>{continentalAgora.nome}</h2>
+          <p className="proximo-jogo">
+            <span>
+              <strong className="proximo-nome">{continentalAgora.adversarioNome}</strong>
+              <span className="secundario">
+                {textos.copa.fases[continentalAgora.fase] ?? continentalAgora.fase}
+                {continentalAgora.perna === 2 ? ' (volta)' : ''} · {continentalAgora.emCasa ? t.emCasa : t.fora}
+              </span>
+            </span>
+          </p>
           <div className="acoes-painel">{acoes}</div>
         </section>
       ) : (

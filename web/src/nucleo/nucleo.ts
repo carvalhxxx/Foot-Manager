@@ -56,6 +56,9 @@ export interface Nucleo {
   financas(): Resposta<Financas>
   /** Preço do ingresso; undefined volta ao preço sugerido. */
   definirPrecoIngresso(preco: number | undefined): Resposta<Financas>
+  ampliarEstadio(): Resposta<Financas>
+  melhorarCt(): Resposta<Financas>
+  definirFocoDeTreino(foco: string): Resposta<Financas>
   exportarSave(): Resposta<SaveExportado>
   carregarSave(conteudo: string): Resposta<Estado>
 }
@@ -91,6 +94,9 @@ interface ApiBruta {
   OfertaPor(jogadorId: number): string
   Vender(jogadorId: number): string
   DefinirPrecoIngresso(preco: string): string
+  AmpliarEstadio(): string
+  MelhorarCt(): string
+  DefinirFocoDeTreino(foco: string): string
   ExportarSave(): string
   CarregarSave(conteudo: string): string
 }
@@ -164,6 +170,9 @@ function embrulhar(api: ApiBruta): Nucleo {
     concluirAoVivo: () => ler(api.ConcluirAoVivo()),
     financas: () => ler(api.Financas()),
     definirPrecoIngresso: (preco) => ler(api.DefinirPrecoIngresso(preco === undefined ? '' : String(preco))),
+    ampliarEstadio: () => ler(api.AmpliarEstadio()),
+    melhorarCt: () => ler(api.MelhorarCt()),
+    definirFocoDeTreino: (foco) => ler(api.DefinirFocoDeTreino(foco)),
     exportarSave: () => ler(api.ExportarSave()),
     carregarSave: (conteudo) => ler(api.CarregarSave(conteudo)),
   }

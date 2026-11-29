@@ -123,6 +123,29 @@ public sealed class Carreira
     private void AtualizarMeta() =>
         (MetaPosicao, MetaDescricao) = Diretoria.DefinirMeta(Mundo, Clube, MinhaCompeticao.Divisao);
 
+    /// <summary>Amplia o estádio do clube do jogador em 5.000 lugares.</summary>
+    public void AmpliarEstadio()
+    {
+        ExigirForaDoAoVivo();
+        ExigirEmpregado();
+        Financas.Infraestrutura.AmpliarEstadio(Clube);
+    }
+
+    /// <summary>Sobe o nível do CT/base do clube do jogador.</summary>
+    public void MelhorarCt()
+    {
+        ExigirForaDoAoVivo();
+        ExigirEmpregado();
+        Financas.Infraestrutura.MelhorarCt(Clube);
+    }
+
+    /// <summary>Altera o foco de treino do elenco.</summary>
+    public void DefinirFocoDeTreino(FocoDeTreino foco)
+    {
+        ExigirForaDoAoVivo();
+        Clube.DefinirFocoDeTreino(foco);
+    }
+
     /// <summary>Aceita a proposta de outro clube (após demissão ou na virada de temporada).</summary>
     public void AceitarProposta(string clubeId)
     {
@@ -338,6 +361,12 @@ public sealed class Carreira
         Temporada.CopaPendente is { } etapa
         && Temporada.Copa!.Jogos(etapa.Fase, etapa.Perna).Any(j => j.Mandante == Clube.Id || j.Visitante == Clube.Id);
 
+    /// <summary>O clube do jogador disputa a etapa continental (Libertadores ou Sul-Americana) pendente agora?</summary>
+    public bool MeuClubeNaContinentalPendente =>
+        Temporada.ContinentalPendente is { } etapa
+        && ((Temporada.Libertadores?.Jogos(etapa.Fase, etapa.Perna).Any(j => j.Mandante == Clube.Id || j.Visitante == Clube.Id) ?? false)
+            || (Temporada.SulAmericana?.Jogos(etapa.Fase, etapa.Perna).Any(j => j.Mandante == Clube.Id || j.Visitante == Clube.Id) ?? false));
+
     /// <summary>Joga a próxima rodada de uma vez (modo rápido) com a escalação do jogador (ajustada se preciso).</summary>
     public RelatorioRodada AvancarRodada()
     {
@@ -389,13 +418,18 @@ public sealed class Carreira
 
     private RelatorioRodada SimularCopaSeSemMeuClube(RelatorioRodada relatorio)
     {
-        if (Temporada.CopaPendente is null || MeuClubeNaCopaPendente)
+        if (Temporada.CopaPendente is not null && !MeuClubeNaCopaPendente)
         {
-            return relatorio;
+            var copa = Temporada.JogarRodada();
+            relatorio = new RelatorioRodada(relatorio.Rodada, relatorio.JogosPorDivisao, copa.JogosDaCopa, relatorio.DataEstadual, relatorio.JogosEstaduais);
         }
 
-        var copa = Temporada.JogarRodada();
-        return new RelatorioRodada(relatorio.Rodada, relatorio.JogosPorDivisao, copa.JogosDaCopa, relatorio.DataEstadual, relatorio.JogosEstaduais);
+        if (Temporada.ContinentalPendente is not null && !MeuClubeNaContinentalPendente)
+        {
+            Temporada.JogarRodada();
+        }
+
+        return relatorio;
     }
 
     // ------------------------------------------------------------------ mercado

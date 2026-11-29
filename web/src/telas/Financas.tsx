@@ -6,11 +6,15 @@ interface Props {
   financas: FinancasDto
   erros: string[]
   aoDefinirPreco: (preco: number | undefined) => void
+  aoAmpliarEstadio?: () => void
+  aoMelhorarCt?: () => void
+  aoDefinirFocoTreino?: (foco: string) => void
 }
 
 const formatoNumero = new Intl.NumberFormat('pt-BR')
+const FOCOS = ['Equilibrado', 'Fisico', 'Ataque', 'Defesa'] as const
 
-export function Financas({ financas, erros, aoDefinirPreco }: Props) {
+export function Financas({ financas, erros, aoDefinirPreco, aoAmpliarEstadio, aoMelhorarCt, aoDefinirFocoTreino }: Props) {
   const t = textos.financas
   const [preco, setPreco] = useState(String(financas.precoIngresso))
   const dinheiro = (v: number) => formatoDinheiro.format(v)
@@ -89,6 +93,55 @@ export function Financas({ financas, erros, aoDefinirPreco }: Props) {
                 <li key={e}>{e}</li>
               ))}
             </ul>
+          )}
+        </section>
+
+        <section className="cartao">
+          <h2>{t.estrutura.titulo}</h2>
+          <p>{t.estrutura.estadio(formatoNumero.format(financas.capacidade))}</p>
+          {financas.custoAmpliacaoEstadio !== undefined && aoAmpliarEstadio ? (
+            <button
+              type="button"
+              className="botao botao-secundario"
+              disabled={financas.caixa < financas.custoAmpliacaoEstadio}
+              onClick={aoAmpliarEstadio}
+            >
+              {t.estrutura.ampliar(dinheiro(financas.custoAmpliacaoEstadio))}
+            </button>
+          ) : (
+            <p className="secundario">{t.estrutura.estadioMaximo}</p>
+          )}
+
+          <p style={{ marginTop: '0.75rem' }}>{t.estrutura.ct(financas.nivelCt ?? 1)}</p>
+          {financas.custoMelhoriaCt !== undefined && aoMelhorarCt ? (
+            <button
+              type="button"
+              className="botao botao-secundario"
+              disabled={financas.caixa < financas.custoMelhoriaCt}
+              onClick={aoMelhorarCt}
+            >
+              {t.estrutura.melhorarCt(dinheiro(financas.custoMelhoriaCt))}
+            </button>
+          ) : (
+            <p className="secundario">{t.estrutura.ctMaximo}</p>
+          )}
+          <p className="secundario dica">{t.estrutura.dicaCt}</p>
+
+          {aoDefinirFocoTreino && (
+            <fieldset className="mentalidades" style={{ marginTop: '0.75rem' }}>
+              <legend>{t.estrutura.treino}</legend>
+              {FOCOS.map((f) => (
+                <button
+                  key={f}
+                  type="button"
+                  className={`pilula ${(financas.focoTreino ?? 'Equilibrado') === f ? 'pilula-ativa' : ''}`}
+                  aria-pressed={(financas.focoTreino ?? 'Equilibrado') === f}
+                  onClick={() => aoDefinirFocoTreino(f)}
+                >
+                  {t.estrutura.focos[f] ?? f}
+                </button>
+              ))}
+            </fieldset>
           )}
         </section>
       </div>

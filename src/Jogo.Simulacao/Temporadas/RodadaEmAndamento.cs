@@ -20,7 +20,11 @@ public sealed record JogoEmAndamento(
     Copas.ConfrontoCopa? ConfrontoCopa = null,
     Copas.FaseCopa? FaseCopa = null,
     int PernaCopa = 0,
-    Func<Partida, Copas.DisputaPenaltisEmAndamento?>? CriarPenaltis = null)
+    Func<Partida, Copas.DisputaPenaltisEmAndamento?>? CriarPenaltis = null,
+    Competicoes.CompeticaoContinental? Continental = null,
+    Competicoes.ConfrontoContinental? ConfrontoContinental = null,
+    Competicoes.FaseContinental? FaseContinental = null,
+    int PernaContinental = 0)
 {
     /// <summary>Disputa de pênaltis em andamento (criada quando o jogo decisivo termina empatado).</summary>
     public Copas.DisputaPenaltisEmAndamento? Penaltis { get; internal set; }
@@ -39,22 +43,27 @@ public sealed class RodadaEmAndamento
         int rodada,
         IReadOnlyList<JogoEmAndamento> jogos,
         int? dataEstadual = null,
-        (Copas.FaseCopa Fase, int Perna)? etapaCopa = null)
+        (Copas.FaseCopa Fase, int Perna)? etapaCopa = null,
+        (Competicoes.FaseContinental Fase, int Perna)? etapaContinental = null)
     {
         Rodada = rodada;
         Jogos = jogos;
         DataEstadual = dataEstadual;
         EtapaCopa = etapaCopa;
+        EtapaContinental = etapaContinental;
     }
 
-    /// <summary>Rodada do Brasileirão (0 numa data de estaduais; na Copa, a rodada depois da qual ela acontece).</summary>
+    /// <summary>Rodada do Brasileirão (0 numa data de estaduais; na Copa/Continental, a rodada depois da qual acontece).</summary>
     public int Rodada { get; }
 
-    /// <summary>Data dos estaduais sendo jogada (nula numa rodada do Brasileirão ou da Copa).</summary>
+    /// <summary>Data dos estaduais sendo jogada (nula numa rodada do Brasileirão, Copa ou Continental).</summary>
     public int? DataEstadual { get; }
 
-    /// <summary>Etapa da Copa do Brasil sendo jogada (nula no Brasileirão e nos estaduais).</summary>
+    /// <summary>Etapa da Copa do Brasil sendo jogada (nula fora da Copa).</summary>
     public (Copas.FaseCopa Fase, int Perna)? EtapaCopa { get; }
+
+    /// <summary>Etapa continental (Libertadores/Sul-Americana) sendo jogada (nula fora delas).</summary>
+    public (Competicoes.FaseContinental Fase, int Perna)? EtapaContinental { get; }
 
     public IReadOnlyList<JogoEmAndamento> Jogos { get; }
 

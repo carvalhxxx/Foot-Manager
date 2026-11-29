@@ -104,8 +104,39 @@ public sealed class ServicoDeJogo
             CopaDe(c),
             EstaduaisDe(c),
             new DiretoriaDto(c.Confianca, c.MetaPosicao, c.MetaDescricao, c.Demitido,
-                [.. c.Propostas.Select(id => Resumir(c.Mundo.Clube(id)))]));
+                [.. c.Propostas.Select(id => Resumir(c.Mundo.Clube(id)))]),
+            ContinentalDe(c));
     });
+
+    private static ContinentalEstadoDto? ContinentalDe(Carreira c)
+    {
+        if (c.Temporada.ContinentalPendente is not { } etapa)
+        {
+            return null;
+        }
+
+        foreach (var cont in new[] { c.Temporada.Libertadores, c.Temporada.SulAmericana })
+        {
+            if (cont is null)
+            {
+                continue;
+            }
+
+            var jogo = cont.Jogos(etapa.Fase, etapa.Perna)
+                .FirstOrDefault(j => j.Mandante == c.Clube.Id || j.Visitante == c.Clube.Id);
+            if (jogo.Confronto is null)
+            {
+                continue;
+            }
+
+            var emCasa = jogo.Mandante == c.Clube.Id;
+            var advId = emCasa ? jogo.Visitante : jogo.Mandante;
+            var advNome = Simulacao.Competicoes.CatalogoContinental.Buscar(advId)?.Nome ?? c.Mundo.Clube(advId).Nome;
+            return new ContinentalEstadoDto(cont.Nome, etapa.Fase.ToString(), etapa.Perna, advNome, emCasa);
+        }
+
+        return null;
+    }
 
     /// <summary>Aceita a proposta de outro clube (após demissão ou na virada de temporada).</summary>
     public Resposta<EstadoDto> AceitarProposta(string clubeId) => ComCarreira(c =>
@@ -489,6 +520,24 @@ public sealed class ServicoDeJogo
         return FinancasDe(c);
     });
 
+    public Resposta<FinancasDto> AmpliarEstadio() => ComCarreira(c =>
+    {
+        c.AmpliarEstadio();
+        return FinancasDe(c);
+    });
+
+    public Resposta<FinancasDto> MelhorarCt() => ComCarreira(c =>
+    {
+        c.MelhorarCt();
+        return FinancasDe(c);
+    });
+
+    public Resposta<FinancasDto> DefinirFocoDeTreino(string foco) => ComCarreira(c =>
+    {
+        c.DefinirFocoDeTreino(LerEnum<FocoDeTreino>(foco, "Foco de treino"));
+        return FinancasDe(c);
+    });
+
     private static FinancasDto FinancasDe(Carreira c)
     {
         var clube = c.Clube;
@@ -505,7 +554,11 @@ public sealed class ServicoDeJogo
             clube.PrecoIngresso is not null,
             clube.Estadio.Capacidade,
             clube.UltimoJogoEmCasa?.Publico,
-            clube.UltimoJogoEmCasa?.Renda);
+            clube.UltimoJogoEmCasa?.Renda,
+            clube.NivelCt,
+            clube.FocoDeTreino.ToString(),
+            Simulacao.Financas.Infraestrutura.CustoAmpliacaoEstadio(clube),
+            Simulacao.Financas.Infraestrutura.CustoMelhoriaCt(clube));
     }
 
     // ------------------------------------------------------------------ saves
@@ -679,6 +732,15 @@ public sealed class ServicoDeJogo
                     agregadoVisitante = ida.GolsMandante + p.Visitante.Estatisticas.Gols;
                 }
             }
+            else if (jogo.Continental is { } cont && jogo.ConfrontoContinental is { } ccCont && jogo.FaseContinental is { } faseCont)
+            {
+                competicao = $"{cont.Nome} · {faseCont}{(ccCont.JogoUnico ? "" : jogo.PernaContinental == 1 ? " · Ida" : " · Volta")}";
+                if (jogo.PernaContinental == 2 && ccCont.Ida is { } idaCont)
+                {
+                    agregadoMandante = idaCont.GolsVisitante + p.Mandante.Estatisticas.Gols;
+                    agregadoVisitante = idaCont.GolsMandante + p.Visitante.Estatisticas.Gols;
+                }
+            }
             else if (jogo.Estadual is { } est && jogo.JogoEstadual is { } je)
             {
                 competicao = $"{est.Definicao.Nome} · {est.NomeDaEtapa(je.Etapa)}";
@@ -734,7 +796,9 @@ public sealed class ServicoDeJogo
                 ? (comp.Divisao.Id, comp.Divisao.Nome)
                 : j.ConfrontoCopa is not null
                     ? ("copa", "Copa do Brasil")
-                    : (j.Estadual!.Definicao.Id, j.Estadual.Definicao.Nome))
+                    : j.Continental is { } cont
+                        ? (cont.Tipo.ToString(), cont.Nome)
+                        : (j.Estadual!.Definicao.Id, j.Estadual.Definicao.Nome))
             .Select(g => new RodadaDivisaoAoVivoDto(g.Key.Item1, g.Key.Item2, [.. g.Select(j =>
             {
                 var (m, a) = j.Partida.Relogio;

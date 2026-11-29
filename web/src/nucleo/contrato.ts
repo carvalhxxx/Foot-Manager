@@ -67,6 +67,14 @@ export interface RegistroDeCarreira {
   titulos: string[]
 }
 
+export interface ContinentalEstado {
+  nome: string
+  fase: string
+  perna: number
+  adversarioNome: string
+  emCasa: boolean
+}
+
 export interface Estado {
   ano: number
   rodadaAtual: number
@@ -89,6 +97,8 @@ export interface Estado {
   estaduais?: EstaduaisEstado
   /** Meta, confiança e propostas da diretoria (D-049). */
   diretoria?: Diretoria
+  /** Etapa continental (Libertadores/Sul-Americana) pendente agora (D-051). */
+  continental?: ContinentalEstado
 }
 
 /** Estaduais: jogados em datas antes da 1ª rodada do Brasileirão (D-042). */
@@ -516,6 +526,10 @@ export interface Financas {
   capacidade: number
   ultimoPublico?: number
   ultimaRenda?: number
+  nivelCt?: number
+  focoTreino?: 'Equilibrado' | 'Fisico' | 'Ataque' | 'Defesa'
+  custoAmpliacaoEstadio?: number
+  custoMelhoriaCt?: number
 }
 
 // ---------------------------------------------------------------- saves

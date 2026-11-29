@@ -77,6 +77,12 @@ public sealed class ApiJson
         () => Json(_servico.DefinirPrecoIngresso(string.IsNullOrWhiteSpace(preco) ? null : decimal.Parse(preco, CultureInfo.InvariantCulture))),
         ContratoJson.Default.RespostaFinancasDto);
 
+    public string AmpliarEstadio() => Json(_servico.AmpliarEstadio());
+
+    public string MelhorarCt() => Json(_servico.MelhorarCt());
+
+    public string DefinirFocoDeTreino(string foco) => Json(_servico.DefinirFocoDeTreino(foco));
+
     public string Mercado(string buscaJson) => Proteger(() =>
     {
         var busca = JsonSerializer.Deserialize(buscaJson, ContratoJson.Default.BuscaMercadoDto)

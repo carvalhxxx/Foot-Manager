@@ -2,10 +2,21 @@ using Jogo.Dominio.Jogadores;
 
 namespace Jogo.Dominio.Clubes;
 
+/// <summary>Foco semanal de treino do elenco (D-050).</summary>
+public enum FocoDeTreino
+{
+    Equilibrado,
+    Fisico,
+    Ataque,
+    Defesa,
+}
+
 /// <summary>Um clube fictício, com elenco, estádio e caixa.</summary>
 public sealed class Clube
 {
     public const int EscalaMaxima = 100;
+    public const int NivelCtMinimo = 1;
+    public const int NivelCtMaximo = 5;
 
     private readonly List<Jogador> _elenco = [];
 
@@ -45,7 +56,13 @@ public sealed class Clube
     public string Cidade { get; }
     public string Uf { get; }
     public Cores Cores { get; }
-    public Estadio Estadio { get; }
+    public Estadio Estadio { get; private set; }
+
+    /// <summary>Nível do CT e da base (1 a 5): melhora recuperação física e revelações (D-050).</summary>
+    public int NivelCt { get; private set; } = NivelCtMinimo;
+
+    /// <summary>Foco de treino escolhido pelo treinador.</summary>
+    public FocoDeTreino FocoDeTreino { get; private set; } = FocoDeTreino.Equilibrado;
 
     /// <summary>Tamanho da torcida, 1 a 100. Influencia público e receitas.</summary>
     public int Torcida { get; }
@@ -106,6 +123,22 @@ public sealed class Clube
     }
 
     public void RegistrarJogoEmCasa(int publico, decimal renda) => UltimoJogoEmCasa = (publico, renda);
+
+    /// <summary>Amplia a capacidade do estádio.</summary>
+    public void AmpliarEstadio(int lugaresExtras)
+    {
+        if (lugaresExtras <= 0)
+        {
+            throw new ArgumentOutOfRangeException(nameof(lugaresExtras), lugaresExtras, "Ampliação deve ser positiva.");
+        }
+
+        Estadio = new Estadio(Estadio.Nome, Estadio.Capacidade + lugaresExtras);
+    }
+
+    public void DefinirNivelCt(int nivel) =>
+        NivelCt = Validacao.Faixa(nivel, NivelCtMinimo, NivelCtMaximo, nameof(nivel));
+
+    public void DefinirFocoDeTreino(FocoDeTreino foco) => FocoDeTreino = foco;
 
     /// <summary>Começo de temporada: zera o extrato (o caixa continua).</summary>
     public void ComecarNovaTemporadaFinanceira() => _extrato.Clear();

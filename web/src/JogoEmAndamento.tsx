@@ -273,6 +273,30 @@ export function JogoEmAndamento({ nucleo, mundo, botaoTema, slotId, armazenament
               }
               atualizar()
             }}
+            aoAmpliarEstadio={() => {
+              const r = nucleo.ampliarEstadio()
+              setErrosFinancas(r.ok ? [] : descreverErros(r.erros))
+              if (r.ok) {
+                salvar()
+              }
+              atualizar()
+            }}
+            aoMelhorarCt={() => {
+              const r = nucleo.melhorarCt()
+              setErrosFinancas(r.ok ? [] : descreverErros(r.erros))
+              if (r.ok) {
+                salvar()
+              }
+              atualizar()
+            }}
+            aoDefinirFocoTreino={(foco) => {
+              const r = nucleo.definirFocoDeTreino(foco)
+              setErrosFinancas(r.ok ? [] : descreverErros(r.erros))
+              if (r.ok) {
+                salvar()
+              }
+              atualizar()
+            }}
           />
         )
       case 'aoVivo': {

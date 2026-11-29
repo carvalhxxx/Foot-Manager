@@ -476,6 +476,9 @@ export function criarNucleoFalso(opcoes: { totalRodadas?: number; estaduais?: Es
       return ok({ ...rodada, rodada: rodadaAtual })
     }),
     financas: vi.fn(() => ok(financasFalsas(precoIngresso))),
+    ampliarEstadio: vi.fn(() => ok(financasFalsas(precoIngresso))),
+    melhorarCt: vi.fn(() => ok(financasFalsas(precoIngresso))),
+    definirFocoDeTreino: vi.fn(() => ok(financasFalsas(precoIngresso))),
     definirPrecoIngresso: vi.fn((preco: number | undefined) => {
       if (preco !== undefined && (preco < 1 || preco > 1000)) {
         return { ok: false as const, erros: [{ arquivo: '', local: '', mensagem: 'O ingresso deve custar entre R$ 1 e R$ 1.000.' }] }

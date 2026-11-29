@@ -279,3 +279,17 @@ Formato curto: contexto → decisão → consequência. Quando houver decisões 
   - **Propostas no fim de ano:** cumprir a meta ou conquistar título gera até 3 propostas de clubes maiores na tela de Fim de Temporada; `AceitarProposta` troca o clube da carreira e recalcula meta/tática.
   - **Save:** `Confianca`, `Demitido`, `Propostas` e `Historico` entram como campos opcionais em `SaveJson`, mantendo compatibilidade com saves antigos.
 - **Consequência:** o jogador tem progressão de carreira (subir para clubes maiores ou se recuperar após demissão) com barra de confiança sempre visível no painel lateral.
+
+### D-050 · Estádio, CT/base e foco de treino simples (2026-11-28)
+- **Contexto:** primeira entrega da Fase 2D, dando destino estratégico ao caixa do clube sem criar telas novas nem sair da regra dos 10 segundos.
+- **Decisão:**
+  - **Ampliação do estádio:** +5.000 lugares por obra (até o teto de 250.000), custo `R$ 10 mi + (capacidade / 5.000) × R$ 2 mi`, lançado na nova categoria `Infraestrutura`.
+  - **CT e base (níveis 1 a 5):** custos de R$ 12 mi, 25 mi, 45 mi e 75 mi. Cada nível acima de 1 dá `+1` de recuperação física entre rodadas e `+2` de bônus nas revelações da base.
+  - **Foco de treino (`Equilibrado`, `Fisico`, `Ataque`, `Defesa`):** `Fisico` dá `+4` de recuperação física por rodada.
+  - **UI e Save:** tudo integrado na tela Finanças (cartão "Estrutura e Treino"); `NivelCt` e `FocoTreino` salvos como campos opcionais no `ClubeSave` (saves antigos carregam no nível 1 / Equilibrado).
+- **Consequência:** o jogador pode reinvestir lucros em receita recorrente (bilheteria) e desgaste/base, mantendo saves e calibração intactos.
+
+### D-051 · Libertadores e Sul-Americana ao vivo (2026-11-28)
+- **Contexto:** na D-048 as partidas continentais eram simuladas automaticamente no fim das rodadas `10, 12, 16, 18, 22, 24 e 35`.
+- **Decisão:** `Temporada.ContinentalPendente` abre a etapa continental como rodada própria (`IniciarEtapaContinental` / `ConcluirEtapaContinental`), no mesmo modelo da Copa do Brasil (D-047). Quando o clube do jogador não participa da etapa, `Carreira` simula automaticamente na virada da rodada; quando participa, o `PainelPartida` exibe o confronto e o jogador pode escalar e jogar ao vivo com agregado e pênaltis lance a lance (incluindo o modal de ordem dos batedores).
+- **Consequência:** todos os mata-matas do jogo (Estaduais, Copa do Brasil, Libertadores e Sul-Americana) são jogáveis ao vivo, sem alterar o formato do save.

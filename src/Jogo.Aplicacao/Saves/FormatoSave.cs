@@ -83,6 +83,10 @@ internal sealed class ClubeSave
     public decimal? PrecoIngresso { get; set; }
     public int? UltimoPublico { get; set; }
     public decimal? UltimaRenda { get; set; }
+
+    /// <summary>Estrutura e foco de treino (D-050; ausentes em saves antigos).</summary>
+    public int? NivelCt { get; set; }
+    public string? FocoTreino { get; set; }
 }
 
 internal sealed class JogadorSave

@@ -213,6 +213,8 @@ public static class ConversorSave
         PrecoIngresso = c.PrecoIngresso,
         UltimoPublico = c.UltimoJogoEmCasa?.Publico,
         UltimaRenda = c.UltimoJogoEmCasa?.Renda,
+        NivelCt = c.NivelCt > Clube.NivelCtMinimo ? c.NivelCt : null,
+        FocoTreino = c.FocoDeTreino != FocoDeTreino.Equilibrado ? c.FocoDeTreino.ToString() : null,
     };
 
     private static JogadorSave ParaSave(Jogador j) => new()
@@ -247,6 +249,16 @@ public static class ConversorSave
             (s.Extrato ?? []).ToDictionary(kv => Enum.Parse<CategoriaFinanceira>(kv.Key), kv => kv.Value),
             s.PrecoIngresso,
             s.UltimoPublico is { } publico ? (publico, s.UltimaRenda ?? 0) : null);
+        if (s.NivelCt is { } nivelCt)
+        {
+            clube.DefinirNivelCt(nivelCt);
+        }
+
+        if (s.FocoTreino is { } foco)
+        {
+            clube.DefinirFocoDeTreino(Enum.Parse<FocoDeTreino>(foco));
+        }
+
         return clube;
     }
 

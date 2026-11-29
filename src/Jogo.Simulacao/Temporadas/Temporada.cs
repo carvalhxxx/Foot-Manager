@@ -240,6 +240,15 @@ public sealed class Temporada
             ? etapa
             : null;
 
+    /// <summary>Etapa continental (Libertadores/Sul-Americana) pendente depois da rodada atual do Brasileirão.</summary>
+    public (Competicoes.FaseContinental Fase, int Perna)? ContinentalPendente =>
+        !EmEstaduais && CopaPendente is null && RodadaAtual > 0
+        && Simulacao.Competicoes.CompeticaoContinental.EtapaDepoisDa(RodadaAtual) is { } etapa
+        && ((Libertadores?.Jogos(etapa.Fase, etapa.Perna).Count ?? 0) > 0
+            || (SulAmericana?.Jogos(etapa.Fase, etapa.Perna).Count ?? 0) > 0)
+            ? etapa
+            : null;
+
     /// <summary>Recoloca os jogos da Copa vindos de um save (sem reaplicar pós-jogo nem dinheiro).</summary>
     public void RestaurarCopa(IEnumerable<Copas.JogoCopa> jogos)
     {
@@ -267,7 +276,7 @@ public sealed class Temporada
             SulAmericana?.Registrar(j);
         }
     }
-    public bool Encerrada => !EmEstaduais && CopaPendente is null && RodadaAtual >= TotalRodadas;
+    public bool Encerrada => !EmEstaduais && CopaPendente is null && ContinentalPendente is null && RodadaAtual >= TotalRodadas;
 
     /// <summary>
     /// Recoloca as rodadas já disputadas (vindas de um save). O calendário é recalculado pela seed,
@@ -486,6 +495,11 @@ public sealed class Temporada
             return IniciarEtapaCopa(etapaCopa, escalacoesFixas, clubesManuais);
         }
 
+        if (ContinentalPendente is { } etapaCont)
+        {
+            return IniciarEtapaContinental(etapaCont, escalacoesFixas, clubesManuais);
+        }
+
         var rodada = RodadaAtual + 1;
         var jogos = new List<JogoEmAndamento>();
 
@@ -532,6 +546,11 @@ public sealed class Temporada
             return ConcluirEtapaCopa(emAndamento, etapaCopa);
         }
 
+        if (emAndamento.EtapaContinental is { } etapaCont)
+        {
+            return ConcluirEtapaContinental(emAndamento, etapaCont);
+        }
+
         var jogosPorDivisao = new Dictionary<string, IReadOnlyList<JogoDisputado>>(StringComparer.Ordinal);
         var partidas = new List<(Clube Clube, TimeEscalado Escalacao, ResultadoPartida Resultado, Equipe Equipe)>();
 
@@ -576,10 +595,14 @@ public sealed class Temporada
             Financas.Financas.ProcessarRodada(j.Visitante, j.Competicao.Divisao, j.Competicao.RodadasRegulares, RegrasFinanceiras);
         }
 
-        // 4. Recuperação física até a próxima rodada.
-        foreach (var jogador in _mundo.Clubes.SelectMany(c => c.Elenco))
+        // 4. Recuperação física até a próxima rodada (com bônus do CT e do foco físico).
+        foreach (var clube in _mundo.Clubes)
         {
-            jogador.AjustarCondicao(Regras.RecuperacaoBase + (jogador.Atributos.Resistencia / 2));
+            var bonus = Financas.Infraestrutura.BonusRecuperacao(clube);
+            foreach (var jogador in clube.Elenco)
+            {
+                jogador.AjustarCondicao(Regras.RecuperacaoBase + (jogador.Atributos.Resistencia / 2) + bonus);
+            }
         }
 
         RodadaAtual = emAndamento.Rodada;
@@ -589,17 +612,17 @@ public sealed class Temporada
             DefinirPlayoffSePronto(competicao);
         }
 
-        JogarContinentaisDepoisDa(RodadaAtual);
         return new RelatorioRodada(emAndamento.Rodada, jogosPorDivisao);
     }
 
-    /// <summary>Simula a etapa das competições continentais (Libertadores e Sul-Americana) nas datas livres do calendário.</summary>
-    private void JogarContinentaisDepoisDa(int rodada)
+    /// <summary>Monta os jogos da etapa continental (Libertadores e Sul-Americana) para jogar ao vivo ou simular.</summary>
+    private RodadaEmAndamento IniciarEtapaContinental(
+        (Competicoes.FaseContinental Fase, int Perna) etapa,
+        IReadOnlyDictionary<string, TimeEscalado>? escalacoesFixas,
+        IReadOnlySet<string>? clubesManuais)
     {
-        if (Simulacao.Competicoes.CompeticaoContinental.EtapaDepoisDa(rodada) is not { } etapa)
-        {
-            return;
-        }
+        var rodada = RodadaAtual;
+        var jogos = new List<JogoEmAndamento>();
 
         foreach (var cont in new[] { Libertadores, SulAmericana })
         {
@@ -608,40 +631,71 @@ public sealed class Temporada
                 continue;
             }
 
-            var jogos = cont.Jogos(etapa.Fase, etapa.Perna);
-            for (var i = 0; i < jogos.Count; i++)
+            var marcados = cont.Jogos(etapa.Fase, etapa.Perna);
+            for (var i = 0; i < marcados.Count; i++)
             {
-                var (confronto, mandanteId, visitanteId) = jogos[i];
+                var (confronto, mandanteId, visitanteId) = marcados[i];
                 var mandante = ObterClubeContinental(mandanteId);
                 var visitante = ObterClubeContinental(visitanteId);
-                var em = Escalar(mandante);
-                var ev = Escalar(visitante);
-                var resultado = MotorDePartida.SimularRapido(em, ev,
+                var em = EscalacaoDaRodada(mandante, escalacoesFixas);
+                var ev = EscalacaoDaRodada(visitante, escalacoesFixas);
+                var ehManual = clubesManuais?.Contains(mandante.Id) == true || clubesManuais?.Contains(visitante.Id) == true;
+                var sementePenaltis = Semente($"cont-pen-{cont.Tipo}", rodada, i + 1);
+                var decide = confronto.JogoUnico || etapa.Perna == 2;
+
+                var partida = MotorDePartida.Iniciar(em, ev,
                     new GeradorAleatorio(Semente($"cont-{cont.Tipo}", rodada, i + 1)),
                     condicoes: confronto.JogoUnico ? new CondicoesPartida(CampoNeutro: true) : null,
-                    configuracao: Configuracao);
+                    configuracao: Configuracao,
+                    mandanteAutomatico: clubesManuais?.Contains(mandante.Id) != true,
+                    visitanteAutomatico: clubesManuais?.Contains(visitante.Id) != true);
 
-                var decide = confronto.JogoUnico || etapa.Perna == 2;
-                var empatado = etapa.Perna == 1
-                    ? resultado.GolsMandante == resultado.GolsVisitante
-                    : confronto.Ida!.GolsMandante + resultado.GolsVisitante == confronto.Ida.GolsVisitante + resultado.GolsMandante;
-                (int, int)? penaltis = null;
-                if (decide && empatado)
-                {
-                    var disputa = Copas.Penaltis.Disputar(em.Titulares, em.CobradorId, ev.Titulares, ev.CobradorId,
-                        new GeradorAleatorio(Semente($"cont-pen-{cont.Tipo}", rodada, i + 1)));
-                    penaltis = (disputa.Mandante, disputa.Visitante);
-                }
-
-                cont.Registrar(new Simulacao.Competicoes.JogoContinental(etapa.Fase, confronto.Indice, etapa.Perna, rodada,
-                    mandanteId, visitanteId, resultado.GolsMandante, resultado.GolsVisitante, penaltis?.Item1, penaltis?.Item2));
-
-                if (confronto.Vencedor is { } vencedor && _mundo.Clubes.Any(c => c.Id == vencedor))
-                {
-                    _mundo.Clube(vencedor).Lancar(CategoriaFinanceira.Premiacao, cont.PremioPorAvancar(etapa.Fase));
-                }
+                jogos.Add(new JogoEmAndamento(null, new JogoAgendado(rodada, mandante.Id, visitante.Id), mandante, visitante, em, ev,
+                    partida,
+                    CriarPenaltis: !decide ? null : p =>
+                    {
+                        var gm = p.Mandante.Estatisticas.Gols;
+                        var gv = p.Visitante.Estatisticas.Gols;
+                        var empatado = etapa.Perna == 1
+                            ? gm == gv
+                            : confronto.Ida!.GolsMandante + gv == confronto.Ida.GolsVisitante + gm;
+                        return empatado
+                            ? new Copas.DisputaPenaltisEmAndamento(
+                                [.. p.Mandante.EmCampo.Select(x => x.Jogador)], em.CobradorId,
+                                [.. p.Visitante.EmCampo.Select(x => x.Jogador)], ev.CobradorId,
+                                new GeradorAleatorio(sementePenaltis),
+                                aguardarOrdem: ehManual)
+                            : null;
+                    },
+                    Continental: cont, ConfrontoContinental: confronto, FaseContinental: etapa.Fase, PernaContinental: etapa.Perna));
             }
         }
+
+        EmAndamento = new RodadaEmAndamento(rodada, jogos, etapaContinental: etapa);
+        return EmAndamento;
+    }
+
+    private RelatorioRodada ConcluirEtapaContinental(RodadaEmAndamento emAndamento, (Competicoes.FaseContinental Fase, int Perna) etapa)
+    {
+        foreach (var j in emAndamento.Jogos)
+        {
+            var cont = j.Continental!;
+            var confronto = j.ConfrontoContinental!;
+            var resultado = ResultadoPartida.De(j.Partida);
+            (int, int)? penaltis = j.Penaltis is { } disputa ? (disputa.GolsMandante, disputa.GolsVisitante) : null;
+
+            cont.Registrar(new Simulacao.Competicoes.JogoContinental(etapa.Fase, confronto.Indice, etapa.Perna, emAndamento.Rodada,
+                j.Mandante.Id, j.Visitante.Id, resultado.GolsMandante, resultado.GolsVisitante,
+                penaltis?.Item1, penaltis?.Item2));
+
+            if (confronto.Vencedor is { } vencedor && _mundo.Clubes.Any(c => c.Id == vencedor))
+            {
+                _mundo.Clube(vencedor).Lancar(CategoriaFinanceira.Premiacao, cont.PremioPorAvancar(etapa.Fase));
+            }
+        }
+
+        EmAndamento = null;
+        return new RelatorioRodada(emAndamento.Rodada, new Dictionary<string, IReadOnlyList<JogoDisputado>>());
     }
 
     private Clube ObterClubeContinental(string id) =>
