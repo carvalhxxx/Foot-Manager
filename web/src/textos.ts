@@ -4,7 +4,7 @@
 import type { EventoPartida } from './nucleo/contrato'
 
 export const textos = {
-  nomeDoJogo: 'Foot Manager BR',
+  nomeDoJogo: 'EST 2026 · Eu Sou o Técnico',
   menu: {
     navegacao: 'Menu do jogo',
     elenco: 'Elenco',

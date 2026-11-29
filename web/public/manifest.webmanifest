@@ -1,7 +1,7 @@
 {
-  "name": "Foot Manager BR",
-  "short_name": "Foot Manager",
-  "description": "Manager de futebol brasileiro no navegador.",
+  "name": "EST 2026 · Eu Sou o Técnico",
+  "short_name": "EST 2026",
+  "description": "EST 2026 (Eu Sou o Técnico) — Manager de futebol brasileiro no navegador.",
   "lang": "pt-BR",
   "start_url": "./",
   "scope": "./",
