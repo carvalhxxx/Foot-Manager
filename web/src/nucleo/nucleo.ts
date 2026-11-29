@@ -25,7 +25,8 @@ import type {
  */
 export interface Nucleo {
   versao(): string
-  carregarDefinicoes(arquivos: Record<string, string>): Resposta<ResumoMundo>
+  /** Aceita um mapa de arquivos ou o JSON já serializado (evita reserializar o pacote da base). */
+  carregarDefinicoes(arquivos: Record<string, string> | string): Resposta<ResumoMundo>
   novaCarreira(clubeId: string, seed: string): Resposta<Estado>
   estado(): Resposta<Estado>
   elenco(): Resposta<Jogador[]>
@@ -129,7 +130,8 @@ function ler<T>(json: string): Resposta<T> {
 function embrulhar(api: ApiBruta): Nucleo {
   return {
     versao: () => api.Versao(),
-    carregarDefinicoes: (arquivos) => ler(api.CarregarDefinicoes(JSON.stringify(arquivos))),
+    carregarDefinicoes: (arquivos) =>
+      ler(api.CarregarDefinicoes(typeof arquivos === 'string' ? arquivos : JSON.stringify(arquivos))),
     novaCarreira: (clubeId, seed) => ler(api.NovaCarreira(clubeId, seed)),
     estado: () => ler(api.Estado()),
     elenco: () => ler(api.Elenco()),

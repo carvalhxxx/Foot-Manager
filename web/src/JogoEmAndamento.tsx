@@ -1,4 +1,4 @@
-import { type ReactNode, useCallback, useEffect, useState } from 'react'
+import { type ReactNode, useCallback, useEffect, useMemo, useState } from 'react'
 import { Escudo } from './componentes/Escudo'
 import type { DefinicaoTatica, FimDeTemporada as FimDto, Resposta, ResumoMundo, Rodada } from './nucleo/contrato'
 import { descreverErros } from './nucleo/iniciar'
@@ -53,8 +53,8 @@ type SituacaoSave = { tipo: 'salvo'; em: Date } | { tipo: 'erro'; mensagem: stri
 
 export function JogoEmAndamento({ nucleo, mundo, botaoTema, slotId, armazenamento, aoSairParaOMenu }: Props) {
   const [tela, setTela] = useState<Tela>('elenco')
-  // O estado mora no núcleo C#: cada mudança só pede uma nova renderização, e as telas releem os dados.
-  const [, setVersao] = useState(0)
+  // O estado mora no núcleo C#: cada mudança só incrementa a versão e invalida as leituras memoizadas.
+  const [versao, setVersao] = useState(0)
   const [simulando, setSimulando] = useState(false)
   const [rodada, setRodada] = useState<Rodada | undefined>()
   const [fim, setFim] = useState<FimDto | undefined>()
@@ -66,8 +66,20 @@ export function JogoEmAndamento({ nucleo, mundo, botaoTema, slotId, armazenament
   const [divisaoVista, setDivisaoVista] = useState<string | undefined>()
   const [save, setSave] = useState<SituacaoSave | undefined>()
 
-  const estado = dados(nucleo.estado())
-  const divisoes = mundo.divisoes.map((d) => ({ id: d.id, nome: d.nome }))
+  // Ao vivo e no resumo do fim da temporada, a tela ocupa a largura toda.
+  const comPainel = tela !== 'fim' && tela !== 'aoVivo'
+
+  const estado = useMemo(() => {
+    void versao
+    return dados(nucleo.estado())
+  }, [nucleo, versao])
+
+  const financas = useMemo(() => {
+    void versao
+    return comPainel ? dados(nucleo.financas()) : undefined
+  }, [nucleo, versao, comPainel])
+
+  const divisoes = useMemo(() => mundo.divisoes.map((d) => ({ id: d.id, nome: d.nome })), [mundo.divisoes])
 
   const atualizar = () => setVersao((v) => v + 1)
 
@@ -247,7 +259,7 @@ export function JogoEmAndamento({ nucleo, mundo, botaoTema, slotId, armazenament
       case 'financas':
         return (
           <Financas
-            financas={dados(nucleo.financas())}
+            financas={financas ?? dados(nucleo.financas())}
             erros={errosFinancas}
             aoDefinirPreco={(preco) => {
               const r = nucleo.definirPrecoIngresso(preco)
@@ -311,9 +323,6 @@ export function JogoEmAndamento({ nucleo, mundo, botaoTema, slotId, armazenament
     </>
   )
 
-  // Ao vivo e no resumo do fim da temporada, a tela ocupa a largura toda.
-  const comPainel = tela !== 'fim' && tela !== 'aoVivo'
-
   return (
     <div className="casca casca-topo">
       <header className="barra-menu">
@@ -365,9 +374,9 @@ export function JogoEmAndamento({ nucleo, mundo, botaoTema, slotId, armazenament
       </header>
 
       <div className={comPainel ? 'corpo-jogo' : 'corpo-jogo corpo-sem-painel'}>
-        {comPainel && (
+        {comPainel && financas && (
           <aside className="coluna-partida">
-            <PainelPartida estado={estado} caixa={dados(nucleo.financas()).caixa} acoes={acoesDaRodada} />
+            <PainelPartida estado={estado} caixa={financas.caixa} acoes={acoesDaRodada} />
           </aside>
         )}
         <main className="conteudo">{conteudo()}</main>

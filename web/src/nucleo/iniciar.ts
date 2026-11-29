@@ -1,4 +1,5 @@
 import type { ErroNucleo, ResumoMundo } from './contrato'
+import { carregarDefinicoesBase } from './definicoes'
 import { carregarNucleo, type Nucleo } from './nucleo'
 
 export type ResultadoInicio =
@@ -7,8 +8,8 @@ export type ResultadoInicio =
 
 /** Carrega o núcleo e as definições do jogo base (os dois downloads correm em paralelo). */
 export async function iniciarJogo(): Promise<ResultadoInicio> {
-  const [nucleo, { arquivosDaBase }] = await Promise.all([carregarNucleo(), import('./definicoes')])
-  const resposta = nucleo.carregarDefinicoes(arquivosDaBase())
+  const [nucleo, definicoesJson] = await Promise.all([carregarNucleo(), carregarDefinicoesBase()])
+  const resposta = nucleo.carregarDefinicoes(definicoesJson)
   return resposta.ok ? { ok: true, nucleo, mundo: resposta.dados } : resposta
 }
 

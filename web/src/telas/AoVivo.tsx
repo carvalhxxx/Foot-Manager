@@ -110,7 +110,7 @@ export function AoVivo({ inicial, formacoes, mentalidades, marcacoes, concentrac
   const enviar = (decisao: Decisao) => aplicar(decidir(decisao), false)
 
   const p = dados.minhaPartida
-  const meuClubeId = p?.mandante.id
+  const meuClubeId = p ? (p.souMandante ? p.mandante.id : p.visitante.id) : undefined
 
   const controles = (
         <div className="controles-ao-vivo">
@@ -155,7 +155,7 @@ export function AoVivo({ inicial, formacoes, mentalidades, marcacoes, concentrac
                 <ul>
                   {d.jogos.map((j) => (
                     <li
-                      key={j.mandanteId}
+                      key={`${j.mandanteId}-${j.visitanteId}`}
                       className={meuClubeId && (j.mandanteId === meuClubeId || j.visitanteId === meuClubeId) ? 'meu-jogo' : undefined}
                     >
                       <span>{j.mandanteSigla}</span>
