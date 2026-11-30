@@ -349,12 +349,20 @@ public sealed record QuadrangularDto(
     IReadOnlyList<LinhaTabelaDto> GrupoB,
     ConfrontoPlayoffDto? Final);
 
+public sealed record GruposMataMataDto(
+    IReadOnlyList<LinhaTabelaDto> GrupoA,
+    IReadOnlyList<LinhaTabelaDto> GrupoB,
+    IReadOnlyList<ConfrontoPlayoffDto> Quartas,
+    IReadOnlyList<ConfrontoPlayoffDto> Semis,
+    ConfrontoPlayoffDto? Final);
+
 public sealed record ClassificacaoDto(
     string DivisaoId, string Nome, int VagasAcesso, int VagasRebaixamento,
     IReadOnlyList<LinhaTabelaDto> Linhas, IReadOnlyList<ArtilheiroDto> Artilharia,
     int VagasDiretas, IReadOnlyList<ConfrontoPlayoffDto> Playoff,
     IReadOnlyList<ZonaDto> Zonas, IReadOnlyList<string> CriteriosDeDesempate,
-    QuadrangularDto? Quadrangular = null);
+    QuadrangularDto? Quadrangular = null,
+    GruposMataMataDto? GruposMataMata = null);
 
 /// <summary>Faixa da tabela (Libertadores, Sul-Americana, acesso, playoff, rebaixamento), por posição.</summary>
 public sealed record ZonaDto(string Tipo, int De, int Ate);

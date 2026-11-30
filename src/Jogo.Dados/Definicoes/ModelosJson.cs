@@ -35,6 +35,9 @@ internal sealed class DivisaoJson
     /// <summary>Opcional: true para o formato oficial da Série C (turno único + quadrangulares + final).</summary>
     public bool? FormatoQuadrangular { get; set; }
 
+    /// <summary>Opcional: true para o formato oficial da Série D (grupos + mata-mata do acesso).</summary>
+    public bool? FormatoGruposMataMata { get; set; }
+
     public List<string>? Clubes { get; set; }
 }
 

@@ -242,6 +242,90 @@ function TabelaDivisao({ classificacao, meuClubeId }: { classificacao: Classific
         </section>
       )}
 
+      {classificacao.gruposMataMata && (
+        <section className="cartao" aria-label="Grupos e mata-mata do acesso">
+          <h2>Fase de grupos (4 avançam por grupo) e Mata-mata do acesso</h2>
+          <div className="painel">
+            {[
+              { titulo: 'Grupo A', linhas: classificacao.gruposMataMata.grupoA },
+              { titulo: 'Grupo B', linhas: classificacao.gruposMataMata.grupoB },
+            ].map((g) => (
+              <div key={g.titulo}>
+                <h3>{g.titulo}</h3>
+                <table className="tabela">
+                  <thead>
+                    <tr>
+                      <th>#</th>
+                      <th>{t.clube}</th>
+                      <th className="numero">{t.pontos}</th>
+                      <th className="numero">{t.jogos}</th>
+                      <th className="numero">{t.vitorias}</th>
+                      <th className="numero">{t.saldo}</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {g.linhas.map((l) => (
+                      <tr
+                        key={l.clubeId}
+                        className={[l.posicao <= 4 ? 'zona-acesso' : '', l.clubeId === meuClubeId ? 'meu-clube' : '']
+                          .filter(Boolean)
+                          .join(' ')}
+                      >
+                        <td className="numero">{l.posicao}</td>
+                        <td>
+                          <Escudo corPrimaria={l.corPrimaria} corSecundaria={l.corSecundaria} />
+                          <span>{l.nome}</span>
+                        </td>
+                        <td className="numero">
+                          <strong>{l.pontos}</strong>
+                        </td>
+                        <td className="numero">{l.jogos}</td>
+                        <td className="numero">{l.vitorias}</td>
+                        <td className="numero">{l.saldo > 0 ? `+${l.saldo}` : l.saldo}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            ))}
+          </div>
+          {classificacao.gruposMataMata.quartas.length > 0 && (
+            <div style={{ marginTop: '0.75rem' }}>
+              <h3>Quartas de final (vencedores sobem para a Série C)</h3>
+              <ul className="lista-noticias">
+                {classificacao.gruposMataMata.quartas.map((q, i) => (
+                  <li key={i}>
+                    {q.melhorNome} × {q.piorNome}
+                    {q.vencedorNome ? ` — Sobe: ${q.vencedorNome}` : ''}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+          {classificacao.gruposMataMata.semis.length > 0 && (
+            <div style={{ marginTop: '0.5rem' }}>
+              <h3>Semifinais</h3>
+              <ul className="lista-noticias">
+                {classificacao.gruposMataMata.semis.map((s, i) => (
+                  <li key={i}>
+                    {s.melhorNome} × {s.piorNome}
+                    {s.vencedorNome ? ` — Classificado: ${s.vencedorNome}` : ''}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+          {classificacao.gruposMataMata.final && (
+            <p style={{ marginTop: '0.5rem' }}>
+              <strong>Final:</strong> {classificacao.gruposMataMata.final.melhorNome} × {classificacao.gruposMataMata.final.piorNome}
+              {classificacao.gruposMataMata.final.vencedorNome
+                ? ` — Campeão: ${classificacao.gruposMataMata.final.vencedorNome}`
+                : ''}
+            </p>
+          )}
+        </section>
+      )}
+
       <section className="cartao regras-legenda" aria-label={t.regrasELegenda}>
         <h2>{t.regrasELegenda}</h2>
         <ul className="legenda-lista">

@@ -59,6 +59,8 @@ internal sealed class DivisaoSave
     public int? VagasDiretas { get; set; }
 
     public bool? FormatoQuadrangular { get; set; }
+
+    public bool? FormatoGruposMataMata { get; set; }
 }
 
 internal sealed class ClubeSave

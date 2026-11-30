@@ -68,8 +68,8 @@ public sealed class CompeticaoDaTemporada
     /// <summary>Rodadas da fase de pontos corridos (as que contam para a tabela).</summary>
     public int RodadasRegulares { get; }
 
-    /// <summary>Rodadas extras de playoff (2 na Série B) ou quadrangulares + final (8 na Série C).</summary>
-    public int RodadasDePlayoff => Divisao.FormatoQuadrangular ? 8 : Divisao.TemPlayoff ? 2 : 0;
+    /// <summary>Rodadas extras de playoff (2 na B), quadrangulares + final (8 na C) ou mata-mata (6 na D).</summary>
+    public int RodadasDePlayoff => Divisao.FormatoQuadrangular ? 8 : Divisao.FormatoGruposMataMata ? 6 : Divisao.TemPlayoff ? 2 : 0;
 
     public IReadOnlyList<JogoDisputado> Disputados => _disputados;
 
@@ -109,6 +109,16 @@ public sealed class Temporada
 
         Competicoes = [.. mundo.Divisoes.Select(d =>
         {
+            if (d.FormatoGruposMataMata)
+            {
+                var metade = d.ClubeIds.Count / 2;
+                var calA = Temporadas.Calendario.PontosCorridos([.. d.ClubeIds.Take(metade)], new GeradorAleatorio(Semente(d.Id, 0, 1)));
+                var calB = Temporadas.Calendario.PontosCorridos([.. d.ClubeIds.Skip(metade)], new GeradorAleatorio(Semente(d.Id, 0, 2)));
+                IReadOnlyList<IReadOnlyList<JogoAgendado>> rodadasGrupos = [.. Enumerable.Range(0, calA.Count)
+                    .Select(k => (IReadOnlyList<JogoAgendado>)[.. calA[k].Concat(calB[k])])];
+                return new CompeticaoDaTemporada(d, rodadasGrupos);
+            }
+
             var completo = Temporadas.Calendario.PontosCorridos(d.ClubeIds, new GeradorAleatorio(Semente(d.Id, 0, 0)));
             IReadOnlyList<IReadOnlyList<JogoAgendado>> rodadas = d.FormatoQuadrangular
                 ? [.. completo.Take(d.ClubeIds.Count - 1)]
@@ -472,11 +482,83 @@ public sealed class Temporada
         return (tabA, tabB, final);
     }
 
+    /// <summary>
+    /// Grupos e mata-mata do acesso da Série D (D-058): 2 grupos na 1ª fase, Quartas (4 vencedores sobem),
+    /// Semifinal e Final em ida e volta.
+    /// </summary>
+    public (IReadOnlyList<LinhaTabela> GrupoA, IReadOnlyList<LinhaTabela> GrupoB, IReadOnlyList<ConfrontoPlayoff> Quartas, IReadOnlyList<ConfrontoPlayoff> Semis, ConfrontoPlayoff? Final)? GruposMataMata(string divisaoId)
+    {
+        var competicao = Competicao(divisaoId);
+        if (!competicao.Divisao.FormatoGruposMataMata)
+        {
+            return null;
+        }
+
+        var metade = competicao.Divisao.ClubeIds.Count / 2;
+        var idsA = competicao.Divisao.ClubeIds.Take(metade).ToArray();
+        var idsB = competicao.Divisao.ClubeIds.Skip(metade).ToArray();
+        var setA = idsA.ToHashSet(StringComparer.Ordinal);
+        var setB = idsB.ToHashSet(StringComparer.Ordinal);
+
+        var regulares = competicao.RodadasRegulares;
+        var jogosFase1 = competicao.Disputados
+            .Where(d => d.Placar.Jogo.Rodada <= regulares)
+            .Select(d => d.Placar)
+            .ToArray();
+        var tabA = Classificacao.Calcular(idsA, [.. jogosFase1.Where(p => setA.Contains(p.Jogo.MandanteId))], Semente(divisaoId, 801, 0));
+        var tabB = Classificacao.Calcular(idsB, [.. jogosFase1.Where(p => setB.Contains(p.Jogo.MandanteId))], Semente(divisaoId, 802, 0));
+
+        ConfrontoPlayoff MontarConfronto(string melhorId, int posMelhor, string piorId, int posPior, int rIda, int rVolta)
+        {
+            var ida = competicao.Disputados.FirstOrDefault(d => d.Placar.Jogo.Rodada == rIda && d.Placar.Jogo.MandanteId == piorId && d.Placar.Jogo.VisitanteId == melhorId)?.Placar;
+            var volta = competicao.Disputados.FirstOrDefault(d => d.Placar.Jogo.Rodada == rVolta && d.Placar.Jogo.MandanteId == melhorId && d.Placar.Jogo.VisitanteId == piorId)?.Placar;
+            string? vencedor = null;
+            if (ida is not null && volta is not null)
+            {
+                var gMelhor = ida.GolsVisitante + volta.GolsMandante;
+                var gPior = ida.GolsMandante + volta.GolsVisitante;
+                vencedor = gPior > gMelhor ? piorId : melhorId;
+            }
+
+            return new ConfrontoPlayoff(melhorId, posMelhor, piorId, posPior, ida, volta, vencedor);
+        }
+
+        var quartas = new List<ConfrontoPlayoff>();
+        if (competicao.Calendario.Count > regulares)
+        {
+            quartas.Add(MontarConfronto(tabA[0].ClubeId, 1, tabB[3].ClubeId, 4, regulares + 1, regulares + 2));
+            quartas.Add(MontarConfronto(tabA[1].ClubeId, 2, tabB[2].ClubeId, 3, regulares + 1, regulares + 2));
+            quartas.Add(MontarConfronto(tabB[0].ClubeId, 1, tabA[3].ClubeId, 4, regulares + 1, regulares + 2));
+            quartas.Add(MontarConfronto(tabB[1].ClubeId, 2, tabA[2].ClubeId, 3, regulares + 1, regulares + 2));
+        }
+
+        var semis = new List<ConfrontoPlayoff>();
+        if (competicao.Calendario.Count > regulares + 2 && quartas.All(q => q.VencedorId is not null))
+        {
+            semis.Add(MontarConfronto(quartas[0].VencedorId!, 1, quartas[3].VencedorId!, 2, regulares + 3, regulares + 4));
+            semis.Add(MontarConfronto(quartas[2].VencedorId!, 1, quartas[1].VencedorId!, 2, regulares + 3, regulares + 4));
+        }
+
+        ConfrontoPlayoff? final = null;
+        if (competicao.Calendario.Count > regulares + 4 && semis.All(s => s.VencedorId is not null))
+        {
+            final = MontarConfronto(semis[0].VencedorId!, 1, semis[1].VencedorId!, 2, regulares + 5, regulares + 6);
+        }
+
+        return (tabA, tabB, quartas, semis, final);
+    }
+
     private void DefinirPlayoffSePronto(CompeticaoDaTemporada competicao)
     {
         if (competicao.Divisao.FormatoQuadrangular)
         {
             DefinirQuadrangularSePronto(competicao);
+            return;
+        }
+
+        if (competicao.Divisao.FormatoGruposMataMata)
+        {
+            DefinirGruposMataMataSePronto(competicao);
             return;
         }
 
@@ -537,6 +619,63 @@ public sealed class Temporada
             var b = quad.GrupoB[0].ClubeId;
             competicao.AdicionarRodada([new JogoAgendado(regulares + 7, b, a)]);
             competicao.AdicionarRodada([new JogoAgendado(regulares + 8, a, b)]);
+        }
+    }
+
+    private void DefinirGruposMataMataSePronto(CompeticaoDaTemporada competicao)
+    {
+        var regulares = competicao.RodadasRegulares;
+        if (competicao.Calendario.Count == regulares)
+        {
+            var jogosReg = competicao.Calendario.Take(regulares).Sum(r => r.Count);
+            if (competicao.Disputados.Count(d => d.Placar.Jogo.Rodada <= regulares) < jogosReg)
+            {
+                return;
+            }
+
+            var gm = GruposMataMata(competicao.Divisao.Id)!.Value;
+            (string Melhor, string Pior)[] chaves =
+            [
+                (gm.GrupoA[0].ClubeId, gm.GrupoB[3].ClubeId),
+                (gm.GrupoA[1].ClubeId, gm.GrupoB[2].ClubeId),
+                (gm.GrupoB[0].ClubeId, gm.GrupoA[3].ClubeId),
+                (gm.GrupoB[1].ClubeId, gm.GrupoA[2].ClubeId),
+            ];
+            competicao.AdicionarRodada([.. chaves.Select(c => new JogoAgendado(regulares + 1, c.Pior, c.Melhor))]);
+            competicao.AdicionarRodada([.. chaves.Select(c => new JogoAgendado(regulares + 2, c.Melhor, c.Pior))]);
+        }
+
+        if (competicao.Calendario.Count == regulares + 2)
+        {
+            var jogosQ = competicao.Calendario.Take(regulares + 2).Sum(r => r.Count);
+            if (competicao.Disputados.Count(d => d.Placar.Jogo.Rodada <= regulares + 2) < jogosQ)
+            {
+                return;
+            }
+
+            var gm = GruposMataMata(competicao.Divisao.Id)!.Value;
+            (string Melhor, string Pior)[] chaves =
+            [
+                (gm.Quartas[0].VencedorId!, gm.Quartas[3].VencedorId!),
+                (gm.Quartas[2].VencedorId!, gm.Quartas[1].VencedorId!),
+            ];
+            competicao.AdicionarRodada([.. chaves.Select(c => new JogoAgendado(regulares + 3, c.Pior, c.Melhor))]);
+            competicao.AdicionarRodada([.. chaves.Select(c => new JogoAgendado(regulares + 4, c.Melhor, c.Pior))]);
+        }
+
+        if (competicao.Calendario.Count == regulares + 4)
+        {
+            var jogosS = competicao.Calendario.Take(regulares + 4).Sum(r => r.Count);
+            if (competicao.Disputados.Count(d => d.Placar.Jogo.Rodada <= regulares + 4) < jogosS)
+            {
+                return;
+            }
+
+            var gm = GruposMataMata(competicao.Divisao.Id)!.Value;
+            var a = gm.Semis[0].VencedorId!;
+            var b = gm.Semis[1].VencedorId!;
+            competicao.AdicionarRodada([new JogoAgendado(regulares + 5, b, a)]);
+            competicao.AdicionarRodada([new JogoAgendado(regulares + 6, a, b)]);
         }
     }
 
@@ -714,7 +853,8 @@ public sealed class Temporada
         EmAndamento = null;
         foreach (var competicao in Competicoes.Where(c =>
             c.RodadasRegulares == RodadaAtual
-            || (c.Divisao.FormatoQuadrangular && c.RodadasRegulares + 6 == RodadaAtual)))
+            || (c.Divisao.FormatoQuadrangular && c.RodadasRegulares + 6 == RodadaAtual)
+            || (c.Divisao.FormatoGruposMataMata && (c.RodadasRegulares + 2 == RodadaAtual || c.RodadasRegulares + 4 == RodadaAtual))))
         {
             DefinirPlayoffSePronto(competicao);
         }

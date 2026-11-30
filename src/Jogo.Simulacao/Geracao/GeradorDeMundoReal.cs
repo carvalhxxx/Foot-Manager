@@ -59,7 +59,8 @@ public static class GeradorDeMundoReal
                 // Série B 2026 (D-035): 2 sobem direto; 3º a 6º disputam as outras 2 vagas em playoff de ida e volta.
                 // Série C 2026 (D-057): formato oficial — turno único (19 rodadas) + 2 quadrangulares de acesso + final.
                 vagasDiretas: g.Key == 2 ? VagasDiretasNoAcesso : null,
-                formatoQuadrangular: g.Key == 3);
+                formatoQuadrangular: g.Key == 3,
+                formatoGruposMataMata: g.Key == 4);
         }).ToArray();
 
         return new Mundo(temporada, divisoes, lista, estaduais: estaduais);

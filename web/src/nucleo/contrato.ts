@@ -631,6 +631,14 @@ export interface Quadrangular {
   final?: ConfrontoPlayoff
 }
 
+export interface GruposMataMata {
+  grupoA: LinhaTabela[]
+  grupoB: LinhaTabela[]
+  quartas: ConfrontoPlayoff[]
+  semis: ConfrontoPlayoff[]
+  final?: ConfrontoPlayoff
+}
+
 export interface Classificacao {
   divisaoId: string
   nome: string
@@ -646,6 +654,7 @@ export interface Classificacao {
   /** Chaves dos critérios de desempate, na ordem (o texto está em textos.ts). */
   criteriosDeDesempate: string[]
   quadrangular?: Quadrangular
+  gruposMataMata?: GruposMataMata
 }
 
 export interface Zona {

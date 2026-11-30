@@ -159,6 +159,10 @@ public static class FimDeTemporada
             {
                 promovidos[i] = [.. quad.GrupoA.Take(2).Concat(quad.GrupoB.Take(2)).Select(l => l.ClubeId)];
             }
+            else if (divisoes[i].FormatoGruposMataMata && temporada.GruposMataMata(divisoes[i].Id) is { } gm && gm.Quartas.Count == 4)
+            {
+                promovidos[i] = [.. gm.Quartas.Select(q => q.VencedorId ?? q.MelhorId)];
+            }
             else
             {
                 promovidos[i] = [.. tabelas[i].Take(divisoes[i].VagasDiretas).Select(l => l.ClubeId)];
@@ -183,7 +187,7 @@ public static class FimDeTemporada
             var descem = i > 0 ? rebaixados[i - 1] : [];
             var sobem = i < divisoes.Count - 1 ? promovidos[i + 1] : [];
             var d = divisoes[i];
-            novas.Add(new Divisao(d.Id, d.Nome, d.Nivel, [.. ficam, .. sobem, .. descem], d.VagasAcesso, d.VagasRebaixamento, d.VagasDiretas, d.FormatoQuadrangular));
+            novas.Add(new Divisao(d.Id, d.Nome, d.Nivel, [.. ficam, .. sobem, .. descem], d.VagasAcesso, d.VagasRebaixamento, d.VagasDiretas, d.FormatoQuadrangular, d.FormatoGruposMataMata));
         }
 
         var resumos = divisoes.Select((d, i) =>
@@ -191,7 +195,9 @@ public static class FimDeTemporada
             var artilharia = temporada.Artilharia(d.Id, 1);
             var campeaoId = d.FormatoQuadrangular && temporada.Quadrangular(d.Id) is { } quad
                 ? quad.Final?.VencedorId ?? quad.GrupoA[0].ClubeId
-                : tabelas[i][0].ClubeId;
+                : d.FormatoGruposMataMata && temporada.GruposMataMata(d.Id) is { } gm
+                    ? gm.Final?.VencedorId ?? gm.GrupoA[0].ClubeId
+                    : tabelas[i][0].ClubeId;
             return new ResumoDivisao(d.Id, d.Nome, campeaoId, promovidos[i], rebaixados[i],
                 artilharia.Count > 0 ? artilharia[0] : null, tabelas[i]);
         }).ToList();

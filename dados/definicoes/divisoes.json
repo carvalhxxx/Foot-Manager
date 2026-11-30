@@ -96,6 +96,7 @@
       "nivel": 4,
       "vagasAcesso": 4,
       "vagasRebaixamento": 0,
+      "formatoGruposMataMata": true,
       "clubes": [
         "noroeste",
         "portuguesa",

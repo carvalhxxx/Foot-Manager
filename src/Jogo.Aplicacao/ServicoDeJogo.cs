@@ -919,6 +919,16 @@ public sealed class ServicoDeJogo
                 [.. quad.Value.GrupoB.Select(LinhaDto)],
                 quad.Value.Final is { } f ? PlayoffDto(f) : null);
 
+        var gm = c.Temporada.GruposMataMata(divisaoId);
+        var gmDto = gm is null
+            ? null
+            : new GruposMataMataDto(
+                [.. gm.Value.GrupoA.Select(LinhaDto)],
+                [.. gm.Value.GrupoB.Select(LinhaDto)],
+                [.. gm.Value.Quartas.Select(PlayoffDto)],
+                [.. gm.Value.Semis.Select(PlayoffDto)],
+                gm.Value.Final is { } fgm ? PlayoffDto(fgm) : null);
+
         return new ClassificacaoDto(
             competicao.Divisao.Id, competicao.Divisao.Nome, competicao.Divisao.VagasAcesso, competicao.Divisao.VagasRebaixamento,
             [.. c.Temporada.Tabela(divisaoId).Select(LinhaDto)],
@@ -927,7 +937,8 @@ public sealed class ServicoDeJogo
             [.. c.Temporada.Playoff(divisaoId).Select(PlayoffDto)],
             [.. ZonasDaTabela.De(competicao.Divisao).Select(z => new ZonaDto(z.Tipo.ToString(), z.De, z.Ate))],
             ZonasDaTabela.CriteriosDeDesempate,
-            quadDto);
+            quadDto,
+            gmDto);
     });
 
     public Resposta<CalendarioDto> Calendario() => ComCarreira(c =>
