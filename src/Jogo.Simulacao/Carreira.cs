@@ -774,6 +774,7 @@ public sealed class Carreira
             SementeDoAno(Temporada.Ano) ^ GeradorDeMundo.HashEstavel($"mercado/{Temporada.RodadaAtual}"));
         UltimasTransferencias = Mercado.Transferencias.MovimentarIa(Mundo, Clube.Id, Temporada.RodadaAtual, aleatorio);
         AvancarOlheiro();
+        AvaliarConviteSelecaoDuranteTemporada();
 
         if (JanelaAberta && _propostasRecebidas.Count < 2)
         {
@@ -883,6 +884,72 @@ public sealed class Carreira
     public IReadOnlyList<Competicoes.TorneioEspecialPendente> TorneiosEspeciaisPendentes => _torneiosEspeciais;
     public Competicoes.ResultadoTorneioEspecial? UltimoTorneioEspecial { get; private set; }
 
+    private bool _conviteSelecaoOferecidoNoAno;
+    public bool ConviteSelecaoPendente { get; private set; }
+    public bool TreinadorDaSelecao { get; private set; }
+    public bool TorneioSelecaoDisponivel { get; private set; }
+    public Competicoes.ResultadoTorneioSelecao? UltimoTorneioSelecao { get; private set; }
+
+    private void AvaliarConviteSelecaoDuranteTemporada()
+    {
+        if (TreinadorDaSelecao || ConviteSelecaoPendente || _conviteSelecaoOferecidoNoAno || Temporada.RodadaAtual < 15)
+        {
+            return;
+        }
+
+        if (MinhaCompeticao.Divisao.Id != Mundo.Divisoes[0].Id)
+        {
+            return;
+        }
+
+        var pos = Temporada.Tabela(MinhaCompeticao.Divisao.Id).FirstOrDefault(l => l.ClubeId == Clube.Id)?.Posicao;
+        if (pos is <= 3)
+        {
+            ConviteSelecaoPendente = true;
+            _conviteSelecaoOferecidoNoAno = true;
+        }
+    }
+
+    /// <summary>Aceita ou recusa o convite da CBF para comandar a Seleção Brasileira em paralelo ao clube.</summary>
+    public void ResponderConviteSelecao(bool aceitar)
+    {
+        ExigirForaDoAoVivo();
+        if (!ConviteSelecaoPendente)
+        {
+            throw new InvalidOperationException("Não há convite pendente da Seleção Brasileira.");
+        }
+
+        ConviteSelecaoPendente = false;
+        if (aceitar)
+        {
+            TreinadorDaSelecao = true;
+            TorneioSelecaoDisponivel = true;
+            Confianca = Math.Clamp(Confianca + 10, 0, 100);
+        }
+    }
+
+    /// <summary>Convoca os melhores atletas do futebol brasileiro e disputa a Copa América / Copa do Mundo do ano.</summary>
+    public Competicoes.ResultadoTorneioSelecao DisputarTorneioSelecao()
+    {
+        ExigirForaDoAoVivo();
+        ExigirEmpregado();
+        if (!TreinadorDaSelecao || !TorneioSelecaoDisponivel)
+        {
+            throw new InvalidOperationException("O torneio da Seleção Brasileira não está disponível agora.");
+        }
+
+        var resultado = Competicoes.SelecaoBrasileira.DisputarTorneio(Mundo, Temporada.Ano, SementeDoAno(Temporada.Ano));
+        TorneioSelecaoDisponivel = false;
+        UltimoTorneioSelecao = resultado;
+        if (resultado.Campeao)
+        {
+            _titulosEspeciaisDoAno.Add(resultado.NomeTorneio);
+            Confianca = Math.Clamp(Confianca + 12, 0, 100);
+        }
+
+        return resultado;
+    }
+
     /// <summary>Disputa uma final especial (Supercopa Rei, Recopa Sul-Americana ou Mundial de Clubes).</summary>
     public Competicoes.ResultadoTorneioEspecial DisputarTorneioEspecial(string tipo)
     {
@@ -975,6 +1042,16 @@ public sealed class Carreira
 
         _torneiosEspeciais.Clear();
         UltimoTorneioEspecial = null;
+        _conviteSelecaoOferecidoNoAno = false;
+        UltimoTorneioSelecao = null;
+        if (TreinadorDaSelecao)
+        {
+            TorneioSelecaoDisponivel = true;
+        }
+        else if ((minhaDivisao.Id == Mundo.Divisoes[0].Id && posicaoFinal <= 4) || campCopa == Clube.Id || campLib == Clube.Id)
+        {
+            ConviteSelecaoPendente = true;
+        }
         if (campCopa is not null && campSerieA != campCopa && (Clube.Id == campSerieA || Clube.Id == campCopa))
         {
             var adv = Mundo.Clube(Clube.Id == campSerieA ? campCopa : campSerieA);

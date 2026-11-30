@@ -14,11 +14,13 @@ interface AtributosEditaveis {
   posicionamento: number
 }
 
+const POSICOES_VALIDAS = ['GOL', 'ZAG', 'LD', 'LE', 'ALD', 'ALE', 'VOL', 'MC', 'MD', 'ME', 'MO', 'PD', 'PE', 'SA', 'ATA'] as const
+
 interface JogadorEditavel {
   id: number
   nome: string
   idade: number
-  posicao: 'GOL' | 'DEF' | 'MEI' | 'ATA'
+  posicao: string
   atributos: AtributosEditaveis
   ocultos: {
     potencial: number
@@ -484,14 +486,13 @@ export function Editor({ arquivosBase, arquivosAtuais, errosAplicacao, aoAplicar
                         <select
                           className="editor-input-tabela"
                           value={j.posicao}
-                          onChange={(e) =>
-                            atualizarJogador(idx, { posicao: e.target.value as JogadorEditavel['posicao'] })
-                          }
+                          onChange={(e) => atualizarJogador(idx, { posicao: e.target.value })}
                         >
-                          <option value="GOL">GOL</option>
-                          <option value="DEF">DEF</option>
-                          <option value="MEI">MEI</option>
-                          <option value="ATA">ATA</option>
+                          {POSICOES_VALIDAS.map((sigla) => (
+                            <option key={sigla} value={sigla}>
+                              {sigla}
+                            </option>
+                          ))}
                         </select>
                       </td>
                       <td className="num">

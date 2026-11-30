@@ -30,6 +30,10 @@ public sealed class ApiJson
 
     public string DisputarTorneioEspecial(string tipo) => Json(_servico.DisputarTorneioEspecial(tipo));
 
+    public string ResponderConviteSelecao(bool aceitar) => Json(_servico.ResponderConviteSelecao(aceitar));
+
+    public string DisputarTorneioSelecao() => Json(_servico.DisputarTorneioSelecao());
+
     public string ResponderPropostaRecebida(int jogadorId, string acao) => Json(_servico.ResponderPropostaRecebida(jogadorId, acao));
 
     public string Base() => JsonSerializer.Serialize(_servico.Base(), ContratoJson.Default.RespostaIReadOnlyListJogadorBaseDto);

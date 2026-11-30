@@ -117,6 +117,43 @@ export interface Estado {
   /** Supercopa Rei, Recopa Sul-Americana ou Mundial disponíveis (D-060). */
   torneiosEspeciais?: TorneioEspecial[]
   ultimoTorneioEspecial?: ResultadoTorneioEspecial
+  /** Convite ou comando da Seleção Brasileira (Copa América / Copa do Mundo). */
+  selecao?: SelecaoEstado
+}
+
+export interface SelecaoEstado {
+  convitePendente: boolean
+  treinador: boolean
+  torneioDisponivel: boolean
+  nomeTorneioAtual: string
+  ultimoResultado?: ResultadoSelecao
+}
+
+export interface ConvocadoSelecao {
+  nome: string
+  posicao: string
+  clubeNome: string
+  forca: number
+}
+
+export interface JogoSelecao {
+  fase: string
+  adversarioNome: string
+  adversarioSigla: string
+  golsBrasil: number
+  golsAdversario: number
+  penaltisBrasil?: number
+  penaltisAdversario?: number
+  brasilVenceu: boolean
+}
+
+export interface ResultadoSelecao {
+  nomeTorneio: string
+  ano: number
+  convocados: ConvocadoSelecao[]
+  jogos: JogoSelecao[]
+  campeao: boolean
+  resumoFinal: string
 }
 
 export interface TorneioEspecial {

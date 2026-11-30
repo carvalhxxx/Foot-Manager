@@ -114,7 +114,47 @@ public sealed class ServicoDeJogo
                 new TorneioEspecialDto(t.Tipo, t.Nome, t.AdversarioNome, t.AdversarioSigla, t.PremioCampeao))],
             c.UltimoTorneioEspecial is { } ut
                 ? new ResultadoTorneioEspecialDto(ut.Tipo, ut.Nome, ut.MeuNome, ut.AdversarioNome, ut.GolsMeu, ut.GolsAdversario, ut.PenaltisMeu, ut.PenaltisAdversario, ut.Venci, ut.PremioRecebido)
-                : null);
+                : null,
+            SelecaoDe(c));
+    });
+
+    private static SelecaoDto? SelecaoDe(Carreira c)
+    {
+        if (!c.ConviteSelecaoPendente && !c.TreinadorDaSelecao && c.UltimoTorneioSelecao is null)
+        {
+            return null;
+        }
+
+        ResultadoSelecaoDto? ultimo = null;
+        if (c.UltimoTorneioSelecao is { } r)
+        {
+            ultimo = new ResultadoSelecaoDto(
+                r.NomeTorneio,
+                r.Ano,
+                [.. r.Convocados.Select(cv => new ConvocadoSelecaoDto(cv.Nome, cv.Posicao.Sigla(), cv.ClubeNome, cv.Forca))],
+                [.. r.Jogos.Select(jg => new JogoSelecaoDto(jg.Fase, jg.AdversarioNome, jg.AdversarioSigla, jg.GolsBrasil, jg.GolsAdversario, jg.PenaltisBrasil, jg.PenaltisAdversario, jg.BrasilVenceu))],
+                r.Campeao,
+                r.ResumoFinal);
+        }
+
+        return new SelecaoDto(
+            c.ConviteSelecaoPendente,
+            c.TreinadorDaSelecao,
+            c.TorneioSelecaoDisponivel,
+            Simulacao.Competicoes.SelecaoBrasileira.NomeTorneioDoAno(c.Temporada.Ano),
+            ultimo);
+    }
+
+    public Resposta<EstadoDto> ResponderConviteSelecao(bool aceitar) => ComCarreira(c =>
+    {
+        c.ResponderConviteSelecao(aceitar);
+        return Estado().Dados!;
+    });
+
+    public Resposta<EstadoDto> DisputarTorneioSelecao() => ComCarreira(c =>
+    {
+        c.DisputarTorneioSelecao();
+        return Estado().Dados!;
     });
 
     private static IReadOnlyList<PropostaRecebidaDto>? PropostasRecebidasDe(Carreira c)

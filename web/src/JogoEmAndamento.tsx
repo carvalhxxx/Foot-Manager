@@ -188,6 +188,16 @@ export function JogoEmAndamento({ nucleo, mundo, botaoTema, slotId, armazenament
               salvar()
               atualizar()
             }}
+            aoResponderSelecao={(aceitar) => {
+              dados(nucleo.responderConviteSelecao(aceitar))
+              salvar()
+              atualizar()
+            }}
+            aoDisputarSelecao={() => {
+              dados(nucleo.disputarTorneioSelecao())
+              salvar()
+              atualizar()
+            }}
           />
         ) : null
       case 'elenco':

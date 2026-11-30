@@ -34,6 +34,8 @@ export interface Nucleo {
   estado(): Resposta<Estado>
   aceitarProposta(clubeId: string): Resposta<Estado>
   disputarTorneioEspecial(tipo: string): Resposta<Estado>
+  responderConviteSelecao(aceitar: boolean): Resposta<Estado>
+  disputarTorneioSelecao(): Resposta<Estado>
   responderPropostaRecebida(jogadorId: number, acao: 'aceitar' | 'recusar' | 'contraproposta'): Resposta<Estado>
   base(): Resposta<JogadorBase[]>
   promoverDaBase(jogadorId: number): Resposta<JogadorBase[]>
@@ -85,6 +87,8 @@ interface ApiBruta {
   Estado(): string
   AceitarProposta(clubeId: string): string
   DisputarTorneioEspecial(tipo: string): string
+  ResponderConviteSelecao(aceitar: boolean): string
+  DisputarTorneioSelecao(): string
   ResponderPropostaRecebida(jogadorId: number, acao: string): string
   Base(): string
   PromoverDaBase(jogadorId: number): string
@@ -173,6 +177,8 @@ function embrulhar(api: ApiBruta): Nucleo {
     estado: () => ler(api.Estado()),
     aceitarProposta: (clubeId) => ler(api.AceitarProposta(clubeId)),
     disputarTorneioEspecial: (tipo) => ler(api.DisputarTorneioEspecial(tipo)),
+    responderConviteSelecao: (aceitar) => ler(api.ResponderConviteSelecao(aceitar)),
+    disputarTorneioSelecao: () => ler(api.DisputarTorneioSelecao()),
     responderPropostaRecebida: (jogadorId, acao) => ler(api.ResponderPropostaRecebida(jogadorId, acao)),
     base: () => ler(api.Base()),
     promoverDaBase: (jogadorId) => ler(api.PromoverDaBase(jogadorId)),

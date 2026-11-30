@@ -64,7 +64,35 @@ public sealed record EstadoDto(
     IReadOnlyList<PropostaRecebidaDto>? PropostasRecebidas = null,
     IReadOnlyList<NoticiaDto>? Noticias = null,
     IReadOnlyList<TorneioEspecialDto>? TorneiosEspeciais = null,
-    ResultadoTorneioEspecialDto? UltimoTorneioEspecial = null);
+    ResultadoTorneioEspecialDto? UltimoTorneioEspecial = null,
+    SelecaoDto? Selecao = null);
+
+public sealed record SelecaoDto(
+    bool ConvitePendente,
+    bool Treinador,
+    bool TorneioDisponivel,
+    string NomeTorneioAtual,
+    ResultadoSelecaoDto? UltimoResultado);
+
+public sealed record ConvocadoSelecaoDto(string Nome, string Posicao, string ClubeNome, int Forca);
+
+public sealed record JogoSelecaoDto(
+    string Fase,
+    string AdversarioNome,
+    string AdversarioSigla,
+    int GolsBrasil,
+    int GolsAdversario,
+    int? PenaltisBrasil,
+    int? PenaltisAdversario,
+    bool BrasilVenceu);
+
+public sealed record ResultadoSelecaoDto(
+    string NomeTorneio,
+    int Ano,
+    IReadOnlyList<ConvocadoSelecaoDto> Convocados,
+    IReadOnlyList<JogoSelecaoDto> Jogos,
+    bool Campeao,
+    string ResumoFinal);
 
 public sealed record TorneioEspecialDto(string Tipo, string Nome, string AdversarioNome, string AdversarioSigla, decimal PremioCampeao);
 

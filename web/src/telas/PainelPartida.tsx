@@ -9,13 +9,15 @@ interface Props {
   /** Botões da rodada (jogar ao vivo, simular rápido). */
   acoes: ReactNode
   aoDisputarTorneioEspecial?: (tipo: string) => void
+  aoResponderSelecao?: (aceitar: boolean) => void
+  aoDisputarSelecao?: () => void
 }
 
 /**
  * Coluna lateral do jogo: só o que importa para a próxima partida (adversário, mando, rodada),
  * a situação na tabela, os últimos resultados e os avisos. O elenco fica na área principal.
  */
-export function PainelPartida({ estado, caixa, acoes, aoDisputarTorneioEspecial }: Props) {
+export function PainelPartida({ estado, caixa, acoes, aoDisputarTorneioEspecial, aoResponderSelecao, aoDisputarSelecao }: Props) {
   const t = textos.inicio
   const proximo = estado.proximoJogo
   const estaduais = estado.estaduais?.emAndamento ? estado.estaduais : undefined
@@ -108,6 +110,65 @@ export function PainelPartida({ estado, caixa, acoes, aoDisputarTorneioEspecial 
             : ''}
           {' · '}Prêmio: {formatoDinheiro.format(estado.ultimoTorneioEspecial.premioRecebido)}
         </p>
+      )}
+
+      {estado.selecao && (
+        <section className="cartao" aria-label="Seleção Brasileira">
+          <h2>🇧🇷 Seleção Brasileira</h2>
+          {estado.selecao.convitePendente && aoResponderSelecao && (
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+              <p>
+                A CBF convidou você para comandar a <strong>Seleção Brasileira</strong> na{' '}
+                <strong>{estado.selecao.nomeTorneioAtual}</strong> (em paralelo ao seu clube)!
+              </p>
+              <div className="acoes-rodada">
+                <button type="button" className="botao" onClick={() => aoResponderSelecao(true)}>
+                  Aceitar convite da CBF
+                </button>
+                <button type="button" className="botao botao-secundario" onClick={() => aoResponderSelecao(false)}>
+                  Recusar
+                </button>
+              </div>
+            </div>
+          )}
+
+          {estado.selecao.treinador && estado.selecao.torneioDisponivel && aoDisputarSelecao && (
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
+              <span>
+                Você é o técnico da Seleção! Convocar os 18 melhores e disputar a{' '}
+                <strong>{estado.selecao.nomeTorneioAtual}</strong>.
+              </span>
+              <button type="button" className="botao" onClick={aoDisputarSelecao}>
+                Convocar e jogar {estado.selecao.nomeTorneioAtual}
+              </button>
+            </div>
+          )}
+
+          {estado.selecao.ultimoResultado && (
+            <div style={{ marginTop: 8 }}>
+              <p className="aviso-destaque" role="status">
+                {estado.selecao.ultimoResultado.campeao ? '🏆 ' : ''}
+                {estado.selecao.ultimoResultado.resumoFinal}
+              </p>
+              <ul className="lista-noticias" style={{ marginTop: 6 }}>
+                {estado.selecao.ultimoResultado.jogos.map((j) => (
+                  <li key={j.fase}>
+                    <strong>{j.fase}:</strong> Brasil {j.golsBrasil} × {j.golsAdversario} {j.adversarioNome}
+                    {j.penaltisBrasil !== undefined ? ` (${j.penaltisBrasil}×${j.penaltisAdversario} pên.)` : ''}
+                  </li>
+                ))}
+              </ul>
+              <details style={{ marginTop: 6 }}>
+                <summary className="secundario">Ver 18 convocados ({estado.selecao.ultimoResultado.nomeTorneio})</summary>
+                <p className="secundario" style={{ marginTop: 4 }}>
+                  {estado.selecao.ultimoResultado.convocados
+                    .map((c) => `${c.posicao} ${c.nome} (${c.clubeNome}, ${c.forca})`)
+                    .join(' · ')}
+                </p>
+              </details>
+            </div>
+          )}
+        </section>
       )}
 
       {estado.copa && <LinhaCopa copa={estado.copa} />}
