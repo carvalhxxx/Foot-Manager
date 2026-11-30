@@ -462,8 +462,14 @@ export function AoVivo({ inicial, formacoes, mentalidades, marcacoes, concentrac
         </section>
 
         {(pranchetaAberta || p.vagasAbertas.length > 0) && (
-        <section className="cartao">
-          <h2>{t.meuTime}</h2>
+        <div className="modal-fundo" role="dialog" aria-modal="true" aria-label={t.meuTime}>
+        <section className="cartao modal-cartao">
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.75rem' }}>
+            <h2 style={{ margin: 0 }}>{t.meuTime}</h2>
+            <button type="button" className="botao botao-secundario" onClick={() => setPranchetaAberta(false)}>
+              Voltar ao jogo
+            </button>
+          </div>
 
           <div className="controles-tatica">
             <label>
@@ -586,6 +592,7 @@ export function AoVivo({ inicial, formacoes, mentalidades, marcacoes, concentrac
             </div>
           )}
         </section>
+        </div>
         )}
       </div>
     </>
