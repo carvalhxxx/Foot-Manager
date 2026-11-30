@@ -109,7 +109,12 @@ public sealed class ServicoDeJogo
             ContinentalDe(c),
             PropostasRecebidasDe(c),
             [.. JornalDaRodada.Gerar(c.Temporada, c.Mundo, c.UltimasTransferencias, competicao.Divisao.Id)
-                .Select(n => new NoticiaDto(n.Categoria, n.Manchete))]);
+                .Select(n => new NoticiaDto(n.Categoria, n.Manchete))],
+            c.TorneiosEspeciaisPendentes.Count == 0 ? null : [.. c.TorneiosEspeciaisPendentes.Select(t =>
+                new TorneioEspecialDto(t.Tipo, t.Nome, t.AdversarioNome, t.AdversarioSigla, t.PremioCampeao))],
+            c.UltimoTorneioEspecial is { } ut
+                ? new ResultadoTorneioEspecialDto(ut.Tipo, ut.Nome, ut.MeuNome, ut.AdversarioNome, ut.GolsMeu, ut.GolsAdversario, ut.PenaltisMeu, ut.PenaltisAdversario, ut.Venci, ut.PremioRecebido)
+                : null);
     });
 
     private static IReadOnlyList<PropostaRecebidaDto>? PropostasRecebidasDe(Carreira c)
@@ -210,6 +215,12 @@ public sealed class ServicoDeJogo
     public Resposta<EstadoDto> AceitarProposta(string clubeId) => ComCarreira(c =>
     {
         c.AceitarProposta(clubeId);
+        return Estado().Dados!;
+    });
+
+    public Resposta<EstadoDto> DisputarTorneioEspecial(string tipo) => ComCarreira(c =>
+    {
+        c.DisputarTorneioEspecial(tipo);
         return Estado().Dados!;
     });
 

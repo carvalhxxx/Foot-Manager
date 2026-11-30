@@ -522,6 +522,7 @@ export function criarNucleoFalso(opcoes: { totalRodadas?: number; estaduais?: Es
       return { ok: false as const, erros: [{ arquivo: '', local: '', mensagem: 'O arquivo não é um save válido do Foot Manager BR.' }] }
     }),
     calendario: vi.fn(() => ok({ ano: 2026, clubeNome: 'Atlético', jogos: [] })),
+    disputarTorneioEspecial: vi.fn(() => ok(estado())),
   } satisfies Nucleo
 
   return nucleo

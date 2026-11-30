@@ -114,6 +114,30 @@ export interface Estado {
   propostasRecebidas?: PropostaRecebida[]
   /** Manchetes curtas geradas na última rodada (2A). */
   noticias?: Noticia[]
+  /** Supercopa Rei, Recopa Sul-Americana ou Mundial disponíveis (D-060). */
+  torneiosEspeciais?: TorneioEspecial[]
+  ultimoTorneioEspecial?: ResultadoTorneioEspecial
+}
+
+export interface TorneioEspecial {
+  tipo: string
+  nome: string
+  adversarioNome: string
+  adversarioSigla: string
+  premioCampeao: number
+}
+
+export interface ResultadoTorneioEspecial {
+  tipo: string
+  nome: string
+  meuNome: string
+  adversarioNome: string
+  golsMeu: number
+  golsAdversario: number
+  penaltisMeu?: number
+  penaltisAdversario?: number
+  venci: boolean
+  premioRecebido: number
 }
 
 export interface Noticia {

@@ -28,6 +28,8 @@ public sealed class ApiJson
 
     public string AceitarProposta(string clubeId) => Json(_servico.AceitarProposta(clubeId));
 
+    public string DisputarTorneioEspecial(string tipo) => Json(_servico.DisputarTorneioEspecial(tipo));
+
     public string ResponderPropostaRecebida(int jogadorId, string acao) => Json(_servico.ResponderPropostaRecebida(jogadorId, acao));
 
     public string Base() => JsonSerializer.Serialize(_servico.Base(), ContratoJson.Default.RespostaIReadOnlyListJogadorBaseDto);

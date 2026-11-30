@@ -33,6 +33,7 @@ export interface Nucleo {
   novaCarreira(clubeId: string, seed: string): Resposta<Estado>
   estado(): Resposta<Estado>
   aceitarProposta(clubeId: string): Resposta<Estado>
+  disputarTorneioEspecial(tipo: string): Resposta<Estado>
   responderPropostaRecebida(jogadorId: number, acao: 'aceitar' | 'recusar' | 'contraproposta'): Resposta<Estado>
   base(): Resposta<JogadorBase[]>
   promoverDaBase(jogadorId: number): Resposta<JogadorBase[]>
@@ -80,6 +81,7 @@ interface ApiBruta {
   NovaCarreira(clubeId: string, seed: string): string
   Estado(): string
   AceitarProposta(clubeId: string): string
+  DisputarTorneioEspecial(tipo: string): string
   ResponderPropostaRecebida(jogadorId: number, acao: string): string
   Base(): string
   PromoverDaBase(jogadorId: number): string
@@ -164,6 +166,7 @@ function embrulhar(api: ApiBruta): Nucleo {
     novaCarreira: (clubeId, seed) => ler(api.NovaCarreira(clubeId, seed)),
     estado: () => ler(api.Estado()),
     aceitarProposta: (clubeId) => ler(api.AceitarProposta(clubeId)),
+    disputarTorneioEspecial: (tipo) => ler(api.DisputarTorneioEspecial(tipo)),
     responderPropostaRecebida: (jogadorId, acao) => ler(api.ResponderPropostaRecebida(jogadorId, acao)),
     base: () => ler(api.Base()),
     promoverDaBase: (jogadorId) => ler(api.PromoverDaBase(jogadorId)),

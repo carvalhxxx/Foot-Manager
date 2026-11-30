@@ -178,7 +178,18 @@ export function JogoEmAndamento({ nucleo, mundo, botaoTema, slotId, armazenament
   const conteudo = () => {
     switch (tela) {
       case 'inicio':
-        return financas ? <PainelPartida estado={estado} caixa={financas.caixa} acoes={acoesDaRodada} /> : null
+        return financas ? (
+          <PainelPartida
+            estado={estado}
+            caixa={financas.caixa}
+            acoes={acoesDaRodada}
+            aoDisputarTorneioEspecial={(tipo) => {
+              dados(nucleo.disputarTorneioEspecial(tipo))
+              salvar()
+              atualizar()
+            }}
+          />
+        ) : null
       case 'elenco':
         return (
           <Elenco

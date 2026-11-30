@@ -8,13 +8,14 @@ interface Props {
   caixa: number
   /** Botões da rodada (jogar ao vivo, simular rápido). */
   acoes: ReactNode
+  aoDisputarTorneioEspecial?: (tipo: string) => void
 }
 
 /**
  * Coluna lateral do jogo: só o que importa para a próxima partida (adversário, mando, rodada),
  * a situação na tabela, os últimos resultados e os avisos. O elenco fica na área principal.
  */
-export function PainelPartida({ estado, caixa, acoes }: Props) {
+export function PainelPartida({ estado, caixa, acoes, aoDisputarTorneioEspecial }: Props) {
   const t = textos.inicio
   const proximo = estado.proximoJogo
   const estaduais = estado.estaduais?.emAndamento ? estado.estaduais : undefined
@@ -78,6 +79,35 @@ export function PainelPartida({ estado, caixa, acoes }: Props) {
           )}
           <div className="acoes-painel">{acoes}</div>
         </section>
+      )}
+
+      {estado.torneiosEspeciais && estado.torneiosEspeciais.length > 0 && aoDisputarTorneioEspecial && (
+        <section className="cartao" aria-label="Finais especiais">
+          <h2>🏆 Finais de Campeões</h2>
+          <ul className="lista-noticias">
+            {estado.torneiosEspeciais.map((te) => (
+              <li key={te.tipo} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
+                <span>
+                  <strong>{te.nome}</strong> contra {te.adversarioNome} · Prêmio {formatoDinheiro.format(te.premioCampeao)}
+                </span>
+                <button type="button" className="botao" onClick={() => aoDisputarTorneioEspecial(te.tipo)}>
+                  Disputar final
+                </button>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      {estado.ultimoTorneioEspecial && (
+        <p className="aviso-destaque" role="status">
+          {estado.ultimoTorneioEspecial.venci ? '🏆 Campeão! ' : ''}
+          {estado.ultimoTorneioEspecial.nome}: {estado.ultimoTorneioEspecial.meuNome} {estado.ultimoTorneioEspecial.golsMeu} × {estado.ultimoTorneioEspecial.golsAdversario} {estado.ultimoTorneioEspecial.adversarioNome}
+          {estado.ultimoTorneioEspecial.penaltisMeu !== undefined
+            ? ` (${estado.ultimoTorneioEspecial.penaltisMeu}×${estado.ultimoTorneioEspecial.penaltisAdversario} pên.)`
+            : ''}
+          {' · '}Prêmio: {formatoDinheiro.format(estado.ultimoTorneioEspecial.premioRecebido)}
+        </p>
       )}
 
       {estado.copa && <LinhaCopa copa={estado.copa} />}

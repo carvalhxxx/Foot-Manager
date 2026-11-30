@@ -58,6 +58,11 @@ public sealed class Carreira
         Confianca = Diretoria.ConfiancaInicial;
         AtualizarMeta();
         GerarBaseAtual();
+        if (novaCarreira)
+        {
+            PrepararTorneiosEspeciais2026();
+        }
+
         UsarEscalacaoAutomatica();
     }
 
@@ -797,6 +802,56 @@ public sealed class Carreira
         Tatica = (Tatica with { Titulares = [.. escalacao.Titulares.Select(j => j.Id)], Reservas = [.. escalacao.Reservas.Select(j => j.Id)] }).Normalizada();
 
     private IReadOnlyList<Competicoes.VagaContinental>? _vagasProximoAno;
+    private readonly List<Competicoes.TorneioEspecialPendente> _torneiosEspeciais = [];
+    private readonly List<string> _titulosEspeciaisDoAno = [];
+
+    public IReadOnlyList<Competicoes.TorneioEspecialPendente> TorneiosEspeciaisPendentes => _torneiosEspeciais;
+    public Competicoes.ResultadoTorneioEspecial? UltimoTorneioEspecial { get; private set; }
+
+    /// <summary>Disputa uma final especial (Supercopa Rei, Recopa Sul-Americana ou Mundial de Clubes).</summary>
+    public Competicoes.ResultadoTorneioEspecial DisputarTorneioEspecial(string tipo)
+    {
+        ExigirForaDoAoVivo();
+        ExigirEmpregado();
+        var idx = _torneiosEspeciais.FindIndex(t => t.Tipo == tipo);
+        if (idx < 0)
+        {
+            throw new InvalidOperationException("Torneio especial não disponível no momento.");
+        }
+
+        var torneio = _torneiosEspeciais[idx];
+        var (escalacao, _) = MontarEscalacao();
+        var resultado = Competicoes.TorneiosEspeciais.Jogar(torneio, Clube, escalacao, Mundo, Temporada.Ano, SementeDoAno(Temporada.Ano));
+        _torneiosEspeciais.RemoveAt(idx);
+        UltimoTorneioEspecial = resultado;
+        if (resultado.Venci)
+        {
+            _titulosEspeciaisDoAno.Add(resultado.Nome);
+            Confianca = Math.Clamp(Confianca + 8, 0, 100);
+        }
+
+        return resultado;
+    }
+
+    private void PrepararTorneiosEspeciais2026()
+    {
+        if (Mundo.TemporadaAtual != 2026)
+        {
+            return;
+        }
+
+        if (Clube.Id == "flamengo" && Mundo.Clubes.Any(c => c.Id == "corinthians"))
+        {
+            var cor = Mundo.Clube("corinthians");
+            _torneiosEspeciais.Add(new Competicoes.TorneioEspecialPendente("supercopa", "Supercopa Rei", cor.Id, cor.Nome, cor.Sigla, Competicoes.TorneiosEspeciais.PremioSupercopa));
+            _torneiosEspeciais.Add(new Competicoes.TorneioEspecialPendente("recopa", "Recopa Sul-Americana", "ext-lanus", "Lanús", "LAN", Competicoes.TorneiosEspeciais.PremioRecopa));
+        }
+        else if (Clube.Id == "corinthians" && Mundo.Clubes.Any(c => c.Id == "flamengo"))
+        {
+            var fla = Mundo.Clube("flamengo");
+            _torneiosEspeciais.Add(new Competicoes.TorneioEspecialPendente("supercopa", "Supercopa Rei", fla.Id, fla.Nome, fla.Sigla, Competicoes.TorneiosEspeciais.PremioSupercopa));
+        }
+    }
 
     /// <summary>Fecha a temporada (acesso, evolução, base...) e começa a próxima.</summary>
     public ResultadoTemporada EncerrarTemporada()
@@ -830,10 +885,41 @@ public sealed class Carreira
             titulos.Add(MeuEstadual.Definicao.Nome);
         }
 
+        titulos.AddRange(_titulosEspeciaisDoAno);
+        _titulosEspeciaisDoAno.Clear();
+
         _historico.Add(new RegistroDeCarreira(Temporada.Ano, Clube.Id, Clube.Nome, minhaDivisao.Nome, posicaoFinal, titulos));
+
+        var campSerieA = Temporada.Tabela(Mundo.Divisoes[0].Id)[0].ClubeId;
+        var campCopa = Temporada.Copa?.Campeao;
+        var campLib = Temporada.Libertadores?.Campeao;
+        var campSula = Temporada.SulAmericana?.Campeao;
 
         var resultado = FimDeTemporada.Encerrar(Temporada, Mundo, SementeDoAno(Temporada.Ano), Clube.Id);
         _vagasProximoAno = resultado.VagasContinentais;
+
+        _torneiosEspeciais.Clear();
+        UltimoTorneioEspecial = null;
+        if (campCopa is not null && campSerieA != campCopa && (Clube.Id == campSerieA || Clube.Id == campCopa))
+        {
+            var adv = Mundo.Clube(Clube.Id == campSerieA ? campCopa : campSerieA);
+            _torneiosEspeciais.Add(new Competicoes.TorneioEspecialPendente("supercopa", "Supercopa Rei", adv.Id, adv.Nome, adv.Sigla, Competicoes.TorneiosEspeciais.PremioSupercopa));
+        }
+
+        if (campLib is not null && campSula is not null && campLib != campSula && (Clube.Id == campLib || Clube.Id == campSula))
+        {
+            var advId = Clube.Id == campLib ? campSula : campLib;
+            var (advNome, advSigla) = Competicoes.CatalogoContinental.Buscar(advId) is { } ext
+                ? (ext.Nome, ext.Sigla)
+                : (Mundo.Clube(advId).Nome, Mundo.Clube(advId).Sigla);
+            _torneiosEspeciais.Add(new Competicoes.TorneioEspecialPendente("recopa", "Recopa Sul-Americana", advId, advNome, advSigla, Competicoes.TorneiosEspeciais.PremioRecopa));
+        }
+
+        if (campLib == Clube.Id)
+        {
+            var eur = Competicoes.TorneiosEspeciais.SortearEuropeu(Mundo.TemporadaAtual, SementeDoAno(Mundo.TemporadaAtual));
+            _torneiosEspeciais.Add(new Competicoes.TorneioEspecialPendente("mundial", "Mundial de Clubes", eur.Id, eur.Nome, eur.Sigla, Competicoes.TorneiosEspeciais.PremioMundial));
+        }
 
         if (metaCumprida || titulos.Count > 0)
         {

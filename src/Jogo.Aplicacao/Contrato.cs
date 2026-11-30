@@ -62,7 +62,16 @@ public sealed record EstadoDto(
     DiretoriaDto? Diretoria = null,
     ContinentalEstadoDto? Continental = null,
     IReadOnlyList<PropostaRecebidaDto>? PropostasRecebidas = null,
-    IReadOnlyList<NoticiaDto>? Noticias = null);
+    IReadOnlyList<NoticiaDto>? Noticias = null,
+    IReadOnlyList<TorneioEspecialDto>? TorneiosEspeciais = null,
+    ResultadoTorneioEspecialDto? UltimoTorneioEspecial = null);
+
+public sealed record TorneioEspecialDto(string Tipo, string Nome, string AdversarioNome, string AdversarioSigla, decimal PremioCampeao);
+
+public sealed record ResultadoTorneioEspecialDto(
+    string Tipo, string Nome, string MeuNome, string AdversarioNome,
+    int GolsMeu, int GolsAdversario, int? PenaltisMeu, int? PenaltisAdversario,
+    bool Venci, decimal PremioRecebido);
 
 public sealed record NoticiaDto(string Categoria, string Manchete);
 
