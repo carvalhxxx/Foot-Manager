@@ -57,13 +57,13 @@ public class SaveTestes
         comSave.DefinirTatica(comSave.Tatica with { Mentalidade = Mentalidade.Ofensiva });
         direto.DefinirTatica(direto.Tatica with { Mentalidade = Mentalidade.Ofensiva });
 
-        JogarRodadas(direto, 45);
+        JogarRodadas(direto, 58);
 
         JogarRodadas(comSave, 12);
         var retomada = ConversorSave.Carregar(ConversorSave.Salvar(comSave));
-        JogarRodadas(retomada, 20);
+        JogarRodadas(retomada, 25);
         retomada = ConversorSave.Carregar(ConversorSave.Salvar(retomada));
-        JogarRodadas(retomada, 13);
+        JogarRodadas(retomada, 21);
 
         Assert.Equal(2028, retomada.Mundo.TemporadaAtual);
         Assert.Equal(direto.Temporada.Tabela("serie-a"), retomada.Temporada.Tabela("serie-a"));

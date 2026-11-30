@@ -131,11 +131,16 @@ public sealed class Temporada
             : null;
         if (mundo.Divisoes.Count > 0 && mundo.Divisoes[0].ClubeIds.Count >= 16)
         {
-            IReadOnlyList<string> brLib, brSula;
+            IReadOnlyList<string> brLibGrupos;
+            IReadOnlyList<string> brLibPre;
+            IReadOnlyList<string> brSula;
             if (vagasContinentais is { Count: > 0 })
             {
-                brLib = [.. vagasContinentais
-                    .Where(v => v.Destino is Simulacao.Competicoes.DestinoContinental.LibertadoresGrupos or Simulacao.Competicoes.DestinoContinental.LibertadoresPreliminar)
+                brLibGrupos = [.. vagasContinentais
+                    .Where(v => v.Destino == Simulacao.Competicoes.DestinoContinental.LibertadoresGrupos)
+                    .Select(v => v.ClubeId)];
+                brLibPre = [.. vagasContinentais
+                    .Where(v => v.Destino == Simulacao.Competicoes.DestinoContinental.LibertadoresPreliminar)
                     .Select(v => v.ClubeId)];
                 brSula = [.. vagasContinentais
                     .Where(v => v.Destino == Simulacao.Competicoes.DestinoContinental.SulAmericana)
@@ -149,17 +154,26 @@ public sealed class Temporada
                     .ThenBy(c => c.Id, StringComparer.Ordinal)
                     .Select(c => c.Id)
                     .ToArray();
-                brLib = serieA[..7];
+                brLibGrupos = serieA[..5];
+                brLibPre = serieA[5..7];
                 brSula = serieA[7..13];
             }
 
+            var diretosLib = Simulacao.Competicoes.CompeticaoContinental.MontarParticipantes(
+                Simulacao.Competicoes.TipoContinental.Libertadores, brLibGrupos, total: 14);
+            var preLib = Simulacao.Competicoes.CompeticaoContinental.MontarParticipantes(
+                Simulacao.Competicoes.TipoContinental.Libertadores, brLibPre, total: 4, excluir: diretosLib);
+            var diretosSula = Simulacao.Competicoes.CompeticaoContinental.MontarParticipantes(
+                Simulacao.Competicoes.TipoContinental.SulAmericana, brSula, total: 14, excluir: diretosLib.Concat(preLib));
+
             Libertadores = new Simulacao.Competicoes.CompeticaoContinental(
                 Simulacao.Competicoes.TipoContinental.Libertadores, Ano,
-                Simulacao.Competicoes.CompeticaoContinental.MontarParticipantes(Simulacao.Competicoes.TipoContinental.Libertadores, brLib),
-                _seed ^ GeradorDeMundo.HashEstavel($"{Ano}/libertadores"));
+                diretosLib,
+                _seed ^ GeradorDeMundo.HashEstavel($"{Ano}/libertadores"),
+                participantesPre: preLib);
             SulAmericana = new Simulacao.Competicoes.CompeticaoContinental(
                 Simulacao.Competicoes.TipoContinental.SulAmericana, Ano,
-                Simulacao.Competicoes.CompeticaoContinental.MontarParticipantes(Simulacao.Competicoes.TipoContinental.SulAmericana, brSula),
+                diretosSula,
                 _seed ^ GeradorDeMundo.HashEstavel($"{Ano}/sulamericana"));
         }
         Estaduais = [.. mundo.Estaduais.Select(e =>
@@ -285,11 +299,31 @@ public sealed class Temporada
         foreach (var j in libertadores.OrderBy(j => j.Rodada).ThenBy(j => j.Confronto))
         {
             Libertadores?.Registrar(j);
+            SincronizarContinentais();
         }
 
         foreach (var j in sulAmericana.OrderBy(j => j.Rodada).ThenBy(j => j.Confronto))
         {
             SulAmericana?.Registrar(j);
+            SincronizarContinentais();
+        }
+    }
+
+    private void SincronizarContinentais()
+    {
+        if (Libertadores is null || SulAmericana is null)
+        {
+            return;
+        }
+
+        if (Libertadores.PerdedoresPre.Count > 0)
+        {
+            SulAmericana.ReceberDaPreLibertadores(Libertadores.PerdedoresPre);
+        }
+
+        if (Libertadores.GruposEncerrados && SulAmericana.GruposEncerrados)
+        {
+            SulAmericana.DefinirPlayoffSula(Libertadores.TerceirosDosGrupos);
         }
     }
     public bool Encerrada => !EmEstaduais && CopaPendente is null && ContinentalPendente is null && RodadaAtual >= TotalRodadas;
@@ -888,7 +922,7 @@ public sealed class Temporada
                 var ev = EscalacaoDaRodada(visitante, escalacoesFixas);
                 var ehManual = clubesManuais?.Contains(mandante.Id) == true || clubesManuais?.Contains(visitante.Id) == true;
                 var sementePenaltis = Semente($"cont-pen-{cont.Tipo}", rodada, i + 1);
-                var decide = confronto.JogoUnico || etapa.Perna == 2;
+                var decide = confronto.Fase != Simulacao.Competicoes.FaseContinental.Grupos && (confronto.JogoUnico || etapa.Perna == 2);
 
                 var partida = MotorDePartida.Iniciar(em, ev,
                     new GeradorAleatorio(Semente($"cont-{cont.Tipo}", rodada, i + 1)),
@@ -941,6 +975,7 @@ public sealed class Temporada
             }
         }
 
+        SincronizarContinentais();
         EmAndamento = null;
         return new RelatorioRodada(emAndamento.Rodada, new Dictionary<string, IReadOnlyList<JogoDisputado>>());
     }

@@ -309,6 +309,9 @@ export const textos = {
   copa: {
     titulo: 'Copa do Brasil',
     fases: {
+      PreLibertadores: 'Pré-Libertadores',
+      Grupos: 'Fase de grupos',
+      PlayoffSula: 'Playoff (Sula × 3ºs Liberta)',
       PrimeiraFase: '1ª fase',
       SegundaFase: '2ª fase',
       Oitavas: 'Oitavas de final',
