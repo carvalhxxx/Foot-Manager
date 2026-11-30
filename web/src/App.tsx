@@ -5,6 +5,7 @@ import { descreverErros, iniciarJogo, novaSeed, type ResultadoInicio } from './n
 import type { Nucleo } from './nucleo/nucleo'
 import { armazenamentoPadrao, type ArmazenamentoSaves, type ResumoSave } from './saves/armazenamento'
 import { Continuar } from './telas/Continuar'
+import { Editor } from './telas/Editor'
 import { EscolherClube } from './telas/EscolherClube'
 import { useTema } from './tema'
 import { textos } from './textos'
@@ -14,6 +15,7 @@ type Fase =
   | { tipo: 'erro'; mensagens: string[] }
   | { tipo: 'saves'; saves: ResumoSave[]; erro?: string }
   | { tipo: 'escolhendo' }
+  | { tipo: 'editor'; erros?: string[] }
   | { tipo: 'jogando'; slotId: string }
 
 interface Props {
@@ -39,6 +41,8 @@ export default function App({
   const [fase, setFase] = useState<Fase>({ tipo: 'carregando' })
   const [nucleo, setNucleo] = useState<Nucleo | undefined>()
   const [mundo, setMundo] = useState<ResumoMundo | undefined>()
+  const [definicoesBase, setDefinicoesBase] = useState<Record<string, string> | undefined>()
+  const [definicoesAtuais, setDefinicoesAtuais] = useState<Record<string, string> | undefined>()
 
   /** Com saves guardados, mostra "Continuar"; sem nenhum, vai direto para a escolha de clube. */
   const irParaOMenu = useCallback(
@@ -58,6 +62,15 @@ export default function App({
         }
         setNucleo(r.nucleo)
         setMundo(r.mundo)
+        if (r.definicoesJson) {
+          try {
+            const mapa = JSON.parse(r.definicoesJson) as Record<string, string>
+            setDefinicoesBase(mapa)
+            setDefinicoesAtuais(mapa)
+          } catch {
+            // Se falhar o parse, apenas mantém o editor indisponível.
+          }
+        }
         await irParaOMenu()
       })
       .catch((erro: unknown) =>
@@ -101,6 +114,20 @@ export default function App({
     await armazenamento.apagar(id)
     await irParaOMenu()
   }
+
+  const aplicarEditor = (arquivosEditados: Record<string, string>) => {
+    if (!nucleo) return
+    const r = nucleo.carregarDefinicoes(JSON.stringify(arquivosEditados))
+    if (r.ok) {
+      setMundo(r.dados)
+      setDefinicoesAtuais(arquivosEditados)
+      setFase({ tipo: 'escolhendo' })
+    } else {
+      setFase({ tipo: 'editor', erros: descreverErros(r.erros) })
+    }
+  }
+
+  const abrirEditor = definicoesBase && definicoesAtuais ? () => setFase({ tipo: 'editor' }) : undefined
 
   const botaoTema = (
     <button type="button" className="menu-tema" onClick={alternarTema}>
@@ -160,10 +187,23 @@ export default function App({
             aoApagar={(id) => void apagar(id)}
             aoNovoJogo={() => setFase({ tipo: 'escolhendo' })}
             aoImportar={(conteudo) => void importar(conteudo)}
+            aoAbrirEditor={abrirEditor}
           />
         )}
 
-        {fase.tipo === 'escolhendo' && mundo && <EscolherClube mundo={mundo} aoEscolher={escolher} />}
+        {fase.tipo === 'escolhendo' && mundo && (
+          <EscolherClube mundo={mundo} aoEscolher={escolher} aoAbrirEditor={abrirEditor} />
+        )}
+
+        {fase.tipo === 'editor' && definicoesBase && definicoesAtuais && (
+          <Editor
+            arquivosBase={definicoesBase}
+            arquivosAtuais={definicoesAtuais}
+            errosAplicacao={fase.erros}
+            aoAplicar={aplicarEditor}
+            aoVoltar={() => void irParaOMenu()}
+          />
+        )}
       </main>
     </div>
   )

@@ -3,14 +3,14 @@ import { carregarDefinicoesBase } from './definicoes'
 import { carregarNucleo, type Nucleo } from './nucleo'
 
 export type ResultadoInicio =
-  | { ok: true; nucleo: Nucleo; mundo: ResumoMundo }
+  | { ok: true; nucleo: Nucleo; mundo: ResumoMundo; definicoesJson?: string }
   | { ok: false; erros: ErroNucleo[] }
 
 /** Carrega o núcleo e as definições do jogo base (os dois downloads correm em paralelo). */
 export async function iniciarJogo(): Promise<ResultadoInicio> {
   const [nucleo, definicoesJson] = await Promise.all([carregarNucleo(), carregarDefinicoesBase()])
   const resposta = nucleo.carregarDefinicoes(definicoesJson)
-  return resposta.ok ? { ok: true, nucleo, mundo: resposta.dados } : resposta
+  return resposta.ok ? { ok: true, nucleo, mundo: resposta.dados, definicoesJson } : resposta
 }
 
 /** Seed aleatória para uma carreira nova (como texto: o C# usa inteiro de 64 bits). */

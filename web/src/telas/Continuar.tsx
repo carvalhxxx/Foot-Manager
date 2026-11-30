@@ -11,9 +11,10 @@ interface Props {
   aoApagar: (id: string) => void
   aoNovoJogo: () => void
   aoImportar: (conteudo: string) => void
+  aoAbrirEditor?: () => void
 }
 
-export function Continuar({ saves, erro, aoContinuar, aoApagar, aoNovoJogo, aoImportar }: Props) {
+export function Continuar({ saves, erro, aoContinuar, aoApagar, aoNovoJogo, aoImportar, aoAbrirEditor }: Props) {
   const t = textos.saves
   const [confirmando, setConfirmando] = useState<string | undefined>()
 
@@ -31,6 +32,11 @@ export function Continuar({ saves, erro, aoContinuar, aoApagar, aoNovoJogo, aoIm
           <p>{t.subtitulo}</p>
         </div>
         <div className="acoes-rodada">
+          {aoAbrirEditor && (
+            <button type="button" className="botao botao-secundario" onClick={aoAbrirEditor}>
+              Editor / Patches
+            </button>
+          )}
           <label className="botao botao-secundario botao-arquivo">
             {t.importar}
             <input type="file" accept=".json,application/json" onChange={(e) => void importar(e.target.files?.[0])} />
