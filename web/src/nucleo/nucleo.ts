@@ -70,6 +70,9 @@ export interface Nucleo {
   ampliarEstadio(): Resposta<Financas>
   melhorarCt(): Resposta<Financas>
   definirFocoDeTreino(foco: string): Resposta<Financas>
+  pegarEmprestimo(valor: number): Resposta<Financas>
+  quitarEmprestimo(): Resposta<Financas>
+  emprestarJogador(jogadorId: number): Resposta<Estado>
   exportarSave(): Resposta<SaveExportado>
   carregarSave(conteudo: string): Resposta<Estado>
 }
@@ -117,6 +120,9 @@ interface ApiBruta {
   AmpliarEstadio(): string
   MelhorarCt(): string
   DefinirFocoDeTreino(foco: string): string
+  PegarEmprestimo(valor: string): string
+  QuitarEmprestimo(): string
+  EmprestarJogador(jogadorId: number): string
   ExportarSave(): string
   CarregarSave(conteudo: string): string
 }
@@ -202,6 +208,9 @@ function embrulhar(api: ApiBruta): Nucleo {
     ampliarEstadio: () => ler(api.AmpliarEstadio()),
     melhorarCt: () => ler(api.MelhorarCt()),
     definirFocoDeTreino: (foco) => ler(api.DefinirFocoDeTreino(foco)),
+    pegarEmprestimo: (valor) => ler(api.PegarEmprestimo(String(valor))),
+    quitarEmprestimo: () => ler(api.QuitarEmprestimo()),
+    emprestarJogador: (jogadorId) => ler(api.EmprestarJogador(jogadorId)),
     exportarSave: () => ler(api.ExportarSave()),
     carregarSave: (conteudo) => ler(api.CarregarSave(conteudo)),
   }

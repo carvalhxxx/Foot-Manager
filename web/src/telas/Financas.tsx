@@ -9,12 +9,23 @@ interface Props {
   aoAmpliarEstadio?: () => void
   aoMelhorarCt?: () => void
   aoDefinirFocoTreino?: (foco: string) => void
+  aoPegarEmprestimo?: (valor: number) => void
+  aoQuitarEmprestimo?: () => void
 }
 
 const formatoNumero = new Intl.NumberFormat('pt-BR')
 const FOCOS = ['Equilibrado', 'Fisico', 'Ataque', 'Defesa'] as const
 
-export function Financas({ financas, erros, aoDefinirPreco, aoAmpliarEstadio, aoMelhorarCt, aoDefinirFocoTreino }: Props) {
+export function Financas({
+  financas,
+  erros,
+  aoDefinirPreco,
+  aoAmpliarEstadio,
+  aoMelhorarCt,
+  aoDefinirFocoTreino,
+  aoPegarEmprestimo,
+  aoQuitarEmprestimo,
+}: Props) {
   const t = textos.financas
   const [preco, setPreco] = useState(String(financas.precoIngresso))
   const [aba, setAba] = useState<'resumo' | 'estrutura'>('resumo')
@@ -169,6 +180,43 @@ export function Financas({ financas, erros, aoDefinirPreco, aoAmpliarEstadio, ao
           )}
         </section>
       </div>
+
+      {(aoPegarEmprestimo || aoQuitarEmprestimo) && (
+        <section className="cartao" aria-label="Empréstimo bancário">
+          <h2>Empréstimo bancário</h2>
+          {financas.dividaBancaria && financas.dividaBancaria > 0 ? (
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 12, flexWrap: 'wrap' }}>
+              <p style={{ margin: 0 }}>
+                Saldo devedor: <strong className="negativo">{dinheiro(financas.dividaBancaria)}</strong> · Parcela por rodada:{' '}
+                <strong>{dinheiro(financas.parcelaEmprestimo ?? 0)}</strong>
+              </p>
+              {aoQuitarEmprestimo && (
+                <button
+                  type="button"
+                  className="botao botao-secundario"
+                  disabled={financas.caixa < financas.dividaBancaria}
+                  onClick={aoQuitarEmprestimo}
+                >
+                  Quitar empréstimo
+                </button>
+              )}
+            </div>
+          ) : (
+            <div>
+              <p className="secundario" style={{ marginTop: 0 }}>
+                15% de juros, pago em 20 parcelas automáticas por rodada.
+              </p>
+              <div className="acoes">
+                {[5_000_000, 15_000_000, 30_000_000].map((v) => (
+                  <button key={v} type="button" className="botao botao-secundario" onClick={() => aoPegarEmprestimo?.(v)}>
+                    Pegar {dinheiro(v)}
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
+        </section>
+      )}
 
       <section className="cartao">
         <h2>{t.extrato}</h2>

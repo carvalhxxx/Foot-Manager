@@ -635,6 +635,24 @@ public sealed class ServicoDeJogo
         return FinancasDe(c);
     });
 
+    public Resposta<FinancasDto> PegarEmprestimo(decimal valor) => ComCarreira(c =>
+    {
+        c.PegarEmprestimo(valor);
+        return FinancasDe(c);
+    });
+
+    public Resposta<FinancasDto> QuitarEmprestimo() => ComCarreira(c =>
+    {
+        c.QuitarEmprestimo();
+        return FinancasDe(c);
+    });
+
+    public Resposta<EstadoDto> EmprestarJogador(int jogadorId) => ComCarreira(c =>
+    {
+        c.EmprestarJogador(jogadorId);
+        return Estado().Dados!;
+    });
+
     private static FinancasDto FinancasDe(Carreira c)
     {
         var clube = c.Clube;
@@ -655,7 +673,9 @@ public sealed class ServicoDeJogo
             clube.NivelCt,
             clube.FocoDeTreino.ToString(),
             Simulacao.Financas.Infraestrutura.CustoAmpliacaoEstadio(clube),
-            Simulacao.Financas.Infraestrutura.CustoMelhoriaCt(clube));
+            Simulacao.Financas.Infraestrutura.CustoMelhoriaCt(clube),
+            clube.DividaBancaria,
+            clube.ParcelaEmprestimo);
     }
 
     // ------------------------------------------------------------------ saves

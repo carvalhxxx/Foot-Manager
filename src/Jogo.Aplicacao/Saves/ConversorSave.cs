@@ -217,6 +217,8 @@ public static class ConversorSave
         UltimaRenda = c.UltimoJogoEmCasa?.Renda,
         NivelCt = c.NivelCt > Clube.NivelCtMinimo ? c.NivelCt : null,
         FocoTreino = c.FocoDeTreino != FocoDeTreino.Equilibrado ? c.FocoDeTreino.ToString() : null,
+        DividaBancaria = c.DividaBancaria > 0m ? c.DividaBancaria : null,
+        ParcelaEmprestimo = c.ParcelaEmprestimo > 0m ? c.ParcelaEmprestimo : null,
     };
 
     private static JogadorSave ParaSave(Jogador j) => new()
@@ -259,6 +261,11 @@ public static class ConversorSave
         if (s.FocoTreino is { } foco)
         {
             clube.DefinirFocoDeTreino(Enum.Parse<FocoDeTreino>(foco));
+        }
+
+        if (s.DividaBancaria is > 0m)
+        {
+            clube.DefinirEmprestimo(s.DividaBancaria.Value, s.ParcelaEmprestimo ?? 0m);
         }
 
         return clube;

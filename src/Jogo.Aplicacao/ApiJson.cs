@@ -101,6 +101,14 @@ public sealed class ApiJson
 
     public string DefinirFocoDeTreino(string foco) => Json(_servico.DefinirFocoDeTreino(foco));
 
+    public string PegarEmprestimo(string valor) => Proteger(
+        () => Json(_servico.PegarEmprestimo(decimal.Parse(valor, CultureInfo.InvariantCulture))),
+        ContratoJson.Default.RespostaFinancasDto);
+
+    public string QuitarEmprestimo() => Json(_servico.QuitarEmprestimo());
+
+    public string EmprestarJogador(int jogadorId) => Json(_servico.EmprestarJogador(jogadorId));
+
     public string Mercado(string buscaJson) => Proteger(() =>
     {
         var busca = JsonSerializer.Deserialize(buscaJson, ContratoJson.Default.BuscaMercadoDto)

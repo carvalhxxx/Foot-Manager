@@ -335,7 +335,9 @@ public sealed record FinancasDto(
     int NivelCt = 1,
     string FocoTreino = "Equilibrado",
     decimal? CustoAmpliacaoEstadio = null,
-    decimal? CustoMelhoriaCt = null);
+    decimal? CustoMelhoriaCt = null,
+    decimal DividaBancaria = 0m,
+    decimal ParcelaEmprestimo = 0m);
 
 // ------------------------------------------------------------------ saves
 

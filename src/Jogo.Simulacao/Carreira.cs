@@ -598,6 +598,81 @@ public sealed class Carreira
         Clube.AdicionarAoElenco(jogador);
     }
 
+    /// <summary>Contrata um empréstimo bancário (15% de juros, pago em 20 parcelas por rodada).</summary>
+    public void PegarEmprestimo(decimal valor)
+    {
+        ExigirForaDoAoVivo();
+        ExigirEmpregado();
+        if (Clube.DividaBancaria > 0m)
+        {
+            throw new InvalidOperationException("Você já possui um empréstimo ativo. Quite-o antes de pegar outro.");
+        }
+
+        if (valor is < 1_000_000m or > 50_000_000m)
+        {
+            throw new ArgumentOutOfRangeException(nameof(valor), "Valor do empréstimo deve ficar entre R$ 1 mi e R$ 50 mi.");
+        }
+
+        var totalComJuros = Math.Round(valor * 1.15m);
+        var parcela = Math.Ceiling(totalComJuros / 20m);
+        Clube.MovimentarCaixa(valor);
+        Clube.DefinirEmprestimo(totalComJuros, parcela);
+    }
+
+    /// <summary>Quita antecipadamente todo o saldo devedor do empréstimo bancário.</summary>
+    public void QuitarEmprestimo()
+    {
+        ExigirForaDoAoVivo();
+        ExigirEmpregado();
+        if (Clube.DividaBancaria <= 0m)
+        {
+            throw new InvalidOperationException("Não há empréstimo ativo.");
+        }
+
+        if (Clube.Caixa < Clube.DividaBancaria)
+        {
+            throw new InvalidOperationException("Caixa insuficiente para quitar o empréstimo.");
+        }
+
+        var valor = Clube.DividaBancaria;
+        Clube.DefinirEmprestimo(0m, 0m);
+        Clube.Lancar(CategoriaFinanceira.CustosOperacionais, -valor);
+    }
+
+    /// <summary>Traz um jogador jovem (≤ 23 anos) de outro clube por empréstimo de 1 temporada (50% do salário, sem custo de compra).</summary>
+    public void EmprestarJogador(int jogadorId)
+    {
+        ExigirForaDoAoVivo();
+        ExigirEmpregado();
+        if (!JanelaAberta)
+        {
+            throw new InvalidOperationException("A janela de transferências está fechada.");
+        }
+
+        if (Clube.Elenco.Count >= Mercado.Transferencias.ElencoMaximo)
+        {
+            throw new InvalidOperationException($"O elenco já tem {Mercado.Transferencias.ElencoMaximo} jogadores.");
+        }
+
+        var origem = Mundo.Clubes.FirstOrDefault(c => c.Id != Clube.Id && c.Elenco.Any(j => j.Id == jogadorId))
+            ?? throw new KeyNotFoundException("Jogador não disponível para empréstimo.");
+        var jogador = origem.Elenco.First(j => j.Id == jogadorId);
+        if (jogador.Idade > 23)
+        {
+            throw new InvalidOperationException("Apenas jogadores até 23 anos estão disponíveis para empréstimo.");
+        }
+
+        if (origem.Elenco.Count <= 18)
+        {
+            throw new InvalidOperationException($"{origem.Nome} não pode emprestar jogadores agora (elenco curto).");
+        }
+
+        origem.RemoverDoElenco(jogador.Id);
+        var salario = Math.Max(3_000m, Math.Round(Mercado.Valores.SalarioPedido(jogador) * 0.5m / 1_000m) * 1_000m);
+        jogador.AssinarContrato(new Contrato(Clube.Id, salario, Mundo.TemporadaAtual));
+        Clube.AdicionarAoElenco(jogador);
+    }
+
     public void DescartarDescoberta(int jogadorId)
     {
         ExigirForaDoAoVivo();

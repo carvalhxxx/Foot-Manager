@@ -7,6 +7,7 @@ interface Props {
   erros: string[]
   mensagem?: string
   aoComprar: (jogador: JogadorMercado) => void
+  aoEmprestar?: (jogador: JogadorMercado) => void
   olheiro?: Olheiro
   aoEnviarOlheiro?: (regiao: string, perfil: string) => void
   aoContratarDescoberta?: (jogadorId: number) => void
@@ -56,6 +57,7 @@ export function Mercado({
   erros,
   mensagem,
   aoComprar,
+  aoEmprestar,
   olheiro,
   aoEnviarOlheiro,
   aoContratarDescoberta,
@@ -248,6 +250,21 @@ export function Mercado({
           }}
           aoCancelar={() => setSelecionado(undefined)}
         />
+      )}
+      {escolhido && !escolhido.livre && escolhido.idade <= 23 && aoEmprestar && (
+        <p style={{ marginTop: -8, marginBottom: 12 }}>
+          <button
+            type="button"
+            className="botao botao-secundario"
+            onClick={() => {
+              const alvo = escolhido
+              setSelecionado(undefined)
+              aoEmprestar(alvo)
+            }}
+          >
+            Pedir empréstimo de 1 ano (50% do salário · sem taxa de compra)
+          </button>
+        </p>
       )}
 
       <form

@@ -121,6 +121,15 @@ public static partial class NucleoJs
     internal static string DefinirFocoDeTreino(string foco) => Api.DefinirFocoDeTreino(foco);
 
     [JSExport]
+    internal static string PegarEmprestimo(string valor) => Api.PegarEmprestimo(valor);
+
+    [JSExport]
+    internal static string QuitarEmprestimo() => Api.QuitarEmprestimo();
+
+    [JSExport]
+    internal static string EmprestarJogador(int jogadorId) => Api.EmprestarJogador(jogadorId);
+
+    [JSExport]
     internal static string Mercado(string buscaJson) => Api.Mercado(buscaJson);
 
     [JSExport]

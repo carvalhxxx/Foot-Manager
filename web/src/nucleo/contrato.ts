@@ -595,6 +595,8 @@ export interface Financas {
   focoTreino?: 'Equilibrado' | 'Fisico' | 'Ataque' | 'Defesa'
   custoAmpliacaoEstadio?: number
   custoMelhoriaCt?: number
+  dividaBancaria?: number
+  parcelaEmprestimo?: number
 }
 
 // ---------------------------------------------------------------- saves

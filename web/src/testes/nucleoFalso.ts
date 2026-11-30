@@ -523,6 +523,9 @@ export function criarNucleoFalso(opcoes: { totalRodadas?: number; estaduais?: Es
     }),
     calendario: vi.fn(() => ok({ ano: 2026, clubeNome: 'Atlético', jogos: [] })),
     disputarTorneioEspecial: vi.fn(() => ok(estado())),
+    pegarEmprestimo: vi.fn(() => ok(financasFalsas(precoIngresso))),
+    quitarEmprestimo: vi.fn(() => ok(financasFalsas(precoIngresso))),
+    emprestarJogador: vi.fn(() => ok(estado())),
   } satisfies Nucleo
 
   return nucleo

@@ -241,6 +241,15 @@ export function JogoEmAndamento({ nucleo, mundo, botaoTema, slotId, armazenament
             buscar={(busca) => dados(nucleo.mercado(busca))}
             erros={errosMercado}
             mensagem={mensagemMercado}
+            aoEmprestar={(jogador) => {
+              const r = nucleo.emprestarJogador(jogador.id)
+              setErrosMercado(r.ok ? [] : descreverErros(r.erros))
+              setMensagemMercado(r.ok ? `${jogador.nome} chegou por empréstimo de 1 temporada!` : undefined)
+              if (r.ok) {
+                salvar()
+                atualizar()
+              }
+            }}
             aoComprar={(jogador) => {
               const r = nucleo.comprar(jogador.id)
               setErrosMercado(r.ok ? [] : descreverErros(r.erros))
@@ -348,6 +357,22 @@ export function JogoEmAndamento({ nucleo, mundo, botaoTema, slotId, armazenament
             }}
             aoDefinirFocoTreino={(foco) => {
               const r = nucleo.definirFocoDeTreino(foco)
+              setErrosFinancas(r.ok ? [] : descreverErros(r.erros))
+              if (r.ok) {
+                salvar()
+              }
+              atualizar()
+            }}
+            aoPegarEmprestimo={(valor) => {
+              const r = nucleo.pegarEmprestimo(valor)
+              setErrosFinancas(r.ok ? [] : descreverErros(r.erros))
+              if (r.ok) {
+                salvar()
+              }
+              atualizar()
+            }}
+            aoQuitarEmprestimo={() => {
+              const r = nucleo.quitarEmprestimo()
               setErrosFinancas(r.ok ? [] : descreverErros(r.erros))
               if (r.ok) {
                 salvar()

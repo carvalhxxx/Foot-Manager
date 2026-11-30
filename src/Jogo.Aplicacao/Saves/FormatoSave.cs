@@ -91,6 +91,8 @@ internal sealed class ClubeSave
     /// <summary>Estrutura e foco de treino (D-050; ausentes em saves antigos).</summary>
     public int? NivelCt { get; set; }
     public string? FocoTreino { get; set; }
+    public decimal? DividaBancaria { get; set; }
+    public decimal? ParcelaEmprestimo { get; set; }
 }
 
 internal sealed class JogadorSave

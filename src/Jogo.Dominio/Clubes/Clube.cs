@@ -73,6 +73,36 @@ public sealed class Clube
     /// <summary>Saldo em reais. Pode ficar negativo (clube endividado).</summary>
     public decimal Caixa { get; private set; }
 
+    /// <summary>Saldo devedor de empréstimo bancário (0 = sem dívida).</summary>
+    public decimal DividaBancaria { get; private set; }
+
+    /// <summary>Parcela descontada por rodada enquanto houver dívida bancária.</summary>
+    public decimal ParcelaEmprestimo { get; private set; }
+
+    public void DefinirEmprestimo(decimal divida, decimal parcela)
+    {
+        DividaBancaria = Math.Max(0m, divida);
+        ParcelaEmprestimo = DividaBancaria == 0m ? 0m : Math.Max(0m, parcela);
+    }
+
+    public decimal PagarParcelaEmprestimo()
+    {
+        if (DividaBancaria <= 0m)
+        {
+            return 0m;
+        }
+
+        var valor = Math.Min(DividaBancaria, Math.Max(ParcelaEmprestimo, 1m));
+        DividaBancaria -= valor;
+        if (DividaBancaria == 0m)
+        {
+            ParcelaEmprestimo = 0m;
+        }
+
+        Lancar(CategoriaFinanceira.CustosOperacionais, -valor);
+        return valor;
+    }
+
     /// <summary>Elenco em ordem de chegada ao clube.</summary>
     public IReadOnlyList<Jogador> Elenco => _elenco;
 

@@ -136,6 +136,7 @@ public static class Financas
         clube.Lancar(CategoriaFinanceira.Patrocinio, Math.Round(PatrocinioAnual(clube, regras) / rodadasNaTemporada));
         clube.Lancar(CategoriaFinanceira.CustosOperacionais, -Math.Round(CustosOperacionaisAnuais(clube, divisao, regras) / rodadasNaTemporada));
         clube.Lancar(CategoriaFinanceira.Salarios, -Math.Round(FolhaMensal(clube) * 12 / rodadasNaTemporada));
+        clube.PagarParcelaEmprestimo();
     }
 
     /// <summary>Bilheteria de um jogo em casa.</summary>
