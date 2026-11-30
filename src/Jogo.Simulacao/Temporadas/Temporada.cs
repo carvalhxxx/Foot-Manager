@@ -175,11 +175,11 @@ public sealed class Temporada
             }
 
             var diretosLib = Simulacao.Competicoes.CompeticaoContinental.MontarParticipantes(
-                Simulacao.Competicoes.TipoContinental.Libertadores, brLibGrupos, total: 14);
+                Simulacao.Competicoes.TipoContinental.Libertadores, brLibGrupos, total: 28);
             var preLib = Simulacao.Competicoes.CompeticaoContinental.MontarParticipantes(
-                Simulacao.Competicoes.TipoContinental.Libertadores, brLibPre, total: 4, excluir: diretosLib);
+                Simulacao.Competicoes.TipoContinental.Libertadores, brLibPre, total: 8, excluir: diretosLib);
             var diretosSula = Simulacao.Competicoes.CompeticaoContinental.MontarParticipantes(
-                Simulacao.Competicoes.TipoContinental.SulAmericana, brSula, total: 14, excluir: diretosLib.Concat(preLib));
+                Simulacao.Competicoes.TipoContinental.SulAmericana, brSula, total: 28, excluir: diretosLib.Concat(preLib));
 
             Libertadores = new Simulacao.Competicoes.CompeticaoContinental(
                 Simulacao.Competicoes.TipoContinental.Libertadores, Ano,

@@ -21,13 +21,8 @@ public static class ClimaEAltitude
         "PR", "RS", "SC",
     };
 
-    public static int AltitudeDoClube(string clubeId) => clubeId switch
-    {
-        "ext-bolivar" or "ext-the-strongest" or "bolivar" or "the-strongest" => 3640,
-        "ext-ldu" or "ext-del-valle" or "ldu" or "independiente-del-valle" => 2850,
-        "ext-millonarios" or "ext-santa-fe" or "millonarios" or "santa-fe" => 2640,
-        _ => 0,
-    };
+    public static int AltitudeDoClube(string clubeId) =>
+        Simulacao.Competicoes.CatalogoContinental.Buscar(clubeId)?.AltitudeMetros ?? 0;
 
     public static CondicoesPartida ParaPartida(
         ulong seed,

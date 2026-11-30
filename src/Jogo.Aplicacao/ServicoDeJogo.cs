@@ -440,8 +440,8 @@ public sealed class ServicoDeJogo
                     var linhas = cont.TabelaGrupo(gi).Select(l =>
                     {
                         var (nome, sigla) = Info(l.ClubeId);
-                        var cores = Simulacao.Competicoes.CatalogoContinental.Buscar(l.ClubeId) is not null
-                            ? ("#186a3b", "#ffffff")
+                        var cores = Simulacao.Competicoes.CatalogoContinental.Buscar(l.ClubeId) is { } extInfo
+                            ? (extInfo.CorPrimaria, extInfo.CorSecundaria)
                             : (c.Mundo.Clube(l.ClubeId).Cores.Primaria, c.Mundo.Clube(l.ClubeId).Cores.Secundaria);
                         return new LinhaTabelaDto(l.Posicao, l.ClubeId, nome, sigla, cores.Item1, cores.Item2,
                             l.Jogos, l.Vitorias, l.Empates, l.Derrotas, l.GolsPro, l.GolsContra, l.Saldo, l.Pontos);
@@ -982,7 +982,7 @@ public sealed class ServicoDeJogo
 
             if (Simulacao.Competicoes.CatalogoContinental.Buscar(adversarioId) is { } ext)
             {
-                return new JogoCalendarioDto(competicao, etapa, emCasa, ext.Nome, ext.Sigla, "#186a3b", "#ffffff", disputado, golsPro, golsContra, proximo);
+                return new JogoCalendarioDto(competicao, etapa, emCasa, ext.Nome, ext.Sigla, ext.CorPrimaria, ext.CorSecundaria, disputado, golsPro, golsContra, proximo);
             }
 
             var adv = c.Mundo.Clube(adversarioId);

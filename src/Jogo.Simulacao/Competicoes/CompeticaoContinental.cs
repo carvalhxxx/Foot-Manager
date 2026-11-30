@@ -84,35 +84,92 @@ public sealed class ConfrontoContinental
 }
 
 /// <summary>
-/// Clubes sul-americanos convidados para completar a Libertadores e a Sul-Americana.
-/// Gerados deterministicamente pela seed (não poluem dados/definicoes nem o save).
+/// 56 clubes reais de todos os 9 países sul-americanos da CONMEBOL (fora o Brasil),
+/// com cores oficiais e altitude real para Libertadores (32 clubes) e Sul-Americana (32 clubes).
 /// </summary>
 public static class CatalogoContinental
 {
-    public sealed record ClubeEstrangeiro(string Id, string Nome, string Sigla, string Pais, int Reputacao, int ForcaMedia);
+    public sealed record ClubeEstrangeiro(
+        string Id, string Nome, string Sigla, string Pais,
+        int Reputacao, int ForcaMedia,
+        string CorPrimaria, string CorSecundaria,
+        int AltitudeMetros = 0);
 
     public static IReadOnlyList<ClubeEstrangeiro> Todos { get; } =
     [
-        new("ext-river", "River Plate", "RIV", "ARG", 84, 75),
-        new("ext-boca", "Boca Juniors", "BOC", "ARG", 83, 74),
-        new("ext-racing", "Racing", "RAC", "ARG", 78, 72),
-        new("ext-penarol", "Peñarol", "PEN", "URU", 78, 71),
-        new("ext-nacional-uru", "Nacional", "NAC", "URU", 77, 71),
-        new("ext-ldu", "LDU Quito", "LDU", "EQU", 76, 70),
-        new("ext-idv", "Independiente del Valle", "IDV", "EQU", 76, 71),
-        new("ext-atletico-nac", "Atlético Nacional", "ATN", "COL", 77, 71),
-        new("ext-olimpia", "Olimpia", "OLI", "PAR", 75, 70),
-        new("ext-estudiantes", "Estudiantes", "EST", "ARG", 75, 70),
-        new("ext-velez", "Vélez Sarsfield", "VEL", "ARG", 74, 69),
-        new("ext-independiente", "Independiente", "IND", "ARG", 75, 69),
-        new("ext-cerro", "Cerro Porteño", "CER", "PAR", 73, 69),
-        new("ext-libertad", "Libertad", "LIB", "PAR", 73, 69),
-        new("ext-colo-colo", "Colo-Colo", "COL", "CHI", 74, 69),
-        new("ext-u-chile", "Universidad de Chile", "UCH", "CHI", 72, 68),
-        new("ext-millonarios", "Millonarios", "MIL", "COL", 72, 68),
-        new("ext-barcelona-equ", "Barcelona SC", "BSC", "EQU", 73, 68),
-        new("ext-bolivar", "Bolívar", "BOL", "BOL", 71, 67),
-        new("ext-the-strongest", "The Strongest", "STR", "BOL", 71, 67),
+        // Argentina (10)
+        new("ext-river", "River Plate", "RIV", "ARG", 85, 75, "#FFFFFF", "#D50000"),
+        new("ext-boca", "Boca Juniors", "BOC", "ARG", 84, 74, "#0033A0", "#F5C400"),
+        new("ext-racing", "Racing", "RAC", "ARG", 79, 73, "#64B5F6", "#FFFFFF"),
+        new("ext-estudiantes", "Estudiantes", "EST", "ARG", 77, 71, "#D50000", "#FFFFFF"),
+        new("ext-velez", "Vélez Sarsfield", "VEL", "ARG", 76, 71, "#FFFFFF", "#0033A0"),
+        new("ext-independiente", "Independiente", "IND", "ARG", 77, 70, "#C62828", "#FFFFFF"),
+        new("ext-san-lorenzo", "San Lorenzo", "SLO", "ARG", 75, 69, "#0D47A1", "#C62828"),
+        new("ext-rosario", "Rosario Central", "ROS", "ARG", 75, 70, "#0033A0", "#F5C400"),
+        new("ext-talleres", "Talleres", "TAL", "ARG", 74, 70, "#0D47A1", "#FFFFFF"),
+        new("ext-lanus", "Lanús", "LAN", "ARG", 73, 69, "#7A1E3A", "#FFFFFF"),
+
+        // Uruguai (6)
+        new("ext-penarol", "Peñarol", "PEN", "URU", 79, 71, "#F5C400", "#111111"),
+        new("ext-nacional-uru", "Nacional", "NAC", "URU", 78, 71, "#FFFFFF", "#0033A0"),
+        new("ext-defensor", "Defensor Sporting", "DEF", "URU", 70, 66, "#6A1B9A", "#FFFFFF"),
+        new("ext-liverpool-uru", "Liverpool-URU", "LIV", "URU", 70, 67, "#1565C0", "#111111"),
+        new("ext-danubio", "Danubio", "DAN", "URU", 68, 65, "#FFFFFF", "#111111"),
+        new("ext-cerro-largo", "Cerro Largo", "CLG", "URU", 66, 64, "#1E88E5", "#FFFFFF"),
+
+        // Paraguai (6)
+        new("ext-olimpia", "Olimpia", "OLI", "PAR", 77, 70, "#FFFFFF", "#111111"),
+        new("ext-cerro", "Cerro Porteño", "CER", "PAR", 76, 70, "#C62828", "#0D47A1"),
+        new("ext-libertad", "Libertad", "LIB", "PAR", 75, 70, "#111111", "#FFFFFF"),
+        new("ext-guarani-par", "Guaraní-PAR", "GUA", "PAR", 71, 67, "#F5C400", "#111111"),
+        new("ext-nacional-par", "Nacional-PAR", "NPA", "PAR", 69, 66, "#FFFFFF", "#C62828"),
+        new("ext-luqueno", "Sportivo Luqueño", "LUQ", "PAR", 68, 65, "#0057B8", "#F5C400"),
+
+        // Chile (6)
+        new("ext-colo-colo", "Colo-Colo", "COL", "CHI", 76, 70, "#FFFFFF", "#111111"),
+        new("ext-u-chile", "Universidad de Chile", "UCH", "CHI", 74, 69, "#0D47A1", "#D50000"),
+        new("ext-u-catolica-chi", "Universidad Católica", "UCA", "CHI", 74, 69, "#FFFFFF", "#1565C0"),
+        new("ext-palestino", "Palestino", "PAL", "CHI", 70, 67, "#006437", "#D50000"),
+        new("ext-huachipato", "Huachipato", "HUA", "CHI", 69, 66, "#0D47A1", "#111111"),
+        new("ext-cobresal", "Cobresal", "COB", "CHI", 68, 65, "#F28C00", "#FFFFFF", 2300),
+
+        // Colômbia (7)
+        new("ext-atletico-nac", "Atlético Nacional", "ATN", "COL", 78, 71, "#00843D", "#FFFFFF"),
+        new("ext-millonarios", "Millonarios", "MIL", "COL", 75, 69, "#0033A0", "#FFFFFF", 2640),
+        new("ext-santa-fe", "Independiente Santa Fe", "SFE", "COL", 74, 69, "#D50000", "#FFFFFF", 2640),
+        new("ext-junior", "Junior Barranquilla", "JUN", "COL", 74, 69, "#D50000", "#FFFFFF"),
+        new("ext-america-cali", "América de Cali", "ACA", "COL", 73, 68, "#C62828", "#FFFFFF"),
+        new("ext-deportivo-cali", "Deportivo Cali", "DCA", "COL", 71, 67, "#006437", "#FFFFFF"),
+        new("ext-tolima", "Deportes Tolima", "TOL", "COL", 71, 68, "#7A1E3A", "#F5C400"),
+
+        // Equador (6)
+        new("ext-ldu", "LDU Quito", "LDU", "EQU", 77, 71, "#FFFFFF", "#0D47A1", 2850),
+        new("ext-idv", "Independiente del Valle", "IDV", "EQU", 77, 72, "#111111", "#1565C0", 2850),
+        new("ext-barcelona-equ", "Barcelona SC", "BSC", "EQU", 75, 69, "#F5C400", "#111111"),
+        new("ext-emelec", "Emelec", "EME", "EQU", 72, 67, "#0057B8", "#FFFFFF"),
+        new("ext-u-catolica-equ", "U. Católica-EQU", "UCE", "EQU", 70, 67, "#4FC3F7", "#FFFFFF", 2850),
+        new("ext-el-nacional", "El Nacional", "ELN", "EQU", 69, 66, "#D50000", "#0D47A1", 2850),
+
+        // Peru (5)
+        new("ext-universitario", "Universitario", "UNI", "PER", 73, 68, "#F5F0D6", "#7A1E3A"),
+        new("ext-alianza-lima", "Alianza Lima", "ALI", "PER", 73, 68, "#002F6C", "#FFFFFF"),
+        new("ext-sporting-cristal", "Sporting Cristal", "CRI", "PER", 72, 68, "#29B6F6", "#FFFFFF"),
+        new("ext-melgar", "Melgar", "MEL", "PER", 70, 67, "#C62828", "#111111", 2335),
+        new("ext-cienciano", "Cienciano", "CIE", "PER", 68, 65, "#C62828", "#FFFFFF", 3399),
+
+        // Bolívia (5)
+        new("ext-bolivar", "Bolívar", "BOL", "BOL", 73, 68, "#29B6F6", "#FFFFFF", 3640),
+        new("ext-the-strongest", "The Strongest", "STR", "BOL", 72, 67, "#F5C400", "#111111", 3640),
+        new("ext-always-ready", "Always Ready", "ALW", "BOL", 69, 66, "#FFFFFF", "#D50000", 4090),
+        new("ext-blooming", "Blooming", "BLO", "BOL", 67, 64, "#4FC3F7", "#FFFFFF"),
+        new("ext-wilstermann", "Jorge Wilstermann", "WIL", "BOL", 68, 65, "#C62828", "#0D47A1", 2570),
+
+        // Venezuela (5)
+        new("ext-tachira", "Deportivo Táchira", "TAC", "VEN", 70, 66, "#F5C400", "#111111"),
+        new("ext-caracas", "Caracas", "CAR", "VEN", 70, 66, "#C62828", "#111111"),
+        new("ext-carabobo", "Carabobo", "CAB", "VEN", 68, 65, "#7A1E3A", "#FFFFFF"),
+        new("ext-monagas", "Monagas", "MON", "VEN", 67, 64, "#0D47A1", "#C62828"),
+        new("ext-puerto-cabello", "Puerto Cabello", "PCA", "VEN", 66, 64, "#0057B8", "#F28C00"),
     ];
 
     public static ClubeEstrangeiro? Buscar(string id) => Todos.FirstOrDefault(c => c.Id == id);
@@ -124,7 +181,7 @@ public static class CatalogoContinental
         var gerador = new GeradorDeJogadores(aleatorio);
         var clube = new Clube(
             info.Id, info.Nome, info.Sigla, info.Pais, "SP",
-            new Cores("#224488", "#FFFFFF"),
+            new Cores(info.CorPrimaria, info.CorSecundaria),
             new Estadio($"Estádio {info.Nome}", 40_000),
             torcida: 65, reputacao: info.Reputacao, caixa: 0m);
         var idBase = 900_000 + (Math.Abs((int)(GeradorDeMundo.HashEstavel(info.Id) % 50_000)) * 20);
@@ -148,25 +205,28 @@ public static class CatalogoContinental
 }
 
 /// <summary>
-/// Competições continentais no formato oficial CONMEBOL (D-059):
-/// - Pré-Libertadores (rodadas 1 e 2): vencedores entram nos grupos da Libertadores; perdedores caem para os grupos da Sul-Americana.
-/// - Fase de Grupos (4 grupos de 4, rodadas 4, 5, 6, 8, 10 e 11):
-///   - Libertadores: 1º e 2º vão às Quartas; 3º cai para o Playoff da Sul-Americana.
-///   - Sul-Americana: 1º vai direto às Quartas; 2º enfrenta o 3º da Libertadores no Playoff (rodadas 14 e 16).
-/// - Quartas (18 e 20), Semifinal (22 e 24) em ida e volta; Final (35) em jogo único campo neutro.
+/// Competições continentais no formato oficial CONMEBOL completo (D-059):
+/// - Pré-Libertadores (rodadas 1 e 2): 4 confrontos (8 clubes); 4 vencedores entram nos grupos da Libertadores e 4 perdedores caem para os grupos da Sul-Americana.
+/// - Fase de Grupos (32 clubes em 8 grupos de 4: A a H; rodadas 4, 5, 6, 8, 10 e 11):
+///   - Libertadores: 1º e 2º vão às Oitavas; 3º cai para o Playoff da Sul-Americana.
+///   - Sul-Americana: 1º vai direto às Oitavas; 2º enfrenta o 3º da Libertadores no Playoff (rodadas 12 e 14).
+/// - Oitavas (16 e 18), Quartas (20 e 22), Semifinal (24 e 26) em ida e volta; Final (35) em jogo único campo neutro.
 /// </summary>
 public sealed class CompeticaoContinental
 {
-    public const int TotalClubes = 16;
+    public const int TotalClubes = 32;
+    public const int TotalGrupos = 8;
+    public const int TotalJogosGrupos = TotalGrupos * 12;
 
     public static IReadOnlyList<(int Rodada, FaseContinental Fase, int Perna)> Calendario { get; } =
     [
         (1, FaseContinental.PreLibertadores, 1), (2, FaseContinental.PreLibertadores, 2),
         (4, FaseContinental.Grupos, 1), (5, FaseContinental.Grupos, 2), (6, FaseContinental.Grupos, 3),
         (8, FaseContinental.Grupos, 4), (10, FaseContinental.Grupos, 5), (11, FaseContinental.Grupos, 6),
-        (14, FaseContinental.PlayoffSula, 1), (16, FaseContinental.PlayoffSula, 2),
-        (18, FaseContinental.Quartas, 1), (20, FaseContinental.Quartas, 2),
-        (22, FaseContinental.Semifinal, 1), (24, FaseContinental.Semifinal, 2),
+        (12, FaseContinental.PlayoffSula, 1), (14, FaseContinental.PlayoffSula, 2),
+        (16, FaseContinental.Oitavas, 1), (18, FaseContinental.Oitavas, 2),
+        (20, FaseContinental.Quartas, 1), (22, FaseContinental.Quartas, 2),
+        (24, FaseContinental.Semifinal, 1), (26, FaseContinental.Semifinal, 2),
         (35, FaseContinental.Final, 1),
     ];
 
@@ -180,7 +240,7 @@ public sealed class CompeticaoContinental
         ? fase switch
         {
             FaseContinental.PreLibertadores => 3_000_000m,
-            FaseContinental.Grupos => 6_000_000m,
+            FaseContinental.Oitavas => 6_500_000m,
             FaseContinental.Quartas => 10_000_000m,
             FaseContinental.Semifinal => 18_000_000m,
             _ => 120_000_000m,
@@ -188,6 +248,7 @@ public sealed class CompeticaoContinental
         : fase switch
         {
             FaseContinental.PlayoffSula => 2_500_000m,
+            FaseContinental.Oitavas => 3_000_000m,
             FaseContinental.Quartas => 4_000_000m,
             FaseContinental.Semifinal => 6_000_000m,
             _ => 35_000_000m,
@@ -216,7 +277,7 @@ public sealed class CompeticaoContinental
 
         if (tipo == TipoContinental.Libertadores && participantesPre is { Count: >= 2 })
         {
-            var pre = participantesPre.Take(4).ToList();
+            var pre = participantesPre.Take(8).ToList();
             if (pre.Count % 2 != 0)
             {
                 pre.RemoveAt(pre.Count - 1);
@@ -249,13 +310,13 @@ public sealed class CompeticaoContinental
             ? [.. pre.Select(c => c.Perdedor!)]
             : [];
 
-    /// <summary>3º colocados de cada grupo da Libertadores (caem para o Playoff da Sul-Americana).</summary>
+    /// <summary>3º colocados de cada um dos 8 grupos da Libertadores (caem para o Playoff da Sul-Americana).</summary>
     public IReadOnlyList<string> TerceirosDosGrupos =>
         GruposEncerrados ? [.. Enumerable.Range(0, _grupos.Count).Select(i => TabelaGrupo(i)[2].ClubeId)] : [];
 
-    public bool GruposEncerrados => _grupos.Count == 4 && _jogosGrupos.Count >= 48;
+    public bool GruposEncerrados => _grupos.Count == TotalGrupos && _jogosGrupos.Count >= TotalJogosGrupos;
 
-    /// <summary>Recebe os eliminados da Pré-Libertadores e sorteia os 4 grupos da Sul-Americana.</summary>
+    /// <summary>Recebe os eliminados da Pré-Libertadores e sorteia os 8 grupos da Sul-Americana.</summary>
     public void ReceberDaPreLibertadores(IReadOnlyList<string> eliminadosPre)
     {
         if (_grupos.Count > 0)
@@ -272,16 +333,16 @@ public sealed class CompeticaoContinental
         MontarGrupos(todos);
     }
 
-    /// <summary>Recebe os 4 terceiros colocados da Libertadores para o Playoff contra os 2ºs da Sul-Americana.</summary>
+    /// <summary>Recebe os 8 terceiros colocados da Libertadores para o Playoff contra os 2ºs da Sul-Americana.</summary>
     public void DefinirPlayoffSula(IReadOnlyList<string> terceirosLiberta)
     {
-        if (Tipo != TipoContinental.SulAmericana || _fases.ContainsKey(FaseContinental.PlayoffSula) || !GruposEncerrados || terceirosLiberta.Count < 4)
+        if (Tipo != TipoContinental.SulAmericana || _fases.ContainsKey(FaseContinental.PlayoffSula) || !GruposEncerrados || terceirosLiberta.Count < TotalGrupos)
         {
             return;
         }
 
-        var segundosSula = Enumerable.Range(0, 4).Select(i => TabelaGrupo(i)[1].ClubeId).ToArray();
-        _fases[FaseContinental.PlayoffSula] = [.. Enumerable.Range(0, 4)
+        var segundosSula = Enumerable.Range(0, TotalGrupos).Select(i => TabelaGrupo(i)[1].ClubeId).ToArray();
+        _fases[FaseContinental.PlayoffSula] = [.. Enumerable.Range(0, TotalGrupos)
             .Select(i => new ConfrontoContinental(FaseContinental.PlayoffSula, i, terceirosLiberta[i], segundosSula[i]))];
     }
 
@@ -331,9 +392,9 @@ public sealed class CompeticaoContinental
         if (jogo.Fase == FaseContinental.Grupos)
         {
             _jogosGrupos.Add(jogo);
-            if (GruposEncerrados && Tipo == TipoContinental.Libertadores && !_fases.ContainsKey(FaseContinental.Quartas))
+            if (GruposEncerrados && Tipo == TipoContinental.Libertadores && !_fases.ContainsKey(FaseContinental.Oitavas))
             {
-                MontarQuartasLibertadores();
+                MontarOitavasLibertadores();
             }
 
             return;
@@ -373,18 +434,23 @@ public sealed class CompeticaoContinental
             return;
         }
 
-        if (fase == FaseContinental.PlayoffSula && !_fases.ContainsKey(FaseContinental.Quartas))
+        if (fase == FaseContinental.PlayoffSula && !_fases.ContainsKey(FaseContinental.Oitavas))
         {
-            var primeiros = Enumerable.Range(0, 4).Select(i => TabelaGrupo(i)[0].ClubeId).ToArray();
+            var primeiros = Enumerable.Range(0, TotalGrupos).Select(i => TabelaGrupo(i)[0].ClubeId).ToArray();
             var vencedoresPlayoff = Confrontos(fase).Select(c => c.Vencedor!).ToArray();
-            _fases[FaseContinental.Quartas] = [.. Enumerable.Range(0, 4)
-                .Select(i => new ConfrontoContinental(FaseContinental.Quartas, i, vencedoresPlayoff[i], primeiros[i]))];
+            _fases[FaseContinental.Oitavas] = [.. Enumerable.Range(0, TotalGrupos)
+                .Select(i => new ConfrontoContinental(FaseContinental.Oitavas, i, vencedoresPlayoff[i], primeiros[i]))];
             return;
         }
 
-        if (fase is FaseContinental.Quartas or FaseContinental.Semifinal)
+        if (fase is FaseContinental.Oitavas or FaseContinental.Quartas or FaseContinental.Semifinal)
         {
-            var proxima = fase == FaseContinental.Quartas ? FaseContinental.Semifinal : FaseContinental.Final;
+            var proxima = fase switch
+            {
+                FaseContinental.Oitavas => FaseContinental.Quartas,
+                FaseContinental.Quartas => FaseContinental.Semifinal,
+                _ => FaseContinental.Final,
+            };
             if (_fases.ContainsKey(proxima))
             {
                 return;
@@ -403,7 +469,7 @@ public sealed class CompeticaoContinental
         _grupos.Clear();
         _rodadasGrupos.Clear();
         var cals = new List<IReadOnlyList<IReadOnlyList<JogoAgendado>>>();
-        for (var g = 0; g < 4; g++)
+        for (var g = 0; g < TotalGrupos; g++)
         {
             var grupo = sorteados.Skip(g * 4).Take(4).ToList();
             _grupos.Add(grupo);
@@ -416,16 +482,13 @@ public sealed class CompeticaoContinental
         }
     }
 
-    private void MontarQuartasLibertadores()
+    private void MontarOitavasLibertadores()
     {
-        var tabs = Enumerable.Range(0, 4).Select(TabelaGrupo).ToArray();
-        _fases[FaseContinental.Quartas] =
-        [
-            new(FaseContinental.Quartas, 0, tabs[1][1].ClubeId, tabs[0][0].ClubeId),
-            new(FaseContinental.Quartas, 1, tabs[0][1].ClubeId, tabs[1][0].ClubeId),
-            new(FaseContinental.Quartas, 2, tabs[3][1].ClubeId, tabs[2][0].ClubeId),
-            new(FaseContinental.Quartas, 3, tabs[2][1].ClubeId, tabs[3][0].ClubeId),
-        ];
+        var tabs = Enumerable.Range(0, TotalGrupos).Select(TabelaGrupo).ToArray();
+        var primeiros = Sortear([.. tabs.Select(t => t[0].ClubeId)], FaseContinental.Oitavas);
+        var segundos = Sortear([.. tabs.Select(t => t[1].ClubeId)], FaseContinental.Quartas);
+        _fases[FaseContinental.Oitavas] = [.. Enumerable.Range(0, TotalGrupos)
+            .Select(i => new ConfrontoContinental(FaseContinental.Oitavas, i, segundos[i], primeiros[i]))];
     }
 
     private List<string> Sortear(List<string> clubes, FaseContinental fase)
@@ -441,14 +504,14 @@ public sealed class CompeticaoContinental
         return lista;
     }
 
-    /// <summary>Monta a lista de clubes completando os brasileiros com clubes sul-americanos.</summary>
+    /// <summary>Monta a lista de clubes completando os brasileiros com clubes de toda a América do Sul.</summary>
     public static IReadOnlyList<string> MontarParticipantes(TipoContinental tipo, IReadOnlyList<string> brasileiros, int total = TotalClubes, IEnumerable<string>? excluir = null)
     {
         var excl = (excluir ?? []).ToHashSet(StringComparer.Ordinal);
         var br = brasileiros.Where(id => !excl.Contains(id)).Distinct(StringComparer.Ordinal).Take(total).ToList();
         var estrangeiros = tipo == TipoContinental.Libertadores
-            ? CatalogoContinental.Todos.Select(c => c.Id)
-            : CatalogoContinental.Todos.Skip(9).Concat(CatalogoContinental.Todos.Take(9)).Select(c => c.Id);
+            ? CatalogoContinental.Todos.OrderByDescending(c => c.Reputacao).ThenBy(c => c.Id, StringComparer.Ordinal).Select(c => c.Id)
+            : CatalogoContinental.Todos.OrderBy(c => c.Reputacao).ThenBy(c => c.Id, StringComparer.Ordinal).Select(c => c.Id);
         br.AddRange(estrangeiros.Where(id => !excl.Contains(id) && !br.Contains(id)).Take(total - br.Count));
         return br;
     }
