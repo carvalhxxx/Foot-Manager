@@ -889,9 +889,21 @@ public sealed class ServicoDeJogo
             .Select(g => new RodadaDivisaoAoVivoDto(g.Key.Item1, g.Key.Item2, [.. g.Select(j =>
             {
                 var (m, a) = j.Partida.Relogio;
+                var ultGol = j.Partida.Eventos.LastOrDefault(e => e.Tipo == TipoEvento.Gol);
+                string? textoGol = null;
+                if (ultGol is not null && ultGol.JogadorId is { } jid)
+                {
+                    var nomeAutor = nomes.GetValueOrDefault(jid)
+                        ?? j.Mandante.Elenco.Concat(j.Visitante.Elenco).FirstOrDefault(x => x.Id == jid)?.Nome
+                        ?? "Gol";
+                    var tempo = ultGol.Minuto <= 45 ? "1º" : "2º";
+                    textoGol = $"{nomeAutor} {ultGol.Minuto}' · {tempo}";
+                }
+
                 return new PlacarAoVivoDto(j.Mandante.Id, j.Mandante.Sigla, j.Partida.Mandante.Estatisticas.Gols,
                     j.Visitante.Id, j.Visitante.Sigla, j.Partida.Visitante.Estatisticas.Gols, m, a, j.Partida.Encerrada,
-                    j.Mandante.Nome, j.Mandante.Cores.Primaria, j.Visitante.Nome, j.Visitante.Cores.Primaria);
+                    j.Mandante.Nome, j.Mandante.Cores.Primaria, j.Visitante.Nome, j.Visitante.Cores.Primaria,
+                    textoGol);
             })]))
             .ToArray();
 

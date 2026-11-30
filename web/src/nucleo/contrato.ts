@@ -521,6 +521,7 @@ export interface PlacarAoVivo {
   mandanteCor?: string
   visitanteNome?: string
   visitanteCor?: string
+  ultimoGol?: string
 }
 
 export interface RodadaDivisaoAoVivo {

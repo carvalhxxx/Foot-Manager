@@ -3,6 +3,7 @@ import { Escudo } from '../componentes/Escudo'
 import type { AoVivo as AoVivoDto, Decisao, Resposta } from '../nucleo/contrato'
 import { descreverErros } from '../nucleo/iniciar'
 import { narrar } from '../narracao'
+import { lerSomAtivo, salvarSomAtivo, tocarApito, tocarSomGol } from '../sons'
 import { minutoDoEvento, textos } from '../textos'
 
 type Velocidade = 'normal' | 'rapida' | 'turbo'
@@ -35,6 +36,26 @@ export function AoVivo({ inicial, formacoes, mentalidades, marcacoes, concentrac
   const [sai, setSai] = useState<number | undefined>()
   const [entra, setEntra] = useState<number | undefined>()
   const [pranchetaAberta, setPranchetaAberta] = useState(false)
+  const [somAtivo, setSomAtivo] = useState(lerSomAtivo)
+  const golsAnteriores = useRef(0)
+
+  const totalGolsRodada = dados.placares.reduce(
+    (acc, d) => acc + d.jogos.reduce((s, j) => s + j.golsMandante + j.golsVisitante, 0),
+    0,
+  )
+
+  useEffect(() => {
+    if (totalGolsRodada > golsAnteriores.current) {
+      tocarSomGol()
+    }
+    golsAnteriores.current = totalGolsRodada
+  }, [totalGolsRodada])
+
+  useEffect(() => {
+    if (dados.rodadaEncerrada) {
+      tocarApito()
+    }
+  }, [dados.rodadaEncerrada])
   const [ordemBatedores, setOrdemBatedores] = useState<number[] | undefined>()
 
   // Trava síncrona: depois de uma pausa nenhum minuto extra escapa, mesmo que o relógio dispare
@@ -151,6 +172,19 @@ export function AoVivo({ inicial, formacoes, mentalidades, marcacoes, concentrac
                   {pranchetaAberta ? 'Fechar prancheta' : 'Prancheta / Trocas'}
                 </button>
               )}
+              <button
+                type="button"
+                className="pilula"
+                aria-pressed={somAtivo}
+                title={somAtivo ? 'Desativar som' : 'Ativar som'}
+                onClick={() => {
+                  const proximo = !somAtivo
+                  setSomAtivo(proximo)
+                  salvarSomAtivo(proximo)
+                }}
+              >
+                {somAtivo ? '🔊' : '🔇'}
+              </button>
               <button type="button" className="botao botao-secundario" onClick={pularParaOFim}>
                 {t.pularParaOFim}
               </button>
@@ -204,6 +238,7 @@ export function AoVivo({ inicial, formacoes, mentalidades, marcacoes, concentrac
                       >
                         {j.visitanteNome ?? j.visitanteSigla}
                       </span>
+                      {j.ultimoGol && <span className="mesa-ultimo-gol">⚽ {j.ultimoGol}</span>}
                     </li>
                   )
                 })}
