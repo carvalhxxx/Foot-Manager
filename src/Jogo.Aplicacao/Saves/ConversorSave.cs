@@ -46,6 +46,7 @@ public static class ConversorSave
             {
                 Id = d.Id, Nome = d.Nome, Nivel = d.Nivel, Clubes = [.. d.ClubeIds],
                 VagasAcesso = d.VagasAcesso, VagasRebaixamento = d.VagasRebaixamento, VagasDiretas = d.TemPlayoff ? d.VagasDiretas : null,
+                FormatoQuadrangular = d.FormatoQuadrangular ? true : null,
             })],
             Clubes = [.. mundo.Clubes.Select(ParaSave)],
             AgentesLivres = [.. mundo.AgentesLivres.Select(ParaSave)],
@@ -140,7 +141,7 @@ public static class ConversorSave
         try
         {
             var clubes = save.Clubes.Select(ParaDominio).ToArray();
-            var divisoes = save.Divisoes.Select(d => new Divisao(d.Id!, d.Nome!, d.Nivel, d.Clubes ?? [], d.VagasAcesso, d.VagasRebaixamento, d.VagasDiretas));
+            var divisoes = save.Divisoes.Select(d => new Divisao(d.Id!, d.Nome!, d.Nivel, d.Clubes ?? [], d.VagasAcesso, d.VagasRebaixamento, d.VagasDiretas, d.FormatoQuadrangular == true));
             var livres = (save.AgentesLivres ?? []).Select(j => ParaDominio(j, ""));
             var estaduais = save.Estaduais is null ? [] : Dados.Definicoes.FormatoEstaduais.Ler(save.Estaduais);
             var mundo = new Mundo(save.Ano, divisoes, clubes, livres, estaduais);

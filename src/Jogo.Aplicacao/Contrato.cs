@@ -344,11 +344,17 @@ public sealed record ConfrontoPlayoffDto(
     int MelhorPosicao, string MelhorNome, string MelhorSigla, int PiorPosicao, string PiorNome, string PiorSigla,
     int? IdaGolsMelhor, int? IdaGolsPior, int? VoltaGolsMelhor, int? VoltaGolsPior, string? VencedorNome);
 
+public sealed record QuadrangularDto(
+    IReadOnlyList<LinhaTabelaDto> GrupoA,
+    IReadOnlyList<LinhaTabelaDto> GrupoB,
+    ConfrontoPlayoffDto? Final);
+
 public sealed record ClassificacaoDto(
     string DivisaoId, string Nome, int VagasAcesso, int VagasRebaixamento,
     IReadOnlyList<LinhaTabelaDto> Linhas, IReadOnlyList<ArtilheiroDto> Artilharia,
     int VagasDiretas, IReadOnlyList<ConfrontoPlayoffDto> Playoff,
-    IReadOnlyList<ZonaDto> Zonas, IReadOnlyList<string> CriteriosDeDesempate);
+    IReadOnlyList<ZonaDto> Zonas, IReadOnlyList<string> CriteriosDeDesempate,
+    QuadrangularDto? Quadrangular = null);
 
 /// <summary>Faixa da tabela (Libertadores, Sul-Americana, acesso, playoff, rebaixamento), por posição.</summary>
 public sealed record ZonaDto(string Tipo, int De, int Ate);

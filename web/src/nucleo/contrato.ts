@@ -625,6 +625,12 @@ export interface ConfrontoPlayoff {
   vencedorNome?: string
 }
 
+export interface Quadrangular {
+  grupoA: LinhaTabela[]
+  grupoB: LinhaTabela[]
+  final?: ConfrontoPlayoff
+}
+
 export interface Classificacao {
   divisaoId: string
   nome: string
@@ -639,6 +645,7 @@ export interface Classificacao {
   zonas: Zona[]
   /** Chaves dos critérios de desempate, na ordem (o texto está em textos.ts). */
   criteriosDeDesempate: string[]
+  quadrangular?: Quadrangular
 }
 
 export interface Zona {

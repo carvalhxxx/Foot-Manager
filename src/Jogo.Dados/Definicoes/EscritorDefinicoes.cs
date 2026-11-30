@@ -52,6 +52,7 @@ public static class EscritorDefinicoes
                 VagasAcesso = d.VagasAcesso,
                 VagasRebaixamento = d.VagasRebaixamento,
                 VagasDiretas = d.TemPlayoff ? d.VagasDiretas : null,
+                FormatoQuadrangular = d.FormatoQuadrangular ? true : null,
                 Clubes = [.. d.ClubeIds],
             })],
         }, contexto.DivisoesJson));

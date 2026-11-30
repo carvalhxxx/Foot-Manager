@@ -895,26 +895,39 @@ public sealed class ServicoDeJogo
     {
         var competicao = c.Temporada.Competicao(divisaoId);
         var nomes = NomesDosJogadores(c.Mundo);
+        LinhaTabelaDto LinhaDto(LinhaTabela l)
+        {
+            var clube = c.Mundo.Clube(l.ClubeId);
+            return new LinhaTabelaDto(l.Posicao, clube.Id, clube.Nome, clube.Sigla, clube.Cores.Primaria, clube.Cores.Secundaria,
+                l.Jogos, l.Vitorias, l.Empates, l.Derrotas, l.GolsPro, l.GolsContra, l.Saldo, l.Pontos);
+        }
+
+        ConfrontoPlayoffDto PlayoffDto(ConfrontoPlayoff p)
+        {
+            var melhor = c.Mundo.Clube(p.MelhorId);
+            var pior = c.Mundo.Clube(p.PiorId);
+            return new ConfrontoPlayoffDto(p.MelhorPosicao, melhor.Nome, melhor.Sigla, p.PiorPosicao, pior.Nome, pior.Sigla,
+                p.Ida?.GolsVisitante, p.Ida?.GolsMandante, p.Volta?.GolsMandante, p.Volta?.GolsVisitante,
+                p.VencedorId is { } v ? c.Mundo.Clube(v).Nome : null);
+        }
+
+        var quad = c.Temporada.Quadrangular(divisaoId);
+        var quadDto = quad is null
+            ? null
+            : new QuadrangularDto(
+                [.. quad.Value.GrupoA.Select(LinhaDto)],
+                [.. quad.Value.GrupoB.Select(LinhaDto)],
+                quad.Value.Final is { } f ? PlayoffDto(f) : null);
+
         return new ClassificacaoDto(
             competicao.Divisao.Id, competicao.Divisao.Nome, competicao.Divisao.VagasAcesso, competicao.Divisao.VagasRebaixamento,
-            [.. c.Temporada.Tabela(divisaoId).Select(l =>
-            {
-                var clube = c.Mundo.Clube(l.ClubeId);
-                return new LinhaTabelaDto(l.Posicao, clube.Id, clube.Nome, clube.Sigla, clube.Cores.Primaria, clube.Cores.Secundaria,
-                    l.Jogos, l.Vitorias, l.Empates, l.Derrotas, l.GolsPro, l.GolsContra, l.Saldo, l.Pontos);
-            })],
+            [.. c.Temporada.Tabela(divisaoId).Select(LinhaDto)],
             [.. c.Temporada.Artilharia(divisaoId, 10).Select(a => ParaDto(a, c.Mundo, nomes))],
             competicao.Divisao.VagasDiretas,
-            [.. c.Temporada.Playoff(divisaoId).Select(p =>
-            {
-                var melhor = c.Mundo.Clube(p.MelhorId);
-                var pior = c.Mundo.Clube(p.PiorId);
-                return new ConfrontoPlayoffDto(p.MelhorPosicao, melhor.Nome, melhor.Sigla, p.PiorPosicao, pior.Nome, pior.Sigla,
-                    p.Ida?.GolsVisitante, p.Ida?.GolsMandante, p.Volta?.GolsMandante, p.Volta?.GolsVisitante,
-                    p.VencedorId is { } v ? c.Mundo.Clube(v).Nome : null);
-            })],
+            [.. c.Temporada.Playoff(divisaoId).Select(PlayoffDto)],
             [.. ZonasDaTabela.De(competicao.Divisao).Select(z => new ZonaDto(z.Tipo.ToString(), z.De, z.Ate))],
-            ZonasDaTabela.CriteriosDeDesempate);
+            ZonasDaTabela.CriteriosDeDesempate,
+            quadDto);
     });
 
     public Resposta<CalendarioDto> Calendario() => ComCarreira(c =>

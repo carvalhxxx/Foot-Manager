@@ -13,7 +13,8 @@ public sealed class Divisao
         IEnumerable<string> clubeIds,
         int vagasAcesso,
         int vagasRebaixamento,
-        int? vagasDiretas = null)
+        int? vagasDiretas = null,
+        bool formatoQuadrangular = false)
     {
         ArgumentNullException.ThrowIfNull(clubeIds);
 
@@ -46,11 +47,16 @@ public sealed class Divisao
         {
             throw new ArgumentException("A primeira divisão não tem acesso.", nameof(vagasAcesso));
         }
+
+        FormatoQuadrangular = formatoQuadrangular;
     }
 
     public string Id { get; }
     public string Nome { get; }
     public int Nivel { get; }
+
+    /// <summary>Formato oficial da Série C: turno único + 2 quadrangulares de acesso + final (D-057).</summary>
+    public bool FormatoQuadrangular { get; }
 
     /// <summary>Clubes participantes, na ordem das definições.</summary>
     public IReadOnlyList<string> ClubeIds { get; }
@@ -76,6 +82,6 @@ public sealed class Divisao
     /// <summary>Quantos descem para a divisão de baixo.</summary>
     public int VagasRebaixamento { get; }
 
-    /// <summary>Rodadas num turno e returno (ida e volta contra cada adversário).</summary>
-    public int TotalRodadas => (ClubeIds.Count - 1) * 2;
+    /// <summary>Rodadas da fase regular (turno único no formato quadrangular; turno e returno nas demais).</summary>
+    public int TotalRodadas => FormatoQuadrangular ? ClubeIds.Count - 1 : (ClubeIds.Count - 1) * 2;
 }

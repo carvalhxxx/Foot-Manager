@@ -155,15 +155,23 @@ public static class FimDeTemporada
 
         for (var i = 0; i < divisoes.Count; i++)
         {
-            promovidos[i] = [.. tabelas[i].Take(divisoes[i].VagasDiretas).Select(l => l.ClubeId)];
-            if (divisoes[i].TemPlayoff)
+            if (divisoes[i].FormatoQuadrangular && temporada.Quadrangular(divisoes[i].Id) is { } quad)
             {
-                var playoff = temporada.Playoff(divisoes[i].Id);
-                // Sem playoff jogado (não deveria acontecer), as vagas vão para os melhores colocados da faixa.
-                promovidos[i].AddRange(playoff.Count > 0
-                    ? playoff.Select(c => c.VencedorId ?? c.MelhorId)
-                    : divisoes[i].ConfrontosDoPlayoff.Select(c => tabelas[i][c.MelhorPosicao - 1].ClubeId));
+                promovidos[i] = [.. quad.GrupoA.Take(2).Concat(quad.GrupoB.Take(2)).Select(l => l.ClubeId)];
             }
+            else
+            {
+                promovidos[i] = [.. tabelas[i].Take(divisoes[i].VagasDiretas).Select(l => l.ClubeId)];
+                if (divisoes[i].TemPlayoff)
+                {
+                    var playoff = temporada.Playoff(divisoes[i].Id);
+                    // Sem playoff jogado (não deveria acontecer), as vagas vão para os melhores colocados da faixa.
+                    promovidos[i].AddRange(playoff.Count > 0
+                        ? playoff.Select(c => c.VencedorId ?? c.MelhorId)
+                        : divisoes[i].ConfrontosDoPlayoff.Select(c => tabelas[i][c.MelhorPosicao - 1].ClubeId));
+                }
+            }
+
             rebaixados[i] = [.. tabelas[i].TakeLast(divisoes[i].VagasRebaixamento).Select(l => l.ClubeId)];
         }
 
@@ -175,13 +183,16 @@ public static class FimDeTemporada
             var descem = i > 0 ? rebaixados[i - 1] : [];
             var sobem = i < divisoes.Count - 1 ? promovidos[i + 1] : [];
             var d = divisoes[i];
-            novas.Add(new Divisao(d.Id, d.Nome, d.Nivel, [.. ficam, .. sobem, .. descem], d.VagasAcesso, d.VagasRebaixamento, d.VagasDiretas));
+            novas.Add(new Divisao(d.Id, d.Nome, d.Nivel, [.. ficam, .. sobem, .. descem], d.VagasAcesso, d.VagasRebaixamento, d.VagasDiretas, d.FormatoQuadrangular));
         }
 
         var resumos = divisoes.Select((d, i) =>
         {
             var artilharia = temporada.Artilharia(d.Id, 1);
-            return new ResumoDivisao(d.Id, d.Nome, tabelas[i][0].ClubeId, promovidos[i], rebaixados[i],
+            var campeaoId = d.FormatoQuadrangular && temporada.Quadrangular(d.Id) is { } quad
+                ? quad.Final?.VencedorId ?? quad.GrupoA[0].ClubeId
+                : tabelas[i][0].ClubeId;
+            return new ResumoDivisao(d.Id, d.Nome, campeaoId, promovidos[i], rebaixados[i],
                 artilharia.Count > 0 ? artilharia[0] : null, tabelas[i]);
         }).ToList();
 

@@ -66,6 +66,7 @@
       "nivel": 3,
       "vagasAcesso": 4,
       "vagasRebaixamento": 4,
+      "formatoQuadrangular": true,
       "clubes": [
         "amazonas",
         "anapolis",

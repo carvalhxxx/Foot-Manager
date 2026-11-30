@@ -57,6 +57,8 @@ internal sealed class DivisaoSave
 
     /// <summary>Ausente = todas as vagas de acesso são diretas (saves sem playoff).</summary>
     public int? VagasDiretas { get; set; }
+
+    public bool? FormatoQuadrangular { get; set; }
 }
 
 internal sealed class ClubeSave

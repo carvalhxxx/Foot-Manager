@@ -32,6 +32,9 @@ internal sealed class DivisaoJson
     /// <summary>Opcional: quantas vagas de acesso são diretas (o resto vai para o playoff).</summary>
     public int? VagasDiretas { get; set; }
 
+    /// <summary>Opcional: true para o formato oficial da Série C (turno único + quadrangulares + final).</summary>
+    public bool? FormatoQuadrangular { get; set; }
+
     public List<string>? Clubes { get; set; }
 }
 

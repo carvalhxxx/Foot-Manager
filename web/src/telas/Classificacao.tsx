@@ -184,6 +184,64 @@ function TabelaDivisao({ classificacao, meuClubeId }: { classificacao: Classific
         </table>
       </section>
 
+      {classificacao.quadrangular && (
+        <section className="cartao" aria-label="Quadrangulares do acesso">
+          <h2>2ª fase · Quadrangulares do acesso (2 sobem por grupo)</h2>
+          <div className="painel">
+            {[
+              { titulo: 'Grupo A', linhas: classificacao.quadrangular.grupoA },
+              { titulo: 'Grupo B', linhas: classificacao.quadrangular.grupoB },
+            ].map((g) => (
+              <div key={g.titulo}>
+                <h3>{g.titulo}</h3>
+                <table className="tabela">
+                  <thead>
+                    <tr>
+                      <th>#</th>
+                      <th>{t.clube}</th>
+                      <th className="numero">{t.pontos}</th>
+                      <th className="numero">{t.jogos}</th>
+                      <th className="numero">{t.vitorias}</th>
+                      <th className="numero">{t.saldo}</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {g.linhas.map((l) => (
+                      <tr
+                        key={l.clubeId}
+                        className={[l.posicao <= 2 ? 'zona-acesso' : '', l.clubeId === meuClubeId ? 'meu-clube' : '']
+                          .filter(Boolean)
+                          .join(' ')}
+                      >
+                        <td className="numero">{l.posicao}</td>
+                        <td>
+                          <Escudo corPrimaria={l.corPrimaria} corSecundaria={l.corSecundaria} />
+                          <span>{l.nome}</span>
+                        </td>
+                        <td className="numero">
+                          <strong>{l.pontos}</strong>
+                        </td>
+                        <td className="numero">{l.jogos}</td>
+                        <td className="numero">{l.vitorias}</td>
+                        <td className="numero">{l.saldo > 0 ? `+${l.saldo}` : l.saldo}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            ))}
+          </div>
+          {classificacao.quadrangular.final && (
+            <p style={{ marginTop: '0.75rem' }}>
+              <strong>Final:</strong> {classificacao.quadrangular.final.melhorNome} × {classificacao.quadrangular.final.piorNome}
+              {classificacao.quadrangular.final.vencedorNome
+                ? ` — Campeão: ${classificacao.quadrangular.final.vencedorNome}`
+                : ''}
+            </p>
+          )}
+        </section>
+      )}
+
       <section className="cartao regras-legenda" aria-label={t.regrasELegenda}>
         <h2>{t.regrasELegenda}</h2>
         <ul className="legenda-lista">
@@ -193,9 +251,6 @@ function TabelaDivisao({ classificacao, meuClubeId }: { classificacao: Classific
             </li>
           ))}
         </ul>
-        {classificacao.zonas.some((z) => z.tipo.startsWith('Libertadores') || z.tipo === 'SulAmericana') && (
-          <p className="secundario dica">{t.continentaisEmBreve}</p>
-        )}
         <p>{t.desempate}</p>
         <ol className="criterios">
           {classificacao.criteriosDeDesempate.map((c) => (
