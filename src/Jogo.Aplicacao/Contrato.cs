@@ -202,7 +202,12 @@ public sealed record FaseCopaDto(string Fase, bool JogoUnico, int RodadaIda, int
 
 public sealed record CopaDto(IReadOnlyList<FaseCopaDto> Fases, IReadOnlyList<string> Cabecas, string? CampeaoNome);
 
-public sealed record CompeticaoContinentalDto(string Tipo, string Nome, IReadOnlyList<FaseCopaDto> Fases, string? CampeaoNome);
+public sealed record CompeticaoContinentalDto(
+    string Tipo,
+    string Nome,
+    IReadOnlyList<FaseCopaDto> Fases,
+    string? CampeaoNome,
+    IReadOnlyList<GrupoEstadualDto>? Grupos = null);
 
 public sealed record ContinentaisDto(CompeticaoContinentalDto? Libertadores, CompeticaoContinentalDto? SulAmericana);
 

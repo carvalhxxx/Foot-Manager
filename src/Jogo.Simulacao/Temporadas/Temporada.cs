@@ -148,15 +148,30 @@ public sealed class Temporada
             }
             else
             {
-                var serieA = mundo.Divisoes[0].ClubeIds
-                    .Select(mundo.Clube)
-                    .OrderByDescending(c => c.Reputacao)
-                    .ThenBy(c => c.Id, StringComparer.Ordinal)
-                    .Select(c => c.Id)
-                    .ToArray();
-                brLibGrupos = serieA[..5];
-                brLibPre = serieA[5..7];
-                brSula = serieA[7..13];
+                // Clubes brasileiros reais da Libertadores e Sul-Americana 2026 (fallback por reputação em mundos de teste).
+                string[] reaisLibGrupos = ["flamengo", "palmeiras", "cruzeiro", "mirassol", "fluminense", "corinthians"];
+                string[] reaisLibPre = ["botafogo", "bahia"];
+                string[] reaisSula = ["sao-paulo", "gremio", "bragantino", "atletico-mg", "santos", "vasco"];
+                var todosNoMundo = reaisLibGrupos.Concat(reaisLibPre).Concat(reaisSula)
+                    .All(id => mundo.Clubes.Any(c => c.Id == id));
+                if (todosNoMundo)
+                {
+                    brLibGrupos = reaisLibGrupos;
+                    brLibPre = reaisLibPre;
+                    brSula = reaisSula;
+                }
+                else
+                {
+                    var serieA = mundo.Divisoes[0].ClubeIds
+                        .Select(mundo.Clube)
+                        .OrderByDescending(c => c.Reputacao)
+                        .ThenBy(c => c.Id, StringComparer.Ordinal)
+                        .Select(c => c.Id)
+                        .ToArray();
+                    brLibGrupos = serieA[..5];
+                    brLibPre = serieA[5..7];
+                    brSula = serieA[7..13];
+                }
             }
 
             var diretosLib = Simulacao.Competicoes.CompeticaoContinental.MontarParticipantes(

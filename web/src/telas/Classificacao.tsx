@@ -112,17 +112,64 @@ export function Classificacao({
         <Estaduais estaduais={estaduais} meuClubeId={meuClubeId} />
       ) : continentais ? (
         <div className="continentais">
-          {continentais.libertadores && (
-            <section className="cartao">
-              <h2>{continentais.libertadores.nome}</h2>
-              <ChaveamentoCopa copa={{ fases: continentais.libertadores.fases, cabecas: [], campeaoNome: continentais.libertadores.campeaoNome }} />
-            </section>
-          )}
-          {continentais.sulAmericana && (
-            <section className="cartao">
-              <h2>{continentais.sulAmericana.nome}</h2>
-              <ChaveamentoCopa copa={{ fases: continentais.sulAmericana.fases, cabecas: [], campeaoNome: continentais.sulAmericana.campeaoNome }} />
-            </section>
+          {[continentais.libertadores, continentais.sulAmericana].map(
+            (comp) =>
+              comp && (
+                <section key={comp.tipo} className="cartao">
+                  <h2>{comp.nome}</h2>
+                  {comp.grupos && comp.grupos.length > 0 && (
+                    <div className="painel" style={{ marginBottom: '1rem' }}>
+                      {comp.grupos.map((g) => (
+                        <div key={g.nome}>
+                          <h3>{g.nome}</h3>
+                          <table className="tabela">
+                            <thead>
+                              <tr>
+                                <th>#</th>
+                                <th>{t.clube}</th>
+                                <th className="numero">{t.pontos}</th>
+                                <th className="numero">{t.jogos}</th>
+                                <th className="numero">{t.vitorias}</th>
+                                <th className="numero">{t.saldo}</th>
+                              </tr>
+                            </thead>
+                            <tbody>
+                              {g.linhas.map((l) => (
+                                <tr
+                                  key={l.clubeId}
+                                  className={[
+                                    l.posicao <= (comp.tipo === 'Libertadores' ? 2 : 1)
+                                      ? 'zona-acesso'
+                                      : l.posicao === (comp.tipo === 'Libertadores' ? 3 : 2)
+                                        ? 'zona-playoff'
+                                        : '',
+                                    l.clubeId === meuClubeId ? 'meu-clube' : '',
+                                  ]
+                                    .filter(Boolean)
+                                    .join(' ')}
+                                >
+                                  <td className="numero">{l.posicao}</td>
+                                  <td>
+                                    <Escudo corPrimaria={l.corPrimaria} corSecundaria={l.corSecundaria} />
+                                    <span>{l.nome}</span>
+                                  </td>
+                                  <td className="numero">
+                                    <strong>{l.pontos}</strong>
+                                  </td>
+                                  <td className="numero">{l.jogos}</td>
+                                  <td className="numero">{l.vitorias}</td>
+                                  <td className="numero">{l.saldo > 0 ? `+${l.saldo}` : l.saldo}</td>
+                                </tr>
+                              ))}
+                            </tbody>
+                          </table>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                  <ChaveamentoCopa copa={{ fases: comp.fases, cabecas: [], campeaoNome: comp.campeaoNome }} />
+                </section>
+              ),
           )}
         </div>
       ) : copa ? (

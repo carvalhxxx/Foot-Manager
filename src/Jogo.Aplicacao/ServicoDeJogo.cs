@@ -432,8 +432,26 @@ public sealed class ServicoDeJogo
                         penA, penB, x.Vencedor is { } v ? Info(v).Sigla : null,
                         x.ClubeA == c.Clube.Id || x.ClubeB == c.Clube.Id);
                 })])).ToArray();
+            GrupoEstadualDto[]? grupos = cont.Grupos.Count == 0
+                ? null
+                : [.. Enumerable.Range(0, cont.Grupos.Count).Select(gi =>
+                {
+                    var letra = (char)('A' + gi);
+                    var linhas = cont.TabelaGrupo(gi).Select(l =>
+                    {
+                        var (nome, sigla) = Info(l.ClubeId);
+                        var cores = Simulacao.Competicoes.CatalogoContinental.Buscar(l.ClubeId) is not null
+                            ? ("#186a3b", "#ffffff")
+                            : (c.Mundo.Clube(l.ClubeId).Cores.Primaria, c.Mundo.Clube(l.ClubeId).Cores.Secundaria);
+                        return new LinhaTabelaDto(l.Posicao, l.ClubeId, nome, sigla, cores.Item1, cores.Item2,
+                            l.Jogos, l.Vitorias, l.Empates, l.Derrotas, l.GolsPro, l.GolsContra, l.Saldo, l.Pontos);
+                    }).ToArray();
+                    return new GrupoEstadualDto($"Grupo {letra}", linhas);
+                })];
+
             return new CompeticaoContinentalDto(cont.Tipo.ToString(), cont.Nome, fases,
-                cont.Campeao is { } camp ? Info(camp).Nome : null);
+                cont.Campeao is { } camp ? Info(camp).Nome : null,
+                grupos);
         }
 
         return new ContinentaisDto(Converter(c.Temporada.Libertadores), Converter(c.Temporada.SulAmericana));

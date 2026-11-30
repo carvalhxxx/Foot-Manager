@@ -420,6 +420,7 @@ export interface CompeticaoContinental {
   nome: string
   fases: FaseCopaDto[]
   campeaoNome?: string
+  grupos?: GrupoEstadual[]
 }
 
 export interface Continentais {
