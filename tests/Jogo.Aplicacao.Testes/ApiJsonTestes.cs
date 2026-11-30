@@ -264,7 +264,6 @@ public class ApiJsonTestes
     {
         var api = ComCarreira("bahia");
         Ok(api.AvancarRodada());
-        Ok(api.AvancarRodada()); // Pré-Libertadores (ida) do Bahia após a rodada 1
         Ok(api.AvancarRodada());
 
         var save = Ok(api.ExportarSave());
@@ -276,7 +275,6 @@ public class ApiJsonTestes
         var estado = Ok(outra.CarregarSave(save["conteudo"]!.GetValue<string>()));
         Assert.Equal(("bahia", 2), (estado["clube"]!["id"]!.GetValue<string>(), estado["rodadaAtual"]!.GetValue<int>()));
         Assert.Equal(2, Ok(outra.UltimaRodada())["rodada"]!.GetValue<int>());
-        Ok(outra.AvancarRodada()); // Pré-Libertadores (volta) do Bahia após a rodada 2
         Assert.Equal(3, Ok(outra.AvancarRodada())["rodada"]!.GetValue<int>());
     }
 

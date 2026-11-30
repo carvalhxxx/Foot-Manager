@@ -84,8 +84,9 @@ public sealed class ConfrontoContinental
 }
 
 /// <summary>
-/// 56 clubes reais de todos os 9 países sul-americanos da CONMEBOL (fora o Brasil),
-/// com cores oficiais e altitude real para Libertadores (32 clubes) e Sul-Americana (32 clubes).
+/// Clubes reais de todos os 9 países sul-americanos da CONMEBOL (fora o Brasil),
+/// incluindo todos os participantes dos grupos oficiais da Libertadores e Sul-Americana 2026,
+/// com cores oficiais e altitude real.
 /// </summary>
 public static class CatalogoContinental
 {
@@ -97,7 +98,7 @@ public static class CatalogoContinental
 
     public static IReadOnlyList<ClubeEstrangeiro> Todos { get; } =
     [
-        // Argentina (10)
+        // Argentina (15)
         new("ext-river", "River Plate", "RIV", "ARG", 85, 75, "#FFFFFF", "#D50000"),
         new("ext-boca", "Boca Juniors", "BOC", "ARG", 84, 74, "#0033A0", "#F5C400"),
         new("ext-racing", "Racing", "RAC", "ARG", 79, 73, "#64B5F6", "#FFFFFF"),
@@ -107,33 +108,45 @@ public static class CatalogoContinental
         new("ext-san-lorenzo", "San Lorenzo", "SLO", "ARG", 75, 69, "#0D47A1", "#C62828"),
         new("ext-rosario", "Rosario Central", "ROS", "ARG", 75, 70, "#0033A0", "#F5C400"),
         new("ext-talleres", "Talleres", "TAL", "ARG", 74, 70, "#0D47A1", "#FFFFFF"),
-        new("ext-lanus", "Lanús", "LAN", "ARG", 73, 69, "#7A1E3A", "#FFFFFF"),
+        new("ext-lanus", "Lanús", "LAN", "ARG", 74, 70, "#7A1E3A", "#FFFFFF"),
+        new("ext-platense", "Platense", "PLA", "ARG", 70, 67, "#FFFFFF", "#5D4037"),
+        new("ext-ind-rivadavia", "Independiente Rivadavia", "IRV", "ARG", 69, 66, "#0D47A1", "#FFFFFF"),
+        new("ext-tigre", "Tigre", "TIG", "ARG", 71, 67, "#0D47A1", "#D50000"),
+        new("ext-riestra", "Deportivo Riestra", "RIE", "ARG", 67, 65, "#111111", "#FFFFFF"),
+        new("ext-barracas", "Barracas Central", "BAR", "ARG", 67, 65, "#C62828", "#FFFFFF"),
 
-        // Uruguai (6)
+        // Uruguai (9)
         new("ext-penarol", "Peñarol", "PEN", "URU", 79, 71, "#F5C400", "#111111"),
         new("ext-nacional-uru", "Nacional", "NAC", "URU", 78, 71, "#FFFFFF", "#0033A0"),
         new("ext-defensor", "Defensor Sporting", "DEF", "URU", 70, 66, "#6A1B9A", "#FFFFFF"),
         new("ext-liverpool-uru", "Liverpool-URU", "LIV", "URU", 70, 67, "#1565C0", "#111111"),
         new("ext-danubio", "Danubio", "DAN", "URU", 68, 65, "#FFFFFF", "#111111"),
         new("ext-cerro-largo", "Cerro Largo", "CLG", "URU", 66, 64, "#1E88E5", "#FFFFFF"),
+        new("ext-juventud-uru", "Juventud de Las Piedras", "JLP", "URU", 65, 64, "#1565C0", "#FFFFFF"),
+        new("ext-boston-river", "Boston River", "BOS", "URU", 67, 65, "#C62828", "#006437"),
+        new("ext-mc-torque", "Montevideo City Torque", "MCT", "URU", 67, 65, "#4FC3F7", "#FFFFFF"),
 
-        // Paraguai (6)
+        // Paraguai (7)
         new("ext-olimpia", "Olimpia", "OLI", "PAR", 77, 70, "#FFFFFF", "#111111"),
         new("ext-cerro", "Cerro Porteño", "CER", "PAR", 76, 70, "#C62828", "#0D47A1"),
         new("ext-libertad", "Libertad", "LIB", "PAR", 75, 70, "#111111", "#FFFFFF"),
         new("ext-guarani-par", "Guaraní-PAR", "GUA", "PAR", 71, 67, "#F5C400", "#111111"),
         new("ext-nacional-par", "Nacional-PAR", "NPA", "PAR", 69, 66, "#FFFFFF", "#C62828"),
         new("ext-luqueno", "Sportivo Luqueño", "LUQ", "PAR", 68, 65, "#0057B8", "#F5C400"),
+        new("ext-recoleta", "Recoleta", "REC", "PAR", 64, 63, "#F5C400", "#111111"),
 
-        // Chile (6)
+        // Chile (9)
         new("ext-colo-colo", "Colo-Colo", "COL", "CHI", 76, 70, "#FFFFFF", "#111111"),
         new("ext-u-chile", "Universidad de Chile", "UCH", "CHI", 74, 69, "#0D47A1", "#D50000"),
         new("ext-u-catolica-chi", "Universidad Católica", "UCA", "CHI", 74, 69, "#FFFFFF", "#1565C0"),
         new("ext-palestino", "Palestino", "PAL", "CHI", 70, 67, "#006437", "#D50000"),
         new("ext-huachipato", "Huachipato", "HUA", "CHI", 69, 66, "#0D47A1", "#111111"),
         new("ext-cobresal", "Cobresal", "COB", "CHI", 68, 65, "#F28C00", "#FFFFFF", 2300),
+        new("ext-coquimbo", "Coquimbo Unido", "COQ", "CHI", 69, 66, "#F5C400", "#111111"),
+        new("ext-ohiggins", "O'Higgins", "OHI", "CHI", 69, 66, "#4FC3F7", "#FFFFFF"),
+        new("ext-audax", "Audax Italiano", "AUD", "CHI", 68, 65, "#00843D", "#FFFFFF"),
 
-        // Colômbia (7)
+        // Colômbia (8)
         new("ext-atletico-nac", "Atlético Nacional", "ATN", "COL", 78, 71, "#00843D", "#FFFFFF"),
         new("ext-millonarios", "Millonarios", "MIL", "COL", 75, 69, "#0033A0", "#FFFFFF", 2640),
         new("ext-santa-fe", "Independiente Santa Fe", "SFE", "COL", 74, 69, "#D50000", "#FFFFFF", 2640),
@@ -141,38 +154,77 @@ public static class CatalogoContinental
         new("ext-america-cali", "América de Cali", "ACA", "COL", 73, 68, "#C62828", "#FFFFFF"),
         new("ext-deportivo-cali", "Deportivo Cali", "DCA", "COL", 71, 67, "#006437", "#FFFFFF"),
         new("ext-tolima", "Deportes Tolima", "TOL", "COL", 71, 68, "#7A1E3A", "#F5C400"),
+        new("ext-ind-medellin", "Independiente Medellín", "DIM", "COL", 73, 68, "#C62828", "#0D47A1"),
 
-        // Equador (6)
+        // Equador (8)
         new("ext-ldu", "LDU Quito", "LDU", "EQU", 77, 71, "#FFFFFF", "#0D47A1", 2850),
         new("ext-idv", "Independiente del Valle", "IDV", "EQU", 77, 72, "#111111", "#1565C0", 2850),
         new("ext-barcelona-equ", "Barcelona SC", "BSC", "EQU", 75, 69, "#F5C400", "#111111"),
         new("ext-emelec", "Emelec", "EME", "EQU", 72, 67, "#0057B8", "#FFFFFF"),
         new("ext-u-catolica-equ", "U. Católica-EQU", "UCE", "EQU", 70, 67, "#4FC3F7", "#FFFFFF", 2850),
         new("ext-el-nacional", "El Nacional", "ELN", "EQU", 69, 66, "#D50000", "#0D47A1", 2850),
+        new("ext-macara", "Macará", "MAC", "EQU", 66, 64, "#29B6F6", "#FFFFFF", 2577),
+        new("ext-dep-cuenca", "Deportivo Cuenca", "DCU", "EQU", 67, 65, "#C62828", "#111111", 2560),
 
-        // Peru (5)
+        // Peru (7)
         new("ext-universitario", "Universitario", "UNI", "PER", 73, 68, "#F5F0D6", "#7A1E3A"),
         new("ext-alianza-lima", "Alianza Lima", "ALI", "PER", 73, 68, "#002F6C", "#FFFFFF"),
         new("ext-sporting-cristal", "Sporting Cristal", "CRI", "PER", 72, 68, "#29B6F6", "#FFFFFF"),
         new("ext-melgar", "Melgar", "MEL", "PER", 70, 67, "#C62828", "#111111", 2335),
         new("ext-cienciano", "Cienciano", "CIE", "PER", 68, 65, "#C62828", "#FFFFFF", 3399),
+        new("ext-cusco", "Cusco FC", "CUS", "PER", 68, 65, "#F5C400", "#111111", 3399),
+        new("ext-alianza-atletico", "Alianza Atlético", "AAT", "PER", 65, 64, "#FFFFFF", "#1565C0"),
 
-        // Bolívia (5)
+        // Bolívia (6)
         new("ext-bolivar", "Bolívar", "BOL", "BOL", 73, 68, "#29B6F6", "#FFFFFF", 3640),
         new("ext-the-strongest", "The Strongest", "STR", "BOL", 72, 67, "#F5C400", "#111111", 3640),
         new("ext-always-ready", "Always Ready", "ALW", "BOL", 69, 66, "#FFFFFF", "#D50000", 4090),
         new("ext-blooming", "Blooming", "BLO", "BOL", 67, 64, "#4FC3F7", "#FFFFFF"),
         new("ext-wilstermann", "Jorge Wilstermann", "WIL", "BOL", 68, 65, "#C62828", "#0D47A1", 2570),
+        new("ext-ind-petrolero", "Independiente Petrolero", "IPE", "BOL", 66, 64, "#C62828", "#FFFFFF", 2810),
 
-        // Venezuela (5)
+        // Venezuela (7)
         new("ext-tachira", "Deportivo Táchira", "TAC", "VEN", 70, 66, "#F5C400", "#111111"),
         new("ext-caracas", "Caracas", "CAR", "VEN", 70, 66, "#C62828", "#111111"),
         new("ext-carabobo", "Carabobo", "CAB", "VEN", 68, 65, "#7A1E3A", "#FFFFFF"),
         new("ext-monagas", "Monagas", "MON", "VEN", 67, 64, "#0D47A1", "#C62828"),
-        new("ext-puerto-cabello", "Puerto Cabello", "PCA", "VEN", 66, 64, "#0057B8", "#F28C00"),
+        new("ext-puerto-cabello", "Academia Puerto Cabello", "PCA", "VEN", 67, 64, "#0057B8", "#F28C00"),
+        new("ext-la-guaira", "Deportivo La Guaira", "DLG", "VEN", 67, 65, "#F28C00", "#FFFFFF"),
+        new("ext-ucv", "Universidad Central", "UCV", "VEN", 66, 64, "#0D47A1", "#C62828"),
+    ];
+
+    /// <summary>Grupos oficiais da Copa Libertadores 2026 (sorteio CONMEBOL).</summary>
+    public static IReadOnlyList<IReadOnlyList<string>> GruposLibertadores2026 { get; } =
+    [
+        ["flamengo", "ext-estudiantes", "ext-cusco", "ext-ind-medellin"],
+        ["ext-nacional-uru", "ext-universitario", "ext-coquimbo", "ext-tolima"],
+        ["fluminense", "ext-bolivar", "ext-la-guaira", "ext-ind-rivadavia"],
+        ["ext-boca", "cruzeiro", "ext-u-catolica-chi", "ext-barcelona-equ"],
+        ["ext-penarol", "corinthians", "ext-santa-fe", "ext-platense"],
+        ["palmeiras", "ext-cerro", "ext-junior", "ext-sporting-cristal"],
+        ["ext-ldu", "ext-lanus", "ext-always-ready", "mirassol"],
+        ["ext-idv", "ext-libertad", "ext-rosario", "ext-ucv"],
+    ];
+
+    /// <summary>Grupos oficiais da Copa Sul-Americana 2026 (sorteio CONMEBOL).</summary>
+    public static IReadOnlyList<IReadOnlyList<string>> GruposSulAmericana2026 { get; } =
+    [
+        ["ext-america-cali", "ext-tigre", "ext-macara", "ext-alianza-atletico"],
+        ["atletico-mg", "ext-cienciano", "ext-puerto-cabello", "ext-juventud-uru"],
+        ["sao-paulo", "ext-millonarios", "ext-boston-river", "ext-ohiggins"],
+        ["santos", "ext-san-lorenzo", "ext-dep-cuenca", "ext-recoleta"],
+        ["ext-racing", "ext-caracas", "ext-ind-petrolero", "botafogo"],
+        ["gremio", "ext-palestino", "ext-mc-torque", "ext-riestra"],
+        ["ext-olimpia", "vasco", "ext-audax", "ext-barracas"],
+        ["ext-river", "bragantino", "ext-blooming", "ext-carabobo"],
     ];
 
     public static ClubeEstrangeiro? Buscar(string id) => Todos.FirstOrDefault(c => c.Id == id);
+
+    public static string PaisDe(string clubeId) => Buscar(clubeId)?.Pais ?? "BRA";
+
+    public static int ReputacaoDe(string clubeId, Mundo? mundo = null) =>
+        Buscar(clubeId)?.Reputacao ?? (mundo?.Clubes.FirstOrDefault(c => c.Id == clubeId)?.Reputacao ?? 70);
 
     /// <summary>Cria um clube temporário em memória com elenco compatível para o motor de partida.</summary>
     public static Clube CriarClubeTemporario(ClubeEstrangeiro info, int ano, ulong seed)
@@ -206,7 +258,9 @@ public static class CatalogoContinental
 
 /// <summary>
 /// Competições continentais no formato oficial CONMEBOL completo (D-059):
-/// - Pré-Libertadores (rodadas 1 e 2): 4 confrontos (8 clubes); 4 vencedores entram nos grupos da Libertadores e 4 perdedores caem para os grupos da Sul-Americana.
+/// - Na 1ª temporada (2026): grupos oficiais reais da CONMEBOL (A a H).
+/// - Nas temporadas seguintes (2027+): Pré-Libertadores + sorteio por 4 potes (reputação) com trava de país
+///   (clubes do mesmo país não caem no mesmo grupo, exceto vindos da Pré-Libertadores).
 /// - Fase de Grupos (32 clubes em 8 grupos de 4: A a H; rodadas 4, 5, 6, 8, 10 e 11):
 ///   - Libertadores: 1º e 2º vão às Oitavas; 3º cai para o Playoff da Sul-Americana.
 ///   - Sul-Americana: 1º vai direto às Oitavas; 2º enfrenta o 3º da Libertadores no Playoff (rodadas 12 e 14).
@@ -267,7 +321,8 @@ public sealed class CompeticaoContinental
         int ano,
         IReadOnlyList<string> participantesGrupos,
         ulong seed,
-        IReadOnlyList<string>? participantesPre = null)
+        IReadOnlyList<string>? participantesPre = null,
+        IReadOnlyList<IReadOnlyList<string>>? gruposFixos = null)
     {
         ArgumentNullException.ThrowIfNull(participantesGrupos);
         Tipo = tipo;
@@ -275,7 +330,11 @@ public sealed class CompeticaoContinental
         _seed = seed;
         _diretosGrupos = [.. participantesGrupos];
 
-        if (tipo == TipoContinental.Libertadores && participantesPre is { Count: >= 2 })
+        if (gruposFixos is { Count: TotalGrupos })
+        {
+            MontarGruposFixos(gruposFixos);
+        }
+        else if (tipo == TipoContinental.Libertadores && participantesPre is { Count: >= 2 })
         {
             var pre = participantesPre.Take(8).ToList();
             if (pre.Count % 2 != 0)
@@ -288,7 +347,7 @@ public sealed class CompeticaoContinental
         }
         else if (participantesGrupos.Count == TotalClubes)
         {
-            MontarGrupos(participantesGrupos);
+            MontarGruposPorPotes(participantesGrupos, []);
         }
     }
 
@@ -316,7 +375,7 @@ public sealed class CompeticaoContinental
 
     public bool GruposEncerrados => _grupos.Count == TotalGrupos && _jogosGrupos.Count >= TotalJogosGrupos;
 
-    /// <summary>Recebe os eliminados da Pré-Libertadores e sorteia os 8 grupos da Sul-Americana.</summary>
+    /// <summary>Recebe os eliminados da Pré-Libertadores e sorteia os 8 grupos da Sul-Americana por potes + trava de país.</summary>
     public void ReceberDaPreLibertadores(IReadOnlyList<string> eliminadosPre)
     {
         if (_grupos.Count > 0)
@@ -330,7 +389,7 @@ public sealed class CompeticaoContinental
             todos.AddRange(CatalogoContinental.Todos.Select(c => c.Id).Where(id => !todos.Contains(id)).Take(TotalClubes - todos.Count));
         }
 
-        MontarGrupos(todos);
+        MontarGruposPorPotes(todos, eliminadosPre);
     }
 
     /// <summary>Recebe os 8 terceiros colocados da Libertadores para o Playoff contra os 2ºs da Sul-Americana.</summary>
@@ -430,7 +489,7 @@ public sealed class CompeticaoContinental
         {
             var vencedores = Confrontos(fase).Select(c => c.Vencedor!).ToList();
             var todos = _diretosGrupos.Concat(vencedores).Distinct(StringComparer.Ordinal).Take(TotalClubes).ToList();
-            MontarGrupos(todos);
+            MontarGruposPorPotes(todos, vencedores);
             return;
         }
 
@@ -463,15 +522,14 @@ public sealed class CompeticaoContinental
         }
     }
 
-    private void MontarGrupos(IReadOnlyList<string> clubes)
+    private void MontarGruposFixos(IReadOnlyList<IReadOnlyList<string>> gruposFixos)
     {
-        var sorteados = Sortear([.. clubes.Order(StringComparer.Ordinal)], FaseContinental.Grupos);
         _grupos.Clear();
         _rodadasGrupos.Clear();
         var cals = new List<IReadOnlyList<IReadOnlyList<JogoAgendado>>>();
         for (var g = 0; g < TotalGrupos; g++)
         {
-            var grupo = sorteados.Skip(g * 4).Take(4).ToList();
+            var grupo = gruposFixos[g].ToList();
             _grupos.Add(grupo);
             cals.Add(Temporadas.Calendario.PontosCorridos(grupo, new GeradorAleatorio(_seed ^ GeradorDeMundo.HashEstavel($"{_ano}/{Tipo}/cal/{g}"))));
         }
@@ -480,6 +538,45 @@ public sealed class CompeticaoContinental
         {
             _rodadasGrupos.Add([.. cals.SelectMany(c => c[r])]);
         }
+    }
+
+    /// <summary>
+    /// Regra oficial da CONMEBOL: 4 potes de 8 por reputação (vindos da Pré vão para o Pote 4).
+    /// Clubes do mesmo país não podem cair no mesmo grupo, exceto os vindos da Pré-Libertadores.
+    /// </summary>
+    private void MontarGruposPorPotes(IReadOnlyList<string> clubes, IReadOnlyList<string> vindosDaPre)
+    {
+        var setPre = vindosDaPre.ToHashSet(StringComparer.Ordinal);
+        var diretos = clubes.Where(id => !setPre.Contains(id))
+            .OrderByDescending(id => CatalogoContinental.ReputacaoDe(id))
+            .ThenBy(id => id, StringComparer.Ordinal)
+            .ToList();
+        var ordenados = diretos.Concat(clubes.Where(setPre.Contains)).ToList();
+
+        var grupos = Enumerable.Range(0, TotalGrupos).Select(_ => new List<string>(4)).ToArray();
+
+        for (var poteIdx = 0; poteIdx < 4; poteIdx++)
+        {
+            var pote = Sortear([.. ordenados.Skip(poteIdx * TotalGrupos).Take(TotalGrupos)], (FaseContinental)(10 + poteIdx));
+            var livres = Enumerable.Range(0, TotalGrupos).ToList();
+
+            foreach (var clubeId in pote)
+            {
+                var pais = CatalogoContinental.PaisDe(clubeId);
+                var ignoraPais = setPre.Contains(clubeId);
+                var escolhido = livres.FirstOrDefault(g =>
+                    ignoraPais || grupos[g].All(existente => CatalogoContinental.PaisDe(existente) != pais));
+                if (!livres.Contains(escolhido))
+                {
+                    escolhido = livres[0];
+                }
+
+                grupos[escolhido].Add(clubeId);
+                livres.Remove(escolhido);
+            }
+        }
+
+        MontarGruposFixos(grupos);
     }
 
     private void MontarOitavasLibertadores()

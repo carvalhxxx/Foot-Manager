@@ -131,34 +131,45 @@ public sealed class Temporada
             : null;
         if (mundo.Divisoes.Count > 0 && mundo.Divisoes[0].ClubeIds.Count >= 16)
         {
-            IReadOnlyList<string> brLibGrupos;
-            IReadOnlyList<string> brLibPre;
-            IReadOnlyList<string> brSula;
-            if (vagasContinentais is { Count: > 0 })
+            var usarGruposReais2026 = vagasContinentais is null
+                && Ano == 2026
+                && Simulacao.Competicoes.CatalogoContinental.GruposLibertadores2026
+                    .Concat(Simulacao.Competicoes.CatalogoContinental.GruposSulAmericana2026)
+                    .SelectMany(g => g)
+                    .Where(id => !id.StartsWith("ext-", StringComparison.Ordinal))
+                    .All(id => mundo.Clubes.Any(c => c.Id == id));
+
+            if (usarGruposReais2026)
             {
-                brLibGrupos = [.. vagasContinentais
-                    .Where(v => v.Destino == Simulacao.Competicoes.DestinoContinental.LibertadoresGrupos)
-                    .Select(v => v.ClubeId)];
-                brLibPre = [.. vagasContinentais
-                    .Where(v => v.Destino == Simulacao.Competicoes.DestinoContinental.LibertadoresPreliminar)
-                    .Select(v => v.ClubeId)];
-                brSula = [.. vagasContinentais
-                    .Where(v => v.Destino == Simulacao.Competicoes.DestinoContinental.SulAmericana)
-                    .Select(v => v.ClubeId)];
+                var gruposLib = Simulacao.Competicoes.CatalogoContinental.GruposLibertadores2026;
+                var gruposSula = Simulacao.Competicoes.CatalogoContinental.GruposSulAmericana2026;
+                Libertadores = new Simulacao.Competicoes.CompeticaoContinental(
+                    Simulacao.Competicoes.TipoContinental.Libertadores, Ano,
+                    [.. gruposLib.SelectMany(g => g)],
+                    _seed ^ GeradorDeMundo.HashEstavel($"{Ano}/libertadores"),
+                    gruposFixos: gruposLib);
+                SulAmericana = new Simulacao.Competicoes.CompeticaoContinental(
+                    Simulacao.Competicoes.TipoContinental.SulAmericana, Ano,
+                    [.. gruposSula.SelectMany(g => g)],
+                    _seed ^ GeradorDeMundo.HashEstavel($"{Ano}/sulamericana"),
+                    gruposFixos: gruposSula);
             }
             else
             {
-                // Clubes brasileiros reais da Libertadores e Sul-Americana 2026 (fallback por reputação em mundos de teste).
-                string[] reaisLibGrupos = ["flamengo", "palmeiras", "cruzeiro", "mirassol", "fluminense", "corinthians"];
-                string[] reaisLibPre = ["botafogo", "bahia"];
-                string[] reaisSula = ["sao-paulo", "gremio", "bragantino", "atletico-mg", "santos", "vasco"];
-                var todosNoMundo = reaisLibGrupos.Concat(reaisLibPre).Concat(reaisSula)
-                    .All(id => mundo.Clubes.Any(c => c.Id == id));
-                if (todosNoMundo)
+                IReadOnlyList<string> brLibGrupos;
+                IReadOnlyList<string> brLibPre;
+                IReadOnlyList<string> brSula;
+                if (vagasContinentais is { Count: > 0 })
                 {
-                    brLibGrupos = reaisLibGrupos;
-                    brLibPre = reaisLibPre;
-                    brSula = reaisSula;
+                    brLibGrupos = [.. vagasContinentais
+                        .Where(v => v.Destino == Simulacao.Competicoes.DestinoContinental.LibertadoresGrupos)
+                        .Select(v => v.ClubeId)];
+                    brLibPre = [.. vagasContinentais
+                        .Where(v => v.Destino == Simulacao.Competicoes.DestinoContinental.LibertadoresPreliminar)
+                        .Select(v => v.ClubeId)];
+                    brSula = [.. vagasContinentais
+                        .Where(v => v.Destino == Simulacao.Competicoes.DestinoContinental.SulAmericana)
+                        .Select(v => v.ClubeId)];
                 }
                 else
                 {
@@ -172,24 +183,24 @@ public sealed class Temporada
                     brLibPre = serieA[5..7];
                     brSula = serieA[7..13];
                 }
+
+                var diretosLib = Simulacao.Competicoes.CompeticaoContinental.MontarParticipantes(
+                    Simulacao.Competicoes.TipoContinental.Libertadores, brLibGrupos, total: 28);
+                var preLib = Simulacao.Competicoes.CompeticaoContinental.MontarParticipantes(
+                    Simulacao.Competicoes.TipoContinental.Libertadores, brLibPre, total: 8, excluir: diretosLib);
+                var diretosSula = Simulacao.Competicoes.CompeticaoContinental.MontarParticipantes(
+                    Simulacao.Competicoes.TipoContinental.SulAmericana, brSula, total: 28, excluir: diretosLib.Concat(preLib));
+
+                Libertadores = new Simulacao.Competicoes.CompeticaoContinental(
+                    Simulacao.Competicoes.TipoContinental.Libertadores, Ano,
+                    diretosLib,
+                    _seed ^ GeradorDeMundo.HashEstavel($"{Ano}/libertadores"),
+                    participantesPre: preLib);
+                SulAmericana = new Simulacao.Competicoes.CompeticaoContinental(
+                    Simulacao.Competicoes.TipoContinental.SulAmericana, Ano,
+                    diretosSula,
+                    _seed ^ GeradorDeMundo.HashEstavel($"{Ano}/sulamericana"));
             }
-
-            var diretosLib = Simulacao.Competicoes.CompeticaoContinental.MontarParticipantes(
-                Simulacao.Competicoes.TipoContinental.Libertadores, brLibGrupos, total: 28);
-            var preLib = Simulacao.Competicoes.CompeticaoContinental.MontarParticipantes(
-                Simulacao.Competicoes.TipoContinental.Libertadores, brLibPre, total: 8, excluir: diretosLib);
-            var diretosSula = Simulacao.Competicoes.CompeticaoContinental.MontarParticipantes(
-                Simulacao.Competicoes.TipoContinental.SulAmericana, brSula, total: 28, excluir: diretosLib.Concat(preLib));
-
-            Libertadores = new Simulacao.Competicoes.CompeticaoContinental(
-                Simulacao.Competicoes.TipoContinental.Libertadores, Ano,
-                diretosLib,
-                _seed ^ GeradorDeMundo.HashEstavel($"{Ano}/libertadores"),
-                participantesPre: preLib);
-            SulAmericana = new Simulacao.Competicoes.CompeticaoContinental(
-                Simulacao.Competicoes.TipoContinental.SulAmericana, Ano,
-                diretosSula,
-                _seed ^ GeradorDeMundo.HashEstavel($"{Ano}/sulamericana"));
         }
         Estaduais = [.. mundo.Estaduais.Select(e =>
             new Estaduais.EstadualDaTemporada(e, _seed ^ GeradorDeMundo.HashEstavel($"{Ano}/estadual/{e.Id}")))];
