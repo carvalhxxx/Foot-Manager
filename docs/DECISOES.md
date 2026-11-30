@@ -321,3 +321,33 @@ Formato curto: contexto → decisão → consequência. Quando houver decisões 
 - **Contexto:** dar mais tempero tático às partidas (principalmente jogos fora na Libertadores/Sul-Americana na altitude e jogos em regiões quentes ou sob chuva) sem quebrar a calibração nem complicar a interface.
 - **Decisão:** `CondicoesPartida` recebe `Clima` (`Ameno`, `Chuva`, `Calor`), `EstadoGramado` (`Bom`, `Pesado`) e `AltitudeMetros` (La Paz 3.640 m, Quito 2.850 m, Bogotá 2.640 m). `ClimaEAltitude.ParaPartida` gera as condições deterministicamente por UF/estádio e seed. No `MotorDePartida`, calor (`+8%`) e gramado pesado (`+4%`) aumentam o desgaste; altitude ≥ 2.500 m reduz o rendimento do visitante (`-4%`) e aumenta seu desgaste (`+25%`). Quando há condição especial, `AoVivo.tsx` exibe o resumo em 1 linha abaixo do placar.
 - **Consequência:** 100% determinístico, retrocompatível (`CondicoesPartida.Padrao` mantém os testes existentes e a calibração), coberto por `CondicoesPartidaTestes`.
+
+### D-057 · Série C e Série D oficiais + Libertadores e Sul-Americana de 32 clubes (2026-11-30)
+- **Contexto:** substituir formatos genéricos pelas regras oficiais da CBF e CONMEBOL (temporada 2026 real e sorteios dinâmicos a partir de 2027).
+- **Decisão:** Série C em 19 rodadas + 2 quadrangulares + Final; Série D em 2 grupos de 10 + Quartas valendo acesso + Semifinal + Final; Libertadores e Sul-Americana com 32 clubes (8 grupos A–H), 77 clubes sul-americanos com cores/altitudes reais, grupos reais de 2026 e sorteio por 4 potes com trava de país em 2027+; pré-Libertadores com queda para Sul-Americana; auto-skip de datas vazias de estaduais/outras divisões.
+- **Consequência:** competições fiéis ao calendário real sem rodadas ociosas para o jogador.
+
+### D-058 · Placar ao vivo com autor do gol e sons retrô opcionais (2026-11-30)
+- **Contexto:** enriquecer a mesa verde-gramado do modo ao vivo com feedback sonoro e visual imediato.
+- **Decisão:** `PlacarAoVivoDto.UltimoGol` exibe o autor e o minuto/tempo do último gol em cada linha da rodada; `web/src/sons.ts` sintetiza apito e gol via Web Audio API sem arquivos externos, com botão de mudo persistido em `localStorage`.
+- **Consequência:** zero assets binários novos e experiência nostálgica completa.
+
+### D-059 · Supercopa Rei, Recopa Sul-Americana e Mundial de Clubes (2026-11-30)
+- **Contexto:** recompensar campeões da temporada com finais únicas especiais e premiação.
+- **Decisão:** `TorneiosEspeciais` adiciona Supercopa Rei (R$ 10 mi), Recopa Sul-Americana (R$ 12 mi) e Mundial de Clubes (R$ 30 mi contra gigantes europeus), disparados em 2026 para Flamengo/Corinthians e dinamicamente a cada virada de temporada, jogáveis direto no painel Início com registro no histórico de títulos.
+- **Consequência:** fecha o ciclo de taças do calendário brasileiro e internacional.
+
+### D-060 · Empréstimo bancário e empréstimo de jovens no Mercado (2026-11-30)
+- **Contexto:** ampliar opções financeiras e de elenco para clubes de orçamento curto.
+- **Decisão:** Finanças permite empréstimo bancário (15% de juros, 20 parcelas automáticas por rodada, quitação antecipada, persistido no save); Mercado permite trazer jogadores ≤ 23 anos por empréstimo de 1 temporada pagando 50% do salário e sem taxa de transferência.
+- **Consequência:** mais estratégia de gestão sem quebrar o equilíbrio econômico da calibração.
+
+### D-061 · Editor de clubes/elencos e patches `.json` (2026-11-30)
+- **Contexto:** permitir customização total da base de clubes e compartilhamento de patches pela comunidade.
+- **Decisão:** tela `Editor.tsx` acessível do menu inicial e da seleção de clube, editando em memória os JSONs de `clubes/*.json` (nome, sigla, cores, estádio, caixa, torcida e elenco), com exportação/importação de patches `.json` e validação imediata via `nucleo.carregarDefinicoes`.
+- **Consequência:** editor completo no navegador sem alterar o núcleo C#.
+
+### D-062 · Convite da Seleção Brasileira — Copa América e Copa do Mundo (2026-11-30)
+- **Contexto:** coroamento de carreira para treinadores em destaque na Série A ou campeões de grandes taças.
+- **Decisão:** `SelecaoBrasileira` avalia convite da CBF durante a Série A (G3 a partir da rodada 15) ou no fim da temporada (G4 / campeão da Copa do Brasil ou Libertadores). Ao aceitar, o jogador convoca os 18 melhores atletas do país e disputa Copa do Mundo (anos pares) ou Copa América (anos ímpares) em mata-mata (Quartas, Semifinal e Final) com registro do título no histórico.
+- **Consequência:** progressão máxima de carreira mantendo determinismo pela seed e compatibilidade com saves.
