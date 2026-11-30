@@ -34,6 +34,7 @@ export function AoVivo({ inicial, formacoes, mentalidades, marcacoes, concentrac
   const [erros, setErros] = useState<string[]>([])
   const [sai, setSai] = useState<number | undefined>()
   const [entra, setEntra] = useState<number | undefined>()
+  const [pranchetaAberta, setPranchetaAberta] = useState(false)
   const [ordemBatedores, setOrdemBatedores] = useState<number[] | undefined>()
 
   // Trava síncrona: depois de uma pausa nenhum minuto extra escapa, mesmo que o relógio dispare
@@ -138,6 +139,18 @@ export function AoVivo({ inicial, formacoes, mentalidades, marcacoes, concentrac
                   </button>
                 ))}
               </div>
+              {p && (
+                <button
+                  type="button"
+                  className={`botao ${pranchetaAberta ? '' : 'botao-secundario'}`}
+                  onClick={() => {
+                    setRodando(false)
+                    setPranchetaAberta((a) => !a)
+                  }}
+                >
+                  {pranchetaAberta ? 'Fechar prancheta' : 'Prancheta / Trocas'}
+                </button>
+              )}
               <button type="button" className="botao botao-secundario" onClick={pularParaOFim}>
                 {t.pularParaOFim}
               </button>
@@ -448,6 +461,7 @@ export function AoVivo({ inicial, formacoes, mentalidades, marcacoes, concentrac
           </ol>
         </section>
 
+        {(pranchetaAberta || p.vagasAbertas.length > 0) && (
         <section className="cartao">
           <h2>{t.meuTime}</h2>
 
@@ -572,6 +586,7 @@ export function AoVivo({ inicial, formacoes, mentalidades, marcacoes, concentrac
             </div>
           )}
         </section>
+        )}
       </div>
     </>
   )

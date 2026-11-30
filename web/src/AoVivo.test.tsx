@@ -75,7 +75,7 @@ describe('Rodada ao vivo', () => {
 
   it('substituição, mentalidade e formação vão para o núcleo', async () => {
     const nucleo = await abrirAoVivo()
-    fireEvent.click(screen.getByRole('button', { name: new RegExp(t.pausar) }))
+    fireEvent.click(screen.getByRole('button', { name: 'Prancheta / Trocas' }))
 
     // Nada vem marcado: o botão só libera depois de escolher quem sai e quem entra.
     expect(screen.getByRole('button', { name: t.substituir })).toBeDisabled()
