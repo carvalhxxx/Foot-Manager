@@ -178,7 +178,7 @@ public sealed class Carreira
         {
             var calendario = MinhaCompeticao.Calendario;
             return Temporada.RodadaAtual < calendario.Count
-                ? calendario[Temporada.RodadaAtual].First(j => j.MandanteId == Clube.Id || j.VisitanteId == Clube.Id)
+                ? calendario[Temporada.RodadaAtual].FirstOrDefault(j => j.MandanteId == Clube.Id || j.VisitanteId == Clube.Id)
                 : null;
         }
     }
