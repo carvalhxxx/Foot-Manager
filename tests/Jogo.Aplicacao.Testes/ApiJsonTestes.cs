@@ -72,8 +72,7 @@ public class ApiJsonTestes
     public void Estaduais_JogadosInteiros_TemCampeaoEDepoisRodada1()
     {
         var api = ComCarreira("santos", pularEstaduais: false);
-        var datas = Ok(api.Estado())["estaduais"]!["totalDatas"]!.GetValue<int>();
-        for (var i = 0; i < datas; i++)
+        while (Ok(api.Estado())["estaduais"]!["emAndamento"]!.GetValue<bool>())
         {
             Ok(api.AvancarRodada());
         }
@@ -370,33 +369,26 @@ public class ApiJsonTestes
         Assert.Contains("Não há rodada ao vivo", Falha(api.ConcluirAoVivo()), StringComparison.Ordinal);
     }
 
-    /// <summary>Na rodada do playoff da Série B, um clube da Série A não joga: o ao vivo mostra só os outros jogos.</summary>
+    /// <summary>Ao fim da 38ª rodada da Série A, o playoff da Série B é simulado sozinho e a temporada encerra sem datas vazias.</summary>
     [Fact]
-    public void AoVivo_RodadaSemJogoDoMeuClube_MostraOsOutrosJogos()
+    public void AoVivo_RodadaSemJogoDoMeuClube_AvancaSozinhoAteEncerrar()
     {
         var api = ComCarreira("bahia");
-        while (Ok(api.Estado())["rodadaAtual"]!.GetValue<int>() < 38)
+        while (!Ok(api.Estado())["temporadaEncerrada"]!.GetValue<bool>())
         {
             Ok(api.AvancarRodada());
         }
 
-        var inicio = Ok(api.IniciarAoVivo());
-        Assert.Null(inicio["minhaPartida"]);
-        Assert.Equal("Série B", Assert.Single(inicio["placares"]!.AsArray())!["divisaoNome"]!.GetValue<string>());
-
-        var fim = Ok(api.AvancarAoVivo(200));
-        Assert.True(fim["rodadaEncerrada"]!.GetValue<bool>());
-        var rodada = Ok(api.ConcluirAoVivo());
-        Assert.Null(rodada["minhaPartida"]);
-        Assert.Equal(39, rodada["rodada"]!.GetValue<int>());
+        Assert.Equal(40, Ok(api.Estado())["rodadaAtual"]!.GetValue<int>());
+        Assert.True(Ok(api.Estado())["temporadaEncerrada"]!.GetValue<bool>());
     }
 
-    /// <summary>O mesmo depois de carregar um save feito entre a ida e a volta do playoff.</summary>
+    /// <summary>Salvar e carregar no fim da temporada (depois do playoff da Série B) funciona sem corrupção.</summary>
     [Fact]
     public void AoVivo_DepoisDeCarregarNoMeioDoPlayoff_Funciona()
     {
         var api = ComCarreira("bahia");
-        while (Ok(api.Estado())["rodadaAtual"]!.GetValue<int>() < 39)
+        while (!Ok(api.Estado())["temporadaEncerrada"]!.GetValue<bool>())
         {
             Ok(api.AvancarRodada());
         }
@@ -407,15 +399,9 @@ public class ApiJsonTestes
         Ok(outra.Estado());
         Ok(outra.UltimaRodada());
         Ok(outra.Classificacao("serie-b"));
-        Ok(outra.IniciarAoVivo());
-        Ok(outra.Estado());
-        Ok(outra.Tatica());
-        Ok(outra.AoVivo());
-        Ok(outra.Elenco());
-        Ok(outra.AvancarAoVivo(1));
-        Ok(outra.AvancarAoVivo(200));
-        Assert.Equal(40, Ok(outra.ConcluirAoVivo())["rodada"]!.GetValue<int>());
         Assert.True(Ok(outra.Estado())["temporadaEncerrada"]!.GetValue<bool>());
+        Ok(outra.EncerrarTemporada());
+        Assert.Equal(2027, Ok(outra.Estado())["ano"]!.GetValue<int>());
     }
 
     [Fact]

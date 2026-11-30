@@ -419,6 +419,12 @@ public sealed class Carreira
 
     private RelatorioRodada SimularCopaSeSemMeuClube(RelatorioRodada relatorio)
     {
+        while (Temporada.DataEstadualAtual < Temporada.DatasEstaduais
+               && (ProximoJogoEstadual is null || ProximoJogoEstadual.Value.Data > Temporada.DataEstadualAtual + 1))
+        {
+            Temporada.JogarRodada();
+        }
+
         if (Temporada.CopaPendente is not null && !MeuClubeNaCopaPendente)
         {
             var copa = Temporada.JogarRodada();
@@ -427,6 +433,23 @@ public sealed class Carreira
 
         if (Temporada.ContinentalPendente is not null && !MeuClubeNaContinentalPendente)
         {
+            Temporada.JogarRodada();
+        }
+
+        // Quando o campeonato do meu clube já acabou (ex.: Série C na rodada 27, Série D na 24 ou Série A na 38
+        // enquanto a Série B joga o playoff), avança automaticamente até o próximo jogo do meu clube ou o fim da temporada.
+        while (Temporada.DataEstadualAtual >= Temporada.DatasEstaduais && !Temporada.Encerrada && ProximoJogo is null)
+        {
+            if (Temporada.CopaPendente is not null && MeuClubeNaCopaPendente)
+            {
+                break;
+            }
+
+            if (Temporada.ContinentalPendente is not null && MeuClubeNaContinentalPendente)
+            {
+                break;
+            }
+
             Temporada.JogarRodada();
         }
 
