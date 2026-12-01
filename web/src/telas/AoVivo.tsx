@@ -181,9 +181,17 @@ export function AoVivo({ inicial, formacoes, mentalidades, marcacoes, concentrac
     return () => window.removeEventListener('keydown', aoTeclar)
   }, [fecharPrancheta, pranchetaAberta])
 
+  const exigeSubstituicaoLesao = Boolean(
+    dados.minhaPartida &&
+      !dados.minhaPartida.encerrada &&
+      dados.minhaPartida.vagasAbertas.length > 0 &&
+      dados.minhaPartida.substituicoesRestantes > 0 &&
+      dados.minhaPartida.reservas.length > 0,
+  )
+
   const modalAberto =
     pranchetaAberta ||
-    Boolean(dados.minhaPartida && dados.minhaPartida.vagasAbertas.length > 0) ||
+    exigeSubstituicaoLesao ||
     Boolean(dados.minhaPartida?.penaltis?.aguardandoOrdem)
 
   // Trava a rolagem da tela de trás no celular enquanto o modal estiver aberto.
@@ -201,11 +209,30 @@ export function AoVivo({ inicial, formacoes, mentalidades, marcacoes, concentrac
 
   const pularParaOFim = () => {
     pausar()
-    let r = avancar(300)
-    // Pular ignora as pausas: o jogador escolheu não acompanhar.
-    while (r.ok && !r.dados.rodadaEncerrada) {
+    let r: Resposta<AoVivoDto> = { ok: true, dados }
+    let seguranca = 0
+    // Pular substitui lesionados automaticamente e confirma pênaltis para nunca travar o jogador.
+    while (r.ok && !r.dados.rodadaEncerrada && seguranca < 40) {
+      seguranca++
+      const mp = r.dados.minhaPartida
+      if (mp && !mp.encerrada && mp.vagasAbertas.length > 0 && mp.substituicoesRestantes > 0 && mp.reservas.length > 0) {
+        const vaga = mp.vagasAbertas[0]
+        const melhorReserva =
+          [...mp.reservas].sort((a, b) => {
+            const aMesma = a.posicao === vaga.posicao ? 1 : 0
+            const bMesma = b.posicao === vaga.posicao ? 1 : 0
+            return bMesma - aMesma || b.forca - a.forca
+          })[0]
+        r = decidir({ tipo: 'substituicao', saiId: vaga.jogadorId, entraId: melhorReserva.id })
+        continue
+      }
+      if (mp?.penaltis?.aguardandoOrdem) {
+        r = decidir({ tipo: 'ordemPenaltis', batedores: mp.penaltis.ordemMeusBatedores })
+        continue
+      }
       r = avancar(300)
     }
+    setPranchetaAberta(false)
     aplicar(r, false)
     setAviso(undefined)
   }
@@ -594,14 +621,14 @@ export function AoVivo({ inicial, formacoes, mentalidades, marcacoes, concentrac
           </ol>
         </section>
 
-        {(pranchetaAberta || p.vagasAbertas.length > 0) && (
+        {(pranchetaAberta || exigeSubstituicaoLesao) && (
         <div
           className="modal-fundo modal-fundo-prancheta"
           role="dialog"
           aria-modal="true"
           aria-label={t.meuTime}
           onClick={(e) => {
-            if (e.target === e.currentTarget && p.vagasAbertas.length === 0) {
+            if (e.target === e.currentTarget && !exigeSubstituicaoLesao) {
               fecharPrancheta()
             }
           }}
@@ -613,13 +640,13 @@ export function AoVivo({ inicial, formacoes, mentalidades, marcacoes, concentrac
               type="button"
               className="botao"
               onClick={fecharPrancheta}
-              disabled={p.vagasAbertas.length > 0}
+              disabled={exigeSubstituicaoLesao}
             >
               ✕ Voltar ao jogo
             </button>
           </div>
           <div className="modal-corpo-rolavel">
-          {p.vagasAbertas.length > 0 && (
+          {exigeSubstituicaoLesao && (
             <p className="aviso-destaque" role="status">
               Faça a substituição do jogador lesionado abaixo para voltar ao jogo.
             </p>
@@ -751,7 +778,7 @@ export function AoVivo({ inicial, formacoes, mentalidades, marcacoes, concentrac
             </div>
           )}
 
-          {p.vagasAbertas.length === 0 && (
+          {!exigeSubstituicaoLesao && (
             <div className="modal-rodape-acoes">
               <button type="button" className="botao botao-grande" onClick={fecharPrancheta}>
                 Voltar ao jogo
