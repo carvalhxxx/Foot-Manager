@@ -11,8 +11,8 @@ type Velocidade = 'normal' | 'rapida' | 'turbo'
 /** Milissegundos entre um minuto de jogo e o seguinte. */
 const INTERVALO_POR_VELOCIDADE: Record<Velocidade, number> = { normal: 700, rapida: 250, turbo: 60 }
 
-/** Ritmo mais dramático para cobranças de pênalti lance a lance. */
-const INTERVALO_PENALTIS: Record<Velocidade, number> = { normal: 1850, rapida: 950, turbo: 450 }
+/** Ritmo dramático fixo para cobranças de pênalti lance a lance (não acelera com 3×/10×). */
+const INTERVALO_PENALTI_MS = 1900
 
 const DESCRICOES_PENALTI_GOL = [
   'bate firme no ângulo — GOLAÇO!',
@@ -47,10 +47,6 @@ interface Props {
   avancar: (minutos: number) => Resposta<AoVivoDto>
   decidir: (decisao: Decisao) => Resposta<AoVivoDto>
   aoConcluir: () => void
-}
-
-function elementoEditavel(alvo: EventTarget | null): boolean {
-  return alvo instanceof HTMLElement && ['INPUT', 'SELECT', 'TEXTAREA', 'BUTTON'].includes(alvo.tagName)
 }
 
 export function AoVivo({ inicial, formacoes, mentalidades, marcacoes, concentracoes, avancar, decidir, aoConcluir }: Props) {
@@ -122,25 +118,41 @@ export function AoVivo({ inicial, formacoes, mentalidades, marcacoes, concentrac
       pausar()
       return
     }
-    setErros([])
-    setDados(r.dados)
-    if (aoPausar && r.dados.pausa) {
-      pausar()
-      setAviso(t.pausas[r.dados.pausa])
+    let atual: Resposta<AoVivoDto> = r
+    // Quando a partida do seu time já terminou (inclusive pênaltis), finaliza os outros jogos da rodada na hora
+    // para ir direto ao botão "Ver resumo da rodada", sem pedir "Continuar" de novo.
+    while (atual.ok && atual.dados.minhaPartida?.encerrada && !atual.dados.rodadaEncerrada) {
+      atual = avancar(300)
     }
-  }, [pausar, t.pausas])
+    if (!atual.ok) {
+      setErros(descreverErros(atual.erros))
+      pausar()
+      return
+    }
+    setErros([])
+    setDados(atual.dados)
+    const precisaIntervencao =
+      Boolean(atual.dados.minhaPartida && atual.dados.minhaPartida.vagasAbertas.length > 0) ||
+      Boolean(atual.dados.minhaPartida?.penaltis?.aguardandoOrdem)
+    if (aoPausar && precisaIntervencao) {
+      pausar()
+      if (atual.dados.pausa) {
+        setAviso(t.pausas[atual.dados.pausa])
+      }
+    }
+  }, [avancar, pausar, t.pausas])
 
   const emPenaltis = Boolean(
     dados.minhaPartida?.penaltis && !dados.minhaPartida.penaltis.aguardandoOrdem && !dados.minhaPartida.penaltis.encerrada,
   )
 
-  // O relógio: um minuto de jogo (ou uma cobrança de pênalti) a cada intervalo, enquanto estiver rodando.
+  // O relógio: um minuto de jogo (ou uma cobrança de pênalti no ritmo dramático fixo) a cada intervalo.
   useEffect(() => {
     if (!rodando || dados.rodadaEncerrada) {
       return
     }
     pausadoRef.current = false
-    const intervalo = emPenaltis ? INTERVALO_PENALTIS[velocidade] : INTERVALO_POR_VELOCIDADE[velocidade]
+    const intervalo = emPenaltis ? INTERVALO_PENALTI_MS : INTERVALO_POR_VELOCIDADE[velocidade]
     const id = setInterval(() => {
       if (!pausadoRef.current) {
         aplicar(avancar(1), true)
@@ -149,33 +161,24 @@ export function AoVivo({ inicial, formacoes, mentalidades, marcacoes, concentrac
     return () => clearInterval(id)
   }, [rodando, velocidade, emPenaltis, dados.rodadaEncerrada, avancar, aplicar])
 
-  const alternar = useCallback(() => {
-    if (dados.rodadaEncerrada) {
-      return
-    }
+  const fecharPrancheta = useCallback(() => {
+    setPranchetaAberta(false)
     setAviso(undefined)
-    if (rodando) {
-      pausar()
-    } else {
+    if (!dados.rodadaEncerrada) {
       setRodando(true)
     }
-  }, [dados.rodadaEncerrada, pausar, rodando])
+  }, [dados.rodadaEncerrada])
 
-  // Espaço pausa/continua; Escape fecha a prancheta.
+  // Escape fecha a prancheta e retoma o jogo.
   useEffect(() => {
     const aoTeclar = (e: KeyboardEvent) => {
       if (e.code === 'Escape' && pranchetaAberta) {
-        setPranchetaAberta(false)
-        return
-      }
-      if (e.code === 'Space' && !elementoEditavel(e.target)) {
-        e.preventDefault()
-        alternar()
+        fecharPrancheta()
       }
     }
     window.addEventListener('keydown', aoTeclar)
     return () => window.removeEventListener('keydown', aoTeclar)
-  }, [alternar, pranchetaAberta])
+  }, [fecharPrancheta, pranchetaAberta])
 
   const modalAberto =
     pranchetaAberta ||
@@ -219,10 +222,6 @@ export function AoVivo({ inicial, formacoes, mentalidades, marcacoes, concentrac
             </button>
           ) : (
             <>
-              <button type="button" className="botao" onClick={alternar}>
-                {rodando ? `⏸ ${t.pausar}` : `▶ ${t.continuar}`}
-                <kbd>{textos.avancar.atalho}</kbd>
-              </button>
               <div className="mentalidades" role="group" aria-label={t.velocidade}>
                 {(Object.keys(INTERVALO_POR_VELOCIDADE) as Velocidade[]).map((v) => (
                   <button
@@ -239,13 +238,13 @@ export function AoVivo({ inicial, formacoes, mentalidades, marcacoes, concentrac
               {p && (
                 <button
                   type="button"
-                  className={`botao ${pranchetaAberta ? '' : 'botao-secundario'}`}
+                  className="botao"
                   onClick={() => {
-                    setRodando(false)
-                    setPranchetaAberta((a) => !a)
+                    pausar()
+                    setPranchetaAberta(true)
                   }}
                 >
-                  {pranchetaAberta ? 'Fechar prancheta' : 'Prancheta / Trocas'}
+                  Prancheta / Trocas
                 </button>
               )}
               <button
@@ -590,7 +589,7 @@ export function AoVivo({ inicial, formacoes, mentalidades, marcacoes, concentrac
           aria-label={t.meuTime}
           onClick={(e) => {
             if (e.target === e.currentTarget && p.vagasAbertas.length === 0) {
-              setPranchetaAberta(false)
+              fecharPrancheta()
             }
           }}
         >
@@ -600,7 +599,7 @@ export function AoVivo({ inicial, formacoes, mentalidades, marcacoes, concentrac
             <button
               type="button"
               className="botao"
-              onClick={() => setPranchetaAberta(false)}
+              onClick={fecharPrancheta}
               disabled={p.vagasAbertas.length > 0}
             >
               ✕ Voltar ao jogo
@@ -723,9 +722,14 @@ export function AoVivo({ inicial, formacoes, mentalidades, marcacoes, concentrac
                 className="botao"
                 disabled={saiEscolhido === undefined || entraEscolhido === undefined}
                 onClick={() => {
+                  const tinhaVaga = p.vagasAbertas.length > 0
                   enviar({ tipo: 'substituicao', saiId: saiEscolhido!, entraId: entraEscolhido! })
                   setSai(undefined)
                   setEntra(undefined)
+                  if (tinhaVaga && !pranchetaAberta) {
+                    setAviso(undefined)
+                    setRodando(true)
+                  }
                 }}
               >
                 {t.substituir}
@@ -736,7 +740,7 @@ export function AoVivo({ inicial, formacoes, mentalidades, marcacoes, concentrac
 
           {p.vagasAbertas.length === 0 && (
             <div className="modal-rodape-acoes">
-              <button type="button" className="botao botao-grande" onClick={() => setPranchetaAberta(false)}>
+              <button type="button" className="botao botao-grande" onClick={fecharPrancheta}>
                 Voltar ao jogo
               </button>
             </div>

@@ -7,7 +7,7 @@ import { textos } from './textos'
 
 const t = textos.aoVivo
 
-/** Entra no jogo e abre a rodada ao vivo (com relógio falso, para controlar os minutos). */
+/** Entra no jogo, passa pela tática pré-jogo e inicia a rodada ao vivo (com relógio falso). */
 async function abrirAoVivo() {
   const nucleo = criarNucleoFalso()
   const resultado: ResultadoInicio = { ok: true, nucleo, mundo }
@@ -15,6 +15,7 @@ async function abrirAoVivo() {
   await act(async () => {})
   fireEvent.click(screen.getByRole('button', { name: textos.escolher.comecar('Pampa Sport Club') }))
   fireEvent.click(screen.getByRole('button', { name: new RegExp(textos.avancar.rodada) }))
+  fireEvent.click(screen.getByRole('button', { name: '▶ Iniciar partida' }))
   return nucleo
 }
 
@@ -46,29 +47,24 @@ describe('Rodada ao vivo', () => {
     expect(screen.queryByRole('button', { name: textos.menu.elenco })).not.toBeInTheDocument()
   })
 
-  it('pausa sozinho no intervalo, avisa e continua quando o jogador quiser', async () => {
+  it('não pausa sozinho no intervalo e segue rodando direto', async () => {
     const nucleo = await abrirAoVivo()
 
-    passarMinutos(60)
+    passarMinutos(50)
 
-    expect(screen.getByTestId('relogio')).toHaveTextContent(t.intervalo)
-    expect(screen.getByRole('status')).toHaveTextContent(t.pausas.intervalo)
-    expect(nucleo.avancarAoVivo).toHaveBeenCalledTimes(45)
-
-    fireEvent.click(screen.getByRole('button', { name: new RegExp(t.continuar) }))
-    passarMinutos(2)
-    expect(screen.getByTestId('relogio')).toHaveTextContent("47'")
+    expect(screen.getByTestId('relogio')).toHaveTextContent("50'")
+    expect(nucleo.avancarAoVivo).toHaveBeenCalledTimes(50)
   })
 
-  it('a barra de espaço pausa e continua', async () => {
+  it('pausa apenas ao abrir a prancheta e retoma automaticamente ao voltar ao jogo', async () => {
     const nucleo = await abrirAoVivo()
     passarMinutos(3)
 
-    fireEvent.keyDown(window, { code: 'Space' })
+    fireEvent.click(screen.getByRole('button', { name: 'Prancheta / Trocas' }))
     passarMinutos(10)
     expect(nucleo.avancarAoVivo).toHaveBeenCalledTimes(3)
 
-    fireEvent.keyDown(window, { code: 'Space' })
+    fireEvent.click(screen.getByRole('button', { name: '✕ Voltar ao jogo' }))
     passarMinutos(2)
     expect(nucleo.avancarAoVivo).toHaveBeenCalledTimes(5)
   })

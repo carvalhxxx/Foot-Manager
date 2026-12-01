@@ -22,7 +22,6 @@ type Tela = 'inicio' | 'elenco' | 'tatica' | 'partida' | 'classificacao' | 'cale
 const MENU: { tela: Tela; rotulo: string }[] = [
   { tela: 'inicio', rotulo: 'Início' },
   { tela: 'elenco', rotulo: textos.menu.elenco },
-  { tela: 'tatica', rotulo: textos.menu.tatica },
   { tela: 'partida', rotulo: textos.menu.partida },
   { tela: 'classificacao', rotulo: textos.menu.classificacao },
   { tela: 'calendario', rotulo: textos.menu.calendario },
@@ -111,7 +110,13 @@ export function JogoEmAndamento({ nucleo, mundo, botaoTema, slotId, armazenament
     }
   }
 
-  /** Ação principal: jogar a rodada ao vivo (ou voltar a ela), ou encerrar a temporada. */
+  const iniciarPartidaAoVivo = useCallback(() => {
+    dados(nucleo.iniciarAoVivo())
+    setTela('aoVivo')
+    setVersao((v) => v + 1)
+  }, [nucleo])
+
+  /** Ação principal: abre a tática pré-jogo antes de entrar ao vivo (ou volta ao jogo em andamento), ou encerra a temporada. */
   const acaoPrincipal = useCallback(() => {
     if (simulando) {
       return
@@ -124,10 +129,13 @@ export function JogoEmAndamento({ nucleo, mundo, botaoTema, slotId, armazenament
       return
     }
 
-    dados(nucleo.iniciarAoVivo())
-    setTela('aoVivo')
-    setVersao((v) => v + 1)
-  }, [estado.temporadaEncerrada, nucleo, simulando])
+    if (estado.rodadaAoVivo) {
+      iniciarPartidaAoVivo()
+      return
+    }
+
+    setTela('tatica')
+  }, [estado.rodadaAoVivo, estado.temporadaEncerrada, iniciarPartidaAoVivo, nucleo, simulando])
 
   const simularRapido = () => {
     // Deixa a tela mostrar "Simulando…" antes de o WebAssembly ocupar a thread.
@@ -306,8 +314,12 @@ export function JogoEmAndamento({ nucleo, mundo, botaoTema, slotId, armazenament
             tatica={dados(nucleo.tatica())}
             jogadores={dados(nucleo.elenco())}
             erros={errosTatica}
+            corPrimaria={estado.clube.corPrimaria}
+            corSecundaria={estado.clube.corSecundaria}
             aoMudar={mudarTatica}
             aoUsarAutomatica={usarAutomatica}
+            aoIniciarPartida={iniciarPartidaAoVivo}
+            aoVoltar={() => setTela('inicio')}
           />
         )
       case 'partida':

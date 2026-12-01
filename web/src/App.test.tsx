@@ -88,10 +88,11 @@ describe('App', () => {
     expect(screen.getByText(textos.inicio.contratosAcabando(2))).toBeInTheDocument()
   })
 
-  it('a barra de espaço abre a rodada ao vivo', async () => {
+  it('a barra de espaço abre a tática pré-jogo e iniciar partida entra ao vivo', async () => {
     const nucleo = await entrarNoJogo()
 
     await userEvent.keyboard(' ')
+    await userEvent.click(screen.getByRole('button', { name: '▶ Iniciar partida' }))
 
     expect(nucleo.iniciarAoVivo).toHaveBeenCalledTimes(1)
     expect(screen.getByTestId('relogio')).toHaveTextContent("0'")
@@ -108,7 +109,7 @@ describe('App', () => {
 
   it('tática: trocar a mentalidade envia ao núcleo', async () => {
     const nucleo = await entrarNoJogo()
-    await userEvent.click(screen.getByRole('button', { name: textos.menu.tatica }))
+    await userEvent.click(screen.getByRole('button', { name: new RegExp(textos.avancar.rodada) }))
 
     await userEvent.click(screen.getByRole('button', { name: textos.tatica.mentalidades.Ofensiva }))
 
@@ -118,7 +119,7 @@ describe('App', () => {
 
   it('tática: tocar num titular e depois em outro jogador troca os dois', async () => {
     const nucleo = await entrarNoJogo()
-    await userEvent.click(screen.getByRole('button', { name: textos.menu.tatica }))
+    await userEvent.click(screen.getByRole('button', { name: new RegExp(textos.avancar.rodada) }))
     const t = textos.tatica
 
     const titular = screen.getByRole('button', { name: new RegExp(`^${'Titular 1'}, titular`) })
@@ -136,7 +137,7 @@ describe('App', () => {
 
   it('tática: depois de soltar o arrasto, o nome não fica flutuando', async () => {
     await entrarNoJogo()
-    await userEvent.click(screen.getByRole('button', { name: textos.menu.tatica }))
+    await userEvent.click(screen.getByRole('button', { name: new RegExp(textos.avancar.rodada) }))
     const peca = screen.getByRole('button', { name: /^Titular 1, titular/ })
 
     fireEvent.pointerDown(peca, { clientX: 10, clientY: 10 })
@@ -150,7 +151,7 @@ describe('App', () => {
 
   it('tática: marcação, concentração, capitão e cobrador vão para o núcleo', async () => {
     const nucleo = await entrarNoJogo()
-    await userEvent.click(screen.getByRole('button', { name: textos.menu.tatica }))
+    await userEvent.click(screen.getByRole('button', { name: new RegExp(textos.avancar.rodada) }))
     const t = textos.tatica
 
     await userEvent.click(screen.getByRole('button', { name: t.marcacoes.Forte }))
@@ -175,7 +176,7 @@ describe('App', () => {
   it('tática: erro do núcleo aparece na tela', async () => {
     const nucleo = await entrarNoJogo()
     nucleo.definirTatica.mockReturnValueOnce({ ok: false, erros: [{ arquivo: '', local: '', mensagem: 'Escale exatamente 11 titulares.' }] })
-    await userEvent.click(screen.getByRole('button', { name: textos.menu.tatica }))
+    await userEvent.click(screen.getByRole('button', { name: new RegExp(textos.avancar.rodada) }))
 
     await userEvent.selectOptions(screen.getByLabelText(textos.tatica.formacao), '4-3-3')
 

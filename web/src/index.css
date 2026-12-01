@@ -1264,47 +1264,67 @@ select {
 .peca-camisa {
   display: grid;
   place-items: center;
-  width: 38px;
-  height: 38px;
-  border-radius: 50%;
-  background: var(--destaque);
-  color: var(--destaque-texto);
-  font-weight: 700;
-  border: 2px solid #fff;
-  box-shadow: 0 2px 6px rgb(0 0 0 / 0.35);
+  width: 46px;
+  height: 42px;
+  background: transparent;
+  border: none;
+  filter: drop-shadow(0 2px 4px rgb(0 0 0 / 0.55));
+}
+
+.camisa-svg {
+  width: 46px;
+  height: 42px;
+  display: block;
 }
 
 .peca-nome {
-  font-size: 0.8rem;
-  font-weight: 600;
+  font-size: 0.78rem;
+  font-weight: 700;
   line-height: 1.1;
   max-width: 100%;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  text-shadow: 0 1px 2px rgb(0 0 0 / 0.8);
+  color: #ffffff;
+  text-shadow: 0 1px 3px rgb(0 0 0 / 0.9);
 }
 
 .peca-posicao {
-  font-size: 0.68rem;
-  opacity: 0.9;
-  text-shadow: 0 1px 2px rgb(0 0 0 / 0.8);
+  font-size: 0.66rem;
+  font-weight: 700;
+  color: #e6f4ea;
+  text-shadow: 0 1px 2px rgb(0 0 0 / 0.9);
+}
+
+.peca-energia {
+  width: 40px;
+  height: 5px;
+  border-radius: 999px;
+  background: rgb(0 0 0 / 0.55);
+  border: 1px solid rgb(255 255 255 / 0.35);
+  overflow: hidden;
+  margin-top: 1px;
+}
+
+.peca-energia-barra {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
 }
 
 .peca-improvisada .peca-camisa {
-  background: #f0b429;
-  color: #3d2a00;
+  filter: drop-shadow(0 0 4px rgb(245 196 0 / 0.85));
 }
 
 .peca-fora .peca-camisa {
-  background: var(--perigo);
-  color: #fff;
+  filter: drop-shadow(0 0 4px rgb(239 68 68 / 0.85));
 }
 
 .peca[aria-pressed='true'] .peca-camisa,
 .linha-jogador[aria-pressed='true'] {
   outline: 3px solid #ffd84d;
   outline-offset: 2px;
+  border-radius: 8px;
 }
 
 .peca-arrastada {

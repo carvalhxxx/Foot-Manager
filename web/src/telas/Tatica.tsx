@@ -7,9 +7,57 @@ interface Props {
   tatica: TaticaDto
   jogadores: Jogador[]
   erros: string[]
+  corPrimaria?: string
+  corSecundaria?: string
   /** Envia a tática nova; o núcleo valida e devolve as forças na posição. */
   aoMudar: (definicao: DefinicaoTatica) => void
   aoUsarAutomatica: () => void
+  /** Quando aberta antes da partida, permite iniciar o jogo ao vivo direto daqui. */
+  aoIniciarPartida?: () => void
+  aoVoltar?: () => void
+}
+
+function corContraste(hex: string): string {
+  if (!hex.startsWith('#') || hex.length < 7) return '#ffffff'
+  const r = Number.parseInt(hex.slice(1, 3), 16)
+  const g = Number.parseInt(hex.slice(3, 5), 16)
+  const b = Number.parseInt(hex.slice(5, 7), 16)
+  return 0.299 * r + 0.587 * g + 0.114 * b > 165 ? '#111111' : '#ffffff'
+}
+
+function IconeCamisa({
+  corFundo,
+  corDetalhe,
+  forca,
+}: {
+  corFundo: string
+  corDetalhe: string
+  forca: number
+}) {
+  const corTexto = corContraste(corFundo)
+  return (
+    <svg className="camisa-svg" viewBox="0 0 48 44" aria-hidden="true">
+      <path
+        d="M15 4 L20 2 C22 5 26 5 28 2 L33 4 L45 13 L40 22 L35 19 L35 41 L13 41 L13 19 L8 22 L3 13 Z"
+        fill={corFundo}
+        stroke={corDetalhe}
+        strokeWidth="2.4"
+        strokeLinejoin="round"
+      />
+      <path d="M19 3 C21 8 27 8 29 3" fill="none" stroke={corDetalhe} strokeWidth="2.2" />
+      <text
+        x="24"
+        y="28"
+        textAnchor="middle"
+        fill={corTexto}
+        fontSize="14"
+        fontWeight="800"
+        fontFamily="system-ui, sans-serif"
+      >
+        {forca}
+      </text>
+    </svg>
+  )
 }
 
 const MAXIMO_RESERVAS = 7
@@ -34,7 +82,17 @@ function apelido(nome: string): string {
   return partes.length > 1 ? partes[partes.length - 1] : nome
 }
 
-export function Tatica({ tatica, jogadores, erros, aoMudar, aoUsarAutomatica }: Props) {
+export function Tatica({
+  tatica,
+  jogadores,
+  erros,
+  corPrimaria = '#166534',
+  corSecundaria = '#ffffff',
+  aoMudar,
+  aoUsarAutomatica,
+  aoIniciarPartida,
+  aoVoltar,
+}: Props) {
   const t = textos.tatica
   const porId = new Map(jogadores.map((j) => [j.id, j]))
   const titulares = tatica.titulares.map((x) => x.jogadorId)
@@ -150,10 +208,22 @@ export function Tatica({ tatica, jogadores, erros, aoMudar, aoUsarAutomatica }: 
   return (
     <>
       <header className="cabecalho cabecalho-acoes">
-        <h1>{t.titulo}</h1>
-        <button type="button" className="botao botao-secundario" onClick={aoUsarAutomatica}>
-          {t.automatica}
-        </button>
+        <h1>{aoIniciarPartida ? 'Escalação e Tática · Pré-jogo' : t.titulo}</h1>
+        <div className="acoes-rodada">
+          {aoVoltar && (
+            <button type="button" className="botao botao-secundario" onClick={aoVoltar}>
+              Voltar
+            </button>
+          )}
+          <button type="button" className="botao botao-secundario" onClick={aoUsarAutomatica}>
+            {t.automatica}
+          </button>
+          {aoIniciarPartida && (
+            <button type="button" className="botao botao-grande" onClick={aoIniciarPartida}>
+              ▶ Iniciar partida
+            </button>
+          )}
+        </div>
       </header>
 
       {erros.length > 0 && (
@@ -268,7 +338,23 @@ export function Tatica({ tatica, jogadores, erros, aoMudar, aoUsarAutomatica }: 
           {tatica.titulares.map((titular, i) => {
             const jogador = porId.get(titular.jogadorId)
             const nome = jogador?.nome ?? '?'
-            const classes = ['peca', titular.improvisado ? 'peca-improvisada' : '', jogador && !jogador.disponivel ? 'peca-fora' : '']
+            const condicao = jogador?.condicao ?? 100
+            const indisponivel = Boolean(jogador && !jogador.disponivel)
+            const ehGoleiro = titular.posicao === 'GOL'
+            const fundoCamisa = indisponivel
+              ? '#c0392b'
+              : ehGoleiro
+                ? '#f5c400'
+                : corPrimaria
+            const detalheCamisa = indisponivel
+              ? '#ffffff'
+              : titular.improvisado
+                ? '#ffd84d'
+                : ehGoleiro
+                  ? '#111111'
+                  : corSecundaria
+            const corEnergia = condicao >= 75 ? '#22c55e' : condicao >= 55 ? '#f59e0b' : '#ef4444'
+            const classes = ['peca', titular.improvisado ? 'peca-improvisada' : '', indisponivel ? 'peca-fora' : '']
             return (
               <button
                 key={`${titular.posicao}-${i}`}
@@ -279,7 +365,7 @@ export function Tatica({ tatica, jogadores, erros, aoMudar, aoUsarAutomatica }: 
                 {...propsDe({ tipo: 'titular', indice: i }, nome)}
               >
                 <span className="peca-camisa" title={t.forcaNaPosicao}>
-                  {titular.forcaNaPosicao}
+                  <IconeCamisa corFundo={fundoCamisa} corDetalhe={detalheCamisa} forca={titular.forcaNaPosicao} />
                   {titular.jogadorId === tatica.capitaoEfetivo && (
                     <span className="selo-peca selo-capitao" title={t.seloCapitao}>
                       C
@@ -295,7 +381,10 @@ export function Tatica({ tatica, jogadores, erros, aoMudar, aoUsarAutomatica }: 
                 <span className="peca-posicao">
                   {titular.posicao}
                   {titular.improvisado && ` · ${t.improvisado}`}
-                  {jogador && !jogador.disponivel && ' ✖'}
+                  {indisponivel && ' ✖'}
+                </span>
+                <span className="peca-energia" title={`Energia: ${condicao}%`}>
+                  <span className="peca-energia-barra" style={{ width: `${condicao}%`, backgroundColor: corEnergia }} />
                 </span>
               </button>
             )
