@@ -1353,6 +1353,55 @@ select {
   gap: 4px;
 }
 
+.grade-camisas {
+  grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+  gap: 8px;
+}
+
+.peca-cartao {
+  width: 100%;
+  min-height: 92px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: 6px 4px;
+  border-radius: 8px;
+  border: 1px solid var(--borda);
+  background: var(--superficie-2);
+  color: var(--texto);
+  font: inherit;
+  cursor: grab;
+  touch-action: none;
+}
+
+.peca-cartao[aria-pressed='true'] {
+  outline: 3px solid #ffd84d;
+  outline-offset: 1px;
+}
+
+.peca-cartao-nome {
+  font-size: 0.75rem;
+  font-weight: 700;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.peca-cartao-posicao {
+  font-size: 0.66rem;
+  font-weight: 600;
+  color: var(--texto-suave);
+}
+
+.peca-vaga-texto {
+  font-size: 0.72rem;
+  text-align: center;
+  color: var(--texto-suave);
+}
+
 .linha-jogador {
   display: flex;
   align-items: center;

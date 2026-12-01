@@ -47,13 +47,18 @@ describe('Rodada ao vivo', () => {
     expect(screen.queryByRole('button', { name: textos.menu.elenco })).not.toBeInTheDocument()
   })
 
-  it('não pausa sozinho no intervalo e segue rodando direto', async () => {
+  it('pausa no intervalo, avisa e continua ao clicar em Começar 2º tempo', async () => {
     const nucleo = await abrirAoVivo()
 
-    passarMinutos(50)
+    passarMinutos(60)
 
-    expect(screen.getByTestId('relogio')).toHaveTextContent("50'")
-    expect(nucleo.avancarAoVivo).toHaveBeenCalledTimes(50)
+    expect(screen.getByTestId('relogio')).toHaveTextContent(t.intervalo)
+    expect(screen.getByRole('status')).toHaveTextContent(t.pausas.intervalo)
+    expect(nucleo.avancarAoVivo).toHaveBeenCalledTimes(45)
+
+    fireEvent.click(screen.getByRole('button', { name: '▶ Começar 2º tempo' }))
+    passarMinutos(2)
+    expect(screen.getByTestId('relogio')).toHaveTextContent("47'")
   })
 
   it('pausa apenas ao abrir a prancheta e retoma automaticamente ao voltar ao jogo', async () => {

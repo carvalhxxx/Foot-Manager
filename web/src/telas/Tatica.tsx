@@ -421,28 +421,50 @@ export function Tatica({
 
           <section className="cartao">
             <h2>{t.reservas}</h2>
-            <ul className="lista-banco">
+            <ul className="lista-banco grade-camisas">
               {vagasNoBanco.map((id, i) => {
                 const jogador = id === undefined ? undefined : porId.get(id)
                 const local: Local = { tipo: 'reserva', indice: i }
-                return (
-                  <li key={i}>
-                    {jogador ? (
+                if (!jogador) {
+                  return (
+                    <li key={i}>
                       <button
                         type="button"
-                        className={`linha-jogador ${jogador.disponivel ? '' : 'linha-indisponivel'}`}
-                        aria-label={t.noBanco(jogador.nome)}
-                        {...propsDe(local, jogador.nome)}
+                        className="peca-cartao vaga-vazia"
+                        aria-label={t.vagaNoBanco(i + 1)}
+                        {...propsDe(local, undefined)}
                       >
-                        <span className="sigla-posicao">{jogador.posicao}</span>
-                        <span className="linha-jogador-nome">{jogador.nome}</span>
-                        <strong>{jogador.forca}</strong>
+                        <span className="peca-vaga-texto">{t.vagaNoBanco(i + 1)}</span>
                       </button>
-                    ) : (
-                      <button type="button" className="linha-jogador vaga-vazia" aria-label={t.vagaNoBanco(i + 1)} {...propsDe(local, undefined)}>
-                        {t.vagaNoBanco(i + 1)}
-                      </button>
-                    )}
+                    </li>
+                  )
+                }
+                const ehGoleiro = jogador.posicao === 'GOL'
+                const fundo = !jogador.disponivel ? '#c0392b' : ehGoleiro ? '#f5c400' : corPrimaria
+                const detalhe = !jogador.disponivel ? '#ffffff' : ehGoleiro ? '#111111' : corSecundaria
+                const corEnergia = jogador.condicao >= 75 ? '#22c55e' : jogador.condicao >= 55 ? '#f59e0b' : '#ef4444'
+                return (
+                  <li key={i}>
+                    <button
+                      type="button"
+                      className={`peca-cartao ${jogador.disponivel ? '' : 'linha-indisponivel'}`}
+                      aria-label={t.noBanco(jogador.nome)}
+                      {...propsDe(local, jogador.nome)}
+                    >
+                      <span className="peca-camisa">
+                        <IconeCamisa corFundo={fundo} corDetalhe={detalhe} forca={jogador.forca} />
+                      </span>
+                      <span className="peca-cartao-nome" title={jogador.nome}>
+                        {apelido(jogador.nome)}
+                      </span>
+                      <span className="peca-cartao-posicao">
+                        {jogador.posicao}
+                        {!jogador.disponivel && ' ✖'}
+                      </span>
+                      <span className="peca-energia" title={`Energia: ${jogador.condicao}%`}>
+                        <span className="peca-energia-barra" style={{ width: `${jogador.condicao}%`, backgroundColor: corEnergia }} />
+                      </span>
+                    </button>
                   </li>
                 )
               })}
@@ -451,24 +473,37 @@ export function Tatica({
 
           <section className="cartao" data-alvo="fora">
             <h2>{t.foraDoTime}</h2>
-            <ul className="lista-banco">
-              {foraDoTime.map((j) => (
-                <li key={j.id}>
-                  <button
-                    type="button"
-                    className={`linha-jogador ${j.disponivel ? '' : 'linha-indisponivel'}`}
-                    aria-label={t.foraDoTimeJogador(j.nome)}
-                    {...propsDe({ tipo: 'fora', id: j.id }, j.nome)}
-                  >
-                    <span className="sigla-posicao">{j.posicao}</span>
-                    <span className="linha-jogador-nome">
-                      {j.nome}
-                      {!j.disponivel && ' ✖'}
-                    </span>
-                    <strong>{j.forca}</strong>
-                  </button>
-                </li>
-              ))}
+            <ul className="lista-banco grade-camisas">
+              {foraDoTime.map((j) => {
+                const ehGoleiro = j.posicao === 'GOL'
+                const fundo = !j.disponivel ? '#c0392b' : ehGoleiro ? '#f5c400' : corPrimaria
+                const detalhe = !j.disponivel ? '#ffffff' : ehGoleiro ? '#111111' : corSecundaria
+                const corEnergia = j.condicao >= 75 ? '#22c55e' : j.condicao >= 55 ? '#f59e0b' : '#ef4444'
+                return (
+                  <li key={j.id}>
+                    <button
+                      type="button"
+                      className={`peca-cartao ${j.disponivel ? '' : 'linha-indisponivel'}`}
+                      aria-label={t.foraDoTimeJogador(j.nome)}
+                      {...propsDe({ tipo: 'fora', id: j.id }, j.nome)}
+                    >
+                      <span className="peca-camisa">
+                        <IconeCamisa corFundo={fundo} corDetalhe={detalhe} forca={j.forca} />
+                      </span>
+                      <span className="peca-cartao-nome" title={j.nome}>
+                        {apelido(j.nome)}
+                      </span>
+                      <span className="peca-cartao-posicao">
+                        {j.posicao}
+                        {!j.disponivel && ' ✖'}
+                      </span>
+                      <span className="peca-energia" title={`Energia: ${j.condicao}%`}>
+                        <span className="peca-energia-barra" style={{ width: `${j.condicao}%`, backgroundColor: corEnergia }} />
+                      </span>
+                    </button>
+                  </li>
+                )
+              })}
             </ul>
           </section>
         </div>

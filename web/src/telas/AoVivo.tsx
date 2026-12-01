@@ -132,6 +132,7 @@ export function AoVivo({ inicial, formacoes, mentalidades, marcacoes, concentrac
     setErros([])
     setDados(atual.dados)
     const precisaIntervencao =
+      atual.dados.pausa === 'intervalo' ||
       Boolean(atual.dados.minhaPartida && atual.dados.minhaPartida.vagasAbertas.length > 0) ||
       Boolean(atual.dados.minhaPartida?.penaltis?.aguardandoOrdem)
     if (aoPausar && precisaIntervencao) {
@@ -222,6 +223,18 @@ export function AoVivo({ inicial, formacoes, mentalidades, marcacoes, concentrac
             </button>
           ) : (
             <>
+              {!rodando && dados.pausa === 'intervalo' && (
+                <button
+                  type="button"
+                  className="botao botao-grande"
+                  onClick={() => {
+                    setAviso(undefined)
+                    setRodando(true)
+                  }}
+                >
+                  ▶ Começar 2º tempo
+                </button>
+              )}
               <div className="mentalidades" role="group" aria-label={t.velocidade}>
                 {(Object.keys(INTERVALO_POR_VELOCIDADE) as Velocidade[]).map((v) => (
                   <button
