@@ -11,6 +11,33 @@ type Velocidade = 'normal' | 'rapida' | 'turbo'
 /** Milissegundos entre um minuto de jogo e o seguinte. */
 const INTERVALO_POR_VELOCIDADE: Record<Velocidade, number> = { normal: 700, rapida: 250, turbo: 60 }
 
+/** Ritmo mais dramático para cobranças de pênalti lance a lance. */
+const INTERVALO_PENALTIS: Record<Velocidade, number> = { normal: 1850, rapida: 950, turbo: 450 }
+
+const DESCRICOES_PENALTI_GOL = [
+  'bate firme no ângulo — GOLAÇO!',
+  'desloca o goleiro com frieza e converte!',
+  'manda no cantinho, sem chance pro goleiro!',
+  'bate forte no meio do gol e estufa a rede!',
+  'chuta rasteiro no canto — GOL!',
+] as const
+
+const DESCRICOES_PENALTI_ERRO = [
+  'ISOLA por cima do travessão!',
+  'BATE NA TRAVE e a bola sai!',
+  'O GOLEIRO DEFENDE com uma ponte espetacular!',
+  'manda para fora, raspando a trave!',
+  'bate no canto e o goleiro espalma!',
+] as const
+
+function narrarCobrancaPenalti(jogador: string, gol: boolean, indice: number): string {
+  const hash = Math.abs(indice * 31 + jogador.charCodeAt(0) + jogador.length * 7)
+  if (gol) {
+    return `⚽ ${jogador} ${DESCRICOES_PENALTI_GOL[hash % DESCRICOES_PENALTI_GOL.length]}`
+  }
+  return `✕ ${jogador} ${DESCRICOES_PENALTI_ERRO[hash % DESCRICOES_PENALTI_ERRO.length]}`
+}
+
 interface Props {
   inicial: AoVivoDto
   formacoes: string[]
@@ -59,6 +86,20 @@ export function AoVivo({ inicial, formacoes, mentalidades, marcacoes, concentrac
     golsAdvAnteriores.current = golsAdv
   }, [partidaMeu, meusGols, golsAdv])
 
+  const cobrancasAnteriores = useRef(inicial.minhaPartida?.penaltis?.cobrancas.length ?? 0)
+  const cobrancasAtuais = partidaMeu?.penaltis?.cobrancas
+
+  useEffect(() => {
+    if (!partidaMeu || !cobrancasAtuais) return
+    if (cobrancasAtuais.length > cobrancasAnteriores.current) {
+      const ultima = cobrancasAtuais[cobrancasAtuais.length - 1]
+      const minhaEquipe = partidaMeu.souMandante ? 'Mandante' : 'Visitante'
+      const bomPraMim = ultima.equipe === minhaEquipe ? ultima.gol : !ultima.gol
+      tocarSomGol(bomPraMim ? 'gol' : 'contra')
+    }
+    cobrancasAnteriores.current = cobrancasAtuais.length
+  }, [partidaMeu, cobrancasAtuais])
+
   useEffect(() => {
     if (partidaMeu?.encerrada) {
       tocarApito()
@@ -89,19 +130,24 @@ export function AoVivo({ inicial, formacoes, mentalidades, marcacoes, concentrac
     }
   }, [pausar, t.pausas])
 
-  // O relógio: um minuto de jogo a cada intervalo, enquanto estiver rodando.
+  const emPenaltis = Boolean(
+    dados.minhaPartida?.penaltis && !dados.minhaPartida.penaltis.aguardandoOrdem && !dados.minhaPartida.penaltis.encerrada,
+  )
+
+  // O relógio: um minuto de jogo (ou uma cobrança de pênalti) a cada intervalo, enquanto estiver rodando.
   useEffect(() => {
     if (!rodando || dados.rodadaEncerrada) {
       return
     }
     pausadoRef.current = false
+    const intervalo = emPenaltis ? INTERVALO_PENALTIS[velocidade] : INTERVALO_POR_VELOCIDADE[velocidade]
     const id = setInterval(() => {
       if (!pausadoRef.current) {
         aplicar(avancar(1), true)
       }
-    }, INTERVALO_POR_VELOCIDADE[velocidade])
+    }, intervalo)
     return () => clearInterval(id)
-  }, [rodando, velocidade, dados.rodadaEncerrada, avancar, aplicar])
+  }, [rodando, velocidade, emPenaltis, dados.rodadaEncerrada, avancar, aplicar])
 
   const alternar = useCallback(() => {
     if (dados.rodadaEncerrada) {
@@ -415,14 +461,24 @@ export function AoVivo({ inicial, formacoes, mentalidades, marcacoes, concentrac
               </span>
             </div>
           </div>
+          {!penaltis.encerrada && (
+            <p className="secundario penaltis-suspense">
+              {penaltis.cobrancas.length === 0
+                ? 'Clima de tensão no estádio... preparando a primeira cobrança!'
+                : `Batedor caminhando para a marca da cal (cobrança nº ${penaltis.cobrancas.length + 1})...`}
+            </p>
+          )}
           {penaltis.cobrancas.length > 0 && (
             <ol className="penaltis-lista" reversed>
-              {[...penaltis.cobrancas].reverse().map((c, idx) => (
-                <li key={penaltis.cobrancas.length - idx} className={c.gol ? 'positivo' : 'negativo'}>
-                  <span>{c.equipe === 'Mandante' ? p.mandante.sigla : p.visitante.sigla}</span>
-                  <span>{c.gol ? t.penaltis.gol(c.jogador) : t.penaltis.errou(c.jogador)}</span>
-                </li>
-              ))}
+              {[...penaltis.cobrancas].reverse().map((c, idx) => {
+                const numero = penaltis.cobrancas.length - idx
+                return (
+                  <li key={numero} className={c.gol ? 'positivo' : 'negativo'}>
+                    <strong>{c.equipe === 'Mandante' ? p.mandante.sigla : p.visitante.sigla}</strong>
+                    <span>{narrarCobrancaPenalti(c.jogador, c.gol, numero)}</span>
+                  </li>
+                )
+              })}
             </ol>
           )}
         </section>

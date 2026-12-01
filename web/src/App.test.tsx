@@ -202,7 +202,7 @@ describe('App', () => {
   it('classificação da Série B mostra o playoff de acesso', async () => {
     await entrarNoJogo()
     await userEvent.click(screen.getByRole('button', { name: textos.menu.classificacao }))
-    await userEvent.click(screen.getByRole('tab', { name: 'Série B' }))
+    await userEvent.selectOptions(screen.getByRole('combobox', { name: 'Campeonato' }), 'serie-b')
 
     const playoff = screen.getByRole('region', { name: textos.classificacao.playoff })
     expect(playoff).toHaveTextContent('3º Dunas FC × 6º Jangadeiro EC')
@@ -219,7 +219,7 @@ describe('App', () => {
     expect(painel).toHaveTextContent(textos.copa.proximo(textos.copa.fases.SegundaFase, 1, 7))
 
     await userEvent.click(screen.getByRole('button', { name: textos.menu.classificacao }))
-    await userEvent.click(screen.getByRole('tab', { name: textos.copa.aba }))
+    await userEvent.selectOptions(screen.getByRole('combobox', { name: 'Campeonato' }), 'copa')
     expect(nucleo.copa).toHaveBeenCalled()
     expect(screen.getByRole('tab', { name: textos.copa.fases.SegundaFase })).toHaveAttribute('aria-selected', 'true')
 
@@ -242,7 +242,7 @@ describe('App', () => {
     expect(painel).toHaveTextContent('Serra Azul')
 
     await userEvent.click(screen.getByRole('button', { name: textos.menu.classificacao }))
-    await userEvent.click(screen.getByRole('tab', { name: textos.estaduais.aba }))
+    await userEvent.selectOptions(screen.getByRole('combobox', { name: 'Campeonato' }), 'estaduais')
     expect(nucleo.estaduais).toHaveBeenCalled()
     expect(screen.getByRole('row', { name: /Vale do Sol/ })).toHaveClass('zona-Rebaixamento')
     expect(screen.getByRole('region', { name: 'Final' })).toHaveTextContent('Serra Azul × Cerrado EC')
@@ -257,7 +257,7 @@ describe('App', () => {
 
     expect(screen.getByRole('row', { name: /Pampa Sport Club/ })).toHaveClass('meu-clube')
 
-    await userEvent.click(screen.getByRole('tab', { name: 'Série B' }))
+    await userEvent.selectOptions(screen.getByRole('combobox', { name: 'Campeonato' }), 'serie-b')
     expect(nucleo.classificacao).toHaveBeenLastCalledWith('serie-b')
     expect(screen.getByRole('row', { name: /Dunas FC/ })).toBeInTheDocument()
   })

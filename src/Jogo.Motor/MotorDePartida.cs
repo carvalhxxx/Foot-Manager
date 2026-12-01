@@ -253,6 +253,14 @@ public static class MotorDePartida
         foreach (var jogador in time.EmCampo.ToArray())
         {
             var resistencia = jogador.Jogador.Atributos.Resistencia;
+            var fatorPosicao = jogador.Posicao switch
+            {
+                Posicao.Goleiro => 0.58,
+                Posicao.Zagueiro => 0.90,
+                Posicao.LateralDireito or Posicao.LateralEsquerdo or Posicao.AlaDireito or Posicao.AlaEsquerdo => 1.02,
+                Posicao.Volante or Posicao.MeiaCentral or Posicao.PontaDireita or Posicao.PontaEsquerda or Posicao.MeiaDireito or Posicao.MeiaEsquerdo => 1.00,
+                _ => 0.96,
+            };
             var marcacao = 1 + (cfg.MarcacaoDesgaste * (int)time.Marcacao);
             var climaFator = partida.Condicoes.Clima == Clima.Calor
                 ? 1.08
@@ -260,7 +268,7 @@ public static class MotorDePartida
             var altitudeFator = time.Equipe == Equipe.Visitante && !partida.Condicoes.CampoNeutro && partida.Condicoes.AltitudeMetros >= 2500
                 ? 1.25
                 : 1.0;
-            jogador.Condicao = Math.Max(0, jogador.Condicao - (cfg.DesgastePorMinuto * (1.3 - (0.03 * resistencia)) * marcacao * climaFator * altitudeFator));
+            jogador.Condicao = Math.Max(0, jogador.Condicao - (cfg.DesgastePorMinuto * fatorPosicao * (1.3 - (0.03 * resistencia)) * marcacao * climaFator * altitudeFator));
 
             var chanceLesao = cfg.ChanceLesaoPorMinuto * (jogador.Jogador.Ocultos.PropensaoLesao / 10.0)
                               * (1 + ((100 - jogador.Condicao) / 100));

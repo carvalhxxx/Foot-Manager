@@ -59,53 +59,23 @@ export function Classificacao({
     <>
       <header className="cabecalho cabecalho-acoes">
         <h1>{t.titulo}</h1>
-        <div className="abas" role="tablist">
-          {divisoes.map((d) => (
-            <button
-              key={d.id}
-              type="button"
-              role="tab"
-              aria-selected={d.id === selecionada}
-              className={`pilula ${d.id === selecionada ? 'pilula-ativa' : ''}`}
-              onClick={() => aoSelecionar(d.id)}
-            >
-              {d.nome}
-            </button>
-          ))}
-          {temCopa && (
-            <button
-              type="button"
-              role="tab"
-              aria-selected={selecionada === ABA_COPA}
-              className={`pilula ${selecionada === ABA_COPA ? 'pilula-ativa' : ''}`}
-              onClick={() => aoSelecionar(ABA_COPA)}
-            >
-              {textos.copa.aba}
-            </button>
-          )}
-          {temContinentais && (
-            <button
-              type="button"
-              role="tab"
-              aria-selected={selecionada === ABA_CONTINENTAIS}
-              className={`pilula ${selecionada === ABA_CONTINENTAIS ? 'pilula-ativa' : ''}`}
-              onClick={() => aoSelecionar(ABA_CONTINENTAIS)}
-            >
-              {textos.continentais.aba}
-            </button>
-          )}
-          {temEstaduais && (
-            <button
-              type="button"
-              role="tab"
-              aria-selected={selecionada === ABA_ESTADUAIS}
-              className={`pilula ${selecionada === ABA_ESTADUAIS ? 'pilula-ativa' : ''}`}
-              onClick={() => aoSelecionar(ABA_ESTADUAIS)}
-            >
-              {textos.estaduais.aba}
-            </button>
-          )}
-        </div>
+        <label className="seletor-campeonato">
+          <span className="secundario">Campeonato</span>
+          <select
+            aria-label="Campeonato"
+            value={selecionada}
+            onChange={(e) => aoSelecionar(e.target.value)}
+          >
+            {divisoes.map((d) => (
+              <option key={d.id} value={d.id}>
+                {d.nome}
+              </option>
+            ))}
+            {temCopa && <option value={ABA_COPA}>{textos.copa.aba}</option>}
+            {temContinentais && <option value={ABA_CONTINENTAIS}>{textos.continentais.aba}</option>}
+            {temEstaduais && <option value={ABA_ESTADUAIS}>{textos.estaduais.aba}</option>}
+          </select>
+        </label>
       </header>
 
       {estaduais ? (

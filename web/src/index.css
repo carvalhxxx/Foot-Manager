@@ -1558,14 +1558,106 @@ select {
 }
 
 @media (max-width: 720px) {
+  html,
+  body {
+    overflow-x: clip;
+    max-width: 100%;
+  }
+
   .barra-menu {
-    position: static;
-    padding: 10px 16px;
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    padding: 8px 12px 10px;
+    gap: 8px;
+    box-shadow: 0 2px 10px rgb(0 0 0 / 28%);
+  }
+
+  .barra-menu .marca {
+    font-size: 0.95rem;
+    gap: 8px;
+    min-width: 0;
+  }
+
+  .barra-menu .marca-detalhe {
+    font-size: 0.7rem;
   }
 
   .barra-menu .menu-rodape {
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
+    gap: 4px;
+    margin-left: auto;
   }
+
+  .barra-menu .situacao-save {
+    display: none;
+  }
+
+  .barra-menu .menu-tema {
+    padding: 4px 7px;
+    font-size: 0.72rem;
+    white-space: nowrap;
+    border-radius: 6px;
+  }
+
+  .barra-menu nav {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    gap: 6px;
+    padding: 2px 0;
+    margin: 0 -4px;
+    padding-inline: 4px;
+  }
+
+  .barra-menu nav::-webkit-scrollbar {
+    display: none;
+  }
+
+  .barra-menu .menu-item {
+    flex: 0 0 auto;
+    white-space: nowrap;
+    padding: 6px 12px;
+    font-size: 0.82rem;
+    border-radius: 999px;
+    border: 1px solid var(--borda);
+  }
+
+  .corpo-jogo {
+    padding: 12px;
+  }
+}
+
+.seletor-campeonato {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 210px;
+  max-width: 100%;
+}
+
+.seletor-campeonato span {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #d6eadb;
+}
+
+.seletor-campeonato select {
+  width: 100%;
+  padding: 9px 12px;
+  font-weight: 600;
+  font-size: 0.94rem;
+  border-radius: 8px;
+  background: var(--superficie);
+  color: var(--texto);
+  border: 2px solid var(--borda);
+}
+
+.penaltis-suspense {
+  margin: 4px 0 8px;
+  font-style: italic;
+  font-weight: 600;
 }
 
 /* Elenco denso: uma linha por jogador (o nome não quebra). */

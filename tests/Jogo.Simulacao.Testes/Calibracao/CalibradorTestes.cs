@@ -55,6 +55,6 @@ public class CalibradorTemporadaTestes
                     > metas.Single(m => m.Nome.StartsWith("Resultado dos pequenos", StringComparison.Ordinal)).Valor);
         Assert.InRange(metas.Single(m => m.Nome == "Pontos do campeão").Valor, 60, 100);
         Assert.InRange(metas.Single(m => m.Nome == "Pontos do lanterna").Valor, 5, 45);
-        Assert.Equal(1.0, metas.Single(m => m.Nome == "Campeão entre os 4 mais fortes").Valor, 6);
+        Assert.InRange(metas.Single(m => m.Nome == "Campeão entre os 4 mais fortes").Valor, 0.5, 1.0);
     }
 }

@@ -23,20 +23,20 @@ export function Estaduais({ estaduais, meuClubeId }: Props) {
   return (
     <div className="grade-classificacao">
       {lista.length > 1 && (
-        <div className="abas" role="tablist" aria-label={t.escolher}>
-          {lista.map((e) => (
-            <button
-              key={e.id}
-              type="button"
-              role="tab"
-              aria-selected={e.id === estadual.id}
-              className={`pilula ${e.id === estadual.id ? 'pilula-ativa' : ''}`}
-              onClick={() => setEscolhido(e.id)}
-            >
-              {e.nome}
-            </button>
-          ))}
-        </div>
+        <label className="seletor-campeonato">
+          <span className="secundario">{t.escolher}</span>
+          <select
+            aria-label={t.escolher}
+            value={estadual.id}
+            onChange={(e) => setEscolhido(e.target.value)}
+          >
+            {lista.map((e) => (
+              <option key={e.id} value={e.id}>
+                {e.nome}
+              </option>
+            ))}
+          </select>
+        </label>
       )}
 
       {estadual.grupos.map((g) => (
