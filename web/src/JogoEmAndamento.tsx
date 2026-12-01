@@ -323,7 +323,14 @@ export function JogoEmAndamento({ nucleo, mundo, botaoTema, slotId, armazenament
           />
         )
       case 'partida':
-        return <Partida rodada={rodada ?? dados(nucleo.ultimaRodada())} meuClubeId={estado.clube.id} />
+        return (
+          <Partida
+            rodada={rodada ?? dados(nucleo.ultimaRodada())}
+            meuClubeId={estado.clube.id}
+            aoContinuar={() => setTela('inicio')}
+            aoAbrirClassificacao={() => setTela('classificacao')}
+          />
+        )
       case 'calendario':
         return <Calendario calendario={dados(nucleo.calendario())} />
       case 'classificacao': {
