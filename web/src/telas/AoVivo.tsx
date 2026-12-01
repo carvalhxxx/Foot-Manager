@@ -37,25 +37,33 @@ export function AoVivo({ inicial, formacoes, mentalidades, marcacoes, concentrac
   const [entra, setEntra] = useState<number | undefined>()
   const [pranchetaAberta, setPranchetaAberta] = useState(false)
   const [somAtivo, setSomAtivo] = useState(lerSomAtivo)
-  const golsAnteriores = useRef(0)
-
-  const totalGolsRodada = dados.placares.reduce(
-    (acc, d) => acc + d.jogos.reduce((s, j) => s + j.golsMandante + j.golsVisitante, 0),
-    0,
+  const meusGolsAnteriores = useRef(
+    inicial.minhaPartida ? (inicial.minhaPartida.souMandante ? inicial.minhaPartida.golsMandante : inicial.minhaPartida.golsVisitante) : 0,
+  )
+  const golsAdvAnteriores = useRef(
+    inicial.minhaPartida ? (inicial.minhaPartida.souMandante ? inicial.minhaPartida.golsVisitante : inicial.minhaPartida.golsMandante) : 0,
   )
 
-  useEffect(() => {
-    if (totalGolsRodada > golsAnteriores.current) {
-      tocarSomGol()
-    }
-    golsAnteriores.current = totalGolsRodada
-  }, [totalGolsRodada])
+  const partidaMeu = dados.minhaPartida
+  const meusGols = partidaMeu ? (partidaMeu.souMandante ? partidaMeu.golsMandante : partidaMeu.golsVisitante) : 0
+  const golsAdv = partidaMeu ? (partidaMeu.souMandante ? partidaMeu.golsVisitante : partidaMeu.golsMandante) : 0
 
   useEffect(() => {
-    if (dados.rodadaEncerrada) {
+    if (!partidaMeu) return
+    if (meusGols > meusGolsAnteriores.current) {
+      tocarSomGol('gol')
+    } else if (golsAdv > golsAdvAnteriores.current) {
+      tocarSomGol('contra')
+    }
+    meusGolsAnteriores.current = meusGols
+    golsAdvAnteriores.current = golsAdv
+  }, [partidaMeu, meusGols, golsAdv])
+
+  useEffect(() => {
+    if (partidaMeu?.encerrada) {
       tocarApito()
     }
-  }, [dados.rodadaEncerrada])
+  }, [partidaMeu?.encerrada])
   const [ordemBatedores, setOrdemBatedores] = useState<number[] | undefined>()
 
   // Trava síncrona: depois de uma pausa nenhum minuto extra escapa, mesmo que o relógio dispare
@@ -107,9 +115,13 @@ export function AoVivo({ inicial, formacoes, mentalidades, marcacoes, concentrac
     }
   }, [dados.rodadaEncerrada, pausar, rodando])
 
-  // Espaço pausa/continua.
+  // Espaço pausa/continua; Escape fecha a prancheta.
   useEffect(() => {
     const aoTeclar = (e: KeyboardEvent) => {
+      if (e.code === 'Escape' && pranchetaAberta) {
+        setPranchetaAberta(false)
+        return
+      }
       if (e.code === 'Space' && !elementoEditavel(e.target)) {
         e.preventDefault()
         alternar()
@@ -117,7 +129,7 @@ export function AoVivo({ inicial, formacoes, mentalidades, marcacoes, concentrac
     }
     window.addEventListener('keydown', aoTeclar)
     return () => window.removeEventListener('keydown', aoTeclar)
-  }, [alternar])
+  }, [alternar, pranchetaAberta])
 
   const pularParaOFim = () => {
     pausar()
@@ -497,14 +509,34 @@ export function AoVivo({ inicial, formacoes, mentalidades, marcacoes, concentrac
         </section>
 
         {(pranchetaAberta || p.vagasAbertas.length > 0) && (
-        <div className="modal-fundo" role="dialog" aria-modal="true" aria-label={t.meuTime}>
+        <div
+          className="modal-fundo modal-fundo-prancheta"
+          role="dialog"
+          aria-modal="true"
+          aria-label={t.meuTime}
+          onClick={(e) => {
+            if (e.target === e.currentTarget && p.vagasAbertas.length === 0) {
+              setPranchetaAberta(false)
+            }
+          }}
+        >
         <section className="cartao modal-cartao">
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.75rem' }}>
+          <div className="modal-cabecalho-fixo">
             <h2 style={{ margin: 0 }}>{t.meuTime}</h2>
-            <button type="button" className="botao botao-secundario" onClick={() => setPranchetaAberta(false)}>
-              Voltar ao jogo
+            <button
+              type="button"
+              className="botao"
+              onClick={() => setPranchetaAberta(false)}
+              disabled={p.vagasAbertas.length > 0}
+            >
+              ✕ Voltar ao jogo
             </button>
           </div>
+          {p.vagasAbertas.length > 0 && (
+            <p className="aviso-destaque" role="status">
+              Faça a substituição do jogador lesionado abaixo para voltar ao jogo.
+            </p>
+          )}
 
           <div className="controles-tatica">
             <label>
@@ -624,6 +656,14 @@ export function AoVivo({ inicial, formacoes, mentalidades, marcacoes, concentrac
                 {t.substituir}
               </button>
               <p className="secundario">{t.restantes(p.substituicoesRestantes)}</p>
+            </div>
+          )}
+
+          {p.vagasAbertas.length === 0 && (
+            <div className="modal-rodape-acoes">
+              <button type="button" className="botao botao-grande" onClick={() => setPranchetaAberta(false)}>
+                Voltar ao jogo
+              </button>
             </div>
           )}
         </section>
