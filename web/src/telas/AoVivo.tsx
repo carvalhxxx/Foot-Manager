@@ -131,6 +131,24 @@ export function AoVivo({ inicial, formacoes, mentalidades, marcacoes, concentrac
     return () => window.removeEventListener('keydown', aoTeclar)
   }, [alternar, pranchetaAberta])
 
+  const modalAberto =
+    pranchetaAberta ||
+    Boolean(dados.minhaPartida && dados.minhaPartida.vagasAbertas.length > 0) ||
+    Boolean(dados.minhaPartida?.penaltis?.aguardandoOrdem)
+
+  // Trava a rolagem da tela de trás no celular enquanto o modal estiver aberto.
+  useEffect(() => {
+    if (!modalAberto) return
+    const overflowBodyAnterior = document.body.style.overflow
+    const overflowHtmlAnterior = document.documentElement.style.overflow
+    document.body.style.overflow = 'hidden'
+    document.documentElement.style.overflow = 'hidden'
+    return () => {
+      document.body.style.overflow = overflowBodyAnterior
+      document.documentElement.style.overflow = overflowHtmlAnterior
+    }
+  }, [modalAberto])
+
   const pularParaOFim = () => {
     pausar()
     let r = avancar(300)
@@ -532,6 +550,7 @@ export function AoVivo({ inicial, formacoes, mentalidades, marcacoes, concentrac
               ✕ Voltar ao jogo
             </button>
           </div>
+          <div className="modal-corpo-rolavel">
           {p.vagasAbertas.length > 0 && (
             <p className="aviso-destaque" role="status">
               Faça a substituição do jogador lesionado abaixo para voltar ao jogo.
@@ -666,6 +685,7 @@ export function AoVivo({ inicial, formacoes, mentalidades, marcacoes, concentrac
               </button>
             </div>
           )}
+          </div>
         </section>
         </div>
         )}
