@@ -15,6 +15,8 @@ interface Props {
   /** Quando aberta antes da partida, permite iniciar o jogo ao vivo direto daqui. */
   aoIniciarPartida?: () => void
   aoVoltar?: () => void
+  /** Quando renderizada dentro do modal pré-jogo, oculta o cabeçalho duplicado. */
+  emModal?: boolean
 }
 
 function corContraste(hex: string): string {
@@ -92,6 +94,7 @@ export function Tatica({
   aoUsarAutomatica,
   aoIniciarPartida,
   aoVoltar,
+  emModal = false,
 }: Props) {
   const t = textos.tatica
   const porId = new Map(jogadores.map((j) => [j.id, j]))
@@ -207,24 +210,32 @@ export function Tatica({
 
   return (
     <>
-      <header className="cabecalho cabecalho-acoes">
-        <h1>{aoIniciarPartida ? 'Escalação e Tática · Pré-jogo' : t.titulo}</h1>
-        <div className="acoes-rodada">
-          {aoVoltar && (
-            <button type="button" className="botao botao-secundario" onClick={aoVoltar}>
-              Voltar
-            </button>
-          )}
+      {emModal ? (
+        <div className="acoes-rodada" style={{ justifyContent: 'flex-end' }}>
           <button type="button" className="botao botao-secundario" onClick={aoUsarAutomatica}>
             {t.automatica}
           </button>
-          {aoIniciarPartida && (
-            <button type="button" className="botao botao-grande" onClick={aoIniciarPartida}>
-              ▶ Iniciar partida
-            </button>
-          )}
         </div>
-      </header>
+      ) : (
+        <header className="cabecalho cabecalho-acoes">
+          <h1>{aoIniciarPartida ? 'Escalação e Tática · Pré-jogo' : t.titulo}</h1>
+          <div className="acoes-rodada">
+            {aoVoltar && (
+              <button type="button" className="botao botao-secundario" onClick={aoVoltar}>
+                Voltar
+              </button>
+            )}
+            <button type="button" className="botao botao-secundario" onClick={aoUsarAutomatica}>
+              {t.automatica}
+            </button>
+            {aoIniciarPartida && (
+              <button type="button" className="botao botao-grande" onClick={aoIniciarPartida}>
+                ▶ Iniciar partida
+              </button>
+            )}
+          </div>
+        </header>
+      )}
 
       {erros.length > 0 && (
         <ul className="erro-lista" role="alert">

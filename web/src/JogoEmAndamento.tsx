@@ -71,6 +71,26 @@ export function JogoEmAndamento({ nucleo, mundo, botaoTema, slotId, armazenament
   const [mensagemMercado, setMensagemMercado] = useState<string>()
   const [divisaoVista, setDivisaoVista] = useState<string | undefined>()
   const [save, setSave] = useState<SituacaoSave | undefined>()
+  const [modalEscalacaoAberto, setModalEscalacaoAberto] = useState(false)
+
+  useEffect(() => {
+    if (!modalEscalacaoAberto) return
+    const bodyAnterior = document.body.style.overflow
+    const htmlAnterior = document.documentElement.style.overflow
+    document.body.style.overflow = 'hidden'
+    document.documentElement.style.overflow = 'hidden'
+    const aoEsc = (e: KeyboardEvent) => {
+      if (e.code === 'Escape') {
+        setModalEscalacaoAberto(false)
+      }
+    }
+    window.addEventListener('keydown', aoEsc)
+    return () => {
+      document.body.style.overflow = bodyAnterior
+      document.documentElement.style.overflow = htmlAnterior
+      window.removeEventListener('keydown', aoEsc)
+    }
+  }, [modalEscalacaoAberto])
 
   const estado = useMemo(() => {
     void versao
@@ -111,12 +131,13 @@ export function JogoEmAndamento({ nucleo, mundo, botaoTema, slotId, armazenament
   }
 
   const iniciarPartidaAoVivo = useCallback(() => {
+    setModalEscalacaoAberto(false)
     dados(nucleo.iniciarAoVivo())
     setTela('aoVivo')
     setVersao((v) => v + 1)
   }, [nucleo])
 
-  /** Ação principal: abre a tática pré-jogo antes de entrar ao vivo (ou volta ao jogo em andamento), ou encerra a temporada. */
+  /** Ação principal: abre o modal de escalação pré-jogo (ou volta ao jogo em andamento), ou encerra a temporada. */
   const acaoPrincipal = useCallback(() => {
     if (simulando) {
       return
@@ -134,7 +155,7 @@ export function JogoEmAndamento({ nucleo, mundo, botaoTema, slotId, armazenament
       return
     }
 
-    setTela('tatica')
+    setModalEscalacaoAberto(true)
   }, [estado.rodadaAoVivo, estado.temporadaEncerrada, iniciarPartidaAoVivo, nucleo, simulando])
 
   const simularRapido = () => {
@@ -155,17 +176,17 @@ export function JogoEmAndamento({ nucleo, mundo, botaoTema, slotId, armazenament
     atualizar()
   }
 
-  // Atalho: Espaço joga a rodada (a tela ao vivo usa o Espaço para pausar).
+  // Atalho: Espaço abre a escalação pré-jogo (fora do ao vivo, fim e modal aberto).
   useEffect(() => {
     const aoTeclar = (e: KeyboardEvent) => {
-      if (e.code === 'Space' && !elementoEditavel(e.target) && tela !== 'fim' && tela !== 'aoVivo') {
+      if (e.code === 'Space' && !elementoEditavel(e.target) && tela !== 'fim' && tela !== 'aoVivo' && !modalEscalacaoAberto) {
         e.preventDefault()
         acaoPrincipal()
       }
     }
     window.addEventListener('keydown', aoTeclar)
     return () => window.removeEventListener('keydown', aoTeclar)
-  }, [acaoPrincipal, tela])
+  }, [acaoPrincipal, modalEscalacaoAberto, tela])
 
   const mudarTatica = (definicao: DefinicaoTatica) => {
     const r = nucleo.definirTatica(definicao)
@@ -574,6 +595,50 @@ export function JogoEmAndamento({ nucleo, mundo, botaoTema, slotId, armazenament
           )}
         </main>
       </div>
+
+      {modalEscalacaoAberto && (
+        <div
+          className="modal-fundo modal-fundo-prancheta"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Escalação e Tática"
+          onClick={(e) => {
+            if (e.target === e.currentTarget) {
+              setModalEscalacaoAberto(false)
+            }
+          }}
+        >
+          <section className="cartao modal-cartao modal-escalacao">
+            <div className="modal-cabecalho-fixo">
+              <h2 style={{ margin: 0 }}>Escalação e Tática · Pré-jogo</h2>
+              <div className="acoes-rodada">
+                <button
+                  type="button"
+                  className="botao botao-secundario"
+                  onClick={() => setModalEscalacaoAberto(false)}
+                >
+                  ✕ Fechar
+                </button>
+                <button type="button" className="botao botao-grande" onClick={iniciarPartidaAoVivo}>
+                  ▶ Iniciar partida
+                </button>
+              </div>
+            </div>
+            <div className="modal-corpo-rolavel">
+              <Tatica
+                tatica={dados(nucleo.tatica())}
+                jogadores={dados(nucleo.elenco())}
+                erros={errosTatica}
+                corPrimaria={estado.clube.corPrimaria}
+                corSecundaria={estado.clube.corSecundaria}
+                aoMudar={mudarTatica}
+                aoUsarAutomatica={usarAutomatica}
+                emModal
+              />
+            </div>
+          </section>
+        </div>
+      )}
     </div>
   )
 }

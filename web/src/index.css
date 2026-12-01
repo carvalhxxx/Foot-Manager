@@ -1963,6 +1963,11 @@ select {
   padding: 0;
 }
 
+.modal-escalacao {
+  width: min(1120px, 100%);
+  height: min(94dvh, 920px);
+}
+
 .modal-cabecalho-fixo {
   flex-shrink: 0;
   display: flex;
