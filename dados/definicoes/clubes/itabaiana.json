@@ -18,7 +18,7 @@
   "caixa": 3000000,
   "elenco": [
     {
-      "id": 1508,
+      "id": 1473,
       "nome": "Léo Souza",
       "idade": 37,
       "posicao": "GOL",
@@ -43,7 +43,7 @@
       "contratoAte": 2027
     },
     {
-      "id": 1509,
+      "id": 1474,
       "nome": "Jefferson",
       "idade": 33,
       "posicao": "GOL",
@@ -68,7 +68,7 @@
       "contratoAte": 2027
     },
     {
-      "id": 1510,
+      "id": 1475,
       "nome": "Geaze",
       "idade": 32,
       "posicao": "GOL",
@@ -93,7 +93,7 @@
       "contratoAte": 2026
     },
     {
-      "id": 1511,
+      "id": 1476,
       "nome": "Betão",
       "idade": 35,
       "posicao": "ZAG",
@@ -118,7 +118,7 @@
       "contratoAte": 2028
     },
     {
-      "id": 1512,
+      "id": 1477,
       "nome": "Lucão",
       "idade": 28,
       "posicao": "ZAG",
@@ -146,7 +146,7 @@
       "contratoAte": 2028
     },
     {
-      "id": 1513,
+      "id": 1478,
       "nome": "Caio Felipe",
       "idade": 27,
       "posicao": "ZAG",
@@ -171,7 +171,7 @@
       "contratoAte": 2028
     },
     {
-      "id": 1514,
+      "id": 1479,
       "nome": "Ligger",
       "idade": 38,
       "posicao": "ZAG",
@@ -199,7 +199,7 @@
       "contratoAte": 2026
     },
     {
-      "id": 1515,
+      "id": 1480,
       "nome": "Gustavo Fagundes",
       "idade": 25,
       "posicao": "LD",
@@ -224,7 +224,7 @@
       "contratoAte": 2028
     },
     {
-      "id": 1516,
+      "id": 1481,
       "nome": "Júlio Henrique",
       "idade": 24,
       "posicao": "LD",
@@ -252,7 +252,7 @@
       "contratoAte": 2028
     },
     {
-      "id": 1517,
+      "id": 1482,
       "nome": "Manoel",
       "idade": 30,
       "posicao": "LE",
@@ -280,7 +280,7 @@
       "contratoAte": 2027
     },
     {
-      "id": 1518,
+      "id": 1483,
       "nome": "Isaque",
       "idade": 25,
       "posicao": "LE",
@@ -305,7 +305,7 @@
       "contratoAte": 2029
     },
     {
-      "id": 1519,
+      "id": 1484,
       "nome": "Ravanelli",
       "idade": 29,
       "posicao": "VOL",
@@ -333,7 +333,7 @@
       "contratoAte": 2029
     },
     {
-      "id": 1520,
+      "id": 1485,
       "nome": "Renatinho",
       "idade": 34,
       "posicao": "VOL",
@@ -361,7 +361,7 @@
       "contratoAte": 2029
     },
     {
-      "id": 1521,
+      "id": 1486,
       "nome": "Gustavo Crecci",
       "idade": 31,
       "posicao": "MC",
@@ -389,7 +389,7 @@
       "contratoAte": 2027
     },
     {
-      "id": 1522,
+      "id": 1487,
       "nome": "Kayan",
       "idade": 26,
       "posicao": "MC",
@@ -414,7 +414,7 @@
       "contratoAte": 2028
     },
     {
-      "id": 1523,
+      "id": 1488,
       "nome": "Dyego",
       "idade": 23,
       "posicao": "MC",
@@ -439,7 +439,7 @@
       "contratoAte": 2029
     },
     {
-      "id": 1524,
+      "id": 1489,
       "nome": "Lucas Bessa",
       "idade": 27,
       "posicao": "MO",
@@ -467,7 +467,7 @@
       "contratoAte": 2027
     },
     {
-      "id": 1525,
+      "id": 1490,
       "nome": "Tarcísio",
       "idade": 34,
       "posicao": "MD",
@@ -492,7 +492,7 @@
       "contratoAte": 2029
     },
     {
-      "id": 1526,
+      "id": 1491,
       "nome": "Cleiton",
       "idade": 28,
       "posicao": "ME",
@@ -517,7 +517,7 @@
       "contratoAte": 2026
     },
     {
-      "id": 1527,
+      "id": 1492,
       "nome": "Karl",
       "idade": 33,
       "posicao": "MO",
@@ -545,7 +545,7 @@
       "contratoAte": 2026
     },
     {
-      "id": 1528,
+      "id": 1493,
       "nome": "Dequinha",
       "idade": 28,
       "posicao": "LD",
@@ -570,7 +570,7 @@
       "contratoAte": 2028
     },
     {
-      "id": 1529,
+      "id": 1494,
       "nome": "Dione",
       "idade": 33,
       "posicao": "VOL",
@@ -595,7 +595,7 @@
       "contratoAte": 2027
     },
     {
-      "id": 1530,
+      "id": 1495,
       "nome": "Tito",
       "idade": 29,
       "posicao": "ZAG",
@@ -623,7 +623,7 @@
       "contratoAte": 2029
     },
     {
-      "id": 1531,
+      "id": 1496,
       "nome": "Yago Henrique",
       "idade": 31,
       "posicao": "MC",
@@ -649,143 +649,6 @@
       },
       "salario": 7500,
       "contratoAte": 2027
-    },
-    {
-      "id": 1532,
-      "nome": "Henrique Nascimento",
-      "idade": 31,
-      "posicao": "PD",
-      "posicoesSecundarias": [
-        "MD"
-      ],
-      "atributos": {
-        "finalizacao": 11,
-        "passe": 13,
-        "desarme": 6,
-        "drible": 9,
-        "velocidade": 13,
-        "resistencia": 12,
-        "decisao": 14,
-        "determinacao": 9,
-        "reflexos": 3,
-        "posicionamento": 2
-      },
-      "ocultos": {
-        "potencial": 55,
-        "propensaoLesao": 12,
-        "profissionalismo": 12
-      },
-      "salario": 20000,
-      "contratoAte": 2026
-    },
-    {
-      "id": 1533,
-      "nome": "Baiano",
-      "idade": 24,
-      "posicao": "PE",
-      "posicoesSecundarias": [
-        "PD"
-      ],
-      "atributos": {
-        "finalizacao": 12,
-        "passe": 13,
-        "desarme": 8,
-        "drible": 10,
-        "velocidade": 11,
-        "resistencia": 9,
-        "decisao": 10,
-        "determinacao": 10,
-        "reflexos": 4,
-        "posicionamento": 1
-      },
-      "ocultos": {
-        "potencial": 55,
-        "propensaoLesao": 11,
-        "profissionalismo": 14
-      },
-      "salario": 11000,
-      "contratoAte": 2027
-    },
-    {
-      "id": 1534,
-      "nome": "Eduardo Rocha",
-      "idade": 28,
-      "posicao": "ATA",
-      "atributos": {
-        "finalizacao": 11,
-        "passe": 10,
-        "desarme": 6,
-        "drible": 10,
-        "velocidade": 10,
-        "resistencia": 11,
-        "decisao": 9,
-        "determinacao": 12,
-        "reflexos": 3,
-        "posicionamento": 4
-      },
-      "ocultos": {
-        "potencial": 50,
-        "propensaoLesao": 4,
-        "profissionalismo": 6
-      },
-      "salario": 7500,
-      "contratoAte": 2027
-    },
-    {
-      "id": 1535,
-      "nome": "Rodrigo Machado",
-      "idade": 20,
-      "posicao": "ATA",
-      "posicoesSecundarias": [
-        "SA"
-      ],
-      "atributos": {
-        "finalizacao": 10,
-        "passe": 7,
-        "desarme": 7,
-        "drible": 8,
-        "velocidade": 9,
-        "resistencia": 11,
-        "decisao": 10,
-        "determinacao": 10,
-        "reflexos": 2,
-        "posicionamento": 3
-      },
-      "ocultos": {
-        "potencial": 54,
-        "propensaoLesao": 9,
-        "profissionalismo": 10
-      },
-      "salario": 3000,
-      "contratoAte": 2027
-    },
-    {
-      "id": 1536,
-      "nome": "Denílson Correia",
-      "idade": 26,
-      "posicao": "ATA",
-      "posicoesSecundarias": [
-        "SA"
-      ],
-      "atributos": {
-        "finalizacao": 11,
-        "passe": 11,
-        "desarme": 8,
-        "drible": 12,
-        "velocidade": 13,
-        "resistencia": 10,
-        "decisao": 12,
-        "determinacao": 13,
-        "reflexos": 3,
-        "posicionamento": 2
-      },
-      "ocultos": {
-        "potencial": 58,
-        "propensaoLesao": 10,
-        "profissionalismo": 12
-      },
-      "salario": 24500,
-      "contratoAte": 2026
     }
   ]
 }

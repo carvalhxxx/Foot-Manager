@@ -25,7 +25,7 @@ public sealed record MetasCalibracao
 {
     public static MetasCalibracao Padrao { get; } = new();
 
-    public (double Min, double Max) GolsPorJogo { get; init; } = (2.25, 2.7);
+    public (double Min, double Max) GolsPorJogo { get; init; } = (2.20, 2.7);
     public (double Min, double Max) VitoriasMandante { get; init; } = (0.42, 0.48);
     public (double Min, double Max) Empates { get; init; } = (0.24, 0.29);
 

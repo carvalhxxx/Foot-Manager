@@ -18,7 +18,7 @@
   "caixa": 3000000,
   "elenco": [
     {
-      "id": 2806,
+      "id": 2711,
       "nome": "Pedro Campanelli",
       "idade": 30,
       "posicao": "GOL",
@@ -43,7 +43,7 @@
       "contratoAte": 2026
     },
     {
-      "id": 2807,
+      "id": 2712,
       "nome": "Santos Thiago",
       "idade": 35,
       "posicao": "GOL",
@@ -68,7 +68,7 @@
       "contratoAte": 2027
     },
     {
-      "id": 2808,
+      "id": 2713,
       "nome": "Daniel Nazaré",
       "idade": 36,
       "posicao": "ZAG",
@@ -96,7 +96,7 @@
       "contratoAte": 2027
     },
     {
-      "id": 2809,
+      "id": 2714,
       "nome": "Rafael da Rocha Soares dos Santos",
       "idade": 26,
       "posicao": "ZAG",
@@ -124,7 +124,7 @@
       "contratoAte": 2026
     },
     {
-      "id": 2810,
+      "id": 2715,
       "nome": "F. Dias Monteiro",
       "idade": 26,
       "posicao": "LD",
@@ -153,7 +153,7 @@
       "contratoAte": 2026
     },
     {
-      "id": 2811,
+      "id": 2716,
       "nome": "Rosado Eduardo",
       "idade": 26,
       "posicao": "LE",
@@ -178,7 +178,7 @@
       "contratoAte": 2027
     },
     {
-      "id": 2812,
+      "id": 2717,
       "nome": "Benedetti Felipe",
       "idade": 24,
       "posicao": "VOL",
@@ -203,7 +203,7 @@
       "contratoAte": 2026
     },
     {
-      "id": 2813,
+      "id": 2718,
       "nome": "Cacule Arthur",
       "idade": 33,
       "posicao": "VOL",
@@ -228,7 +228,7 @@
       "contratoAte": 2027
     },
     {
-      "id": 2814,
+      "id": 2719,
       "nome": "Bino",
       "idade": 25,
       "posicao": "MC",
@@ -253,7 +253,7 @@
       "contratoAte": 2028
     },
     {
-      "id": 2815,
+      "id": 2720,
       "nome": "Luan",
       "idade": 21,
       "posicao": "MC",
@@ -278,7 +278,7 @@
       "contratoAte": 2027
     },
     {
-      "id": 2816,
+      "id": 2721,
       "nome": "Elivelton",
       "idade": 33,
       "posicao": "MC",
@@ -303,7 +303,7 @@
       "contratoAte": 2026
     },
     {
-      "id": 2817,
+      "id": 2722,
       "nome": "Breno Rayck",
       "idade": 20,
       "posicao": "MO",
@@ -328,7 +328,7 @@
       "contratoAte": 2026
     },
     {
-      "id": 2818,
+      "id": 2723,
       "nome": "Bruno Sena",
       "idade": 32,
       "posicao": "MD",
@@ -353,7 +353,7 @@
       "contratoAte": 2028
     },
     {
-      "id": 2819,
+      "id": 2724,
       "nome": "Douglas Nathan",
       "idade": 23,
       "posicao": "ME",
@@ -381,7 +381,7 @@
       "contratoAte": 2026
     },
     {
-      "id": 2820,
+      "id": 2725,
       "nome": "Adriano Pardal",
       "idade": 38,
       "posicao": "ATA",
@@ -409,7 +409,7 @@
       "contratoAte": 2026
     },
     {
-      "id": 2821,
+      "id": 2726,
       "nome": "Marlon",
       "idade": 20,
       "posicao": "ATA",
@@ -437,7 +437,7 @@
       "contratoAte": 2029
     },
     {
-      "id": 2822,
+      "id": 2727,
       "nome": "Alex Oliveira",
       "idade": 26,
       "posicao": "ATA",
@@ -465,7 +465,7 @@
       "contratoAte": 2028
     },
     {
-      "id": 2823,
+      "id": 2728,
       "nome": "Bravo",
       "idade": 31,
       "posicao": "ATA",
@@ -493,7 +493,7 @@
       "contratoAte": 2026
     },
     {
-      "id": 2824,
+      "id": 2729,
       "nome": "Murilo Carvalho",
       "idade": 20,
       "posicao": "GOL",
@@ -518,7 +518,7 @@
       "contratoAte": 2029
     },
     {
-      "id": 2825,
+      "id": 2730,
       "nome": "Ítalo Gonçalves",
       "idade": 21,
       "posicao": "ZAG",
@@ -546,7 +546,7 @@
       "contratoAte": 2028
     },
     {
-      "id": 2826,
+      "id": 2731,
       "nome": "Lucas Andrade",
       "idade": 26,
       "posicao": "ZAG",
@@ -574,7 +574,7 @@
       "contratoAte": 2029
     },
     {
-      "id": 2827,
+      "id": 2732,
       "nome": "Reinaldo Alves",
       "idade": 27,
       "posicao": "LD",
@@ -599,7 +599,7 @@
       "contratoAte": 2028
     },
     {
-      "id": 2828,
+      "id": 2733,
       "nome": "Arthur Barbosa",
       "idade": 18,
       "posicao": "LE",
@@ -628,7 +628,7 @@
       "contratoAte": 2029
     },
     {
-      "id": 2829,
+      "id": 2734,
       "nome": "Breno Teixeira",
       "idade": 21,
       "posicao": "PD",
@@ -653,7 +653,7 @@
       "contratoAte": 2026
     },
     {
-      "id": 2830,
+      "id": 2735,
       "nome": "Kauã Moreira",
       "idade": 28,
       "posicao": "PE",

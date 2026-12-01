@@ -456,3 +456,118 @@ ponte-preta|Nicolas Araújo|ATA|21|
 ponte-preta|Vitor Ribeiro|ATA|27|
 ponte-preta|David Da Hora|PD|26|400000
 # Avaí e América-MG: nenhuma fonte acessível com o elenco atual; o gerador completa com jogadores gerados.
+novorizontino|Jardiel Maciel Libertino da Silva|ATA|20|
+novorizontino|Reidiney|ATA|19|
+novorizontino|Carlão|ATA|33|
+novorizontino|Diego Mathias|ATA|26|
+novorizontino|Ronald Barcellos|ATA|23|
+criciuma|Gabriel Capella|ATA|20|
+crb|Saymon|ATA|21|
+crb|Guilherme|ATA|20|
+crb|João Neto|ATA|22|
+goias|Felipe Clemente|ATA|26|
+goias|Pedro Junqueira|ATA|21|
+botafogo-sp|Wesley Pinheiro Santos|ATA|25|
+botafogo-sp|Zé Hugo|ATA|26|
+botafogo-sp|Kelvin|ATA|28|
+botafogo-sp|Márcio Carlos Maranhão|ATA|26|
+botafogo-sp|Pedro Henrique|DEF|19|
+botafogo-sp|Wallace|DEF|31|
+athletic|Yarlen|ATA|20|
+athletic|Gustavo Morais|DEF|20|
+athletic|Philipe Sampaio|DEF|30|
+athletic|Marcelo Henrique|DEF|20|
+athletic|Lucas Belezi|DEF|22|
+athletic|Felipe Vieira|DEF|20|
+athletic|Enzo|DEF|23|
+athletic|Eduardo Freire|GOL|21|
+athletic|Tony|GOL|33|
+cuiaba|Pedro Henrique|ATA|29|
+cuiaba|Guilherme Mansano|ATA|19|
+cuiaba|Fábio Gomes|ATA|29|
+cuiaba|Rodrigo Farofa|ATA|25|
+cuiaba|Vinicius Peixoto|ATA|22|
+cuiaba|Kauan|ATA|19|
+cuiaba|Luisão|ATA|20|
+cuiaba|Vitor Mendes|DEF|26|
+cuiaba|Railan|DEF|25|
+cuiaba|Eric|DEF|25|
+cuiaba|Alan Empereur|DEF|31|
+cuiaba|Joao Silva|DEF|20|
+cuiaba|João Basso|DEF|29|
+cuiaba|Busatto|GOL|35|
+cuiaba|Marcelo Carné|GOL|36|
+nautico|Kaua Almeida da Costa|ATA|21|
+nautico|Matuto|ATA|19|
+nautico|Luis Santana dos Santos Everson|ATA|19|
+nautico|Derek|ATA|28|
+ceara|Kauã|ATA|19|
+ceara|Lenny Lobato|ATA|24|
+ceara|Rian Santana|ATA|24|
+ceara|Vini Uchella|DEF|19|
+ceara|Rafael Venâncio|DEF|31|
+ceara|Júlio|DEF|22|
+avai|Bruno Ferreira|GOL|32|
+avai|Igor Bohn|GOL|29|
+avai|Otávio Passos|GOL|32|
+avai|Quaresma|DEF|29|
+avai|Reynaldo|DEF|29|
+avai|João Vitor Cardoso de Souza|DEF|23|
+avai|William|DEF|19|
+avai|Wallison|DEF|24|
+avai|Jefferson Maciel|DEF|22|
+avai|Guilherme Vargas|DEF|21|
+avai|Gabriel Simples|DEF|20|
+avai|Pedrão|DEF|21|
+avai|Daniel Penha|MEI|27|
+avai|Zé Ricardo|MEI|29|
+avai|Hyan|MEI|21|
+avai|Cristiano|MEI|38|
+avai|Jean Lucas|MEI|30|
+avai|Rildo|MEI|26|
+avai|Luiz Henrique|MEI|26|
+avai|Paulo Vitor|MEI|21|
+avai|Wenderson|MEI|26|
+avai|Filipinho|ATA|19|
+avai|Léo Gamalho|ATA|39|
+avai|Léo Chú|ATA|26|
+avai|Gabriel Cipriano|ATA|26|
+avai|Gaspar|ATA|23|
+avai|Felipe Vizeu|ATA|28|
+avai|Márcio Vitor|ATA|19|
+londrina|Herbert|ATA|26|
+londrina|Caio Maia|ATA|20|
+america-mg|Bruno Brígido|GOL|35|
+america-mg|Ítalo Brito|GOL|19|
+america-mg|Gustavo|GOL|32|
+america-mg|Manoel|DEF|35|
+america-mg|Heitor|DEF|22|
+america-mg|Ricardo Silva|DEF|33|
+america-mg|Rafael Barcelos|DEF|21|
+america-mg|Dalbert Henrique|DEF|32|
+america-mg|Cristian|DEF|19|
+america-mg|Alex Silva|DEF|31|
+america-mg|Fabio|DEF|24|
+america-mg|Filipe|DEF|19|
+america-mg|Val Soares|MEI|29|
+america-mg|Otavio Goncalves|MEI|19|
+america-mg|Barreto|MEI|30|
+america-mg|Alê|MEI|35|
+america-mg|Eduardo Person|MEI|28|
+america-mg|Gabriel Domingos|MEI|24|
+america-mg|Felipe Amaral|MEI|22|
+america-mg|F. Elizari|MEI|34|
+america-mg|M. Rodrigues|MEI|19|
+america-mg|Júlio César|ATA|19|
+america-mg|Gabriel Barros|ATA|24|
+america-mg|Guilherme Parede|ATA|30|
+america-mg|Marcelo Macola|ATA|23|
+america-mg|Willian|ATA|39|
+america-mg|Pedro Paranhos|ATA|19|
+america-mg|Paulo Victor|ATA|25|
+ponte-preta|Emanuell Ferreira|ATA|20|
+ponte-preta|Thevyn|ATA|20|
+ponte-preta|Vitor Ribeiro|ATA|27|
+ponte-preta|Gustavo Almeida|DEF|20|
+ponte-preta|Lucas Cunha|DEF|29|
+ponte-preta|Kevyson|DEF|21|

@@ -18,7 +18,7 @@
   "caixa": 79400000,
   "elenco": [
     {
-      "id": 331,
+      "id": 330,
       "nome": "Pedro Morisco",
       "idade": 22,
       "posicao": "GOL",
@@ -43,7 +43,7 @@
       "contratoAte": 2027
     },
     {
-      "id": 332,
+      "id": 331,
       "nome": "Pedro Rangel",
       "idade": 26,
       "posicao": "GOL",
@@ -68,7 +68,7 @@
       "contratoAte": 2027
     },
     {
-      "id": 333,
+      "id": 332,
       "nome": "Keiller",
       "idade": 30,
       "posicao": "GOL",
@@ -93,7 +93,7 @@
       "contratoAte": 2027
     },
     {
-      "id": 334,
+      "id": 333,
       "nome": "Jacy",
       "idade": 29,
       "posicao": "ZAG",
@@ -118,7 +118,7 @@
       "contratoAte": 2028
     },
     {
-      "id": 335,
+      "id": 334,
       "nome": "Tiago Coser",
       "idade": 22,
       "posicao": "ZAG",
@@ -143,7 +143,7 @@
       "contratoAte": 2027
     },
     {
-      "id": 336,
+      "id": 335,
       "nome": "Diogo Batista",
       "idade": 23,
       "posicao": "ZAG",
@@ -171,7 +171,7 @@
       "contratoAte": 2026
     },
     {
-      "id": 337,
+      "id": 336,
       "nome": "Maicon",
       "idade": 38,
       "posicao": "ZAG",
@@ -196,7 +196,7 @@
       "contratoAte": 2026
     },
     {
-      "id": 338,
+      "id": 337,
       "nome": "Fabricio Bustos",
       "idade": 30,
       "posicao": "LD",
@@ -221,7 +221,7 @@
       "contratoAte": 2029
     },
     {
-      "id": 339,
+      "id": 338,
       "nome": "JP Chermont",
       "idade": 20,
       "posicao": "LD",
@@ -249,7 +249,7 @@
       "contratoAte": 2028
     },
     {
-      "id": 340,
+      "id": 339,
       "nome": "Felipe Jonatan",
       "idade": 28,
       "posicao": "LE",
@@ -274,7 +274,7 @@
       "contratoAte": 2027
     },
     {
-      "id": 341,
+      "id": 340,
       "nome": "Bruno Melo",
       "idade": 34,
       "posicao": "LE",
@@ -299,7 +299,7 @@
       "contratoAte": 2026
     },
     {
-      "id": 342,
+      "id": 341,
       "nome": "Nicolás Fonseca",
       "idade": 28,
       "posicao": "VOL",
@@ -327,7 +327,7 @@
       "contratoAte": 2026
     },
     {
-      "id": 343,
+      "id": 342,
       "nome": "Sebastián Gómez",
       "idade": 30,
       "posicao": "VOL",
@@ -355,7 +355,7 @@
       "contratoAte": 2027
     },
     {
-      "id": 344,
+      "id": 343,
       "nome": "Gustavo",
       "idade": 24,
       "posicao": "MC",
@@ -380,7 +380,7 @@
       "contratoAte": 2029
     },
     {
-      "id": 345,
+      "id": 344,
       "nome": "Vini Paulista",
       "idade": 25,
       "posicao": "MC",
@@ -408,7 +408,7 @@
       "contratoAte": 2028
     },
     {
-      "id": 346,
+      "id": 345,
       "nome": "Jean Gabriel",
       "idade": 23,
       "posicao": "MC",
@@ -433,7 +433,7 @@
       "contratoAte": 2026
     },
     {
-      "id": 347,
+      "id": 346,
       "nome": "Josué",
       "idade": 36,
       "posicao": "MO",
@@ -461,7 +461,7 @@
       "contratoAte": 2029
     },
     {
-      "id": 348,
+      "id": 347,
       "nome": "Lucas Ronier",
       "idade": 22,
       "posicao": "PD",
@@ -490,7 +490,7 @@
       "contratoAte": 2026
     },
     {
-      "id": 349,
+      "id": 348,
       "nome": "Breno Lopes",
       "idade": 30,
       "posicao": "PE",
@@ -515,7 +515,7 @@
       "contratoAte": 2029
     },
     {
-      "id": 350,
+      "id": 349,
       "nome": "Brian Ocampo",
       "idade": 27,
       "posicao": "PE",
@@ -543,7 +543,7 @@
       "contratoAte": 2027
     },
     {
-      "id": 351,
+      "id": 350,
       "nome": "Joaquín Lavega",
       "idade": 21,
       "posicao": "ATA",
@@ -571,7 +571,7 @@
       "contratoAte": 2026
     },
     {
-      "id": 352,
+      "id": 351,
       "nome": "Pedro Rocha",
       "idade": 32,
       "posicao": "ATA",
@@ -599,7 +599,7 @@
       "contratoAte": 2027
     },
     {
-      "id": 353,
+      "id": 352,
       "nome": "Rodrigo Rodrigues",
       "idade": 30,
       "posicao": "ATA",
@@ -627,7 +627,7 @@
       "contratoAte": 2029
     },
     {
-      "id": 354,
+      "id": 353,
       "nome": "Brayan Gravelo",
       "idade": 20,
       "posicao": "ATA",
@@ -655,6 +655,35 @@
       "contratoAte": 2027
     },
     {
+      "id": 354,
+      "nome": "Fabinho",
+      "idade": 27,
+      "posicao": "PE",
+      "posicoesSecundarias": [
+        "ME",
+        "SA"
+      ],
+      "atributos": {
+        "finalizacao": 12,
+        "passe": 11,
+        "desarme": 9,
+        "drible": 13,
+        "velocidade": 12,
+        "resistencia": 13,
+        "decisao": 14,
+        "determinacao": 15,
+        "reflexos": 3,
+        "posicionamento": 3
+      },
+      "ocultos": {
+        "potencial": 63,
+        "propensaoLesao": 14,
+        "profissionalismo": 13
+      },
+      "salario": 56000,
+      "contratoAte": 2029
+    },
+    {
       "id": 355,
       "nome": "Fernando Sobral",
       "idade": 31,
@@ -664,158 +693,124 @@
         "MC"
       ],
       "atributos": {
-        "finalizacao": 9,
-        "passe": 13,
-        "desarme": 14,
+        "finalizacao": 10,
+        "passe": 15,
+        "desarme": 17,
         "drible": 9,
-        "velocidade": 11,
-        "resistencia": 15,
-        "decisao": 14,
-        "determinacao": 13,
-        "reflexos": 3,
-        "posicionamento": 3
+        "velocidade": 15,
+        "resistencia": 10,
+        "decisao": 11,
+        "determinacao": 12,
+        "reflexos": 2,
+        "posicionamento": 2
       },
       "ocultos": {
         "potencial": 65,
-        "propensaoLesao": 13,
-        "profissionalismo": 13
+        "propensaoLesao": 7,
+        "profissionalismo": 7
       },
       "salario": 155000,
       "contratoAte": 2029
     },
     {
       "id": 356,
-      "nome": "Fabinho",
-      "idade": 27,
-      "posicao": "PE",
-      "posicoesSecundarias": [
-        "PD"
-      ],
-      "atributos": {
-        "finalizacao": 11,
-        "passe": 15,
-        "desarme": 9,
-        "drible": 12,
-        "velocidade": 13,
-        "resistencia": 11,
-        "decisao": 14,
-        "determinacao": 11,
-        "reflexos": 4,
-        "posicionamento": 1
-      },
-      "ocultos": {
-        "potencial": 64,
-        "propensaoLesao": 3,
-        "profissionalismo": 16
-      },
-      "salario": 68500,
-      "contratoAte": 2028
-    },
-    {
-      "id": 357,
       "nome": "Wallisson",
       "idade": 29,
       "posicao": "VOL",
       "atributos": {
         "finalizacao": 10,
-        "passe": 15,
-        "desarme": 11,
-        "drible": 11,
-        "velocidade": 12,
-        "resistencia": 15,
-        "decisao": 13,
-        "determinacao": 11,
-        "reflexos": 1,
-        "posicionamento": 3
-      },
-      "ocultos": {
-        "potencial": 62,
-        "propensaoLesao": 8,
-        "profissionalismo": 6
-      },
-      "salario": 84000,
-      "contratoAte": 2026
-    },
-    {
-      "id": 358,
-      "nome": "Richard",
-      "idade": 32,
-      "posicao": "VOL",
-      "posicoesSecundarias": [
-        "MC"
-      ],
-      "atributos": {
-        "finalizacao": 9,
         "passe": 12,
-        "desarme": 12,
-        "drible": 11,
+        "desarme": 15,
+        "drible": 14,
         "velocidade": 10,
-        "resistencia": 11,
-        "decisao": 13,
-        "determinacao": 14,
-        "reflexos": 3,
-        "posicionamento": 3
-      },
-      "ocultos": {
-        "potencial": 59,
-        "propensaoLesao": 9,
-        "profissionalismo": 12
-      },
-      "salario": 45500,
-      "contratoAte": 2026
-    },
-    {
-      "id": 359,
-      "nome": "Tinga",
-      "idade": 33,
-      "posicao": "LD",
-      "posicoesSecundarias": [
-        "MD"
-      ],
-      "atributos": {
-        "finalizacao": 7,
-        "passe": 11,
-        "desarme": 12,
-        "drible": 11,
-        "velocidade": 16,
         "resistencia": 13,
-        "decisao": 11,
-        "determinacao": 11,
+        "decisao": 12,
+        "determinacao": 12,
         "reflexos": 4,
-        "posicionamento": 3
-      },
-      "ocultos": {
-        "potencial": 60,
-        "propensaoLesao": 8,
-        "profissionalismo": 8
-      },
-      "salario": 56000,
-      "contratoAte": 2029
-    },
-    {
-      "id": 360,
-      "nome": "Sandro Queiroz",
-      "idade": 31,
-      "posicao": "PD",
-      "atributos": {
-        "finalizacao": 10,
-        "passe": 13,
-        "desarme": 8,
-        "drible": 15,
-        "velocidade": 13,
-        "resistencia": 13,
-        "decisao": 13,
-        "determinacao": 9,
-        "reflexos": 2,
         "posicionamento": 2
       },
       "ocultos": {
         "potencial": 62,
-        "propensaoLesao": 12,
-        "profissionalismo": 14
+        "propensaoLesao": 6,
+        "profissionalismo": 1
       },
       "salario": 84000,
+      "contratoAte": 2027
+    },
+    {
+      "id": 357,
+      "nome": "Richard",
+      "idade": 32,
+      "posicao": "VOL",
+      "atributos": {
+        "finalizacao": 7,
+        "passe": 12,
+        "desarme": 12,
+        "drible": 12,
+        "velocidade": 13,
+        "resistencia": 12,
+        "decisao": 13,
+        "determinacao": 14,
+        "reflexos": 2,
+        "posicionamento": 3
+      },
+      "ocultos": {
+        "potencial": 60,
+        "propensaoLesao": 2,
+        "profissionalismo": 13
+      },
+      "salario": 56000,
       "contratoAte": 2026
+    },
+    {
+      "id": 358,
+      "nome": "Tinga",
+      "idade": 33,
+      "posicao": "LD",
+      "atributos": {
+        "finalizacao": 7,
+        "passe": 10,
+        "desarme": 13,
+        "drible": 14,
+        "velocidade": 15,
+        "resistencia": 14,
+        "decisao": 8,
+        "determinacao": 13,
+        "reflexos": 2,
+        "posicionamento": 4
+      },
+      "ocultos": {
+        "potencial": 61,
+        "propensaoLesao": 14,
+        "profissionalismo": 18
+      },
+      "salario": 68500,
+      "contratoAte": 2026
+    },
+    {
+      "id": 359,
+      "nome": "Keno",
+      "idade": 37,
+      "posicao": "PE",
+      "atributos": {
+        "finalizacao": 13,
+        "passe": 13,
+        "desarme": 9,
+        "drible": 11,
+        "velocidade": 14,
+        "resistencia": 11,
+        "decisao": 10,
+        "determinacao": 12,
+        "reflexos": 2,
+        "posicionamento": 4
+      },
+      "ocultos": {
+        "potencial": 59,
+        "propensaoLesao": 3,
+        "profissionalismo": 7
+      },
+      "salario": 45500,
+      "contratoAte": 2029
     }
   ]
 }

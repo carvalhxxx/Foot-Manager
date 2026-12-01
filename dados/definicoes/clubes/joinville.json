@@ -18,7 +18,7 @@
   "caixa": 3000000,
   "elenco": [
     {
-      "id": 2627,
+      "id": 2538,
       "nome": "Rodrigo Bazilio",
       "idade": 22,
       "posicao": "GOL",
@@ -43,7 +43,7 @@
       "contratoAte": 2029
     },
     {
-      "id": 2628,
+      "id": 2539,
       "nome": "Thiago",
       "idade": 30,
       "posicao": "GOL",
@@ -68,7 +68,7 @@
       "contratoAte": 2028
     },
     {
-      "id": 2629,
+      "id": 2540,
       "nome": "Borges Joao",
       "idade": 20,
       "posicao": "GOL",
@@ -93,7 +93,7 @@
       "contratoAte": 2029
     },
     {
-      "id": 2630,
+      "id": 2541,
       "nome": "Natanael",
       "idade": 35,
       "posicao": "ZAG",
@@ -121,7 +121,7 @@
       "contratoAte": 2026
     },
     {
-      "id": 2631,
+      "id": 2542,
       "nome": "Toty",
       "idade": 34,
       "posicao": "ZAG",
@@ -146,7 +146,7 @@
       "contratoAte": 2027
     },
     {
-      "id": 2632,
+      "id": 2543,
       "nome": "Victor Oliveira",
       "idade": 31,
       "posicao": "ZAG",
@@ -174,7 +174,7 @@
       "contratoAte": 2029
     },
     {
-      "id": 2633,
+      "id": 2544,
       "nome": "Vitao",
       "idade": 22,
       "posicao": "LD",
@@ -199,7 +199,7 @@
       "contratoAte": 2029
     },
     {
-      "id": 2634,
+      "id": 2545,
       "nome": "Gutieri",
       "idade": 34,
       "posicao": "LD",
@@ -224,7 +224,7 @@
       "contratoAte": 2026
     },
     {
-      "id": 2635,
+      "id": 2546,
       "nome": "Kaka",
       "idade": 19,
       "posicao": "LE",
@@ -249,7 +249,7 @@
       "contratoAte": 2026
     },
     {
-      "id": 2636,
+      "id": 2547,
       "nome": "Alyson",
       "idade": 21,
       "posicao": "VOL",
@@ -274,7 +274,7 @@
       "contratoAte": 2028
     },
     {
-      "id": 2637,
+      "id": 2548,
       "nome": "Yann Rolim",
       "idade": 31,
       "posicao": "MC",
@@ -303,7 +303,7 @@
       "contratoAte": 2028
     },
     {
-      "id": 2638,
+      "id": 2549,
       "nome": "Erick Crispim",
       "idade": 20,
       "posicao": "MC",
@@ -328,7 +328,7 @@
       "contratoAte": 2026
     },
     {
-      "id": 2639,
+      "id": 2550,
       "nome": "Fernando Neto",
       "idade": 33,
       "posicao": "MO",
@@ -353,7 +353,7 @@
       "contratoAte": 2029
     },
     {
-      "id": 2640,
+      "id": 2551,
       "nome": "Gabriel Terra",
       "idade": 28,
       "posicao": "MD",
@@ -378,7 +378,7 @@
       "contratoAte": 2026
     },
     {
-      "id": 2641,
+      "id": 2552,
       "nome": "R. Vinicius",
       "idade": 23,
       "posicao": "ME",
@@ -403,7 +403,7 @@
       "contratoAte": 2026
     },
     {
-      "id": 2642,
+      "id": 2553,
       "nome": "João Victor",
       "idade": 21,
       "posicao": "ATA",
@@ -431,7 +431,7 @@
       "contratoAte": 2029
     },
     {
-      "id": 2643,
+      "id": 2554,
       "nome": "Elie Joel",
       "idade": 19,
       "posicao": "ATA",
@@ -459,7 +459,7 @@
       "contratoAte": 2027
     },
     {
-      "id": 2644,
+      "id": 2555,
       "nome": "J. Klock",
       "idade": 18,
       "posicao": "ATA",
@@ -484,7 +484,7 @@
       "contratoAte": 2026
     },
     {
-      "id": 2645,
+      "id": 2556,
       "nome": "Kennedy",
       "idade": 21,
       "posicao": "ATA",
@@ -509,7 +509,7 @@
       "contratoAte": 2026
     },
     {
-      "id": 2646,
+      "id": 2557,
       "nome": "Iago Dias",
       "idade": 32,
       "posicao": "ATA",
@@ -537,7 +537,7 @@
       "contratoAte": 2026
     },
     {
-      "id": 2647,
+      "id": 2558,
       "nome": "Carlão",
       "idade": 29,
       "posicao": "ZAG",
@@ -565,7 +565,7 @@
       "contratoAte": 2028
     },
     {
-      "id": 2648,
+      "id": 2559,
       "nome": "Luís Macedo",
       "idade": 27,
       "posicao": "LE",
@@ -590,7 +590,7 @@
       "contratoAte": 2029
     },
     {
-      "id": 2649,
+      "id": 2560,
       "nome": "Miguel Cruz",
       "idade": 24,
       "posicao": "VOL",
@@ -615,7 +615,7 @@
       "contratoAte": 2027
     },
     {
-      "id": 2650,
+      "id": 2561,
       "nome": "Tião",
       "idade": 29,
       "posicao": "MC",
@@ -643,7 +643,7 @@
       "contratoAte": 2028
     },
     {
-      "id": 2651,
+      "id": 2562,
       "nome": "Cícero Soares",
       "idade": 22,
       "posicao": "PD",
@@ -666,35 +666,6 @@
       },
       "salario": 3000,
       "contratoAte": 2029
-    },
-    {
-      "id": 2652,
-      "nome": "Flávio Mineiro",
-      "idade": 27,
-      "posicao": "PE",
-      "posicoesSecundarias": [
-        "ME",
-        "SA"
-      ],
-      "atributos": {
-        "finalizacao": 11,
-        "passe": 13,
-        "desarme": 7,
-        "drible": 11,
-        "velocidade": 13,
-        "resistencia": 11,
-        "decisao": 10,
-        "determinacao": 12,
-        "reflexos": 2,
-        "posicionamento": 3
-      },
-      "ocultos": {
-        "potencial": 59,
-        "propensaoLesao": 11,
-        "profissionalismo": 3
-      },
-      "salario": 24500,
-      "contratoAte": 2028
     }
   ]
 }

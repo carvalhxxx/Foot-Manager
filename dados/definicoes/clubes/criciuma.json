@@ -18,21 +18,21 @@
   "caixa": 22600000,
   "elenco": [
     {
-      "id": 717,
+      "id": 712,
       "nome": "Airton",
       "idade": 32,
       "posicao": "GOL",
       "atributos": {
-        "finalizacao": 2,
+        "finalizacao": 3,
         "passe": 10,
         "desarme": 3,
-        "drible": 3,
+        "drible": 2,
         "velocidade": 13,
-        "resistencia": 5,
+        "resistencia": 3,
         "decisao": 11,
-        "determinacao": 12,
-        "reflexos": 13,
-        "posicionamento": 12
+        "determinacao": 13,
+        "reflexos": 12,
+        "posicionamento": 13
       },
       "ocultos": {
         "potencial": 59,
@@ -43,7 +43,7 @@
       "contratoAte": 2027
     },
     {
-      "id": 718,
+      "id": 713,
       "nome": "Alisson",
       "idade": 31,
       "posicao": "GOL",
@@ -68,7 +68,7 @@
       "contratoAte": 2026
     },
     {
-      "id": 719,
+      "id": 714,
       "nome": "Georgemy",
       "idade": 31,
       "posicao": "GOL",
@@ -93,7 +93,7 @@
       "contratoAte": 2028
     },
     {
-      "id": 720,
+      "id": 715,
       "nome": "César Martins",
       "idade": 33,
       "posicao": "ZAG",
@@ -118,7 +118,7 @@
       "contratoAte": 2026
     },
     {
-      "id": 721,
+      "id": 716,
       "nome": "Bruno Alves",
       "idade": 35,
       "posicao": "ZAG",
@@ -143,7 +143,7 @@
       "contratoAte": 2026
     },
     {
-      "id": 722,
+      "id": 717,
       "nome": "Octávio Henrique",
       "idade": 21,
       "posicao": "ZAG",
@@ -168,7 +168,7 @@
       "contratoAte": 2027
     },
     {
-      "id": 723,
+      "id": 718,
       "nome": "Luciano Castán",
       "idade": 37,
       "posicao": "ZAG",
@@ -196,7 +196,7 @@
       "contratoAte": 2028
     },
     {
-      "id": 724,
+      "id": 719,
       "nome": "Marcinho",
       "idade": 30,
       "posicao": "LD",
@@ -224,7 +224,7 @@
       "contratoAte": 2027
     },
     {
-      "id": 725,
+      "id": 720,
       "nome": "Léo Mana",
       "idade": 22,
       "posicao": "LD",
@@ -252,7 +252,7 @@
       "contratoAte": 2027
     },
     {
-      "id": 726,
+      "id": 721,
       "nome": "Marcelo Hermes",
       "idade": 31,
       "posicao": "LE",
@@ -280,7 +280,7 @@
       "contratoAte": 2029
     },
     {
-      "id": 727,
+      "id": 722,
       "nome": "Rômulo Júnior",
       "idade": 22,
       "posicao": "LE",
@@ -308,7 +308,7 @@
       "contratoAte": 2026
     },
     {
-      "id": 728,
+      "id": 723,
       "nome": "Sandry",
       "idade": 24,
       "posicao": "VOL",
@@ -336,7 +336,7 @@
       "contratoAte": 2028
     },
     {
-      "id": 729,
+      "id": 724,
       "nome": "Jean Irmer",
       "idade": 32,
       "posicao": "VOL",
@@ -364,7 +364,7 @@
       "contratoAte": 2027
     },
     {
-      "id": 730,
+      "id": 725,
       "nome": "Steven Nufour",
       "idade": 21,
       "posicao": "MC",
@@ -389,7 +389,7 @@
       "contratoAte": 2029
     },
     {
-      "id": 731,
+      "id": 726,
       "nome": "Jhonata Robert",
       "idade": 27,
       "posicao": "MO",
@@ -417,7 +417,7 @@
       "contratoAte": 2026
     },
     {
-      "id": 732,
+      "id": 727,
       "nome": "Cauê Santos",
       "idade": 24,
       "posicao": "PD",
@@ -442,7 +442,7 @@
       "contratoAte": 2027
     },
     {
-      "id": 733,
+      "id": 728,
       "nome": "Romarinho",
       "idade": 32,
       "posicao": "PE",
@@ -467,7 +467,7 @@
       "contratoAte": 2029
     },
     {
-      "id": 734,
+      "id": 729,
       "nome": "Benjamín Borasi",
       "idade": 29,
       "posicao": "PD",
@@ -495,7 +495,7 @@
       "contratoAte": 2026
     },
     {
-      "id": 735,
+      "id": 730,
       "nome": "Waguininho",
       "idade": 36,
       "posicao": "PE",
@@ -520,7 +520,7 @@
       "contratoAte": 2027
     },
     {
-      "id": 736,
+      "id": 731,
       "nome": "Yuri Tanque",
       "idade": 28,
       "posicao": "ATA",
@@ -545,268 +545,193 @@
       "contratoAte": 2027
     },
     {
-      "id": 737,
-      "nome": "Nicolas",
-      "idade": 37,
+      "id": 732,
+      "nome": "Gabriel Capella",
+      "idade": 20,
       "posicao": "ATA",
+      "posicoesSecundarias": [
+        "SA"
+      ],
       "atributos": {
-        "finalizacao": 11,
-        "passe": 11,
+        "finalizacao": 12,
+        "passe": 12,
         "desarme": 8,
         "drible": 10,
         "velocidade": 9,
         "resistencia": 10,
         "decisao": 12,
-        "determinacao": 11,
+        "determinacao": 12,
         "reflexos": 4,
         "posicionamento": 3
       },
       "ocultos": {
-        "potencial": 51,
+        "potencial": 57,
         "propensaoLesao": 8,
         "profissionalismo": 8
+      },
+      "salario": 13500,
+      "contratoAte": 2028
+    },
+    {
+      "id": 733,
+      "nome": "Nicolas",
+      "idade": 37,
+      "posicao": "ATA",
+      "atributos": {
+        "finalizacao": 13,
+        "passe": 11,
+        "desarme": 9,
+        "drible": 9,
+        "velocidade": 9,
+        "resistencia": 9,
+        "decisao": 12,
+        "determinacao": 9,
+        "reflexos": 1,
+        "posicionamento": 1
+      },
+      "ocultos": {
+        "potencial": 52,
+        "propensaoLesao": 2,
+        "profissionalismo": 6
+      },
+      "salario": 11000,
+      "contratoAte": 2027
+    },
+    {
+      "id": 734,
+      "nome": "Rómulo Otero",
+      "idade": 34,
+      "posicao": "MO",
+      "posicoesSecundarias": [
+        "PE"
+      ],
+      "atributos": {
+        "finalizacao": 11,
+        "passe": 9,
+        "desarme": 7,
+        "drible": 15,
+        "velocidade": 11,
+        "resistencia": 11,
+        "decisao": 14,
+        "determinacao": 8,
+        "reflexos": 4,
+        "posicionamento": 3
+      },
+      "ocultos": {
+        "potencial": 56,
+        "propensaoLesao": 6,
+        "profissionalismo": 14
+      },
+      "salario": 24500,
+      "contratoAte": 2028
+    },
+    {
+      "id": 735,
+      "nome": "Willean Lepo",
+      "idade": 29,
+      "posicao": "LD",
+      "posicoesSecundarias": [
+        "ALD"
+      ],
+      "atributos": {
+        "finalizacao": 9,
+        "passe": 12,
+        "desarme": 11,
+        "drible": 11,
+        "velocidade": 13,
+        "resistencia": 9,
+        "decisao": 14,
+        "determinacao": 12,
+        "reflexos": 2,
+        "posicionamento": 1
+      },
+      "ocultos": {
+        "potencial": 56,
+        "propensaoLesao": 9,
+        "profissionalismo": 15
+      },
+      "salario": 24500,
+      "contratoAte": 2026
+    },
+    {
+      "id": 736,
+      "nome": "Erick Garcia",
+      "idade": 21,
+      "posicao": "LE",
+      "posicoesSecundarias": [
+        "ZAG"
+      ],
+      "atributos": {
+        "finalizacao": 7,
+        "passe": 10,
+        "desarme": 15,
+        "drible": 9,
+        "velocidade": 13,
+        "resistencia": 8,
+        "decisao": 12,
+        "determinacao": 11,
+        "reflexos": 1,
+        "posicionamento": 4
+      },
+      "ocultos": {
+        "potencial": 64,
+        "propensaoLesao": 10,
+        "profissionalismo": 5
+      },
+      "salario": 20000,
+      "contratoAte": 2028
+    },
+    {
+      "id": 737,
+      "nome": "Heitor Roca",
+      "idade": 28,
+      "posicao": "ZAG",
+      "posicoesSecundarias": [
+        "VOL"
+      ],
+      "atributos": {
+        "finalizacao": 10,
+        "passe": 12,
+        "desarme": 11,
+        "drible": 8,
+        "velocidade": 11,
+        "resistencia": 10,
+        "decisao": 11,
+        "determinacao": 10,
+        "reflexos": 2,
+        "posicionamento": 1
+      },
+      "ocultos": {
+        "potencial": 51,
+        "propensaoLesao": 12,
+        "profissionalismo": 6
       },
       "salario": 9000,
       "contratoAte": 2028
     },
     {
       "id": 738,
-      "nome": "Rómulo Otero",
-      "idade": 34,
-      "posicao": "MO",
-      "atributos": {
-        "finalizacao": 12,
-        "passe": 12,
-        "desarme": 9,
-        "drible": 11,
-        "velocidade": 8,
-        "resistencia": 9,
-        "decisao": 14,
-        "determinacao": 9,
-        "reflexos": 1,
-        "posicionamento": 1
-      },
-      "ocultos": {
-        "potencial": 56,
-        "propensaoLesao": 7,
-        "profissionalismo": 12
-      },
-      "salario": 24500,
-      "contratoAte": 2028
-    },
-    {
-      "id": 739,
-      "nome": "Willean Lepo",
-      "idade": 29,
-      "posicao": "LD",
-      "atributos": {
-        "finalizacao": 9,
-        "passe": 13,
-        "desarme": 11,
-        "drible": 10,
-        "velocidade": 10,
-        "resistencia": 14,
-        "decisao": 12,
-        "determinacao": 13,
-        "reflexos": 1,
-        "posicionamento": 1
-      },
-      "ocultos": {
-        "potencial": 56,
-        "propensaoLesao": 1,
-        "profissionalismo": 14
-      },
-      "salario": 24500,
-      "contratoAte": 2027
-    },
-    {
-      "id": 740,
-      "nome": "Erick Garcia",
-      "idade": 21,
-      "posicao": "LE",
-      "posicoesSecundarias": [
-        "ALE"
-      ],
-      "atributos": {
-        "finalizacao": 8,
-        "passe": 11,
-        "desarme": 12,
-        "drible": 13,
-        "velocidade": 12,
-        "resistencia": 12,
-        "decisao": 9,
-        "determinacao": 10,
-        "reflexos": 4,
-        "posicionamento": 3
-      },
-      "ocultos": {
-        "potencial": 62,
-        "propensaoLesao": 12,
-        "profissionalismo": 3
-      },
-      "salario": 20000,
-      "contratoAte": 2027
-    },
-    {
-      "id": 741,
-      "nome": "Heitor Roca",
-      "idade": 28,
-      "posicao": "ZAG",
-      "atributos": {
-        "finalizacao": 10,
-        "passe": 9,
-        "desarme": 13,
-        "drible": 6,
-        "velocidade": 11,
-        "resistencia": 10,
-        "decisao": 11,
-        "determinacao": 9,
-        "reflexos": 3,
-        "posicionamento": 1
-      },
-      "ocultos": {
-        "potencial": 52,
-        "propensaoLesao": 4,
-        "profissionalismo": 17
-      },
-      "salario": 11000,
-      "contratoAte": 2028
-    },
-    {
-      "id": 742,
       "nome": "Rodrigo",
       "idade": 39,
       "posicao": "ZAG",
-      "posicoesSecundarias": [
-        "VOL"
-      ],
-      "atributos": {
-        "finalizacao": 7,
-        "passe": 8,
-        "desarme": 12,
-        "drible": 9,
-        "velocidade": 9,
-        "resistencia": 9,
-        "decisao": 9,
-        "determinacao": 12,
-        "reflexos": 1,
-        "posicionamento": 4
-      },
-      "ocultos": {
-        "potencial": 49,
-        "propensaoLesao": 10,
-        "profissionalismo": 11
-      },
-      "salario": 6000,
-      "contratoAte": 2027
-    },
-    {
-      "id": 743,
-      "nome": "Diego Araújo",
-      "idade": 28,
-      "posicao": "MC",
-      "atributos": {
-        "finalizacao": 7,
-        "passe": 12,
-        "desarme": 9,
-        "drible": 12,
-        "velocidade": 7,
-        "resistencia": 11,
-        "decisao": 12,
-        "determinacao": 8,
-        "reflexos": 2,
-        "posicionamento": 2
-      },
-      "ocultos": {
-        "potencial": 52,
-        "propensaoLesao": 8,
-        "profissionalismo": 11
-      },
-      "salario": 11000,
-      "contratoAte": 2028
-    },
-    {
-      "id": 744,
-      "nome": "Rômulo Martins",
-      "idade": 34,
-      "posicao": "MC",
-      "posicoesSecundarias": [
-        "VOL"
-      ],
-      "atributos": {
-        "finalizacao": 13,
-        "passe": 13,
-        "desarme": 10,
-        "drible": 12,
-        "velocidade": 7,
-        "resistencia": 10,
-        "decisao": 12,
-        "determinacao": 11,
-        "reflexos": 3,
-        "posicionamento": 3
-      },
-      "ocultos": {
-        "potencial": 56,
-        "propensaoLesao": 6,
-        "profissionalismo": 10
-      },
-      "salario": 24500,
-      "contratoAte": 2029
-    },
-    {
-      "id": 745,
-      "nome": "Hugo Vasconcelos",
-      "idade": 34,
-      "posicao": "ATA",
-      "posicoesSecundarias": [
-        "SA"
-      ],
       "atributos": {
         "finalizacao": 9,
-        "passe": 8,
-        "desarme": 8,
-        "drible": 8,
-        "velocidade": 11,
-        "resistencia": 11,
-        "decisao": 11,
-        "determinacao": 9,
-        "reflexos": 2,
-        "posicionamento": 2
-      },
-      "ocultos": {
-        "potencial": 46,
-        "propensaoLesao": 11,
-        "profissionalismo": 4
-      },
-      "salario": 3000,
-      "contratoAte": 2028
-    },
-    {
-      "id": 746,
-      "nome": "Fábio Maranhão",
-      "idade": 24,
-      "posicao": "ATA",
-      "posicoesSecundarias": [
-        "SA"
-      ],
-      "atributos": {
-        "finalizacao": 12,
-        "passe": 8,
-        "desarme": 10,
-        "drible": 10,
-        "velocidade": 10,
+        "passe": 11,
+        "desarme": 11,
+        "drible": 11,
+        "velocidade": 12,
         "resistencia": 9,
         "decisao": 10,
-        "determinacao": 12,
-        "reflexos": 2,
+        "determinacao": 8,
+        "reflexos": 3,
         "posicionamento": 1
       },
       "ocultos": {
-        "potencial": 52,
-        "propensaoLesao": 5,
-        "profissionalismo": 12
+        "potencial": 49,
+        "propensaoLesao": 8,
+        "profissionalismo": 11
       },
-      "salario": 9000,
+      "salario": 6000,
       "contratoAte": 2027
     }
   ]

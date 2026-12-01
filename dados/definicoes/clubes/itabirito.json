@@ -18,7 +18,7 @@
   "caixa": 3000000,
   "elenco": [
     {
-      "id": 2114,
+      "id": 2040,
       "nome": "Kadu",
       "idade": 20,
       "posicao": "GOL",
@@ -43,7 +43,7 @@
       "contratoAte": 2029
     },
     {
-      "id": 2115,
+      "id": 2041,
       "nome": "Mateus Renato",
       "idade": 17,
       "posicao": "GOL",
@@ -68,7 +68,7 @@
       "contratoAte": 2027
     },
     {
-      "id": 2116,
+      "id": 2042,
       "nome": "Vinícius Dias",
       "idade": 28,
       "posicao": "GOL",
@@ -93,7 +93,7 @@
       "contratoAte": 2026
     },
     {
-      "id": 2117,
+      "id": 2043,
       "nome": "Bryan",
       "idade": 33,
       "posicao": "ZAG",
@@ -118,7 +118,7 @@
       "contratoAte": 2029
     },
     {
-      "id": 2118,
+      "id": 2044,
       "nome": "Joao Pires",
       "idade": 19,
       "posicao": "LD",
@@ -143,7 +143,7 @@
       "contratoAte": 2028
     },
     {
-      "id": 2119,
+      "id": 2045,
       "nome": "Kevlin",
       "idade": 25,
       "posicao": "LE",
@@ -168,7 +168,7 @@
       "contratoAte": 2028
     },
     {
-      "id": 2120,
+      "id": 2046,
       "nome": "Denzel",
       "idade": 22,
       "posicao": "VOL",
@@ -197,7 +197,7 @@
       "contratoAte": 2027
     },
     {
-      "id": 2121,
+      "id": 2047,
       "nome": "Eduardo",
       "idade": 25,
       "posicao": "MC",
@@ -222,7 +222,7 @@
       "contratoAte": 2029
     },
     {
-      "id": 2122,
+      "id": 2048,
       "nome": "Pedro Urso",
       "idade": 21,
       "posicao": "MO",
@@ -247,7 +247,7 @@
       "contratoAte": 2027
     },
     {
-      "id": 2123,
+      "id": 2049,
       "nome": "Renan Metz",
       "idade": 26,
       "posicao": "MD",
@@ -272,7 +272,7 @@
       "contratoAte": 2026
     },
     {
-      "id": 2124,
+      "id": 2050,
       "nome": "Victor Ferreira",
       "idade": 23,
       "posicao": "ME",
@@ -301,7 +301,7 @@
       "contratoAte": 2028
     },
     {
-      "id": 2125,
+      "id": 2051,
       "nome": "Gleisinho",
       "idade": 33,
       "posicao": "ATA",
@@ -326,7 +326,7 @@
       "contratoAte": 2029
     },
     {
-      "id": 2126,
+      "id": 2052,
       "nome": "Luis Araujo",
       "idade": 24,
       "posicao": "ATA",
@@ -354,7 +354,7 @@
       "contratoAte": 2028
     },
     {
-      "id": 2127,
+      "id": 2053,
       "nome": "Ruan",
       "idade": 24,
       "posicao": "ATA",
@@ -382,7 +382,7 @@
       "contratoAte": 2028
     },
     {
-      "id": 2128,
+      "id": 2054,
       "nome": "Luis Campero",
       "idade": 22,
       "posicao": "ATA",
@@ -407,7 +407,7 @@
       "contratoAte": 2028
     },
     {
-      "id": 2129,
+      "id": 2055,
       "nome": "Ruan Levine",
       "idade": 26,
       "posicao": "ATA",
@@ -435,7 +435,7 @@
       "contratoAte": 2026
     },
     {
-      "id": 2130,
+      "id": 2056,
       "nome": "Douglas Cearense",
       "idade": 24,
       "posicao": "ZAG",
@@ -463,7 +463,7 @@
       "contratoAte": 2027
     },
     {
-      "id": 2131,
+      "id": 2057,
       "nome": "José Neves",
       "idade": 29,
       "posicao": "ZAG",
@@ -491,7 +491,7 @@
       "contratoAte": 2028
     },
     {
-      "id": 2132,
+      "id": 2058,
       "nome": "Everton Carvalho",
       "idade": 28,
       "posicao": "ZAG",
@@ -519,7 +519,7 @@
       "contratoAte": 2029
     },
     {
-      "id": 2133,
+      "id": 2059,
       "nome": "Wellington Brito",
       "idade": 19,
       "posicao": "LD",
@@ -548,7 +548,7 @@
       "contratoAte": 2028
     },
     {
-      "id": 2134,
+      "id": 2060,
       "nome": "Tchê",
       "idade": 27,
       "posicao": "LE",
@@ -576,7 +576,7 @@
       "contratoAte": 2028
     },
     {
-      "id": 2135,
+      "id": 2061,
       "nome": "Washington Carioca",
       "idade": 28,
       "posicao": "VOL",
@@ -601,7 +601,7 @@
       "contratoAte": 2026
     },
     {
-      "id": 2136,
+      "id": 2062,
       "nome": "Joãozinho",
       "idade": 27,
       "posicao": "MC",
@@ -629,7 +629,7 @@
       "contratoAte": 2028
     },
     {
-      "id": 2137,
+      "id": 2063,
       "nome": "Pedrinho",
       "idade": 21,
       "posicao": "MC",
@@ -654,7 +654,7 @@
       "contratoAte": 2027
     },
     {
-      "id": 2138,
+      "id": 2064,
       "nome": "Eduardo Costa",
       "idade": 30,
       "posicao": "PD",
@@ -677,31 +677,6 @@
       },
       "salario": 3000,
       "contratoAte": 2029
-    },
-    {
-      "id": 2139,
-      "nome": "Fernando Teixeira",
-      "idade": 29,
-      "posicao": "PE",
-      "atributos": {
-        "finalizacao": 13,
-        "passe": 13,
-        "desarme": 9,
-        "drible": 11,
-        "velocidade": 7,
-        "resistencia": 8,
-        "decisao": 12,
-        "determinacao": 8,
-        "reflexos": 4,
-        "posicionamento": 1
-      },
-      "ocultos": {
-        "potencial": 49,
-        "propensaoLesao": 3,
-        "profissionalismo": 10
-      },
-      "salario": 6000,
-      "contratoAte": 2027
     }
   ]
 }

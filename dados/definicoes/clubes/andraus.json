@@ -18,7 +18,7 @@
   "caixa": 3000000,
   "elenco": [
     {
-      "id": 2575,
+      "id": 2488,
       "nome": "Lipe Iurk",
       "idade": 19,
       "posicao": "GOL",
@@ -43,7 +43,7 @@
       "contratoAte": 2027
     },
     {
-      "id": 2576,
+      "id": 2489,
       "nome": "Carlos",
       "idade": 27,
       "posicao": "GOL",
@@ -68,7 +68,7 @@
       "contratoAte": 2028
     },
     {
-      "id": 2577,
+      "id": 2490,
       "nome": "Luís Carlos",
       "idade": 38,
       "posicao": "GOL",
@@ -93,7 +93,7 @@
       "contratoAte": 2029
     },
     {
-      "id": 2578,
+      "id": 2491,
       "nome": "C. Banguera",
       "idade": 19,
       "posicao": "ZAG",
@@ -118,7 +118,7 @@
       "contratoAte": 2028
     },
     {
-      "id": 2579,
+      "id": 2492,
       "nome": "Marcos Vinicius",
       "idade": 22,
       "posicao": "ZAG",
@@ -143,7 +143,7 @@
       "contratoAte": 2029
     },
     {
-      "id": 2580,
+      "id": 2493,
       "nome": "Paje",
       "idade": 23,
       "posicao": "ZAG",
@@ -171,7 +171,7 @@
       "contratoAte": 2029
     },
     {
-      "id": 2581,
+      "id": 2494,
       "nome": "Tiago Brito",
       "idade": 22,
       "posicao": "LD",
@@ -196,7 +196,7 @@
       "contratoAte": 2029
     },
     {
-      "id": 2582,
+      "id": 2495,
       "nome": "Daniel Oliveira",
       "idade": 27,
       "posicao": "LD",
@@ -224,7 +224,7 @@
       "contratoAte": 2029
     },
     {
-      "id": 2583,
+      "id": 2496,
       "nome": "Lucao",
       "idade": 23,
       "posicao": "LE",
@@ -252,7 +252,7 @@
       "contratoAte": 2026
     },
     {
-      "id": 2584,
+      "id": 2497,
       "nome": "Renan de Souza Pereira",
       "idade": 16,
       "posicao": "LE",
@@ -277,7 +277,7 @@
       "contratoAte": 2028
     },
     {
-      "id": 2585,
+      "id": 2498,
       "nome": "Leonardo Osorio",
       "idade": 29,
       "posicao": "VOL",
@@ -302,7 +302,7 @@
       "contratoAte": 2026
     },
     {
-      "id": 2586,
+      "id": 2499,
       "nome": "Matheus Ploszaj",
       "idade": 20,
       "posicao": "MC",
@@ -327,7 +327,7 @@
       "contratoAte": 2028
     },
     {
-      "id": 2587,
+      "id": 2500,
       "nome": "Caio Cezar",
       "idade": 30,
       "posicao": "MO",
@@ -352,7 +352,7 @@
       "contratoAte": 2026
     },
     {
-      "id": 2588,
+      "id": 2501,
       "nome": "Thiago Primao",
       "idade": 32,
       "posicao": "MD",
@@ -377,7 +377,7 @@
       "contratoAte": 2027
     },
     {
-      "id": 2589,
+      "id": 2502,
       "nome": "Kaua Ronald",
       "idade": 20,
       "posicao": "ATA",
@@ -405,7 +405,7 @@
       "contratoAte": 2029
     },
     {
-      "id": 2590,
+      "id": 2503,
       "nome": "Dener",
       "idade": 27,
       "posicao": "ATA",
@@ -433,7 +433,7 @@
       "contratoAte": 2027
     },
     {
-      "id": 2591,
+      "id": 2504,
       "nome": "Pedro Nicoletti",
       "idade": 20,
       "posicao": "ATA",
@@ -458,7 +458,7 @@
       "contratoAte": 2026
     },
     {
-      "id": 2592,
+      "id": 2505,
       "nome": "Rômulo Antunes",
       "idade": 26,
       "posicao": "ZAG",
@@ -483,7 +483,7 @@
       "contratoAte": 2028
     },
     {
-      "id": 2593,
+      "id": 2506,
       "nome": "Nathan Dantas",
       "idade": 22,
       "posicao": "VOL",
@@ -508,7 +508,7 @@
       "contratoAte": 2029
     },
     {
-      "id": 2594,
+      "id": 2507,
       "nome": "Bernardo Ribeiro",
       "idade": 17,
       "posicao": "MC",
@@ -533,7 +533,7 @@
       "contratoAte": 2029
     },
     {
-      "id": 2595,
+      "id": 2508,
       "nome": "Henrique Dias",
       "idade": 23,
       "posicao": "MC",
@@ -561,7 +561,7 @@
       "contratoAte": 2026
     },
     {
-      "id": 2596,
+      "id": 2509,
       "nome": "Hugo Santos",
       "idade": 23,
       "posicao": "ME",
@@ -586,7 +586,7 @@
       "contratoAte": 2027
     },
     {
-      "id": 2597,
+      "id": 2510,
       "nome": "Felipe Santana",
       "idade": 23,
       "posicao": "PD",
@@ -611,7 +611,7 @@
       "contratoAte": 2029
     },
     {
-      "id": 2598,
+      "id": 2511,
       "nome": "Pedrinho",
       "idade": 28,
       "posicao": "PE",
@@ -636,7 +636,7 @@
       "contratoAte": 2026
     },
     {
-      "id": 2599,
+      "id": 2512,
       "nome": "Wellington Cruz",
       "idade": 28,
       "posicao": "ATA",

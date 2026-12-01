@@ -656,3 +656,8 @@ chapecoense|Rubens|ATA||
 chapecoense|Dylan Borrero|PD||
 chapecoense|Túlio Eduardo|ATA||
 chapecoense|Yannick Bolasie|PE||
+mirassol|Bruno Santos|ATA|29|
+mirassol|André Luís|ATA|32|
+remo|Tico|ATA|19|
+remo|Gabriel Poveda|ATA|27|
+remo|Gabriel Taliari|ATA|28|

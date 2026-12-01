@@ -649,165 +649,158 @@
     },
     {
       "id": 85,
-      "nome": "Wanderson",
-      "idade": 32,
-      "posicao": "PE",
+      "nome": "Walace",
+      "idade": 31,
+      "posicao": "VOL",
       "atributos": {
-        "finalizacao": 13,
-        "passe": 16,
-        "desarme": 12,
-        "drible": 18,
-        "velocidade": 12,
+        "finalizacao": 10,
+        "passe": 15,
+        "desarme": 16,
+        "drible": 15,
+        "velocidade": 10,
         "resistencia": 11,
-        "decisao": 14,
+        "decisao": 13,
         "determinacao": 13,
         "reflexos": 4,
         "posicionamento": 2
       },
       "ocultos": {
-        "potencial": 70,
-        "propensaoLesao": 8,
-        "profissionalismo": 11
+        "potencial": 67,
+        "propensaoLesao": 4,
+        "profissionalismo": 15
       },
-      "salario": 429000,
-      "contratoAte": 2028
+      "salario": 233000,
+      "contratoAte": 2026
     },
     {
       "id": 86,
+      "nome": "Wanderson",
+      "idade": 32,
+      "posicao": "PE",
+      "atributos": {
+        "finalizacao": 15,
+        "passe": 13,
+        "desarme": 10,
+        "drible": 14,
+        "velocidade": 15,
+        "resistencia": 14,
+        "decisao": 14,
+        "determinacao": 14,
+        "reflexos": 4,
+        "posicionamento": 4
+      },
+      "ocultos": {
+        "potencial": 69,
+        "propensaoLesao": 7,
+        "profissionalismo": 15
+      },
+      "salario": 350000,
+      "contratoAte": 2028
+    },
+    {
+      "id": 87,
       "nome": "Matías Viña",
       "idade": 29,
       "posicao": "LE",
-      "posicoesSecundarias": [
-        "ME"
-      ],
       "atributos": {
-        "finalizacao": 9,
+        "finalizacao": 11,
         "passe": 13,
-        "desarme": 14,
-        "drible": 14,
-        "velocidade": 16,
-        "resistencia": 15,
-        "decisao": 14,
-        "determinacao": 12,
-        "reflexos": 4,
+        "desarme": 17,
+        "drible": 16,
+        "velocidade": 13,
+        "resistencia": 12,
+        "decisao": 16,
+        "determinacao": 13,
+        "reflexos": 3,
         "posicionamento": 1
       },
       "ocultos": {
         "potencial": 69,
         "propensaoLesao": 12,
-        "profissionalismo": 9
+        "profissionalismo": 12
       },
       "salario": 350000,
-      "contratoAte": 2027
-    },
-    {
-      "id": 87,
-      "nome": "Kauã Prates",
-      "idade": 18,
-      "posicao": "LE",
-      "posicoesSecundarias": [
-        "ME",
-        "ZAG"
-      ],
-      "atributos": {
-        "finalizacao": 13,
-        "passe": 13,
-        "desarme": 15,
-        "drible": 14,
-        "velocidade": 12,
-        "resistencia": 16,
-        "decisao": 16,
-        "determinacao": 13,
-        "reflexos": 3,
-        "posicionamento": 4
-      },
-      "ocultos": {
-        "potencial": 87,
-        "propensaoLesao": 9,
-        "profissionalismo": 4
-      },
-      "salario": 285500,
-      "contratoAte": 2027
+      "contratoAte": 2026
     },
     {
       "id": 88,
-      "nome": "Marquinhos",
-      "idade": 23,
-      "posicao": "PE",
-      "atributos": {
-        "finalizacao": 14,
-        "passe": 15,
-        "desarme": 10,
-        "drible": 14,
-        "velocidade": 15,
-        "resistencia": 9,
-        "decisao": 11,
-        "determinacao": 10,
-        "reflexos": 4,
-        "posicionamento": 2
-      },
-      "ocultos": {
-        "potencial": 68,
-        "propensaoLesao": 5,
-        "profissionalismo": 8
-      },
-      "salario": 190000,
-      "contratoAte": 2027
-    },
-    {
-      "id": 89,
-      "nome": "Walace",
-      "idade": 31,
-      "posicao": "VOL",
+      "nome": "Kauã Prates",
+      "idade": 18,
+      "posicao": "LE",
       "posicoesSecundarias": [
         "ZAG"
       ],
       "atributos": {
         "finalizacao": 9,
-        "passe": 15,
+        "passe": 13,
         "desarme": 13,
-        "drible": 11,
-        "velocidade": 11,
-        "resistencia": 15,
-        "decisao": 15,
-        "determinacao": 13,
-        "reflexos": 3,
+        "drible": 15,
+        "velocidade": 16,
+        "resistencia": 12,
+        "decisao": 14,
+        "determinacao": 15,
+        "reflexos": 2,
         "posicionamento": 1
       },
       "ocultos": {
-        "potencial": 67,
-        "propensaoLesao": 13,
-        "profissionalismo": 9
+        "potencial": 88,
+        "propensaoLesao": 14,
+        "profissionalismo": 5
+      },
+      "salario": 285500,
+      "contratoAte": 2028
+    },
+    {
+      "id": 89,
+      "nome": "Marquinhos",
+      "idade": 23,
+      "posicao": "PE",
+      "atributos": {
+        "finalizacao": 16,
+        "passe": 15,
+        "desarme": 11,
+        "drible": 14,
+        "velocidade": 12,
+        "resistencia": 12,
+        "decisao": 14,
+        "determinacao": 11,
+        "reflexos": 2,
+        "posicionamento": 1
+      },
+      "ocultos": {
+        "potencial": 72,
+        "propensaoLesao": 10,
+        "profissionalismo": 11
       },
       "salario": 233000,
-      "contratoAte": 2027
+      "contratoAte": 2028
     },
     {
       "id": 90,
-      "nome": "Fábio Souza",
-      "idade": 23,
-      "posicao": "MC",
+      "nome": "Zé Lucas",
+      "idade": 18,
+      "posicao": "VOL",
       "posicoesSecundarias": [
-        "MD"
+        "MC"
       ],
       "atributos": {
-        "finalizacao": 10,
+        "finalizacao": 9,
         "passe": 14,
-        "desarme": 16,
-        "drible": 11,
+        "desarme": 13,
+        "drible": 13,
         "velocidade": 13,
-        "resistencia": 15,
-        "decisao": 16,
-        "determinacao": 16,
-        "reflexos": 2,
-        "posicionamento": 3
+        "resistencia": 14,
+        "decisao": 15,
+        "determinacao": 14,
+        "reflexos": 1,
+        "posicionamento": 2
       },
       "ocultos": {
-        "potencial": 73,
-        "propensaoLesao": 7,
-        "profissionalismo": 8
+        "potencial": 79,
+        "propensaoLesao": 12,
+        "profissionalismo": 15
       },
-      "salario": 429000,
+      "salario": 233000,
       "contratoAte": 2026
     }
   ]

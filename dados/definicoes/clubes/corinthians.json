@@ -18,7 +18,7 @@
   "caixa": 324900000,
   "elenco": [
     {
-      "id": 421,
+      "id": 420,
       "nome": "Hugo Souza",
       "idade": 27,
       "posicao": "GOL",
@@ -43,7 +43,7 @@
       "contratoAte": 2028
     },
     {
-      "id": 422,
+      "id": 421,
       "nome": "Matheus Donelli",
       "idade": 24,
       "posicao": "GOL",
@@ -68,7 +68,7 @@
       "contratoAte": 2028
     },
     {
-      "id": 423,
+      "id": 422,
       "nome": "Felipe Longo",
       "idade": 21,
       "posicao": "GOL",
@@ -82,18 +82,18 @@
         "decisao": 9,
         "determinacao": 11,
         "reflexos": 14,
-        "posicionamento": 13
+        "posicionamento": 14
       },
       "ocultos": {
-        "potencial": 67,
-        "propensaoLesao": 13,
+        "potencial": 66,
+        "propensaoLesao": 12,
         "profissionalismo": 17
       },
-      "salario": 45500,
-      "contratoAte": 2028
+      "salario": 68500,
+      "contratoAte": 2029
     },
     {
-      "id": 424,
+      "id": 423,
       "nome": "João Pedro",
       "idade": 22,
       "posicao": "ZAG",
@@ -103,64 +103,67 @@
       "atributos": {
         "finalizacao": 11,
         "passe": 14,
-        "desarme": 14,
-        "drible": 15,
+        "desarme": 15,
+        "drible": 12,
         "velocidade": 16,
-        "resistencia": 12,
-        "decisao": 15,
-        "determinacao": 12,
-        "reflexos": 3,
+        "resistencia": 13,
+        "decisao": 12,
+        "determinacao": 15,
+        "reflexos": 2,
         "posicionamento": 3
       },
       "ocultos": {
-        "potencial": 74,
-        "propensaoLesao": 12,
-        "profissionalismo": 10
+        "potencial": 78,
+        "propensaoLesao": 8,
+        "profissionalismo": 5
       },
-      "salario": 285500,
-      "contratoAte": 2027
+      "salario": 350000,
+      "contratoAte": 2028
     },
     {
-      "id": 425,
+      "id": 424,
       "nome": "Cacá",
       "idade": 27,
       "posicao": "ZAG",
+      "posicoesSecundarias": [
+        "VOL"
+      ],
       "atributos": {
-        "finalizacao": 8,
-        "passe": 15,
+        "finalizacao": 10,
+        "passe": 13,
         "desarme": 14,
         "drible": 12,
-        "velocidade": 13,
-        "resistencia": 13,
+        "velocidade": 12,
+        "resistencia": 14,
         "decisao": 12,
         "determinacao": 14,
-        "reflexos": 1,
-        "posicionamento": 4
+        "reflexos": 2,
+        "posicionamento": 2
       },
       "ocultos": {
-        "potencial": 67,
-        "propensaoLesao": 2,
-        "profissionalismo": 11
+        "potencial": 64,
+        "propensaoLesao": 8,
+        "profissionalismo": 17
       },
-      "salario": 155000,
-      "contratoAte": 2029
+      "salario": 126500,
+      "contratoAte": 2026
     },
     {
-      "id": 426,
+      "id": 425,
       "nome": "André Ramalho",
       "idade": 34,
       "posicao": "ZAG",
       "atributos": {
-        "finalizacao": 12,
-        "passe": 10,
-        "desarme": 15,
-        "drible": 13,
-        "velocidade": 12,
-        "resistencia": 10,
-        "decisao": 14,
-        "determinacao": 12,
-        "reflexos": 1,
-        "posicionamento": 2
+        "finalizacao": 11,
+        "passe": 13,
+        "desarme": 13,
+        "drible": 10,
+        "velocidade": 15,
+        "resistencia": 13,
+        "decisao": 13,
+        "determinacao": 13,
+        "reflexos": 4,
+        "posicionamento": 3
       },
       "ocultos": {
         "potencial": 63,
@@ -171,7 +174,7 @@
       "contratoAte": 2026
     },
     {
-      "id": 427,
+      "id": 426,
       "nome": "Gabriel Paulista",
       "idade": 36,
       "posicao": "ZAG",
@@ -196,7 +199,7 @@
       "contratoAte": 2027
     },
     {
-      "id": 428,
+      "id": 427,
       "nome": "Matheuzinho",
       "idade": 26,
       "posicao": "LD",
@@ -221,7 +224,7 @@
       "contratoAte": 2029
     },
     {
-      "id": 429,
+      "id": 428,
       "nome": "Pedro Milans",
       "idade": 24,
       "posicao": "LD",
@@ -246,7 +249,7 @@
       "contratoAte": 2027
     },
     {
-      "id": 430,
+      "id": 429,
       "nome": "Matheus Bidu",
       "idade": 27,
       "posicao": "LE",
@@ -274,7 +277,7 @@
       "contratoAte": 2029
     },
     {
-      "id": 431,
+      "id": 430,
       "nome": "Hugo",
       "idade": 29,
       "posicao": "LE",
@@ -302,7 +305,7 @@
       "contratoAte": 2028
     },
     {
-      "id": 432,
+      "id": 431,
       "nome": "André",
       "idade": 20,
       "posicao": "VOL",
@@ -327,7 +330,7 @@
       "contratoAte": 2027
     },
     {
-      "id": 433,
+      "id": 432,
       "nome": "Raniele",
       "idade": 29,
       "posicao": "VOL",
@@ -355,7 +358,7 @@
       "contratoAte": 2028
     },
     {
-      "id": 434,
+      "id": 433,
       "nome": "Breno Bidon",
       "idade": 21,
       "posicao": "MC",
@@ -380,7 +383,7 @@
       "contratoAte": 2028
     },
     {
-      "id": 435,
+      "id": 434,
       "nome": "Matheus Pereira",
       "idade": 28,
       "posicao": "MC",
@@ -405,7 +408,7 @@
       "contratoAte": 2027
     },
     {
-      "id": 436,
+      "id": 435,
       "nome": "Alex Santana",
       "idade": 31,
       "posicao": "MC",
@@ -430,7 +433,7 @@
       "contratoAte": 2027
     },
     {
-      "id": 437,
+      "id": 436,
       "nome": "Rodrigo Garro",
       "idade": 28,
       "posicao": "MO",
@@ -458,7 +461,7 @@
       "contratoAte": 2029
     },
     {
-      "id": 438,
+      "id": 437,
       "nome": "Ryan",
       "idade": 23,
       "posicao": "MD",
@@ -483,7 +486,7 @@
       "contratoAte": 2029
     },
     {
-      "id": 439,
+      "id": 438,
       "nome": "Kaio César",
       "idade": 22,
       "posicao": "PE",
@@ -511,7 +514,7 @@
       "contratoAte": 2027
     },
     {
-      "id": 440,
+      "id": 439,
       "nome": "André Carrillo",
       "idade": 35,
       "posicao": "PD",
@@ -539,7 +542,7 @@
       "contratoAte": 2029
     },
     {
-      "id": 441,
+      "id": 440,
       "nome": "Vitinho",
       "idade": 33,
       "posicao": "PE",
@@ -567,7 +570,7 @@
       "contratoAte": 2026
     },
     {
-      "id": 442,
+      "id": 441,
       "nome": "Yuri Alberto",
       "idade": 25,
       "posicao": "ATA",
@@ -592,7 +595,7 @@
       "contratoAte": 2028
     },
     {
-      "id": 443,
+      "id": 442,
       "nome": "Pedro Raul",
       "idade": 30,
       "posicao": "ATA",
@@ -617,7 +620,7 @@
       "contratoAte": 2027
     },
     {
-      "id": 444,
+      "id": 443,
       "nome": "Memphis Depay",
       "idade": 32,
       "posicao": "SA",
@@ -642,7 +645,7 @@
       "contratoAte": 2026
     },
     {
-      "id": 445,
+      "id": 444,
       "nome": "Jesse Lingard",
       "idade": 33,
       "posicao": "MO",
@@ -667,7 +670,7 @@
       "contratoAte": 2028
     },
     {
-      "id": 446,
+      "id": 445,
       "nome": "José Martínez",
       "idade": 32,
       "posicao": "VOL",
@@ -695,7 +698,7 @@
       "contratoAte": 2026
     },
     {
-      "id": 447,
+      "id": 446,
       "nome": "Allan",
       "idade": 29,
       "posicao": "VOL",
@@ -720,7 +723,7 @@
       "contratoAte": 2029
     },
     {
-      "id": 448,
+      "id": 447,
       "nome": "Gustavo Henrique",
       "idade": 33,
       "posicao": "ZAG",
@@ -748,53 +751,56 @@
       "contratoAte": 2029
     },
     {
-      "id": 449,
-      "nome": "Leonardo Bezerra",
-      "idade": 26,
-      "posicao": "ATA",
+      "id": 448,
+      "nome": "Charles",
+      "idade": 30,
+      "posicao": "VOL",
+      "posicoesSecundarias": [
+        "ZAG"
+      ],
       "atributos": {
-        "finalizacao": 12,
+        "finalizacao": 8,
         "passe": 14,
-        "desarme": 8,
-        "drible": 15,
-        "velocidade": 13,
-        "resistencia": 13,
-        "decisao": 14,
+        "desarme": 12,
+        "drible": 12,
+        "velocidade": 10,
+        "resistencia": 14,
+        "decisao": 11,
         "determinacao": 15,
         "reflexos": 2,
         "posicionamento": 2
       },
       "ocultos": {
-        "potencial": 65,
-        "propensaoLesao": 13,
-        "profissionalismo": 17
+        "potencial": 62,
+        "propensaoLesao": 5,
+        "profissionalismo": 8
       },
-      "salario": 126500,
+      "salario": 84000,
       "contratoAte": 2026
     },
     {
-      "id": 450,
-      "nome": "Fernando Sampaio",
-      "idade": 24,
-      "posicao": "ATA",
+      "id": 449,
+      "nome": "Fabricio Angileri",
+      "idade": 32,
+      "posicao": "LE",
       "atributos": {
-        "finalizacao": 15,
-        "passe": 11,
-        "desarme": 10,
-        "drible": 13,
-        "velocidade": 15,
+        "finalizacao": 8,
+        "passe": 14,
+        "desarme": 11,
+        "drible": 11,
+        "velocidade": 12,
         "resistencia": 14,
-        "decisao": 15,
-        "determinacao": 14,
-        "reflexos": 2,
-        "posicionamento": 4
+        "decisao": 13,
+        "determinacao": 13,
+        "reflexos": 1,
+        "posicionamento": 2
       },
       "ocultos": {
-        "potencial": 71,
-        "propensaoLesao": 12,
-        "profissionalismo": 11
+        "potencial": 60,
+        "propensaoLesao": 10,
+        "profissionalismo": 14
       },
-      "salario": 429000,
+      "salario": 56000,
       "contratoAte": 2028
     }
   ]

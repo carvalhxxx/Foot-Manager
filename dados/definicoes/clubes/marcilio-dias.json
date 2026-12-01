@@ -18,7 +18,7 @@
   "caixa": 3000000,
   "elenco": [
     {
-      "id": 2704,
+      "id": 2613,
       "nome": "Matheus Cavichioli",
       "idade": 39,
       "posicao": "GOL",
@@ -43,7 +43,7 @@
       "contratoAte": 2028
     },
     {
-      "id": 2705,
+      "id": 2614,
       "nome": "Erivelton",
       "idade": 33,
       "posicao": "GOL",
@@ -68,7 +68,7 @@
       "contratoAte": 2026
     },
     {
-      "id": 2706,
+      "id": 2615,
       "nome": "Joao Vitor",
       "idade": 21,
       "posicao": "GOL",
@@ -93,7 +93,7 @@
       "contratoAte": 2029
     },
     {
-      "id": 2707,
+      "id": 2616,
       "nome": "L. Ranghetti",
       "idade": 17,
       "posicao": "ZAG",
@@ -121,7 +121,7 @@
       "contratoAte": 2028
     },
     {
-      "id": 2708,
+      "id": 2617,
       "nome": "Bruno Boca",
       "idade": 26,
       "posicao": "ZAG",
@@ -149,7 +149,7 @@
       "contratoAte": 2028
     },
     {
-      "id": 2709,
+      "id": 2618,
       "nome": "Luan",
       "idade": 26,
       "posicao": "ZAG",
@@ -174,7 +174,7 @@
       "contratoAte": 2029
     },
     {
-      "id": 2710,
+      "id": 2619,
       "nome": "Claudinho",
       "idade": 35,
       "posicao": "LD",
@@ -202,7 +202,7 @@
       "contratoAte": 2028
     },
     {
-      "id": 2711,
+      "id": 2620,
       "nome": "Reginaldo",
       "idade": 33,
       "posicao": "LD",
@@ -227,7 +227,7 @@
       "contratoAte": 2028
     },
     {
-      "id": 2712,
+      "id": 2621,
       "nome": "Joao Vitor II",
       "idade": 23,
       "posicao": "LE",
@@ -255,7 +255,7 @@
       "contratoAte": 2029
     },
     {
-      "id": 2713,
+      "id": 2622,
       "nome": "Victor Guilherme",
       "idade": 31,
       "posicao": "LE",
@@ -283,7 +283,7 @@
       "contratoAte": 2028
     },
     {
-      "id": 2714,
+      "id": 2623,
       "nome": "Vitinho",
       "idade": 20,
       "posicao": "VOL",
@@ -308,7 +308,7 @@
       "contratoAte": 2027
     },
     {
-      "id": 2715,
+      "id": 2624,
       "nome": "Evandro",
       "idade": 32,
       "posicao": "VOL",
@@ -333,7 +333,7 @@
       "contratoAte": 2029
     },
     {
-      "id": 2716,
+      "id": 2625,
       "nome": "Felipe Baiano",
       "idade": 37,
       "posicao": "MC",
@@ -358,7 +358,7 @@
       "contratoAte": 2026
     },
     {
-      "id": 2717,
+      "id": 2626,
       "nome": "Roldan",
       "idade": 29,
       "posicao": "MC",
@@ -387,7 +387,7 @@
       "contratoAte": 2029
     },
     {
-      "id": 2718,
+      "id": 2627,
       "nome": "E. Garrinsha",
       "idade": 24,
       "posicao": "MO",
@@ -415,7 +415,7 @@
       "contratoAte": 2028
     },
     {
-      "id": 2719,
+      "id": 2628,
       "nome": "Guilherme Gehring",
       "idade": 19,
       "posicao": "MD",
@@ -440,7 +440,7 @@
       "contratoAte": 2028
     },
     {
-      "id": 2720,
+      "id": 2629,
       "nome": "Guilherme Kante",
       "idade": 22,
       "posicao": "ME",
@@ -469,7 +469,7 @@
       "contratoAte": 2026
     },
     {
-      "id": 2721,
+      "id": 2630,
       "nome": "Cesinha",
       "idade": 25,
       "posicao": "ATA",
@@ -497,7 +497,7 @@
       "contratoAte": 2026
     },
     {
-      "id": 2722,
+      "id": 2631,
       "nome": "Davi Schwenck",
       "idade": 19,
       "posicao": "ATA",
@@ -522,7 +522,7 @@
       "contratoAte": 2026
     },
     {
-      "id": 2723,
+      "id": 2632,
       "nome": "Robinho",
       "idade": 26,
       "posicao": "ATA",
@@ -547,7 +547,7 @@
       "contratoAte": 2029
     },
     {
-      "id": 2724,
+      "id": 2633,
       "nome": "Davi",
       "idade": 26,
       "posicao": "ATA",
@@ -575,7 +575,7 @@
       "contratoAte": 2029
     },
     {
-      "id": 2725,
+      "id": 2634,
       "nome": "Gabriel Lyra",
       "idade": 21,
       "posicao": "ATA",
@@ -600,7 +600,7 @@
       "contratoAte": 2026
     },
     {
-      "id": 2726,
+      "id": 2635,
       "nome": "Manoel",
       "idade": 37,
       "posicao": "ATA",
@@ -622,109 +622,6 @@
         "profissionalismo": 10
       },
       "salario": 9000,
-      "contratoAte": 2026
-    },
-    {
-      "id": 2727,
-      "nome": "Vinícius Catarinense",
-      "idade": 29,
-      "posicao": "ZAG",
-      "posicoesSecundarias": [
-        "VOL"
-      ],
-      "atributos": {
-        "finalizacao": 6,
-        "passe": 7,
-        "desarme": 12,
-        "drible": 12,
-        "velocidade": 12,
-        "resistencia": 12,
-        "decisao": 9,
-        "determinacao": 11,
-        "reflexos": 2,
-        "posicionamento": 2
-      },
-      "ocultos": {
-        "potencial": 52,
-        "propensaoLesao": 10,
-        "profissionalismo": 8
-      },
-      "salario": 11000,
-      "contratoAte": 2026
-    },
-    {
-      "id": 2728,
-      "nome": "Kaio Lima",
-      "idade": 32,
-      "posicao": "MC",
-      "atributos": {
-        "finalizacao": 9,
-        "passe": 14,
-        "desarme": 12,
-        "drible": 10,
-        "velocidade": 8,
-        "resistencia": 12,
-        "decisao": 11,
-        "determinacao": 7,
-        "reflexos": 3,
-        "posicionamento": 4
-      },
-      "ocultos": {
-        "potencial": 55,
-        "propensaoLesao": 8,
-        "profissionalismo": 3
-      },
-      "salario": 20000,
-      "contratoAte": 2027
-    },
-    {
-      "id": 2729,
-      "nome": "Wagner Nascimento",
-      "idade": 27,
-      "posicao": "PD",
-      "atributos": {
-        "finalizacao": 9,
-        "passe": 10,
-        "desarme": 7,
-        "drible": 14,
-        "velocidade": 11,
-        "resistencia": 10,
-        "decisao": 9,
-        "determinacao": 9,
-        "reflexos": 1,
-        "posicionamento": 1
-      },
-      "ocultos": {
-        "potencial": 53,
-        "propensaoLesao": 4,
-        "profissionalismo": 11
-      },
-      "salario": 11000,
-      "contratoAte": 2029
-    },
-    {
-      "id": 2730,
-      "nome": "Flávio Pacheco",
-      "idade": 23,
-      "posicao": "PE",
-      "atributos": {
-        "finalizacao": 6,
-        "passe": 11,
-        "desarme": 5,
-        "drible": 12,
-        "velocidade": 12,
-        "resistencia": 6,
-        "decisao": 8,
-        "determinacao": 10,
-        "reflexos": 1,
-        "posicionamento": 3
-      },
-      "ocultos": {
-        "potencial": 52,
-        "propensaoLesao": 12,
-        "profissionalismo": 15
-      },
-      "salario": 5000,
       "contratoAte": 2026
     }
   ]

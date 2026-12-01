@@ -18,7 +18,7 @@
   "caixa": 3000000,
   "elenco": [
     {
-      "id": 2192,
+      "id": 2116,
       "nome": "Douglas Marques",
       "idade": 32,
       "posicao": "GOL",
@@ -43,7 +43,7 @@
       "contratoAte": 2029
     },
     {
-      "id": 2193,
+      "id": 2117,
       "nome": "Alan",
       "idade": 24,
       "posicao": "GOL",
@@ -68,7 +68,7 @@
       "contratoAte": 2028
     },
     {
-      "id": 2194,
+      "id": 2118,
       "nome": "Roger Carvalho",
       "idade": 39,
       "posicao": "ZAG",
@@ -96,7 +96,7 @@
       "contratoAte": 2029
     },
     {
-      "id": 2195,
+      "id": 2119,
       "nome": "Gustavo Xavier",
       "idade": 21,
       "posicao": "ZAG",
@@ -124,7 +124,7 @@
       "contratoAte": 2027
     },
     {
-      "id": 2196,
+      "id": 2120,
       "nome": "Donato",
       "idade": 31,
       "posicao": "ZAG",
@@ -149,7 +149,7 @@
       "contratoAte": 2029
     },
     {
-      "id": 2197,
+      "id": 2121,
       "nome": "Joao Vitor",
       "idade": 24,
       "posicao": "LD",
@@ -174,7 +174,7 @@
       "contratoAte": 2026
     },
     {
-      "id": 2198,
+      "id": 2122,
       "nome": "PH",
       "idade": 27,
       "posicao": "LE",
@@ -199,8 +199,8 @@
       "contratoAte": 2026
     },
     {
-      "id": 2199,
-      "nome": "JoÃ£o VÃ­tor",
+      "id": 2123,
+      "nome": "João Vítor",
       "idade": 22,
       "posicao": "VOL",
       "atributos": {
@@ -224,7 +224,7 @@
       "contratoAte": 2028
     },
     {
-      "id": 2200,
+      "id": 2124,
       "nome": "Vitinho",
       "idade": 24,
       "posicao": "MC",
@@ -252,7 +252,7 @@
       "contratoAte": 2029
     },
     {
-      "id": 2201,
+      "id": 2125,
       "nome": "Wanderson",
       "idade": 21,
       "posicao": "MO",
@@ -277,7 +277,7 @@
       "contratoAte": 2029
     },
     {
-      "id": 2202,
+      "id": 2126,
       "nome": "Luiz Felipe",
       "idade": 21,
       "posicao": "ATA",
@@ -305,7 +305,7 @@
       "contratoAte": 2026
     },
     {
-      "id": 2203,
+      "id": 2127,
       "nome": "Silvano",
       "idade": 27,
       "posicao": "ATA",
@@ -330,7 +330,7 @@
       "contratoAte": 2029
     },
     {
-      "id": 2204,
+      "id": 2128,
       "nome": "Rubens",
       "idade": 31,
       "posicao": "ATA",
@@ -355,7 +355,7 @@
       "contratoAte": 2026
     },
     {
-      "id": 2205,
+      "id": 2129,
       "nome": "Felipinho",
       "idade": 23,
       "posicao": "ATA",
@@ -380,7 +380,7 @@
       "contratoAte": 2027
     },
     {
-      "id": 2206,
+      "id": 2130,
       "nome": "Cássio",
       "idade": 21,
       "posicao": "ATA",
@@ -408,7 +408,7 @@
       "contratoAte": 2026
     },
     {
-      "id": 2207,
+      "id": 2131,
       "nome": "Keliton",
       "idade": 25,
       "posicao": "ATA",
@@ -436,7 +436,7 @@
       "contratoAte": 2027
     },
     {
-      "id": 2208,
+      "id": 2132,
       "nome": "Gabriel Miranda",
       "idade": 30,
       "posicao": "GOL",
@@ -461,7 +461,7 @@
       "contratoAte": 2027
     },
     {
-      "id": 2209,
+      "id": 2133,
       "nome": "Diego Cruz",
       "idade": 27,
       "posicao": "ZAG",
@@ -489,7 +489,7 @@
       "contratoAte": 2028
     },
     {
-      "id": 2210,
+      "id": 2134,
       "nome": "Maurício Tavares",
       "idade": 20,
       "posicao": "LD",
@@ -518,7 +518,7 @@
       "contratoAte": 2028
     },
     {
-      "id": 2211,
+      "id": 2135,
       "nome": "Marcos Cardoso",
       "idade": 28,
       "posicao": "LE",
@@ -543,7 +543,7 @@
       "contratoAte": 2027
     },
     {
-      "id": 2212,
+      "id": 2136,
       "nome": "Maurício Gaúcho",
       "idade": 21,
       "posicao": "VOL",
@@ -571,7 +571,7 @@
       "contratoAte": 2028
     },
     {
-      "id": 2213,
+      "id": 2137,
       "nome": "Igor Vasconcelos",
       "idade": 25,
       "posicao": "MC",
@@ -599,7 +599,7 @@
       "contratoAte": 2028
     },
     {
-      "id": 2214,
+      "id": 2138,
       "nome": "Edson Cearense",
       "idade": 29,
       "posicao": "MC",
@@ -624,7 +624,7 @@
       "contratoAte": 2028
     },
     {
-      "id": 2215,
+      "id": 2139,
       "nome": "Valdir Moura",
       "idade": 31,
       "posicao": "MD",
@@ -649,7 +649,7 @@
       "contratoAte": 2029
     },
     {
-      "id": 2216,
+      "id": 2140,
       "nome": "Luizão",
       "idade": 21,
       "posicao": "ME",
@@ -675,60 +675,6 @@
       },
       "salario": 11000,
       "contratoAte": 2029
-    },
-    {
-      "id": 2217,
-      "nome": "Cícero Campos",
-      "idade": 29,
-      "posicao": "PD",
-      "posicoesSecundarias": [
-        "MD",
-        "PE"
-      ],
-      "atributos": {
-        "finalizacao": 13,
-        "passe": 11,
-        "desarme": 6,
-        "drible": 11,
-        "velocidade": 11,
-        "resistencia": 11,
-        "decisao": 8,
-        "determinacao": 8,
-        "reflexos": 3,
-        "posicionamento": 1
-      },
-      "ocultos": {
-        "potencial": 52,
-        "propensaoLesao": 2,
-        "profissionalismo": 10
-      },
-      "salario": 11000,
-      "contratoAte": 2026
-    },
-    {
-      "id": 2218,
-      "nome": "Leonardo Nunes",
-      "idade": 23,
-      "posicao": "PE",
-      "atributos": {
-        "finalizacao": 7,
-        "passe": 9,
-        "desarme": 5,
-        "drible": 12,
-        "velocidade": 10,
-        "resistencia": 10,
-        "decisao": 9,
-        "determinacao": 10,
-        "reflexos": 1,
-        "posicionamento": 3
-      },
-      "ocultos": {
-        "potencial": 51,
-        "propensaoLesao": 8,
-        "profissionalismo": 14
-      },
-      "salario": 3000,
-      "contratoAte": 2028
     }
   ]
 }

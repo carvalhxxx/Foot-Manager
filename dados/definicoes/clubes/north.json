@@ -18,7 +18,7 @@
   "caixa": 3000000,
   "elenco": [
     {
-      "id": 2140,
+      "id": 2065,
       "nome": "Rafael Pin",
       "idade": 33,
       "posicao": "GOL",
@@ -43,7 +43,7 @@
       "contratoAte": 2029
     },
     {
-      "id": 2141,
+      "id": 2066,
       "nome": "Reynaldo",
       "idade": 34,
       "posicao": "GOL",
@@ -68,7 +68,7 @@
       "contratoAte": 2027
     },
     {
-      "id": 2142,
+      "id": 2067,
       "nome": "Wellisson",
       "idade": 26,
       "posicao": "ZAG",
@@ -96,7 +96,7 @@
       "contratoAte": 2026
     },
     {
-      "id": 2143,
+      "id": 2068,
       "nome": "Carlos Ventura",
       "idade": 21,
       "posicao": "ZAG",
@@ -121,7 +121,7 @@
       "contratoAte": 2027
     },
     {
-      "id": 2144,
+      "id": 2069,
       "nome": "Foguinho",
       "idade": 28,
       "posicao": "LD",
@@ -146,7 +146,7 @@
       "contratoAte": 2026
     },
     {
-      "id": 2145,
+      "id": 2070,
       "nome": "Ulisses",
       "idade": 30,
       "posicao": "LE",
@@ -171,7 +171,7 @@
       "contratoAte": 2028
     },
     {
-      "id": 2146,
+      "id": 2071,
       "nome": "Serginho",
       "idade": 35,
       "posicao": "VOL",
@@ -196,7 +196,7 @@
       "contratoAte": 2026
     },
     {
-      "id": 2147,
+      "id": 2072,
       "nome": "Camacho",
       "idade": 35,
       "posicao": "VOL",
@@ -221,7 +221,7 @@
       "contratoAte": 2026
     },
     {
-      "id": 2148,
+      "id": 2073,
       "nome": "Merlim Yuri",
       "idade": 27,
       "posicao": "MC",
@@ -246,7 +246,7 @@
       "contratoAte": 2029
     },
     {
-      "id": 2149,
+      "id": 2074,
       "nome": "Roger",
       "idade": 29,
       "posicao": "MC",
@@ -274,7 +274,7 @@
       "contratoAte": 2028
     },
     {
-      "id": 2150,
+      "id": 2075,
       "nome": "Christian",
       "idade": 36,
       "posicao": "MC",
@@ -299,7 +299,7 @@
       "contratoAte": 2028
     },
     {
-      "id": 2151,
+      "id": 2076,
       "nome": "Clayton",
       "idade": 34,
       "posicao": "MO",
@@ -327,7 +327,7 @@
       "contratoAte": 2029
     },
     {
-      "id": 2152,
+      "id": 2077,
       "nome": "Ferreira",
       "idade": 39,
       "posicao": "MD",
@@ -356,7 +356,7 @@
       "contratoAte": 2029
     },
     {
-      "id": 2153,
+      "id": 2078,
       "nome": "W. Oliveira",
       "idade": 16,
       "posicao": "ME",
@@ -381,7 +381,7 @@
       "contratoAte": 2029
     },
     {
-      "id": 2154,
+      "id": 2079,
       "nome": "Gabriel Rossetto",
       "idade": 25,
       "posicao": "ATA",
@@ -406,7 +406,7 @@
       "contratoAte": 2029
     },
     {
-      "id": 2155,
+      "id": 2080,
       "nome": "Gustavo Ermel",
       "idade": 30,
       "posicao": "ATA",
@@ -434,7 +434,7 @@
       "contratoAte": 2027
     },
     {
-      "id": 2156,
+      "id": 2081,
       "nome": "Wandinho",
       "idade": 27,
       "posicao": "ATA",
@@ -459,7 +459,7 @@
       "contratoAte": 2027
     },
     {
-      "id": 2157,
+      "id": 2082,
       "nome": "Felipe Marques",
       "idade": 35,
       "posicao": "ATA",
@@ -487,7 +487,7 @@
       "contratoAte": 2028
     },
     {
-      "id": 2158,
+      "id": 2083,
       "nome": "Rodrigo Fumaca",
       "idade": 30,
       "posicao": "ATA",
@@ -512,7 +512,7 @@
       "contratoAte": 2028
     },
     {
-      "id": 2159,
+      "id": 2084,
       "nome": "Caio Dantas",
       "idade": 26,
       "posicao": "GOL",
@@ -537,7 +537,7 @@
       "contratoAte": 2026
     },
     {
-      "id": 2160,
+      "id": 2085,
       "nome": "Toninho",
       "idade": 21,
       "posicao": "ZAG",
@@ -562,7 +562,7 @@
       "contratoAte": 2027
     },
     {
-      "id": 2161,
+      "id": 2086,
       "nome": "Nathan Almeida",
       "idade": 29,
       "posicao": "ZAG",
@@ -587,7 +587,7 @@
       "contratoAte": 2026
     },
     {
-      "id": 2162,
+      "id": 2087,
       "nome": "Robson Cearense",
       "idade": 28,
       "posicao": "LD",
@@ -616,7 +616,7 @@
       "contratoAte": 2027
     },
     {
-      "id": 2163,
+      "id": 2088,
       "nome": "Henrique Capixaba",
       "idade": 30,
       "posicao": "LE",
@@ -644,7 +644,7 @@
       "contratoAte": 2026
     },
     {
-      "id": 2164,
+      "id": 2089,
       "nome": "André Pacheco",
       "idade": 28,
       "posicao": "PD",
@@ -671,31 +671,6 @@
       },
       "salario": 5000,
       "contratoAte": 2026
-    },
-    {
-      "id": 2165,
-      "nome": "Renan Carvalho",
-      "idade": 25,
-      "posicao": "PE",
-      "atributos": {
-        "finalizacao": 9,
-        "passe": 12,
-        "desarme": 10,
-        "drible": 9,
-        "velocidade": 13,
-        "resistencia": 9,
-        "decisao": 9,
-        "determinacao": 11,
-        "reflexos": 2,
-        "posicionamento": 3
-      },
-      "ocultos": {
-        "potencial": 53,
-        "propensaoLesao": 10,
-        "profissionalismo": 10
-      },
-      "salario": 7500,
-      "contratoAte": 2028
     }
   ]
 }

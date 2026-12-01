@@ -18,7 +18,7 @@
   "caixa": 3000000,
   "elenco": [
     {
-      "id": 2271,
+      "id": 2189,
       "nome": "A. Peralta",
       "idade": 23,
       "posicao": "GOL",
@@ -43,7 +43,7 @@
       "contratoAte": 2028
     },
     {
-      "id": 2272,
+      "id": 2190,
       "nome": "Fábio",
       "idade": 36,
       "posicao": "GOL",
@@ -68,7 +68,7 @@
       "contratoAte": 2029
     },
     {
-      "id": 2273,
+      "id": 2191,
       "nome": "Michel Camargos",
       "idade": 26,
       "posicao": "ZAG",
@@ -93,7 +93,7 @@
       "contratoAte": 2028
     },
     {
-      "id": 2274,
+      "id": 2192,
       "nome": "Soares Raphael",
       "idade": 34,
       "posicao": "ZAG",
@@ -118,7 +118,7 @@
       "contratoAte": 2027
     },
     {
-      "id": 2275,
+      "id": 2193,
       "nome": "Angelo",
       "idade": 24,
       "posicao": "ZAG",
@@ -143,7 +143,7 @@
       "contratoAte": 2027
     },
     {
-      "id": 2276,
+      "id": 2194,
       "nome": "Diney",
       "idade": 25,
       "posicao": "LD",
@@ -168,7 +168,7 @@
       "contratoAte": 2027
     },
     {
-      "id": 2277,
+      "id": 2195,
       "nome": "Tiago Pedra",
       "idade": 35,
       "posicao": "LD",
@@ -197,7 +197,7 @@
       "contratoAte": 2029
     },
     {
-      "id": 2278,
+      "id": 2196,
       "nome": "Melo Eduardo",
       "idade": 31,
       "posicao": "LE",
@@ -222,7 +222,7 @@
       "contratoAte": 2026
     },
     {
-      "id": 2279,
+      "id": 2197,
       "nome": "William",
       "idade": 22,
       "posicao": "LE",
@@ -247,7 +247,7 @@
       "contratoAte": 2028
     },
     {
-      "id": 2280,
+      "id": 2198,
       "nome": "Keverton",
       "idade": 24,
       "posicao": "VOL",
@@ -272,7 +272,7 @@
       "contratoAte": 2029
     },
     {
-      "id": 2281,
+      "id": 2199,
       "nome": "Adao",
       "idade": 23,
       "posicao": "VOL",
@@ -297,7 +297,7 @@
       "contratoAte": 2026
     },
     {
-      "id": 2282,
+      "id": 2200,
       "nome": "Anderson",
       "idade": 22,
       "posicao": "MC",
@@ -325,7 +325,7 @@
       "contratoAte": 2027
     },
     {
-      "id": 2283,
+      "id": 2201,
       "nome": "Ivo",
       "idade": 39,
       "posicao": "MC",
@@ -350,7 +350,7 @@
       "contratoAte": 2029
     },
     {
-      "id": 2284,
+      "id": 2202,
       "nome": "Zé Vitor",
       "idade": 26,
       "posicao": "MC",
@@ -375,7 +375,7 @@
       "contratoAte": 2028
     },
     {
-      "id": 2285,
+      "id": 2203,
       "nome": "Evaristo",
       "idade": 24,
       "posicao": "MO",
@@ -400,7 +400,7 @@
       "contratoAte": 2026
     },
     {
-      "id": 2286,
+      "id": 2204,
       "nome": "Gabriel Lima",
       "idade": 29,
       "posicao": "MD",
@@ -429,7 +429,7 @@
       "contratoAte": 2029
     },
     {
-      "id": 2287,
+      "id": 2205,
       "nome": "Bagatini Gustavo",
       "idade": 21,
       "posicao": "ME",
@@ -457,7 +457,7 @@
       "contratoAte": 2026
     },
     {
-      "id": 2288,
+      "id": 2206,
       "nome": "Caíque",
       "idade": 21,
       "posicao": "ATA",
@@ -485,7 +485,7 @@
       "contratoAte": 2029
     },
     {
-      "id": 2289,
+      "id": 2207,
       "nome": "Lino Gustavo",
       "idade": 20,
       "posicao": "ATA",
@@ -513,7 +513,7 @@
       "contratoAte": 2026
     },
     {
-      "id": 2290,
+      "id": 2208,
       "nome": "Douglas",
       "idade": 30,
       "posicao": "ATA",
@@ -538,7 +538,7 @@
       "contratoAte": 2027
     },
     {
-      "id": 2291,
+      "id": 2209,
       "nome": "Andrey",
       "idade": 25,
       "posicao": "ATA",
@@ -563,7 +563,7 @@
       "contratoAte": 2026
     },
     {
-      "id": 2292,
+      "id": 2210,
       "nome": "Caua",
       "idade": 18,
       "posicao": "ATA",
@@ -591,7 +591,7 @@
       "contratoAte": 2029
     },
     {
-      "id": 2293,
+      "id": 2211,
       "nome": "Igor Cassio",
       "idade": 27,
       "posicao": "ATA",
@@ -616,7 +616,7 @@
       "contratoAte": 2027
     },
     {
-      "id": 2294,
+      "id": 2212,
       "nome": "Lucas Grafite",
       "idade": 28,
       "posicao": "ATA",
@@ -638,109 +638,6 @@
         "profissionalismo": 14
       },
       "salario": 9000,
-      "contratoAte": 2029
-    },
-    {
-      "id": 2295,
-      "nome": "Jonas Mendes",
-      "idade": 26,
-      "posicao": "GOL",
-      "atributos": {
-        "finalizacao": 1,
-        "passe": 9,
-        "desarme": 2,
-        "drible": 5,
-        "velocidade": 13,
-        "resistencia": 5,
-        "decisao": 11,
-        "determinacao": 9,
-        "reflexos": 14,
-        "posicionamento": 10
-      },
-      "ocultos": {
-        "potencial": 58,
-        "propensaoLesao": 5,
-        "profissionalismo": 10
-      },
-      "salario": 20000,
-      "contratoAte": 2027
-    },
-    {
-      "id": 2296,
-      "nome": "Washington Amaral",
-      "idade": 27,
-      "posicao": "ZAG",
-      "posicoesSecundarias": [
-        "VOL"
-      ],
-      "atributos": {
-        "finalizacao": 8,
-        "passe": 9,
-        "desarme": 13,
-        "drible": 11,
-        "velocidade": 11,
-        "resistencia": 12,
-        "decisao": 10,
-        "determinacao": 9,
-        "reflexos": 3,
-        "posicionamento": 3
-      },
-      "ocultos": {
-        "potencial": 56,
-        "propensaoLesao": 7,
-        "profissionalismo": 12
-      },
-      "salario": 13500,
-      "contratoAte": 2026
-    },
-    {
-      "id": 2297,
-      "nome": "Samuel Nogueira",
-      "idade": 33,
-      "posicao": "PD",
-      "atributos": {
-        "finalizacao": 12,
-        "passe": 13,
-        "desarme": 6,
-        "drible": 11,
-        "velocidade": 10,
-        "resistencia": 8,
-        "decisao": 10,
-        "determinacao": 11,
-        "reflexos": 1,
-        "posicionamento": 3
-      },
-      "ocultos": {
-        "potencial": 52,
-        "propensaoLesao": 11,
-        "profissionalismo": 7
-      },
-      "salario": 11000,
-      "contratoAte": 2029
-    },
-    {
-      "id": 2298,
-      "nome": "Henrique Farias",
-      "idade": 22,
-      "posicao": "PE",
-      "atributos": {
-        "finalizacao": 8,
-        "passe": 12,
-        "desarme": 5,
-        "drible": 10,
-        "velocidade": 10,
-        "resistencia": 10,
-        "decisao": 10,
-        "determinacao": 10,
-        "reflexos": 2,
-        "posicionamento": 4
-      },
-      "ocultos": {
-        "potencial": 51,
-        "propensaoLesao": 6,
-        "profissionalismo": 10
-      },
-      "salario": 4000,
       "contratoAte": 2029
     }
   ]

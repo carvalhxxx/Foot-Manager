@@ -18,7 +18,7 @@
   "caixa": 3000000,
   "elenco": [
     {
-      "id": 1755,
+      "id": 1711,
       "nome": "Diogo Silva",
       "idade": 39,
       "posicao": "GOL",
@@ -43,7 +43,7 @@
       "contratoAte": 2029
     },
     {
-      "id": 1756,
+      "id": 1712,
       "nome": "Lima Henrique",
       "idade": 26,
       "posicao": "GOL",
@@ -68,7 +68,7 @@
       "contratoAte": 2027
     },
     {
-      "id": 1757,
+      "id": 1713,
       "nome": "Leocovick",
       "idade": 26,
       "posicao": "ZAG",
@@ -96,7 +96,7 @@
       "contratoAte": 2029
     },
     {
-      "id": 1758,
+      "id": 1714,
       "nome": "Maycon",
       "idade": 27,
       "posicao": "ZAG",
@@ -124,7 +124,7 @@
       "contratoAte": 2029
     },
     {
-      "id": 1759,
+      "id": 1715,
       "nome": "Pacheco",
       "idade": 34,
       "posicao": "ZAG",
@@ -152,7 +152,7 @@
       "contratoAte": 2027
     },
     {
-      "id": 1760,
+      "id": 1716,
       "nome": "Yuri Ferraz",
       "idade": 30,
       "posicao": "ZAG",
@@ -177,7 +177,7 @@
       "contratoAte": 2029
     },
     {
-      "id": 1761,
+      "id": 1717,
       "nome": "Araujo Renan",
       "idade": 22,
       "posicao": "LD",
@@ -205,7 +205,7 @@
       "contratoAte": 2027
     },
     {
-      "id": 1762,
+      "id": 1718,
       "nome": "Lucas Costa",
       "idade": 30,
       "posicao": "LD",
@@ -230,7 +230,7 @@
       "contratoAte": 2029
     },
     {
-      "id": 1763,
+      "id": 1719,
       "nome": "Ronaldo Alves",
       "idade": 36,
       "posicao": "LE",
@@ -258,7 +258,7 @@
       "contratoAte": 2026
     },
     {
-      "id": 1764,
+      "id": 1720,
       "nome": "Luiz Henrique",
       "idade": 27,
       "posicao": "LE",
@@ -287,7 +287,7 @@
       "contratoAte": 2026
     },
     {
-      "id": 1765,
+      "id": 1721,
       "nome": "Denner",
       "idade": 26,
       "posicao": "VOL",
@@ -312,7 +312,7 @@
       "contratoAte": 2026
     },
     {
-      "id": 1766,
+      "id": 1722,
       "nome": "Igor",
       "idade": 23,
       "posicao": "MC",
@@ -340,7 +340,7 @@
       "contratoAte": 2029
     },
     {
-      "id": 1767,
+      "id": 1723,
       "nome": "Vini Guedes",
       "idade": 26,
       "posicao": "MC",
@@ -365,7 +365,7 @@
       "contratoAte": 2027
     },
     {
-      "id": 1768,
+      "id": 1724,
       "nome": "Joao Prado",
       "idade": 22,
       "posicao": "MO",
@@ -390,7 +390,7 @@
       "contratoAte": 2028
     },
     {
-      "id": 1769,
+      "id": 1725,
       "nome": "Léo Ceará",
       "idade": 26,
       "posicao": "MD",
@@ -419,7 +419,7 @@
       "contratoAte": 2028
     },
     {
-      "id": 1770,
+      "id": 1726,
       "nome": "Tauã Belo",
       "idade": 30,
       "posicao": "ME",
@@ -444,7 +444,7 @@
       "contratoAte": 2029
     },
     {
-      "id": 1771,
+      "id": 1727,
       "nome": "Rodolfo",
       "idade": 32,
       "posicao": "ATA",
@@ -469,7 +469,7 @@
       "contratoAte": 2028
     },
     {
-      "id": 1772,
+      "id": 1728,
       "nome": "Cauã",
       "idade": 24,
       "posicao": "ATA",
@@ -494,7 +494,7 @@
       "contratoAte": 2026
     },
     {
-      "id": 1773,
+      "id": 1729,
       "nome": "Elicley",
       "idade": 26,
       "posicao": "ATA",
@@ -522,7 +522,7 @@
       "contratoAte": 2027
     },
     {
-      "id": 1774,
+      "id": 1730,
       "nome": "Lucas Douglas",
       "idade": 31,
       "posicao": "ATA",
@@ -550,7 +550,7 @@
       "contratoAte": 2029
     },
     {
-      "id": 1775,
+      "id": 1731,
       "nome": "Matheus Goiás",
       "idade": 21,
       "posicao": "ATA",
@@ -575,7 +575,7 @@
       "contratoAte": 2029
     },
     {
-      "id": 1776,
+      "id": 1732,
       "nome": "Pedro Felipe",
       "idade": 28,
       "posicao": "ATA",
@@ -603,7 +603,7 @@
       "contratoAte": 2029
     },
     {
-      "id": 1777,
+      "id": 1733,
       "nome": "Rafael Silva",
       "idade": 30,
       "posicao": "ATA",
@@ -631,7 +631,7 @@
       "contratoAte": 2027
     },
     {
-      "id": 1778,
+      "id": 1734,
       "nome": "Bruno Lopes",
       "idade": 31,
       "posicao": "ATA",
@@ -657,131 +657,6 @@
       },
       "salario": 9000,
       "contratoAte": 2026
-    },
-    {
-      "id": 1779,
-      "nome": "Luís Sales",
-      "idade": 21,
-      "posicao": "GOL",
-      "atributos": {
-        "finalizacao": 4,
-        "passe": 12,
-        "desarme": 5,
-        "drible": 4,
-        "velocidade": 10,
-        "resistencia": 2,
-        "decisao": 11,
-        "determinacao": 11,
-        "reflexos": 11,
-        "posicionamento": 9
-      },
-      "ocultos": {
-        "potencial": 56,
-        "propensaoLesao": 12,
-        "profissionalismo": 6
-      },
-      "salario": 6000,
-      "contratoAte": 2027
-    },
-    {
-      "id": 1780,
-      "nome": "Antônio Ramos",
-      "idade": 22,
-      "posicao": "VOL",
-      "atributos": {
-        "finalizacao": 9,
-        "passe": 13,
-        "desarme": 12,
-        "drible": 10,
-        "velocidade": 10,
-        "resistencia": 10,
-        "decisao": 10,
-        "determinacao": 9,
-        "reflexos": 4,
-        "posicionamento": 4
-      },
-      "ocultos": {
-        "potencial": 54,
-        "propensaoLesao": 4,
-        "profissionalismo": 14
-      },
-      "salario": 11000,
-      "contratoAte": 2026
-    },
-    {
-      "id": 1781,
-      "nome": "Rodrigo Neves",
-      "idade": 32,
-      "posicao": "MC",
-      "atributos": {
-        "finalizacao": 12,
-        "passe": 14,
-        "desarme": 10,
-        "drible": 14,
-        "velocidade": 9,
-        "resistencia": 10,
-        "decisao": 10,
-        "determinacao": 12,
-        "reflexos": 4,
-        "posicionamento": 4
-      },
-      "ocultos": {
-        "potencial": 57,
-        "propensaoLesao": 4,
-        "profissionalismo": 9
-      },
-      "salario": 30500,
-      "contratoAte": 2029
-    },
-    {
-      "id": 1782,
-      "nome": "Samuel Siqueira",
-      "idade": 27,
-      "posicao": "PD",
-      "atributos": {
-        "finalizacao": 10,
-        "passe": 11,
-        "desarme": 8,
-        "drible": 11,
-        "velocidade": 12,
-        "resistencia": 10,
-        "decisao": 11,
-        "determinacao": 13,
-        "reflexos": 4,
-        "posicionamento": 1
-      },
-      "ocultos": {
-        "potencial": 56,
-        "propensaoLesao": 7,
-        "profissionalismo": 7
-      },
-      "salario": 13500,
-      "contratoAte": 2026
-    },
-    {
-      "id": 1783,
-      "nome": "Marcelo Medeiros",
-      "idade": 31,
-      "posicao": "PE",
-      "atributos": {
-        "finalizacao": 11,
-        "passe": 9,
-        "desarme": 9,
-        "drible": 13,
-        "velocidade": 10,
-        "resistencia": 11,
-        "decisao": 6,
-        "determinacao": 10,
-        "reflexos": 2,
-        "posicionamento": 1
-      },
-      "ocultos": {
-        "potencial": 49,
-        "propensaoLesao": 5,
-        "profissionalismo": 9
-      },
-      "salario": 6000,
-      "contratoAte": 2028
     }
   ]
 }

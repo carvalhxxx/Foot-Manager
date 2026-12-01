@@ -18,46 +18,46 @@
   "caixa": 3000000,
   "elenco": [
     {
-      "id": 1339,
+      "id": 1312,
       "nome": "Matheus Emiliano",
       "idade": 25,
       "posicao": "GOL",
       "atributos": {
-        "finalizacao": 1,
-        "passe": 9,
-        "desarme": 6,
-        "drible": 5,
-        "velocidade": 11,
-        "resistencia": 2,
-        "decisao": 13,
-        "determinacao": 12,
+        "finalizacao": 5,
+        "passe": 11,
+        "desarme": 4,
+        "drible": 4,
+        "velocidade": 10,
+        "resistencia": 4,
+        "decisao": 9,
+        "determinacao": 9,
         "reflexos": 11,
-        "posicionamento": 11
+        "posicionamento": 15
       },
       "ocultos": {
-        "potencial": 57,
-        "propensaoLesao": 6,
-        "profissionalismo": 6
+        "potencial": 59,
+        "propensaoLesao": 9,
+        "profissionalismo": 10
       },
-      "salario": 16500,
-      "contratoAte": 2029
+      "salario": 24500,
+      "contratoAte": 2028
     },
     {
-      "id": 1340,
+      "id": 1313,
       "nome": "Rafael Pascoal",
       "idade": 36,
       "posicao": "GOL",
       "atributos": {
-        "finalizacao": 1,
-        "passe": 10,
-        "desarme": 3,
-        "drible": 4,
-        "velocidade": 10,
-        "resistencia": 4,
-        "decisao": 12,
-        "determinacao": 10,
-        "reflexos": 12,
-        "posicionamento": 12
+        "finalizacao": 4,
+        "passe": 9,
+        "desarme": 4,
+        "drible": 2,
+        "velocidade": 9,
+        "resistencia": 5,
+        "decisao": 10,
+        "determinacao": 11,
+        "reflexos": 15,
+        "posicionamento": 10
       },
       "ocultos": {
         "potencial": 56,
@@ -68,7 +68,7 @@
       "contratoAte": 2026
     },
     {
-      "id": 1341,
+      "id": 1314,
       "nome": "João Fernandes",
       "idade": 22,
       "posicao": "GOL",
@@ -93,7 +93,7 @@
       "contratoAte": 2029
     },
     {
-      "id": 1342,
+      "id": 1315,
       "nome": "Mateus Ludke",
       "idade": 25,
       "posicao": "ZAG",
@@ -121,7 +121,7 @@
       "contratoAte": 2026
     },
     {
-      "id": 1343,
+      "id": 1316,
       "nome": "Valdir Júnior",
       "idade": 26,
       "posicao": "ZAG",
@@ -146,7 +146,7 @@
       "contratoAte": 2029
     },
     {
-      "id": 1344,
+      "id": 1317,
       "nome": "Alisson",
       "idade": 31,
       "posicao": "ZAG",
@@ -174,7 +174,7 @@
       "contratoAte": 2026
     },
     {
-      "id": 1345,
+      "id": 1318,
       "nome": "Marcelo Nunes",
       "idade": 27,
       "posicao": "ZAG",
@@ -202,7 +202,7 @@
       "contratoAte": 2028
     },
     {
-      "id": 1346,
+      "id": 1319,
       "nome": "Ícaro",
       "idade": 33,
       "posicao": "LD",
@@ -227,7 +227,7 @@
       "contratoAte": 2029
     },
     {
-      "id": 1347,
+      "id": 1320,
       "nome": "Enzo Rocha",
       "idade": 21,
       "posicao": "LD",
@@ -255,7 +255,7 @@
       "contratoAte": 2026
     },
     {
-      "id": 1348,
+      "id": 1321,
       "nome": "Lucas Cunha",
       "idade": 32,
       "posicao": "LE",
@@ -280,7 +280,7 @@
       "contratoAte": 2029
     },
     {
-      "id": 1349,
+      "id": 1322,
       "nome": "Renilson",
       "idade": 27,
       "posicao": "LE",
@@ -305,7 +305,7 @@
       "contratoAte": 2028
     },
     {
-      "id": 1350,
+      "id": 1323,
       "nome": "Wendel",
       "idade": 29,
       "posicao": "VOL",
@@ -330,7 +330,7 @@
       "contratoAte": 2026
     },
     {
-      "id": 1351,
+      "id": 1324,
       "nome": "Bruno Silva",
       "idade": 40,
       "posicao": "VOL",
@@ -355,7 +355,7 @@
       "contratoAte": 2026
     },
     {
-      "id": 1352,
+      "id": 1325,
       "nome": "Gabriel Zeca",
       "idade": 24,
       "posicao": "MC",
@@ -383,7 +383,7 @@
       "contratoAte": 2026
     },
     {
-      "id": 1353,
+      "id": 1326,
       "nome": "Fabrício Oya",
       "idade": 27,
       "posicao": "MC",
@@ -408,7 +408,7 @@
       "contratoAte": 2026
     },
     {
-      "id": 1354,
+      "id": 1327,
       "nome": "Gustavo Nicola",
       "idade": 28,
       "posicao": "MC",
@@ -436,7 +436,7 @@
       "contratoAte": 2028
     },
     {
-      "id": 1355,
+      "id": 1328,
       "nome": "Guilherme Nunes",
       "idade": 28,
       "posicao": "MO",
@@ -461,7 +461,7 @@
       "contratoAte": 2028
     },
     {
-      "id": 1356,
+      "id": 1329,
       "nome": "Lorran",
       "idade": 30,
       "posicao": "MD",
@@ -486,7 +486,7 @@
       "contratoAte": 2026
     },
     {
-      "id": 1357,
+      "id": 1330,
       "nome": "PK",
       "idade": 28,
       "posicao": "ME",
@@ -514,7 +514,7 @@
       "contratoAte": 2029
     },
     {
-      "id": 1358,
+      "id": 1331,
       "nome": "Jotta",
       "idade": 23,
       "posicao": "ATA",
@@ -539,85 +539,138 @@
       "contratoAte": 2029
     },
     {
-      "id": 1359,
-      "nome": "Andrey Quintino",
-      "idade": 24,
+      "id": 1332,
+      "nome": "Iago",
+      "idade": 29,
       "posicao": "ATA",
+      "posicoesSecundarias": [
+        "SA"
+      ],
       "atributos": {
         "finalizacao": 11,
         "passe": 9,
-        "desarme": 6,
+        "desarme": 7,
         "drible": 12,
         "velocidade": 11,
         "resistencia": 11,
         "decisao": 14,
-        "determinacao": 10,
+        "determinacao": 11,
         "reflexos": 3,
         "posicionamento": 1
       },
       "ocultos": {
-        "potencial": 57,
-        "propensaoLesao": 8,
-        "profissionalismo": 8
+        "potencial": 55,
+        "propensaoLesao": 11,
+        "profissionalismo": 11
       },
-      "salario": 16500,
-      "contratoAte": 2029
+      "salario": 20000,
+      "contratoAte": 2027
     },
     {
-      "id": 1360,
-      "nome": "Eduardo Moura",
-      "idade": 33,
-      "posicao": "LE",
+      "id": 1333,
+      "nome": "Andrey Quintino",
+      "idade": 24,
+      "posicao": "ATA",
       "posicoesSecundarias": [
-        "ME"
+        "SA"
       ],
       "atributos": {
-        "finalizacao": 8,
+        "finalizacao": 15,
         "passe": 11,
-        "desarme": 11,
-        "drible": 9,
-        "velocidade": 12,
-        "resistencia": 9,
-        "decisao": 12,
-        "determinacao": 12,
-        "reflexos": 2,
+        "desarme": 8,
+        "drible": 10,
+        "velocidade": 7,
+        "resistencia": 10,
+        "decisao": 8,
+        "determinacao": 13,
+        "reflexos": 1,
         "posicionamento": 2
       },
       "ocultos": {
-        "potencial": 52,
-        "propensaoLesao": 9,
-        "profissionalismo": 11
+        "potencial": 55,
+        "propensaoLesao": 12,
+        "profissionalismo": 16
       },
-      "salario": 11000,
-      "contratoAte": 2028
+      "salario": 16500,
+      "contratoAte": 2027
     },
     {
-      "id": 1361,
+      "id": 1334,
+      "nome": "Danielzinho",
+      "idade": 26,
+      "posicao": "ATA",
+      "atributos": {
+        "finalizacao": 13,
+        "passe": 7,
+        "desarme": 9,
+        "drible": 12,
+        "velocidade": 10,
+        "resistencia": 6,
+        "decisao": 9,
+        "determinacao": 12,
+        "reflexos": 1,
+        "posicionamento": 3
+      },
+      "ocultos": {
+        "potencial": 52,
+        "propensaoLesao": 8,
+        "profissionalismo": 5
+      },
+      "salario": 9000,
+      "contratoAte": 2027
+    },
+    {
+      "id": 1335,
+      "nome": "Eduardo Moura",
+      "idade": 33,
+      "posicao": "LE",
+      "atributos": {
+        "finalizacao": 9,
+        "passe": 10,
+        "desarme": 11,
+        "drible": 13,
+        "velocidade": 10,
+        "resistencia": 11,
+        "decisao": 11,
+        "determinacao": 10,
+        "reflexos": 2,
+        "posicionamento": 1
+      },
+      "ocultos": {
+        "potencial": 51,
+        "propensaoLesao": 5,
+        "profissionalismo": 1
+      },
+      "salario": 9000,
+      "contratoAte": 2026
+    },
+    {
+      "id": 1336,
       "nome": "Weriton",
       "idade": 34,
       "posicao": "LD",
       "atributos": {
-        "finalizacao": 8,
+        "finalizacao": 7,
         "passe": 8,
-        "desarme": 11,
-        "drible": 11,
-        "velocidade": 12,
-        "resistencia": 12,
-        "decisao": 12,
-        "determinacao": 11,
-        "reflexos": 3,
-        "posicionamento": 3
+        "desarme": 13,
+        "drible": 12,
+        "velocidade": 10,
+        "resistencia": 13,
+        "decisao": 10,
+        "determinacao": 12,
+        "reflexos": 4,
+        "posicionamento": 2
       },
       "ocultos": {
         "potencial": 53,
-        "propensaoLesao": 7,
-        "profissionalismo": 14
+        "propensaoLesao": 5,
+        "profissionalismo": 13
       },
       "salario": 13500,
-      "contratoAte": 2026
+      "contratoAte": 2027
     },
     {
-      "id": 1362,
+      "id": 1337,
       "nome": "Kelvyn",
       "idade": 27,
       "posicao": "ZAG",
@@ -625,158 +678,49 @@
         "VOL"
       ],
       "atributos": {
-        "finalizacao": 9,
-        "passe": 9,
-        "desarme": 12,
-        "drible": 7,
-        "velocidade": 11,
-        "resistencia": 11,
-        "decisao": 10,
-        "determinacao": 10,
+        "finalizacao": 7,
+        "passe": 10,
+        "desarme": 10,
+        "drible": 11,
+        "velocidade": 13,
+        "resistencia": 12,
+        "decisao": 12,
+        "determinacao": 9,
         "reflexos": 2,
-        "posicionamento": 1
+        "posicionamento": 2
       },
       "ocultos": {
-        "potencial": 52,
-        "propensaoLesao": 5,
-        "profissionalismo": 6
+        "potencial": 54,
+        "propensaoLesao": 6,
+        "profissionalismo": 8
       },
       "salario": 9000,
       "contratoAte": 2027
     },
     {
-      "id": 1363,
+      "id": 1338,
       "nome": "Madison",
       "idade": 28,
       "posicao": "VOL",
       "atributos": {
-        "finalizacao": 6,
-        "passe": 10,
-        "desarme": 9,
-        "drible": 7,
-        "velocidade": 7,
-        "resistencia": 10,
+        "finalizacao": 7,
+        "passe": 12,
+        "desarme": 10,
+        "drible": 9,
+        "velocidade": 8,
+        "resistencia": 9,
         "decisao": 9,
-        "determinacao": 13,
-        "reflexos": 4,
-        "posicionamento": 3
-      },
-      "ocultos": {
-        "potencial": 46,
-        "propensaoLesao": 11,
-        "profissionalismo": 7
-      },
-      "salario": 3000,
-      "contratoAte": 2027
-    },
-    {
-      "id": 1364,
-      "nome": "Douglas Silva",
-      "idade": 24,
-      "posicao": "PD",
-      "atributos": {
-        "finalizacao": 9,
-        "passe": 9,
-        "desarme": 9,
-        "drible": 13,
-        "velocidade": 13,
-        "resistencia": 11,
-        "decisao": 7,
-        "determinacao": 10,
-        "reflexos": 2,
-        "posicionamento": 3
-      },
-      "ocultos": {
-        "potencial": 54,
-        "propensaoLesao": 9,
-        "profissionalismo": 9
-      },
-      "salario": 11000,
-      "contratoAte": 2028
-    },
-    {
-      "id": 1365,
-      "nome": "Washington Magalhães",
-      "idade": 25,
-      "posicao": "PE",
-      "posicoesSecundarias": [
-        "PD"
-      ],
-      "atributos": {
-        "finalizacao": 11,
-        "passe": 8,
-        "desarme": 8,
-        "drible": 13,
-        "velocidade": 9,
-        "resistencia": 7,
-        "decisao": 10,
-        "determinacao": 6,
-        "reflexos": 3,
+        "determinacao": 11,
+        "reflexos": 1,
         "posicionamento": 1
       },
       "ocultos": {
         "potencial": 48,
-        "propensaoLesao": 11,
-        "profissionalismo": 14
+        "propensaoLesao": 5,
+        "profissionalismo": 9
       },
-      "salario": 4000,
-      "contratoAte": 2029
-    },
-    {
-      "id": 1366,
-      "nome": "Daniel Pinto",
-      "idade": 24,
-      "posicao": "ATA",
-      "posicoesSecundarias": [
-        "SA"
-      ],
-      "atributos": {
-        "finalizacao": 12,
-        "passe": 11,
-        "desarme": 8,
-        "drible": 12,
-        "velocidade": 10,
-        "resistencia": 9,
-        "decisao": 12,
-        "determinacao": 9,
-        "reflexos": 1,
-        "posicionamento": 1
-      },
-      "ocultos": {
-        "potencial": 56,
-        "propensaoLesao": 4,
-        "profissionalismo": 10
-      },
-      "salario": 13500,
+      "salario": 5000,
       "contratoAte": 2026
-    },
-    {
-      "id": 1367,
-      "nome": "José Vasconcelos",
-      "idade": 24,
-      "posicao": "ATA",
-      "posicoesSecundarias": [
-        "SA"
-      ],
-      "atributos": {
-        "finalizacao": 12,
-        "passe": 11,
-        "desarme": 6,
-        "drible": 9,
-        "velocidade": 11,
-        "resistencia": 9,
-        "decisao": 11,
-        "determinacao": 11,
-        "reflexos": 1,
-        "posicionamento": 4
-      },
-      "ocultos": {
-        "potencial": 55,
-        "propensaoLesao": 1,
-        "profissionalismo": 5
-      },
-      "salario": 11000,
-      "contratoAte": 2027
     }
   ]
 }

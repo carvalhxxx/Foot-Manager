@@ -18,7 +18,7 @@
   "caixa": 3000000,
   "elenco": [
     {
-      "id": 2085,
+      "id": 2013,
       "nome": "Gabriel Pezão",
       "idade": 23,
       "posicao": "GOL",
@@ -43,7 +43,7 @@
       "contratoAte": 2029
     },
     {
-      "id": 2086,
+      "id": 2014,
       "nome": "Henrique Francisco de Jesus Thiago",
       "idade": 23,
       "posicao": "GOL",
@@ -68,7 +68,7 @@
       "contratoAte": 2028
     },
     {
-      "id": 2087,
+      "id": 2015,
       "nome": "Thulio",
       "idade": 29,
       "posicao": "GOL",
@@ -93,7 +93,7 @@
       "contratoAte": 2029
     },
     {
-      "id": 2088,
+      "id": 2016,
       "nome": "Marcos",
       "idade": 22,
       "posicao": "ZAG",
@@ -121,7 +121,7 @@
       "contratoAte": 2026
     },
     {
-      "id": 2089,
+      "id": 2017,
       "nome": "Junior Ivan",
       "idade": 23,
       "posicao": "ZAG",
@@ -146,7 +146,7 @@
       "contratoAte": 2029
     },
     {
-      "id": 2090,
+      "id": 2018,
       "nome": "Henrique",
       "idade": 25,
       "posicao": "ZAG",
@@ -174,7 +174,7 @@
       "contratoAte": 2026
     },
     {
-      "id": 2091,
+      "id": 2019,
       "nome": "Rafael Klein",
       "idade": 27,
       "posicao": "ZAG",
@@ -199,7 +199,7 @@
       "contratoAte": 2028
     },
     {
-      "id": 2092,
+      "id": 2020,
       "nome": "Leo Dourado",
       "idade": 21,
       "posicao": "LD",
@@ -228,7 +228,7 @@
       "contratoAte": 2028
     },
     {
-      "id": 2093,
+      "id": 2021,
       "nome": "Chico Bala",
       "idade": 32,
       "posicao": "LD",
@@ -253,7 +253,7 @@
       "contratoAte": 2028
     },
     {
-      "id": 2094,
+      "id": 2022,
       "nome": "Marco Antonio",
       "idade": 24,
       "posicao": "LE",
@@ -278,7 +278,7 @@
       "contratoAte": 2026
     },
     {
-      "id": 2095,
+      "id": 2023,
       "nome": "Dante",
       "idade": 30,
       "posicao": "LE",
@@ -303,7 +303,7 @@
       "contratoAte": 2028
     },
     {
-      "id": 2096,
+      "id": 2024,
       "nome": "Bernardo",
       "idade": 27,
       "posicao": "VOL",
@@ -331,7 +331,7 @@
       "contratoAte": 2027
     },
     {
-      "id": 2097,
+      "id": 2025,
       "nome": "Maurício",
       "idade": 34,
       "posicao": "VOL",
@@ -356,7 +356,7 @@
       "contratoAte": 2027
     },
     {
-      "id": 2098,
+      "id": 2026,
       "nome": "Luiz Henrique",
       "idade": 22,
       "posicao": "MC",
@@ -384,7 +384,7 @@
       "contratoAte": 2026
     },
     {
-      "id": 2099,
+      "id": 2027,
       "nome": "T. Cunha",
       "idade": 22,
       "posicao": "MC",
@@ -409,7 +409,7 @@
       "contratoAte": 2026
     },
     {
-      "id": 2100,
+      "id": 2028,
       "nome": "Pedro Silva",
       "idade": 23,
       "posicao": "MC",
@@ -438,7 +438,7 @@
       "contratoAte": 2028
     },
     {
-      "id": 2101,
+      "id": 2029,
       "nome": "G. Batata",
       "idade": 33,
       "posicao": "MO",
@@ -463,7 +463,7 @@
       "contratoAte": 2026
     },
     {
-      "id": 2102,
+      "id": 2030,
       "nome": "Gabriel Vieira",
       "idade": 29,
       "posicao": "MD",
@@ -488,7 +488,7 @@
       "contratoAte": 2027
     },
     {
-      "id": 2103,
+      "id": 2031,
       "nome": "Carignano Giovanni",
       "idade": 29,
       "posicao": "ME",
@@ -513,7 +513,7 @@
       "contratoAte": 2026
     },
     {
-      "id": 2104,
+      "id": 2032,
       "nome": "Richard Luca",
       "idade": 28,
       "posicao": "ATA",
@@ -541,7 +541,7 @@
       "contratoAte": 2026
     },
     {
-      "id": 2105,
+      "id": 2033,
       "nome": "Robert",
       "idade": 24,
       "posicao": "ATA",
@@ -566,7 +566,7 @@
       "contratoAte": 2029
     },
     {
-      "id": 2106,
+      "id": 2034,
       "nome": "Willian Mococa",
       "idade": 29,
       "posicao": "ATA",
@@ -591,7 +591,7 @@
       "contratoAte": 2027
     },
     {
-      "id": 2107,
+      "id": 2035,
       "nome": "Elton",
       "idade": 37,
       "posicao": "ATA",
@@ -616,7 +616,7 @@
       "contratoAte": 2027
     },
     {
-      "id": 2108,
+      "id": 2036,
       "nome": "Marcelinho",
       "idade": 27,
       "posicao": "ATA",
@@ -644,7 +644,7 @@
       "contratoAte": 2028
     },
     {
-      "id": 2109,
+      "id": 2037,
       "nome": "Márcio Jonatan",
       "idade": 33,
       "posicao": "ATA",
@@ -669,7 +669,7 @@
       "contratoAte": 2028
     },
     {
-      "id": 2110,
+      "id": 2038,
       "nome": "Thomasel",
       "idade": 24,
       "posicao": "ATA",
@@ -694,7 +694,7 @@
       "contratoAte": 2028
     },
     {
-      "id": 2111,
+      "id": 2039,
       "nome": "Bryan",
       "idade": 24,
       "posicao": "ZAG",
@@ -717,56 +717,6 @@
       },
       "salario": 7500,
       "contratoAte": 2027
-    },
-    {
-      "id": 2112,
-      "nome": "Denílson Pereira",
-      "idade": 32,
-      "posicao": "PD",
-      "atributos": {
-        "finalizacao": 9,
-        "passe": 12,
-        "desarme": 8,
-        "drible": 14,
-        "velocidade": 12,
-        "resistencia": 5,
-        "decisao": 14,
-        "determinacao": 11,
-        "reflexos": 2,
-        "posicionamento": 2
-      },
-      "ocultos": {
-        "potencial": 57,
-        "propensaoLesao": 1,
-        "profissionalismo": 5
-      },
-      "salario": 30500,
-      "contratoAte": 2026
-    },
-    {
-      "id": 2113,
-      "nome": "Wesley Carvalho",
-      "idade": 32,
-      "posicao": "PE",
-      "atributos": {
-        "finalizacao": 10,
-        "passe": 7,
-        "desarme": 6,
-        "drible": 12,
-        "velocidade": 11,
-        "resistencia": 10,
-        "decisao": 12,
-        "determinacao": 7,
-        "reflexos": 3,
-        "posicionamento": 3
-      },
-      "ocultos": {
-        "potencial": 49,
-        "propensaoLesao": 7,
-        "profissionalismo": 9
-      },
-      "salario": 6000,
-      "contratoAte": 2026
     }
   ]
 }

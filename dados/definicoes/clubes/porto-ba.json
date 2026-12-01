@@ -18,7 +18,7 @@
   "caixa": 3000000,
   "elenco": [
     {
-      "id": 2856,
+      "id": 2761,
       "nome": "Guilherme",
       "idade": 22,
       "posicao": "GOL",
@@ -43,7 +43,7 @@
       "contratoAte": 2027
     },
     {
-      "id": 2857,
+      "id": 2762,
       "nome": "Passos Thiago",
       "idade": 39,
       "posicao": "GOL",
@@ -68,7 +68,7 @@
       "contratoAte": 2029
     },
     {
-      "id": 2858,
+      "id": 2763,
       "nome": "Matheus Cabral",
       "idade": 27,
       "posicao": "GOL",
@@ -93,7 +93,7 @@
       "contratoAte": 2026
     },
     {
-      "id": 2859,
+      "id": 2764,
       "nome": "Peu",
       "idade": 34,
       "posicao": "ZAG",
@@ -118,7 +118,7 @@
       "contratoAte": 2027
     },
     {
-      "id": 2860,
+      "id": 2765,
       "nome": "Anderson Bandeira",
       "idade": 32,
       "posicao": "ZAG",
@@ -146,7 +146,7 @@
       "contratoAte": 2029
     },
     {
-      "id": 2861,
+      "id": 2766,
       "nome": "Everton Dias",
       "idade": 30,
       "posicao": "ZAG",
@@ -171,7 +171,7 @@
       "contratoAte": 2027
     },
     {
-      "id": 2862,
+      "id": 2767,
       "nome": "Cezar Breno",
       "idade": 30,
       "posicao": "LD",
@@ -199,7 +199,7 @@
       "contratoAte": 2029
     },
     {
-      "id": 2863,
+      "id": 2768,
       "nome": "Taison",
       "idade": 33,
       "posicao": "LD",
@@ -227,7 +227,7 @@
       "contratoAte": 2029
     },
     {
-      "id": 2864,
+      "id": 2769,
       "nome": "Caio",
       "idade": 25,
       "posicao": "LE",
@@ -255,7 +255,7 @@
       "contratoAte": 2027
     },
     {
-      "id": 2865,
+      "id": 2770,
       "nome": "V. Argolo",
       "idade": 25,
       "posicao": "LE",
@@ -283,7 +283,7 @@
       "contratoAte": 2028
     },
     {
-      "id": 2866,
+      "id": 2771,
       "nome": "Bruno Ferreira",
       "idade": 24,
       "posicao": "VOL",
@@ -308,7 +308,7 @@
       "contratoAte": 2027
     },
     {
-      "id": 2867,
+      "id": 2772,
       "nome": "Gabriel Jordan",
       "idade": 30,
       "posicao": "MC",
@@ -336,8 +336,8 @@
       "contratoAte": 2028
     },
     {
-      "id": 2868,
-      "nome": "Gomes Leo",
+      "id": 2773,
+      "nome": "Léo Gomes",
       "idade": 25,
       "posicao": "MO",
       "atributos": {
@@ -361,7 +361,7 @@
       "contratoAte": 2027
     },
     {
-      "id": 2869,
+      "id": 2774,
       "nome": "Pedro Lima",
       "idade": 23,
       "posicao": "MD",
@@ -390,7 +390,7 @@
       "contratoAte": 2028
     },
     {
-      "id": 2870,
+      "id": 2775,
       "nome": "Ygor",
       "idade": 24,
       "posicao": "ME",
@@ -415,7 +415,7 @@
       "contratoAte": 2026
     },
     {
-      "id": 2871,
+      "id": 2776,
       "nome": "Cesinha",
       "idade": 33,
       "posicao": "ATA",
@@ -443,7 +443,7 @@
       "contratoAte": 2027
     },
     {
-      "id": 2872,
+      "id": 2777,
       "nome": "Helio Patrick Aragao Santos",
       "idade": 20,
       "posicao": "ATA",
@@ -471,7 +471,7 @@
       "contratoAte": 2028
     },
     {
-      "id": 2873,
+      "id": 2778,
       "nome": "Italo",
       "idade": 28,
       "posicao": "ATA",
@@ -499,7 +499,7 @@
       "contratoAte": 2029
     },
     {
-      "id": 2874,
+      "id": 2779,
       "nome": "Danilinho",
       "idade": 23,
       "posicao": "ATA",
@@ -524,7 +524,7 @@
       "contratoAte": 2028
     },
     {
-      "id": 2875,
+      "id": 2780,
       "nome": "Gustavo Kawa",
       "idade": 21,
       "posicao": "ATA",
@@ -549,7 +549,7 @@
       "contratoAte": 2029
     },
     {
-      "id": 2876,
+      "id": 2781,
       "nome": "Diogo Vieira Neris",
       "idade": 17,
       "posicao": "ATA",
@@ -574,7 +574,7 @@
       "contratoAte": 2029
     },
     {
-      "id": 2877,
+      "id": 2782,
       "nome": "Firmino",
       "idade": 29,
       "posicao": "ATA",
@@ -596,162 +596,6 @@
         "profissionalismo": 10
       },
       "salario": 6000,
-      "contratoAte": 2027
-    },
-    {
-      "id": 2878,
-      "nome": "Gabriel Alagoano",
-      "idade": 25,
-      "posicao": "ZAG",
-      "atributos": {
-        "finalizacao": 6,
-        "passe": 11,
-        "desarme": 12,
-        "drible": 8,
-        "velocidade": 7,
-        "resistencia": 10,
-        "decisao": 10,
-        "determinacao": 8,
-        "reflexos": 3,
-        "posicionamento": 3
-      },
-      "ocultos": {
-        "potencial": 51,
-        "propensaoLesao": 13,
-        "profissionalismo": 6
-      },
-      "salario": 5000,
-      "contratoAte": 2026
-    },
-    {
-      "id": 2879,
-      "nome": "Rômulo Lopes",
-      "idade": 29,
-      "posicao": "VOL",
-      "posicoesSecundarias": [
-        "ZAG"
-      ],
-      "atributos": {
-        "finalizacao": 8,
-        "passe": 11,
-        "desarme": 11,
-        "drible": 8,
-        "velocidade": 9,
-        "resistencia": 12,
-        "decisao": 11,
-        "determinacao": 11,
-        "reflexos": 4,
-        "posicionamento": 2
-      },
-      "ocultos": {
-        "potencial": 52,
-        "propensaoLesao": 7,
-        "profissionalismo": 1
-      },
-      "salario": 11000,
-      "contratoAte": 2027
-    },
-    {
-      "id": 2880,
-      "nome": "Henrique Menezes",
-      "idade": 27,
-      "posicao": "MC",
-      "atributos": {
-        "finalizacao": 5,
-        "passe": 10,
-        "desarme": 9,
-        "drible": 9,
-        "velocidade": 9,
-        "resistencia": 9,
-        "decisao": 14,
-        "determinacao": 13,
-        "reflexos": 4,
-        "posicionamento": 1
-      },
-      "ocultos": {
-        "potencial": 52,
-        "propensaoLesao": 4,
-        "profissionalismo": 8
-      },
-      "salario": 7500,
-      "contratoAte": 2028
-    },
-    {
-      "id": 2881,
-      "nome": "Miguel Cavalcanti",
-      "idade": 23,
-      "posicao": "MC",
-      "atributos": {
-        "finalizacao": 5,
-        "passe": 10,
-        "desarme": 10,
-        "drible": 13,
-        "velocidade": 6,
-        "resistencia": 11,
-        "decisao": 10,
-        "determinacao": 13,
-        "reflexos": 1,
-        "posicionamento": 1
-      },
-      "ocultos": {
-        "potencial": 57,
-        "propensaoLesao": 9,
-        "profissionalismo": 7
-      },
-      "salario": 7500,
-      "contratoAte": 2026
-    },
-    {
-      "id": 2882,
-      "nome": "Everton Cardoso",
-      "idade": 27,
-      "posicao": "PD",
-      "atributos": {
-        "finalizacao": 12,
-        "passe": 11,
-        "desarme": 5,
-        "drible": 11,
-        "velocidade": 8,
-        "resistencia": 10,
-        "decisao": 10,
-        "determinacao": 8,
-        "reflexos": 4,
-        "posicionamento": 3
-      },
-      "ocultos": {
-        "potencial": 49,
-        "propensaoLesao": 5,
-        "profissionalismo": 15
-      },
-      "salario": 5000,
-      "contratoAte": 2028
-    },
-    {
-      "id": 2883,
-      "nome": "Davi Sergipano",
-      "idade": 27,
-      "posicao": "PE",
-      "posicoesSecundarias": [
-        "ME"
-      ],
-      "atributos": {
-        "finalizacao": 12,
-        "passe": 13,
-        "desarme": 7,
-        "drible": 12,
-        "velocidade": 11,
-        "resistencia": 9,
-        "decisao": 13,
-        "determinacao": 10,
-        "reflexos": 4,
-        "posicionamento": 1
-      },
-      "ocultos": {
-        "potencial": 59,
-        "propensaoLesao": 10,
-        "profissionalismo": 6
-      },
-      "salario": 24500,
       "contratoAte": 2027
     }
   ]

@@ -18,7 +18,7 @@
   "caixa": 3000000,
   "elenco": [
     {
-      "id": 2005,
+      "id": 1936,
       "nome": "Vinicius Barreta",
       "idade": 26,
       "posicao": "GOL",
@@ -43,7 +43,7 @@
       "contratoAte": 2026
     },
     {
-      "id": 2006,
+      "id": 1937,
       "nome": "Douglas Borges",
       "idade": 35,
       "posicao": "GOL",
@@ -68,7 +68,7 @@
       "contratoAte": 2029
     },
     {
-      "id": 2007,
+      "id": 1938,
       "nome": "Alex Reinaldo",
       "idade": 34,
       "posicao": "ZAG",
@@ -93,7 +93,7 @@
       "contratoAte": 2029
     },
     {
-      "id": 2008,
+      "id": 1939,
       "nome": "Patrick",
       "idade": 30,
       "posicao": "ZAG",
@@ -121,7 +121,7 @@
       "contratoAte": 2028
     },
     {
-      "id": 2009,
+      "id": 1940,
       "nome": "Lucas Costa",
       "idade": 30,
       "posicao": "ZAG",
@@ -146,7 +146,7 @@
       "contratoAte": 2029
     },
     {
-      "id": 2010,
+      "id": 1941,
       "nome": "Guilherme Santos",
       "idade": 37,
       "posicao": "LD",
@@ -171,7 +171,7 @@
       "contratoAte": 2027
     },
     {
-      "id": 2011,
+      "id": 1942,
       "nome": "Kaue",
       "idade": 21,
       "posicao": "LE",
@@ -200,7 +200,7 @@
       "contratoAte": 2027
     },
     {
-      "id": 2012,
+      "id": 1943,
       "nome": "Wellington Cézar",
       "idade": 32,
       "posicao": "VOL",
@@ -228,7 +228,7 @@
       "contratoAte": 2029
     },
     {
-      "id": 2013,
+      "id": 1944,
       "nome": "Albert",
       "idade": 29,
       "posicao": "VOL",
@@ -256,7 +256,7 @@
       "contratoAte": 2027
     },
     {
-      "id": 2014,
+      "id": 1945,
       "nome": "Lenon",
       "idade": 35,
       "posicao": "MC",
@@ -285,7 +285,7 @@
       "contratoAte": 2027
     },
     {
-      "id": 2015,
+      "id": 1946,
       "nome": "Willian",
       "idade": 29,
       "posicao": "MC",
@@ -310,7 +310,7 @@
       "contratoAte": 2027
     },
     {
-      "id": 2016,
+      "id": 1947,
       "nome": "Alex Moretti",
       "idade": 22,
       "posicao": "MC",
@@ -335,7 +335,7 @@
       "contratoAte": 2027
     },
     {
-      "id": 2017,
+      "id": 1948,
       "nome": "Anderson Rosa",
       "idade": 32,
       "posicao": "MO",
@@ -360,7 +360,7 @@
       "contratoAte": 2029
     },
     {
-      "id": 2018,
+      "id": 1949,
       "nome": "Henrique",
       "idade": 26,
       "posicao": "MD",
@@ -388,7 +388,7 @@
       "contratoAte": 2029
     },
     {
-      "id": 2019,
+      "id": 1950,
       "nome": "Juninho",
       "idade": 24,
       "posicao": "ME",
@@ -416,7 +416,7 @@
       "contratoAte": 2027
     },
     {
-      "id": 2020,
+      "id": 1951,
       "nome": "Lohan",
       "idade": 30,
       "posicao": "ATA",
@@ -441,7 +441,7 @@
       "contratoAte": 2027
     },
     {
-      "id": 2021,
+      "id": 1952,
       "nome": "Romarinho",
       "idade": 32,
       "posicao": "ATA",
@@ -469,7 +469,7 @@
       "contratoAte": 2027
     },
     {
-      "id": 2022,
+      "id": 1953,
       "nome": "Uelber",
       "idade": 27,
       "posicao": "ATA",
@@ -497,7 +497,7 @@
       "contratoAte": 2028
     },
     {
-      "id": 2023,
+      "id": 1954,
       "nome": "Guilherme Silveira",
       "idade": 26,
       "posicao": "ATA",
@@ -525,7 +525,7 @@
       "contratoAte": 2027
     },
     {
-      "id": 2024,
+      "id": 1955,
       "nome": "Matheus Iacovelli",
       "idade": 27,
       "posicao": "ATA",
@@ -550,7 +550,7 @@
       "contratoAte": 2028
     },
     {
-      "id": 2025,
+      "id": 1956,
       "nome": "Raul Rocha",
       "idade": 27,
       "posicao": "GOL",
@@ -575,7 +575,7 @@
       "contratoAte": 2028
     },
     {
-      "id": 2026,
+      "id": 1957,
       "nome": "Samuel Souza",
       "idade": 19,
       "posicao": "ZAG",
@@ -603,7 +603,7 @@
       "contratoAte": 2029
     },
     {
-      "id": 2027,
+      "id": 1958,
       "nome": "Claudinho",
       "idade": 23,
       "posicao": "LD",
@@ -628,7 +628,7 @@
       "contratoAte": 2029
     },
     {
-      "id": 2028,
+      "id": 1959,
       "nome": "Anderson Fonseca",
       "idade": 19,
       "posicao": "LE",
@@ -653,7 +653,7 @@
       "contratoAte": 2027
     },
     {
-      "id": 2029,
+      "id": 1960,
       "nome": "Tiago Correia",
       "idade": 33,
       "posicao": "PD",
@@ -675,31 +675,6 @@
         "profissionalismo": 10
       },
       "salario": 3000,
-      "contratoAte": 2027
-    },
-    {
-      "id": 2030,
-      "nome": "Fernandão",
-      "idade": 25,
-      "posicao": "PE",
-      "atributos": {
-        "finalizacao": 9,
-        "passe": 11,
-        "desarme": 6,
-        "drible": 14,
-        "velocidade": 11,
-        "resistencia": 11,
-        "decisao": 12,
-        "determinacao": 11,
-        "reflexos": 2,
-        "posicionamento": 2
-      },
-      "ocultos": {
-        "potencial": 56,
-        "propensaoLesao": 1,
-        "profissionalismo": 11
-      },
-      "salario": 20000,
       "contratoAte": 2027
     }
   ]

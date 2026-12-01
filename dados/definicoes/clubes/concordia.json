@@ -18,7 +18,7 @@
   "caixa": 3000000,
   "elenco": [
     {
-      "id": 2678,
+      "id": 2588,
       "nome": "Rodrigo Pauly",
       "idade": 16,
       "posicao": "GOL",
@@ -43,7 +43,7 @@
       "contratoAte": 2028
     },
     {
-      "id": 2679,
+      "id": 2589,
       "nome": "Oliveira",
       "idade": 23,
       "posicao": "GOL",
@@ -68,7 +68,7 @@
       "contratoAte": 2028
     },
     {
-      "id": 2680,
+      "id": 2590,
       "nome": "J. Augusto",
       "idade": 25,
       "posicao": "GOL",
@@ -93,7 +93,7 @@
       "contratoAte": 2026
     },
     {
-      "id": 2681,
+      "id": 2591,
       "nome": "Flavio",
       "idade": 16,
       "posicao": "ZAG",
@@ -118,7 +118,7 @@
       "contratoAte": 2028
     },
     {
-      "id": 2682,
+      "id": 2592,
       "nome": "Leonardo",
       "idade": 20,
       "posicao": "ZAG",
@@ -143,7 +143,7 @@
       "contratoAte": 2028
     },
     {
-      "id": 2683,
+      "id": 2593,
       "nome": "E. Puerari",
       "idade": 20,
       "posicao": "ZAG",
@@ -168,7 +168,7 @@
       "contratoAte": 2026
     },
     {
-      "id": 2684,
+      "id": 2594,
       "nome": "P. Cadore",
       "idade": 17,
       "posicao": "LD",
@@ -197,7 +197,7 @@
       "contratoAte": 2026
     },
     {
-      "id": 2685,
+      "id": 2595,
       "nome": "Thiago Freitas",
       "idade": 22,
       "posicao": "LD",
@@ -222,7 +222,7 @@
       "contratoAte": 2026
     },
     {
-      "id": 2686,
+      "id": 2596,
       "nome": "Eberson",
       "idade": 32,
       "posicao": "LE",
@@ -250,7 +250,7 @@
       "contratoAte": 2026
     },
     {
-      "id": 2687,
+      "id": 2597,
       "nome": "Caike",
       "idade": 21,
       "posicao": "VOL",
@@ -279,7 +279,7 @@
       "contratoAte": 2029
     },
     {
-      "id": 2688,
+      "id": 2598,
       "nome": "Denner",
       "idade": 31,
       "posicao": "MC",
@@ -304,7 +304,7 @@
       "contratoAte": 2028
     },
     {
-      "id": 2689,
+      "id": 2599,
       "nome": "Trentin Enzo",
       "idade": 20,
       "posicao": "MO",
@@ -329,7 +329,7 @@
       "contratoAte": 2028
     },
     {
-      "id": 2690,
+      "id": 2600,
       "nome": "Matheus da Costa Silva Paulo",
       "idade": 26,
       "posicao": "MD",
@@ -357,7 +357,7 @@
       "contratoAte": 2029
     },
     {
-      "id": 2691,
+      "id": 2601,
       "nome": "Eric Campos",
       "idade": 21,
       "posicao": "ATA",
@@ -385,7 +385,7 @@
       "contratoAte": 2026
     },
     {
-      "id": 2692,
+      "id": 2602,
       "nome": "Yuri Pastre",
       "idade": 16,
       "posicao": "ATA",
@@ -410,7 +410,7 @@
       "contratoAte": 2026
     },
     {
-      "id": 2693,
+      "id": 2603,
       "nome": "William",
       "idade": 20,
       "posicao": "ATA",
@@ -435,7 +435,7 @@
       "contratoAte": 2029
     },
     {
-      "id": 2694,
+      "id": 2604,
       "nome": "Matheus Maia",
       "idade": 21,
       "posicao": "ATA",
@@ -460,7 +460,7 @@
       "contratoAte": 2027
     },
     {
-      "id": 2695,
+      "id": 2605,
       "nome": "Phillipe Luiz",
       "idade": 25,
       "posicao": "ATA",
@@ -485,7 +485,7 @@
       "contratoAte": 2028
     },
     {
-      "id": 2696,
+      "id": 2606,
       "nome": "Fábio Pinto",
       "idade": 18,
       "posicao": "ZAG",
@@ -513,7 +513,7 @@
       "contratoAte": 2029
     },
     {
-      "id": 2697,
+      "id": 2607,
       "nome": "Tiago Nogueira",
       "idade": 28,
       "posicao": "LE",
@@ -541,7 +541,7 @@
       "contratoAte": 2026
     },
     {
-      "id": 2698,
+      "id": 2608,
       "nome": "Sérgio Magalhães",
       "idade": 27,
       "posicao": "VOL",
@@ -569,7 +569,7 @@
       "contratoAte": 2027
     },
     {
-      "id": 2699,
+      "id": 2609,
       "nome": "Thiago Souza",
       "idade": 27,
       "posicao": "MC",
@@ -594,7 +594,7 @@
       "contratoAte": 2026
     },
     {
-      "id": 2700,
+      "id": 2610,
       "nome": "Sandro Dantas",
       "idade": 20,
       "posicao": "MC",
@@ -623,7 +623,7 @@
       "contratoAte": 2028
     },
     {
-      "id": 2701,
+      "id": 2611,
       "nome": "Tiago Alagoano",
       "idade": 25,
       "posicao": "ME",
@@ -651,7 +651,7 @@
       "contratoAte": 2026
     },
     {
-      "id": 2702,
+      "id": 2612,
       "nome": "Everton Mineiro",
       "idade": 26,
       "posicao": "PD",
@@ -678,31 +678,6 @@
       },
       "salario": 16500,
       "contratoAte": 2027
-    },
-    {
-      "id": 2703,
-      "nome": "Eduardo Teixeira",
-      "idade": 29,
-      "posicao": "PE",
-      "atributos": {
-        "finalizacao": 8,
-        "passe": 10,
-        "desarme": 5,
-        "drible": 11,
-        "velocidade": 11,
-        "resistencia": 8,
-        "decisao": 11,
-        "determinacao": 6,
-        "reflexos": 1,
-        "posicionamento": 3
-      },
-      "ocultos": {
-        "potencial": 47,
-        "propensaoLesao": 9,
-        "profissionalismo": 11
-      },
-      "salario": 4000,
-      "contratoAte": 2028
     }
   ]
 }

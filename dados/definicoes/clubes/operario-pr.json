@@ -18,7 +18,7 @@
   "caixa": 8700000,
   "elenco": [
     {
-      "id": 866,
+      "id": 850,
       "nome": "Vágner Silva",
       "idade": 40,
       "posicao": "GOL",
@@ -43,7 +43,7 @@
       "contratoAte": 2029
     },
     {
-      "id": 867,
+      "id": 851,
       "nome": "Elias Curzel",
       "idade": 31,
       "posicao": "GOL",
@@ -68,7 +68,7 @@
       "contratoAte": 2026
     },
     {
-      "id": 868,
+      "id": 852,
       "nome": "Talles Lima",
       "idade": 29,
       "posicao": "GOL",
@@ -93,7 +93,7 @@
       "contratoAte": 2027
     },
     {
-      "id": 869,
+      "id": 853,
       "nome": "Miranda",
       "idade": 26,
       "posicao": "ZAG",
@@ -121,7 +121,7 @@
       "contratoAte": 2028
     },
     {
-      "id": 870,
+      "id": 854,
       "nome": "Klaus",
       "idade": 32,
       "posicao": "ZAG",
@@ -146,7 +146,7 @@
       "contratoAte": 2027
     },
     {
-      "id": 871,
+      "id": 855,
       "nome": "José Cuenú",
       "idade": 31,
       "posicao": "ZAG",
@@ -171,7 +171,7 @@
       "contratoAte": 2029
     },
     {
-      "id": 872,
+      "id": 856,
       "nome": "André Dantas",
       "idade": 27,
       "posicao": "ZAG",
@@ -199,7 +199,7 @@
       "contratoAte": 2026
     },
     {
-      "id": 873,
+      "id": 857,
       "nome": "Gabriel Feliciano",
       "idade": 25,
       "posicao": "LD",
@@ -224,7 +224,7 @@
       "contratoAte": 2029
     },
     {
-      "id": 874,
+      "id": 858,
       "nome": "Joseph",
       "idade": 31,
       "posicao": "LD",
@@ -249,7 +249,7 @@
       "contratoAte": 2027
     },
     {
-      "id": 875,
+      "id": 859,
       "nome": "Doka",
       "idade": 26,
       "posicao": "LE",
@@ -274,7 +274,7 @@
       "contratoAte": 2027
     },
     {
-      "id": 876,
+      "id": 860,
       "nome": "Maguinho",
       "idade": 34,
       "posicao": "LE",
@@ -299,7 +299,7 @@
       "contratoAte": 2028
     },
     {
-      "id": 877,
+      "id": 861,
       "nome": "Juan Zuluaga",
       "idade": 33,
       "posicao": "VOL",
@@ -324,7 +324,7 @@
       "contratoAte": 2026
     },
     {
-      "id": 878,
+      "id": 862,
       "nome": "Matheus Trindade",
       "idade": 30,
       "posicao": "VOL",
@@ -353,7 +353,7 @@
       "contratoAte": 2028
     },
     {
-      "id": 879,
+      "id": 863,
       "nome": "Vinícius Diniz",
       "idade": 27,
       "posicao": "MC",
@@ -378,7 +378,7 @@
       "contratoAte": 2028
     },
     {
-      "id": 880,
+      "id": 864,
       "nome": "Neto Paraíba",
       "idade": 34,
       "posicao": "MC",
@@ -406,7 +406,7 @@
       "contratoAte": 2028
     },
     {
-      "id": 881,
+      "id": 865,
       "nome": "Boschilia",
       "idade": 30,
       "posicao": "MO",
@@ -434,7 +434,7 @@
       "contratoAte": 2026
     },
     {
-      "id": 882,
+      "id": 866,
       "nome": "Maxwell",
       "idade": 31,
       "posicao": "PD",
@@ -462,7 +462,7 @@
       "contratoAte": 2027
     },
     {
-      "id": 883,
+      "id": 867,
       "nome": "Léo Gaúcho",
       "idade": 25,
       "posicao": "PE",
@@ -487,7 +487,7 @@
       "contratoAte": 2027
     },
     {
-      "id": 884,
+      "id": 868,
       "nome": "Hildeberto",
       "idade": 30,
       "posicao": "PD",
@@ -515,7 +515,7 @@
       "contratoAte": 2026
     },
     {
-      "id": 885,
+      "id": 869,
       "nome": "Ángel Torres",
       "idade": 26,
       "posicao": "PE",
@@ -543,7 +543,7 @@
       "contratoAte": 2029
     },
     {
-      "id": 886,
+      "id": 870,
       "nome": "Pablo",
       "idade": 34,
       "posicao": "ATA",
@@ -568,7 +568,7 @@
       "contratoAte": 2026
     },
     {
-      "id": 887,
+      "id": 871,
       "nome": "Pedro Vilhena",
       "idade": 24,
       "posicao": "ATA",
@@ -593,7 +593,7 @@
       "contratoAte": 2027
     },
     {
-      "id": 888,
+      "id": 872,
       "nome": "Vinicius Mingotti",
       "idade": 26,
       "posicao": "ATA",
@@ -618,7 +618,7 @@
       "contratoAte": 2028
     },
     {
-      "id": 889,
+      "id": 873,
       "nome": "Aylon",
       "idade": 34,
       "posicao": "ATA",
@@ -646,7 +646,7 @@
       "contratoAte": 2027
     },
     {
-      "id": 890,
+      "id": 874,
       "nome": "Índio",
       "idade": 34,
       "posicao": "VOL",
@@ -675,7 +675,7 @@
       "contratoAte": 2026
     },
     {
-      "id": 891,
+      "id": 875,
       "nome": "Kauã Gomes",
       "idade": 23,
       "posicao": "ATA",
@@ -703,7 +703,7 @@
       "contratoAte": 2026
     },
     {
-      "id": 892,
+      "id": 876,
       "nome": "Nicolas Schulz",
       "idade": 26,
       "posicao": "ZAG",
@@ -726,31 +726,6 @@
       },
       "salario": 5000,
       "contratoAte": 2027
-    },
-    {
-      "id": 893,
-      "nome": "Zeca Cavalcanti",
-      "idade": 18,
-      "posicao": "MC",
-      "atributos": {
-        "finalizacao": 10,
-        "passe": 11,
-        "desarme": 10,
-        "drible": 9,
-        "velocidade": 7,
-        "resistencia": 8,
-        "decisao": 13,
-        "determinacao": 11,
-        "reflexos": 1,
-        "posicionamento": 2
-      },
-      "ocultos": {
-        "potencial": 66,
-        "propensaoLesao": 11,
-        "profissionalismo": 15
-      },
-      "salario": 9000,
-      "contratoAte": 2026
     }
   ]
 }

@@ -18,7 +18,7 @@
   "caixa": 3000000,
   "elenco": [
     {
-      "id": 3281,
+      "id": 3157,
       "nome": "Kerven",
       "idade": 31,
       "posicao": "GOL",
@@ -43,7 +43,7 @@
       "contratoAte": 2027
     },
     {
-      "id": 3282,
+      "id": 3158,
       "nome": "M. Silva",
       "idade": 28,
       "posicao": "GOL",
@@ -68,7 +68,7 @@
       "contratoAte": 2027
     },
     {
-      "id": 3283,
+      "id": 3159,
       "nome": "Conrado",
       "idade": 30,
       "posicao": "ZAG",
@@ -96,7 +96,7 @@
       "contratoAte": 2026
     },
     {
-      "id": 3284,
+      "id": 3160,
       "nome": "Natan",
       "idade": 25,
       "posicao": "ZAG",
@@ -121,7 +121,7 @@
       "contratoAte": 2029
     },
     {
-      "id": 3285,
+      "id": 3161,
       "nome": "W. Neto",
       "idade": 24,
       "posicao": "ZAG",
@@ -149,7 +149,7 @@
       "contratoAte": 2029
     },
     {
-      "id": 3286,
+      "id": 3162,
       "nome": "Rafael",
       "idade": 27,
       "posicao": "LD",
@@ -177,7 +177,7 @@
       "contratoAte": 2027
     },
     {
-      "id": 3287,
+      "id": 3163,
       "nome": "Erikin",
       "idade": 27,
       "posicao": "LD",
@@ -202,7 +202,7 @@
       "contratoAte": 2028
     },
     {
-      "id": 3288,
+      "id": 3164,
       "nome": "Le Santos",
       "idade": 31,
       "posicao": "LE",
@@ -227,7 +227,7 @@
       "contratoAte": 2026
     },
     {
-      "id": 3289,
+      "id": 3165,
       "nome": "S. Santos",
       "idade": 21,
       "posicao": "LE",
@@ -256,7 +256,7 @@
       "contratoAte": 2028
     },
     {
-      "id": 3290,
+      "id": 3166,
       "nome": "Gustavo Queiroz",
       "idade": 26,
       "posicao": "VOL",
@@ -281,7 +281,7 @@
       "contratoAte": 2029
     },
     {
-      "id": 3291,
+      "id": 3167,
       "nome": "Murilo",
       "idade": 21,
       "posicao": "VOL",
@@ -309,7 +309,7 @@
       "contratoAte": 2028
     },
     {
-      "id": 3292,
+      "id": 3168,
       "nome": "Kauan",
       "idade": 22,
       "posicao": "MC",
@@ -334,7 +334,7 @@
       "contratoAte": 2028
     },
     {
-      "id": 3293,
+      "id": 3169,
       "nome": "Arquias",
       "idade": 21,
       "posicao": "MC",
@@ -362,7 +362,7 @@
       "contratoAte": 2029
     },
     {
-      "id": 3294,
+      "id": 3170,
       "nome": "Eduardo Ninja",
       "idade": 29,
       "posicao": "MC",
@@ -390,7 +390,7 @@
       "contratoAte": 2026
     },
     {
-      "id": 3295,
+      "id": 3171,
       "nome": "Caninde",
       "idade": 23,
       "posicao": "MO",
@@ -415,7 +415,7 @@
       "contratoAte": 2026
     },
     {
-      "id": 3296,
+      "id": 3172,
       "nome": "Dico",
       "idade": 38,
       "posicao": "MD",
@@ -443,7 +443,7 @@
       "contratoAte": 2027
     },
     {
-      "id": 3297,
+      "id": 3173,
       "nome": "Dim",
       "idade": 36,
       "posicao": "ME",
@@ -468,7 +468,7 @@
       "contratoAte": 2029
     },
     {
-      "id": 3298,
+      "id": 3174,
       "nome": "Juninho Quixadá",
       "idade": 38,
       "posicao": "ATA",
@@ -493,7 +493,7 @@
       "contratoAte": 2027
     },
     {
-      "id": 3299,
+      "id": 3175,
       "nome": "Lucas",
       "idade": 28,
       "posicao": "ATA",
@@ -521,7 +521,7 @@
       "contratoAte": 2028
     },
     {
-      "id": 3300,
+      "id": 3176,
       "nome": "Lucas Santos",
       "idade": 30,
       "posicao": "ATA",
@@ -546,7 +546,7 @@
       "contratoAte": 2029
     },
     {
-      "id": 3301,
+      "id": 3177,
       "nome": "Renisson",
       "idade": 20,
       "posicao": "MC",
@@ -575,7 +575,7 @@
       "contratoAte": 2026
     },
     {
-      "id": 3302,
+      "id": 3178,
       "nome": "Anderson Paulista",
       "idade": 27,
       "posicao": "VOL",
@@ -602,137 +602,6 @@
       },
       "salario": 3000,
       "contratoAte": 2028
-    },
-    {
-      "id": 3303,
-      "nome": "Anderson Queiroz",
-      "idade": 18,
-      "posicao": "GOL",
-      "atributos": {
-        "finalizacao": 5,
-        "passe": 7,
-        "desarme": 1,
-        "drible": 5,
-        "velocidade": 8,
-        "resistencia": 1,
-        "decisao": 9,
-        "determinacao": 5,
-        "reflexos": 10,
-        "posicionamento": 7
-      },
-      "ocultos": {
-        "potencial": 53,
-        "propensaoLesao": 6,
-        "profissionalismo": 8
-      },
-      "salario": 3000,
-      "contratoAte": 2029
-    },
-    {
-      "id": 3304,
-      "nome": "Marcelo Machado",
-      "idade": 33,
-      "posicao": "ZAG",
-      "atributos": {
-        "finalizacao": 4,
-        "passe": 9,
-        "desarme": 9,
-        "drible": 6,
-        "velocidade": 9,
-        "resistencia": 11,
-        "decisao": 8,
-        "determinacao": 9,
-        "reflexos": 1,
-        "posicionamento": 1
-      },
-      "ocultos": {
-        "potencial": 42,
-        "propensaoLesao": 7,
-        "profissionalismo": 12
-      },
-      "salario": 3000,
-      "contratoAte": 2028
-    },
-    {
-      "id": 3305,
-      "nome": "Alexandre Rezende",
-      "idade": 31,
-      "posicao": "PD",
-      "posicoesSecundarias": [
-        "MD"
-      ],
-      "atributos": {
-        "finalizacao": 9,
-        "passe": 10,
-        "desarme": 9,
-        "drible": 11,
-        "velocidade": 13,
-        "resistencia": 3,
-        "decisao": 7,
-        "determinacao": 10,
-        "reflexos": 4,
-        "posicionamento": 2
-      },
-      "ocultos": {
-        "potencial": 48,
-        "propensaoLesao": 8,
-        "profissionalismo": 6
-      },
-      "salario": 5000,
-      "contratoAte": 2026
-    },
-    {
-      "id": 3306,
-      "nome": "Reinaldo Alagoano",
-      "idade": 30,
-      "posicao": "PE",
-      "atributos": {
-        "finalizacao": 11,
-        "passe": 10,
-        "desarme": 5,
-        "drible": 11,
-        "velocidade": 11,
-        "resistencia": 9,
-        "decisao": 9,
-        "determinacao": 11,
-        "reflexos": 3,
-        "posicionamento": 4
-      },
-      "ocultos": {
-        "potencial": 50,
-        "propensaoLesao": 13,
-        "profissionalismo": 10
-      },
-      "salario": 7500,
-      "contratoAte": 2026
-    },
-    {
-      "id": 3307,
-      "nome": "Douglas Lopes",
-      "idade": 30,
-      "posicao": "ATA",
-      "posicoesSecundarias": [
-        "SA"
-      ],
-      "atributos": {
-        "finalizacao": 11,
-        "passe": 11,
-        "desarme": 8,
-        "drible": 10,
-        "velocidade": 10,
-        "resistencia": 13,
-        "decisao": 11,
-        "determinacao": 11,
-        "reflexos": 2,
-        "posicionamento": 3
-      },
-      "ocultos": {
-        "potencial": 52,
-        "propensaoLesao": 10,
-        "profissionalismo": 7
-      },
-      "salario": 11000,
-      "contratoAte": 2026
     }
   ]
 }

@@ -18,7 +18,7 @@
   "caixa": 107600000,
   "elenco": [
     {
-      "id": 687,
+      "id": 682,
       "nome": "Vinicius Silvestre",
       "idade": 27,
       "posicao": "GOL",
@@ -43,7 +43,7 @@
       "contratoAte": 2027
     },
     {
-      "id": 688,
+      "id": 683,
       "nome": "João Ricardo",
       "idade": 30,
       "posicao": "GOL",
@@ -68,7 +68,7 @@
       "contratoAte": 2028
     },
     {
-      "id": 689,
+      "id": 684,
       "nome": "Bastos",
       "idade": 31,
       "posicao": "ZAG",
@@ -96,7 +96,7 @@
       "contratoAte": 2029
     },
     {
-      "id": 690,
+      "id": 685,
       "nome": "Luan Freitas",
       "idade": 27,
       "posicao": "ZAG",
@@ -124,7 +124,7 @@
       "contratoAte": 2029
     },
     {
-      "id": 691,
+      "id": 686,
       "nome": "Neris",
       "idade": 29,
       "posicao": "ZAG",
@@ -149,7 +149,7 @@
       "contratoAte": 2026
     },
     {
-      "id": 692,
+      "id": 687,
       "nome": "Tomás Cardona",
       "idade": 29,
       "posicao": "ZAG",
@@ -174,7 +174,7 @@
       "contratoAte": 2029
     },
     {
-      "id": 693,
+      "id": 688,
       "nome": "Maílton",
       "idade": 30,
       "posicao": "LD",
@@ -199,7 +199,7 @@
       "contratoAte": 2026
     },
     {
-      "id": 694,
+      "id": 689,
       "nome": "Paulinho",
       "idade": 23,
       "posicao": "LD",
@@ -224,7 +224,7 @@
       "contratoAte": 2028
     },
     {
-      "id": 695,
+      "id": 690,
       "nome": "Gabriel Fuentes",
       "idade": 24,
       "posicao": "LE",
@@ -253,7 +253,7 @@
       "contratoAte": 2026
     },
     {
-      "id": 696,
+      "id": 691,
       "nome": "Kaio Henrique",
       "idade": 22,
       "posicao": "LE",
@@ -281,7 +281,7 @@
       "contratoAte": 2029
     },
     {
-      "id": 697,
+      "id": 692,
       "nome": "Rodrigo Santos",
       "idade": 26,
       "posicao": "VOL",
@@ -310,7 +310,7 @@
       "contratoAte": 2029
     },
     {
-      "id": 698,
+      "id": 693,
       "nome": "Jailson",
       "idade": 27,
       "posicao": "VOL",
@@ -335,7 +335,7 @@
       "contratoAte": 2028
     },
     {
-      "id": 699,
+      "id": 694,
       "nome": "Lucas Emanoel",
       "idade": 22,
       "posicao": "MC",
@@ -360,7 +360,7 @@
       "contratoAte": 2027
     },
     {
-      "id": 700,
+      "id": 695,
       "nome": "Ronald",
       "idade": 24,
       "posicao": "MC",
@@ -385,7 +385,7 @@
       "contratoAte": 2029
     },
     {
-      "id": 701,
+      "id": 696,
       "nome": "Lucca Prior",
       "idade": 28,
       "posicao": "MC",
@@ -413,7 +413,7 @@
       "contratoAte": 2028
     },
     {
-      "id": 702,
+      "id": 697,
       "nome": "Rodriguinho",
       "idade": 22,
       "posicao": "MO",
@@ -438,7 +438,7 @@
       "contratoAte": 2028
     },
     {
-      "id": 703,
+      "id": 698,
       "nome": "Juan Cantillo",
       "idade": 24,
       "posicao": "PD",
@@ -463,7 +463,7 @@
       "contratoAte": 2027
     },
     {
-      "id": 704,
+      "id": 699,
       "nome": "Pedro Henrique",
       "idade": 27,
       "posicao": "PE",
@@ -488,7 +488,7 @@
       "contratoAte": 2028
     },
     {
-      "id": 705,
+      "id": 700,
       "nome": "Vitinho",
       "idade": 29,
       "posicao": "PD",
@@ -516,7 +516,7 @@
       "contratoAte": 2028
     },
     {
-      "id": 706,
+      "id": 701,
       "nome": "Bruninho",
       "idade": 30,
       "posicao": "PE",
@@ -541,7 +541,7 @@
       "contratoAte": 2026
     },
     {
-      "id": 707,
+      "id": 702,
       "nome": "Luiz Fernando",
       "idade": 22,
       "posicao": "ATA",
@@ -569,7 +569,7 @@
       "contratoAte": 2027
     },
     {
-      "id": 708,
+      "id": 703,
       "nome": "Juan Miritello",
       "idade": 22,
       "posicao": "ATA",
@@ -597,7 +597,7 @@
       "contratoAte": 2029
     },
     {
-      "id": 709,
+      "id": 704,
       "nome": "Welliton",
       "idade": 29,
       "posicao": "ATA",
@@ -622,7 +622,7 @@
       "contratoAte": 2028
     },
     {
-      "id": 710,
+      "id": 705,
       "nome": "Nathan Fogaça",
       "idade": 27,
       "posicao": "ATA",
@@ -647,7 +647,7 @@
       "contratoAte": 2029
     },
     {
-      "id": 711,
+      "id": 706,
       "nome": "Paulo Baya",
       "idade": 24,
       "posicao": "PD",
@@ -672,7 +672,7 @@
       "contratoAte": 2027
     },
     {
-      "id": 712,
+      "id": 707,
       "nome": "Lucas Gazal",
       "idade": 27,
       "posicao": "ZAG",
@@ -700,7 +700,7 @@
       "contratoAte": 2026
     },
     {
-      "id": 713,
+      "id": 708,
       "nome": "Lucas Crispim",
       "idade": 27,
       "posicao": "MO",
@@ -725,7 +725,7 @@
       "contratoAte": 2026
     },
     {
-      "id": 714,
+      "id": 709,
       "nome": "Ryan",
       "idade": 21,
       "posicao": "VOL",
@@ -753,7 +753,7 @@
       "contratoAte": 2026
     },
     {
-      "id": 715,
+      "id": 710,
       "nome": "Maurício Mucuri",
       "idade": 26,
       "posicao": "LE",
@@ -781,29 +781,32 @@
       "contratoAte": 2029
     },
     {
-      "id": 716,
-      "nome": "Daniel Moreira",
-      "idade": 30,
-      "posicao": "GOL",
+      "id": 711,
+      "nome": "Pierre",
+      "idade": 23,
+      "posicao": "VOL",
+      "posicoesSecundarias": [
+        "MC"
+      ],
       "atributos": {
-        "finalizacao": 2,
-        "passe": 12,
-        "desarme": 6,
-        "drible": 4,
-        "velocidade": 15,
-        "resistencia": 7,
-        "decisao": 11,
-        "determinacao": 11,
-        "reflexos": 13,
-        "posicionamento": 16
+        "finalizacao": 7,
+        "passe": 11,
+        "desarme": 13,
+        "drible": 14,
+        "velocidade": 14,
+        "resistencia": 12,
+        "decisao": 14,
+        "determinacao": 12,
+        "reflexos": 4,
+        "posicionamento": 3
       },
       "ocultos": {
-        "potencial": 65,
-        "propensaoLesao": 4,
-        "profissionalismo": 17
+        "potencial": 66,
+        "propensaoLesao": 10,
+        "profissionalismo": 6
       },
-      "salario": 155000,
-      "contratoAte": 2029
+      "salario": 68500,
+      "contratoAte": 2026
     }
   ]
 }

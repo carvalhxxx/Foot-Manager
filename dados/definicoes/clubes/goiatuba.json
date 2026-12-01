@@ -18,7 +18,7 @@
   "caixa": 3000000,
   "elenco": [
     {
-      "id": 3439,
+      "id": 3309,
       "nome": "Andrade",
       "idade": 34,
       "posicao": "GOL",
@@ -43,7 +43,7 @@
       "contratoAte": 2029
     },
     {
-      "id": 3440,
+      "id": 3310,
       "nome": "Omar",
       "idade": 36,
       "posicao": "GOL",
@@ -68,7 +68,7 @@
       "contratoAte": 2027
     },
     {
-      "id": 3441,
+      "id": 3311,
       "nome": "Marcos Daniel",
       "idade": 27,
       "posicao": "GOL",
@@ -93,7 +93,7 @@
       "contratoAte": 2026
     },
     {
-      "id": 3442,
+      "id": 3312,
       "nome": "Henrique Roger",
       "idade": 25,
       "posicao": "ZAG",
@@ -121,7 +121,7 @@
       "contratoAte": 2026
     },
     {
-      "id": 3443,
+      "id": 3313,
       "nome": "Frank Henrique Pena de Oliveira",
       "idade": 24,
       "posicao": "ZAG",
@@ -146,7 +146,7 @@
       "contratoAte": 2026
     },
     {
-      "id": 3444,
+      "id": 3314,
       "nome": "Erik",
       "idade": 28,
       "posicao": "ZAG",
@@ -174,7 +174,7 @@
       "contratoAte": 2028
     },
     {
-      "id": 3445,
+      "id": 3315,
       "nome": "Renan Silva",
       "idade": 21,
       "posicao": "ZAG",
@@ -199,7 +199,7 @@
       "contratoAte": 2026
     },
     {
-      "id": 3446,
+      "id": 3316,
       "nome": "Euller Viana",
       "idade": 30,
       "posicao": "LD",
@@ -227,7 +227,7 @@
       "contratoAte": 2028
     },
     {
-      "id": 3447,
+      "id": 3317,
       "nome": "Lucas Balardin",
       "idade": 30,
       "posicao": "LD",
@@ -252,7 +252,7 @@
       "contratoAte": 2029
     },
     {
-      "id": 3448,
+      "id": 3318,
       "nome": "Felipe Alves",
       "idade": 24,
       "posicao": "LE",
@@ -277,7 +277,7 @@
       "contratoAte": 2026
     },
     {
-      "id": 3449,
+      "id": 3319,
       "nome": "Rafael Castro",
       "idade": 21,
       "posicao": "LE",
@@ -306,7 +306,7 @@
       "contratoAte": 2029
     },
     {
-      "id": 3450,
+      "id": 3320,
       "nome": "Costa Daniel",
       "idade": 37,
       "posicao": "VOL",
@@ -331,7 +331,7 @@
       "contratoAte": 2028
     },
     {
-      "id": 3451,
+      "id": 3321,
       "nome": "Davi Cristovao",
       "idade": 22,
       "posicao": "MC",
@@ -360,7 +360,7 @@
       "contratoAte": 2027
     },
     {
-      "id": 3452,
+      "id": 3322,
       "nome": "Tsumita",
       "idade": 27,
       "posicao": "MC",
@@ -385,7 +385,7 @@
       "contratoAte": 2027
     },
     {
-      "id": 3453,
+      "id": 3323,
       "nome": "Fagner",
       "idade": 36,
       "posicao": "MO",
@@ -410,7 +410,7 @@
       "contratoAte": 2027
     },
     {
-      "id": 3454,
+      "id": 3324,
       "nome": "Victor Hugo Belfort Ferreira Lopes",
       "idade": 17,
       "posicao": "MD",
@@ -435,7 +435,7 @@
       "contratoAte": 2029
     },
     {
-      "id": 3455,
+      "id": 3325,
       "nome": "Thalles",
       "idade": 27,
       "posicao": "ME",
@@ -460,7 +460,7 @@
       "contratoAte": 2026
     },
     {
-      "id": 3456,
+      "id": 3326,
       "nome": "Higor",
       "idade": 20,
       "posicao": "ATA",
@@ -488,7 +488,7 @@
       "contratoAte": 2029
     },
     {
-      "id": 3457,
+      "id": 3327,
       "nome": "Jean Silva",
       "idade": 36,
       "posicao": "ATA",
@@ -513,7 +513,7 @@
       "contratoAte": 2028
     },
     {
-      "id": 3458,
+      "id": 3328,
       "nome": "Gui Sales",
       "idade": 24,
       "posicao": "ATA",
@@ -538,7 +538,7 @@
       "contratoAte": 2027
     },
     {
-      "id": 3459,
+      "id": 3329,
       "nome": "Gabriel Silva",
       "idade": 21,
       "posicao": "ATA",
@@ -563,7 +563,7 @@
       "contratoAte": 2027
     },
     {
-      "id": 3460,
+      "id": 3330,
       "nome": "Hora Vini",
       "idade": 20,
       "posicao": "ATA",
@@ -591,17 +591,17 @@
       "contratoAte": 2029
     },
     {
-      "id": 3461,
-      "nome": "Genílson",
-      "idade": 35,
-      "posicao": "ZAG",
+      "id": 3331,
+      "nome": "Alex Henrique",
+      "idade": 40,
+      "posicao": "ATA",
       "atributos": {
-        "finalizacao": 7,
-        "passe": 9,
-        "desarme": 12,
-        "drible": 10,
+        "finalizacao": 11,
+        "passe": 10,
+        "desarme": 8,
+        "drible": 12,
         "velocidade": 9,
-        "resistencia": 5,
+        "resistencia": 7,
         "decisao": 12,
         "determinacao": 10,
         "reflexos": 1,
@@ -610,173 +610,66 @@
       "ocultos": {
         "potencial": 49,
         "propensaoLesao": 9,
-        "profissionalismo": 2
-      },
-      "salario": 6000,
-      "contratoAte": 2029
-    },
-    {
-      "id": 3462,
-      "nome": "Alex Henrique",
-      "idade": 40,
-      "posicao": "ATA",
-      "atributos": {
-        "finalizacao": 11,
-        "passe": 9,
-        "desarme": 7,
-        "drible": 11,
-        "velocidade": 9,
-        "resistencia": 10,
-        "decisao": 9,
-        "determinacao": 12,
-        "reflexos": 3,
-        "posicionamento": 2
-      },
-      "ocultos": {
-        "potencial": 49,
-        "propensaoLesao": 10,
         "profissionalismo": 9
       },
       "salario": 6000,
-      "contratoAte": 2029
+      "contratoAte": 2027
     },
     {
-      "id": 3463,
-      "nome": "Julio Vitor",
-      "idade": 25,
-      "posicao": "ATA",
-      "atributos": {
-        "finalizacao": 11,
-        "passe": 11,
-        "desarme": 5,
-        "drible": 9,
-        "velocidade": 9,
-        "resistencia": 10,
-        "decisao": 11,
-        "determinacao": 10,
-        "reflexos": 2,
-        "posicionamento": 1
-      },
-      "ocultos": {
-        "potencial": 51,
-        "propensaoLesao": 7,
-        "profissionalismo": 6
-      },
-      "salario": 6000,
-      "contratoAte": 2029
-    },
-    {
-      "id": 3464,
-      "nome": "Bernardo Paraense",
-      "idade": 28,
-      "posicao": "VOL",
+      "id": 3332,
+      "nome": "Genílson",
+      "idade": 35,
+      "posicao": "ZAG",
       "posicoesSecundarias": [
-        "MC"
-      ],
-      "atributos": {
-        "finalizacao": 9,
-        "passe": 13,
-        "desarme": 12,
-        "drible": 8,
-        "velocidade": 4,
-        "resistencia": 9,
-        "decisao": 8,
-        "determinacao": 9,
-        "reflexos": 3,
-        "posicionamento": 2
-      },
-      "ocultos": {
-        "potencial": 48,
-        "propensaoLesao": 4,
-        "profissionalismo": 14
-      },
-      "salario": 5000,
-      "contratoAte": 2028
-    },
-    {
-      "id": 3465,
-      "nome": "Thiago Souza",
-      "idade": 26,
-      "posicao": "MC",
-      "posicoesSecundarias": [
-        "MD",
-        "ME"
+        "VOL"
       ],
       "atributos": {
         "finalizacao": 8,
-        "passe": 12,
-        "desarme": 12,
-        "drible": 9,
-        "velocidade": 10,
-        "resistencia": 11,
+        "passe": 11,
+        "desarme": 10,
+        "drible": 8,
+        "velocidade": 13,
+        "resistencia": 10,
         "decisao": 10,
-        "determinacao": 9,
-        "reflexos": 3,
+        "determinacao": 11,
+        "reflexos": 2,
         "posicionamento": 2
       },
       "ocultos": {
-        "potencial": 53,
-        "propensaoLesao": 8,
-        "profissionalismo": 3
+        "potencial": 50,
+        "propensaoLesao": 13,
+        "profissionalismo": 11
       },
-      "salario": 9000,
-      "contratoAte": 2026
+      "salario": 7500,
+      "contratoAte": 2028
     },
     {
-      "id": 3466,
-      "nome": "Júlio Rocha",
-      "idade": 26,
-      "posicao": "PD",
+      "id": 3333,
+      "nome": "Julio Vitor",
+      "idade": 25,
+      "posicao": "ATA",
       "posicoesSecundarias": [
-        "MD"
+        "SA"
       ],
       "atributos": {
-        "finalizacao": 12,
-        "passe": 10,
-        "desarme": 8,
-        "drible": 11,
-        "velocidade": 14,
-        "resistencia": 10,
-        "decisao": 11,
+        "finalizacao": 11,
+        "passe": 7,
+        "desarme": 7,
+        "drible": 9,
+        "velocidade": 11,
+        "resistencia": 7,
+        "decisao": 12,
         "determinacao": 11,
         "reflexos": 1,
         "posicionamento": 1
       },
       "ocultos": {
-        "potencial": 56,
-        "propensaoLesao": 7,
-        "profissionalismo": 6
+        "potencial": 51,
+        "propensaoLesao": 5,
+        "profissionalismo": 17
       },
-      "salario": 24500,
-      "contratoAte": 2028
-    },
-    {
-      "id": 3467,
-      "nome": "Nicolas Nogueira",
-      "idade": 32,
-      "posicao": "PE",
-      "posicoesSecundarias": [
-        "ME"
-      ],
-      "atributos": {
-        "finalizacao": 11,
-        "passe": 9,
-        "desarme": 7,
-        "drible": 10,
-        "velocidade": 12,
-        "resistencia": 8,
-        "decisao": 12,
-        "determinacao": 9,
-        "reflexos": 2,
-        "posicionamento": 4
-      },
-      "ocultos": {
-        "potencial": 50,
-        "propensaoLesao": 13,
-        "profissionalismo": 12
-      },
-      "salario": 7500,
-      "contratoAte": 2027
+      "salario": 6000,
+      "contratoAte": 2026
     }
   ]
 }

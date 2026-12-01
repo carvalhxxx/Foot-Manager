@@ -346,7 +346,7 @@ tombense|Joao Vitor|DEF|24|
 tombense|PH|DEF|27|
 tombense|Roger Carvalho|DEF|39|
 tombense|Gustavo Xavier|DEF|21|
-tombense|JoÃ£o VÃ­tor|MEI|22|
+tombense|João Vítor|MEI|22|
 tombense|Vitinho|MEI|24|
 tombense|Wanderson|MEI|21|
 tombense|Cássio|ATA|21|
@@ -477,7 +477,7 @@ novo-hamburgo|Nicolas Luft|DEF|22|
 novo-hamburgo|Muriel|DEF|37|
 novo-hamburgo|Romércio|DEF|28|
 novo-hamburgo|Vinicius Santana|DEF|26|
-novo-hamburgo|Amaral Vinicius|DEF|22|
+novo-hamburgo|Vinícius Amaral|DEF|22|
 novo-hamburgo|Ghiven|MEI|21|
 novo-hamburgo|Guilherme Mantuan|MEI|28|
 novo-hamburgo|Vinicius Kiss|MEI|37|
@@ -534,7 +534,7 @@ azuriz|Vinicio|DEF|25|
 azuriz|Vinicios|DEF|18|
 azuriz|Caetano|MEI|23|
 azuriz|Jorginho|MEI|23|
-azuriz|MarcÃ£o|MEI|20|
+azuriz|Marcão|MEI|20|
 azuriz|Victor Yan|MEI|24|
 azuriz|K. Giancler|ATA|22|
 azuriz|Santos Lucas|ATA|20|
@@ -808,7 +808,7 @@ porto-ba|Taison|DEF|33|
 porto-ba|V. Argolo|DEF|25|
 porto-ba|Bruno Ferreira|MEI|24|
 porto-ba|Gabriel Jordan|MEI|30|
-porto-ba|Gomes Leo|MEI|25|
+porto-ba|Léo Gomes|MEI|25|
 porto-ba|Pedro Lima|MEI|23|
 porto-ba|Ygor|MEI|24|
 porto-ba|Cesinha|ATA|33|
@@ -842,7 +842,7 @@ galicia|Rafael Puridade|GOL|27|
 galicia|Alex|DEF|33|
 galicia|Angelo|DEF|20|
 galicia|Lucas Araujo|DEF|25|
-galicia|Bahia Luiz|DEF|27|
+galicia|Luiz Bahia|DEF|27|
 galicia|Thiago|DEF|20|
 galicia|Gustavo Araujo de Oliveira Pereira|MEI|21|
 galicia|Carlos Augusto Tosta dos Santos|MEI|17|
@@ -993,7 +993,7 @@ jaguar|Juninho|ATA|26|
 jaguar|Léo Mago|ATA|23|
 jaguar|Wallace|ATA|31|
 ferroviario|Daniel|GOL|17|
-ferroviario|Junior Sivaldo|GOL|24|
+ferroviario|Sivaldo Júnior|GOL|24|
 ferroviario|Victor Brasil|GOL|32|
 ferroviario|Bruno Miranda|DEF|26|
 ferroviario|Iago|DEF|26|
@@ -1001,9 +1001,9 @@ ferroviario|Pablo Maldini|DEF|25|
 ferroviario|Thomas Luciano|DEF|24|
 ferroviario|Tiago Santana|DEF|27|
 ferroviario|Caio Bahia|MEI|24|
-ferroviario|Portel Fernando|MEI|25|
+ferroviario|Fernando Portel|MEI|25|
 ferroviario|Luan|MEI|20|
-ferroviario|Freitas Raphael|MEI|24|
+ferroviario|Raphael Freitas|MEI|24|
 ferroviario|Brayan Rosa|MEI|20|
 ferroviario|Camilo|ATA|27|
 ferroviario|Carlinhos|ATA|27|
@@ -1170,19 +1170,19 @@ anapolina|Romarinho|MEI|23|
 anapolina|Davi|ATA|26|
 anapolina|Iury Tanque|ATA|31|
 anapolina|Manoel|ATA|22|
-aparecidense|Gobetti Alan|GOL|24|
+aparecidense|Alan Gobetti|GOL|24|
 aparecidense|Pedro Henrique|GOL|40|
 aparecidense|Caetano|DEF|32|
-aparecidense|Ferreira Fellipe|DEF|28|
-aparecidense|Martins Ivan|DEF|33|
+aparecidense|Fellipe Ferreira|DEF|28|
+aparecidense|Ivan Martins|DEF|33|
 aparecidense|Jefferson|DEF|24|
 aparecidense|L. Guilherme|DEF|19|
 aparecidense|Mário Henrique|DEF|32|
-aparecidense|Lima Matheus|DEF|24|
+aparecidense|Matheus Lima|DEF|24|
 aparecidense|Perin|DEF|20|
-aparecidense|Amorim Rodrigo|DEF|22|
+aparecidense|Rodrigo Amorim|DEF|22|
 aparecidense|C. Baje|MEI|24|
-aparecidense|Dourado Guilherme|MEI|21|
+aparecidense|Guilherme Dourado|MEI|21|
 aparecidense|Lauro|MEI|20|
 aparecidense|Luan|MEI|21|
 aparecidense|Raphael Luz|MEI|36|
@@ -1424,3 +1424,5 @@ aguia|Kaique Lima|ATA|32|
 aguia|Dedé|ATA|30|
 aguia|Erick Bahia|ATA|31|
 aguia|PH|ATA|32|
+cianorte|Kaka|MEI|24|
+ferroviario|Ciel|ATA|44|

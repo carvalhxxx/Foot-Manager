@@ -18,7 +18,7 @@
   "caixa": 3000000,
   "elenco": [
     {
-      "id": 2781,
+      "id": 2686,
       "nome": "Ítalo",
       "idade": 24,
       "posicao": "GOL",
@@ -43,7 +43,7 @@
       "contratoAte": 2027
     },
     {
-      "id": 2782,
+      "id": 2687,
       "nome": "Marcelo",
       "idade": 29,
       "posicao": "GOL",
@@ -68,7 +68,7 @@
       "contratoAte": 2029
     },
     {
-      "id": 2783,
+      "id": 2688,
       "nome": "Italo Pezao",
       "idade": 24,
       "posicao": "GOL",
@@ -93,7 +93,7 @@
       "contratoAte": 2028
     },
     {
-      "id": 2784,
+      "id": 2689,
       "nome": "Claudio Daniel",
       "idade": 20,
       "posicao": "ZAG",
@@ -118,7 +118,7 @@
       "contratoAte": 2028
     },
     {
-      "id": 2785,
+      "id": 2690,
       "nome": "G. Seles Cruz",
       "idade": 19,
       "posicao": "ZAG",
@@ -143,7 +143,7 @@
       "contratoAte": 2029
     },
     {
-      "id": 2786,
+      "id": 2691,
       "nome": "Weverton",
       "idade": 26,
       "posicao": "ZAG",
@@ -168,7 +168,7 @@
       "contratoAte": 2026
     },
     {
-      "id": 2787,
+      "id": 2692,
       "nome": "Railon",
       "idade": 31,
       "posicao": "ZAG",
@@ -196,7 +196,7 @@
       "contratoAte": 2028
     },
     {
-      "id": 2788,
+      "id": 2693,
       "nome": "Vicente",
       "idade": 30,
       "posicao": "LD",
@@ -224,7 +224,7 @@
       "contratoAte": 2026
     },
     {
-      "id": 2789,
+      "id": 2694,
       "nome": "Daniel Costa",
       "idade": 20,
       "posicao": "LD",
@@ -253,7 +253,7 @@
       "contratoAte": 2028
     },
     {
-      "id": 2790,
+      "id": 2695,
       "nome": "Vicente II",
       "idade": 26,
       "posicao": "LE",
@@ -278,7 +278,7 @@
       "contratoAte": 2029
     },
     {
-      "id": 2791,
+      "id": 2696,
       "nome": "J. Pedro",
       "idade": 17,
       "posicao": "LE",
@@ -306,7 +306,7 @@
       "contratoAte": 2026
     },
     {
-      "id": 2792,
+      "id": 2697,
       "nome": "Adriano",
       "idade": 17,
       "posicao": "VOL",
@@ -331,7 +331,7 @@
       "contratoAte": 2026
     },
     {
-      "id": 2793,
+      "id": 2698,
       "nome": "V. Arthur",
       "idade": 18,
       "posicao": "MC",
@@ -360,7 +360,7 @@
       "contratoAte": 2027
     },
     {
-      "id": 2794,
+      "id": 2699,
       "nome": "Vinícius Amaral",
       "idade": 24,
       "posicao": "MC",
@@ -388,7 +388,7 @@
       "contratoAte": 2026
     },
     {
-      "id": 2795,
+      "id": 2700,
       "nome": "D. Douglas",
       "idade": 19,
       "posicao": "MO",
@@ -416,7 +416,7 @@
       "contratoAte": 2028
     },
     {
-      "id": 2796,
+      "id": 2701,
       "nome": "Gabriel Pereira",
       "idade": 28,
       "posicao": "MD",
@@ -441,7 +441,7 @@
       "contratoAte": 2029
     },
     {
-      "id": 2797,
+      "id": 2702,
       "nome": "Mizael Junior",
       "idade": 21,
       "posicao": "ME",
@@ -466,7 +466,7 @@
       "contratoAte": 2026
     },
     {
-      "id": 2798,
+      "id": 2703,
       "nome": "Ruan Nascimento",
       "idade": 24,
       "posicao": "ATA",
@@ -494,7 +494,7 @@
       "contratoAte": 2026
     },
     {
-      "id": 2799,
+      "id": 2704,
       "nome": "Sidney Freitas",
       "idade": 18,
       "posicao": "ATA",
@@ -519,7 +519,7 @@
       "contratoAte": 2026
     },
     {
-      "id": 2800,
+      "id": 2705,
       "nome": "Thiaguinho",
       "idade": 27,
       "posicao": "ATA",
@@ -544,7 +544,7 @@
       "contratoAte": 2029
     },
     {
-      "id": 2801,
+      "id": 2706,
       "nome": "Alison Daniel",
       "idade": 26,
       "posicao": "ATA",
@@ -572,7 +572,7 @@
       "contratoAte": 2028
     },
     {
-      "id": 2802,
+      "id": 2707,
       "nome": "Reinaldo Pereira",
       "idade": 21,
       "posicao": "VOL",
@@ -597,7 +597,7 @@
       "contratoAte": 2029
     },
     {
-      "id": 2803,
+      "id": 2708,
       "nome": "Jefferson Gaúcho",
       "idade": 22,
       "posicao": "MC",
@@ -622,7 +622,7 @@
       "contratoAte": 2026
     },
     {
-      "id": 2804,
+      "id": 2709,
       "nome": "Cristiano Pinto",
       "idade": 26,
       "posicao": "PD",
@@ -647,7 +647,7 @@
       "contratoAte": 2029
     },
     {
-      "id": 2805,
+      "id": 2710,
       "nome": "Paulinho",
       "idade": 21,
       "posicao": "PE",

@@ -18,7 +18,7 @@
   "caixa": 3000000,
   "elenco": [
     {
-      "id": 1890,
+      "id": 1837,
       "nome": "Matheus",
       "idade": 28,
       "posicao": "GOL",
@@ -43,7 +43,7 @@
       "contratoAte": 2027
     },
     {
-      "id": 1891,
+      "id": 1838,
       "nome": "Bruno Jesus",
       "idade": 28,
       "posicao": "ZAG",
@@ -71,7 +71,7 @@
       "contratoAte": 2026
     },
     {
-      "id": 1892,
+      "id": 1839,
       "nome": "Cesinha",
       "idade": 31,
       "posicao": "ZAG",
@@ -96,7 +96,7 @@
       "contratoAte": 2029
     },
     {
-      "id": 1893,
+      "id": 1840,
       "nome": "Marcus Vinicius",
       "idade": 31,
       "posicao": "ZAG",
@@ -124,7 +124,7 @@
       "contratoAte": 2027
     },
     {
-      "id": 1894,
+      "id": 1841,
       "nome": "Felipe Santos",
       "idade": 26,
       "posicao": "LD",
@@ -153,7 +153,7 @@
       "contratoAte": 2028
     },
     {
-      "id": 1895,
+      "id": 1842,
       "nome": "Andre Fausto",
       "idade": 31,
       "posicao": "LD",
@@ -181,7 +181,7 @@
       "contratoAte": 2028
     },
     {
-      "id": 1896,
+      "id": 1843,
       "nome": "Xarife",
       "idade": 19,
       "posicao": "LE",
@@ -206,7 +206,7 @@
       "contratoAte": 2028
     },
     {
-      "id": 1897,
+      "id": 1844,
       "nome": "Guilherme Lacerda",
       "idade": 25,
       "posicao": "LE",
@@ -234,7 +234,7 @@
       "contratoAte": 2028
     },
     {
-      "id": 1898,
+      "id": 1845,
       "nome": "Felipinho",
       "idade": 22,
       "posicao": "VOL",
@@ -259,7 +259,7 @@
       "contratoAte": 2028
     },
     {
-      "id": 1899,
+      "id": 1846,
       "nome": "Gabriel Richvicki",
       "idade": 21,
       "posicao": "MC",
@@ -284,7 +284,7 @@
       "contratoAte": 2026
     },
     {
-      "id": 1900,
+      "id": 1847,
       "nome": "Riquelme",
       "idade": 19,
       "posicao": "MC",
@@ -313,7 +313,7 @@
       "contratoAte": 2027
     },
     {
-      "id": 1901,
+      "id": 1848,
       "nome": "Isael",
       "idade": 38,
       "posicao": "MO",
@@ -341,7 +341,7 @@
       "contratoAte": 2027
     },
     {
-      "id": 1902,
+      "id": 1849,
       "nome": "Leandrinho",
       "idade": 29,
       "posicao": "MD",
@@ -370,7 +370,7 @@
       "contratoAte": 2027
     },
     {
-      "id": 1903,
+      "id": 1850,
       "nome": "Misael Nunes",
       "idade": 23,
       "posicao": "ME",
@@ -398,7 +398,7 @@
       "contratoAte": 2028
     },
     {
-      "id": 1904,
+      "id": 1851,
       "nome": "Luketa",
       "idade": 26,
       "posicao": "ATA",
@@ -423,7 +423,7 @@
       "contratoAte": 2026
     },
     {
-      "id": 1905,
+      "id": 1852,
       "nome": "Keven",
       "idade": 20,
       "posicao": "ATA",
@@ -451,7 +451,7 @@
       "contratoAte": 2027
     },
     {
-      "id": 1906,
+      "id": 1853,
       "nome": "Keké",
       "idade": 30,
       "posicao": "ATA",
@@ -476,7 +476,7 @@
       "contratoAte": 2027
     },
     {
-      "id": 1907,
+      "id": 1854,
       "nome": "Sandrinho",
       "idade": 24,
       "posicao": "ATA",
@@ -504,7 +504,7 @@
       "contratoAte": 2027
     },
     {
-      "id": 1908,
+      "id": 1855,
       "nome": "Luís Henrique Farinhas Taffner",
       "idade": 28,
       "posicao": "ATA",
@@ -532,7 +532,7 @@
       "contratoAte": 2026
     },
     {
-      "id": 1909,
+      "id": 1856,
       "nome": "Anderson Nunes",
       "idade": 29,
       "posicao": "GOL",
@@ -557,7 +557,7 @@
       "contratoAte": 2029
     },
     {
-      "id": 1910,
+      "id": 1857,
       "nome": "Valdir Soares",
       "idade": 33,
       "posicao": "GOL",
@@ -582,7 +582,7 @@
       "contratoAte": 2028
     },
     {
-      "id": 1911,
+      "id": 1858,
       "nome": "Henrique Brito",
       "idade": 23,
       "posicao": "ZAG",
@@ -610,7 +610,7 @@
       "contratoAte": 2026
     },
     {
-      "id": 1912,
+      "id": 1859,
       "nome": "Andrezinho",
       "idade": 18,
       "posicao": "VOL",
@@ -635,7 +635,7 @@
       "contratoAte": 2027
     },
     {
-      "id": 1913,
+      "id": 1860,
       "nome": "Nathan Paraíba",
       "idade": 29,
       "posicao": "MC",
@@ -660,7 +660,7 @@
       "contratoAte": 2029
     },
     {
-      "id": 1914,
+      "id": 1861,
       "nome": "Flávio Melo",
       "idade": 25,
       "posicao": "PD",
@@ -683,31 +683,6 @@
       },
       "salario": 4000,
       "contratoAte": 2028
-    },
-    {
-      "id": 1915,
-      "nome": "Bernardo Sampaio",
-      "idade": 26,
-      "posicao": "PE",
-      "atributos": {
-        "finalizacao": 11,
-        "passe": 9,
-        "desarme": 10,
-        "drible": 11,
-        "velocidade": 13,
-        "resistencia": 10,
-        "decisao": 11,
-        "determinacao": 11,
-        "reflexos": 4,
-        "posicionamento": 3
-      },
-      "ocultos": {
-        "potencial": 54,
-        "propensaoLesao": 9,
-        "profissionalismo": 13
-      },
-      "salario": 13500,
-      "contratoAte": 2026
     }
   ]
 }

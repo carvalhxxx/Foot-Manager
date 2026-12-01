@@ -18,7 +18,7 @@
   "caixa": 3000000,
   "elenco": [
     {
-      "id": 3041,
+      "id": 2937,
       "nome": "Juliano",
       "idade": 27,
       "posicao": "GOL",
@@ -43,7 +43,7 @@
       "contratoAte": 2029
     },
     {
-      "id": 3042,
+      "id": 2938,
       "nome": "Bruno Lopes",
       "idade": 23,
       "posicao": "GOL",
@@ -68,7 +68,7 @@
       "contratoAte": 2029
     },
     {
-      "id": 3043,
+      "id": 2939,
       "nome": "Keu",
       "idade": 39,
       "posicao": "GOL",
@@ -93,7 +93,7 @@
       "contratoAte": 2026
     },
     {
-      "id": 3044,
+      "id": 2940,
       "nome": "Arthur",
       "idade": 26,
       "posicao": "ZAG",
@@ -118,7 +118,7 @@
       "contratoAte": 2026
     },
     {
-      "id": 3045,
+      "id": 2941,
       "nome": "Mauricio Pinto",
       "idade": 29,
       "posicao": "ZAG",
@@ -146,7 +146,7 @@
       "contratoAte": 2028
     },
     {
-      "id": 3046,
+      "id": 2942,
       "nome": "Rychelmy",
       "idade": 23,
       "posicao": "ZAG",
@@ -174,7 +174,7 @@
       "contratoAte": 2029
     },
     {
-      "id": 3047,
+      "id": 2943,
       "nome": "Eduardo",
       "idade": 24,
       "posicao": "LD",
@@ -202,7 +202,7 @@
       "contratoAte": 2029
     },
     {
-      "id": 3048,
+      "id": 2944,
       "nome": "Vinicius Barcellos",
       "idade": 23,
       "posicao": "LD",
@@ -227,7 +227,7 @@
       "contratoAte": 2026
     },
     {
-      "id": 3049,
+      "id": 2945,
       "nome": "Eduardo Guedes",
       "idade": 23,
       "posicao": "LE",
@@ -252,7 +252,7 @@
       "contratoAte": 2027
     },
     {
-      "id": 3050,
+      "id": 2946,
       "nome": "Bruno Vinicius",
       "idade": 23,
       "posicao": "VOL",
@@ -277,7 +277,7 @@
       "contratoAte": 2029
     },
     {
-      "id": 3051,
+      "id": 2947,
       "nome": "M. Verdún",
       "idade": 27,
       "posicao": "VOL",
@@ -305,7 +305,7 @@
       "contratoAte": 2026
     },
     {
-      "id": 3052,
+      "id": 2948,
       "nome": "Iago Felipe",
       "idade": 25,
       "posicao": "MC",
@@ -330,7 +330,7 @@
       "contratoAte": 2027
     },
     {
-      "id": 3053,
+      "id": 2949,
       "nome": "Renato Henrique",
       "idade": 32,
       "posicao": "MC",
@@ -358,7 +358,7 @@
       "contratoAte": 2026
     },
     {
-      "id": 3054,
+      "id": 2950,
       "nome": "Italo",
       "idade": 23,
       "posicao": "MO",
@@ -386,7 +386,7 @@
       "contratoAte": 2026
     },
     {
-      "id": 3055,
+      "id": 2951,
       "nome": "Jalysson",
       "idade": 24,
       "posicao": "MD",
@@ -411,7 +411,7 @@
       "contratoAte": 2027
     },
     {
-      "id": 3056,
+      "id": 2952,
       "nome": "Julio Cesar",
       "idade": 23,
       "posicao": "ME",
@@ -436,7 +436,7 @@
       "contratoAte": 2027
     },
     {
-      "id": 3057,
+      "id": 2953,
       "nome": "Richardson",
       "idade": 21,
       "posicao": "ATA",
@@ -461,7 +461,7 @@
       "contratoAte": 2029
     },
     {
-      "id": 3058,
+      "id": 2954,
       "nome": "Vinícius Kanu",
       "idade": 22,
       "posicao": "ATA",
@@ -486,7 +486,7 @@
       "contratoAte": 2029
     },
     {
-      "id": 3059,
+      "id": 2955,
       "nome": "Erick Maranhão",
       "idade": 24,
       "posicao": "ATA",
@@ -511,7 +511,7 @@
       "contratoAte": 2027
     },
     {
-      "id": 3060,
+      "id": 2956,
       "nome": "Matheus Bambu",
       "idade": 22,
       "posicao": "ATA",
@@ -536,7 +536,7 @@
       "contratoAte": 2029
     },
     {
-      "id": 3061,
+      "id": 2957,
       "nome": "Francisco das Chagas Araújo Filho",
       "idade": 21,
       "posicao": "ATA",
@@ -564,7 +564,7 @@
       "contratoAte": 2026
     },
     {
-      "id": 3062,
+      "id": 2958,
       "nome": "Philippe",
       "idade": 25,
       "posicao": "ATA",
@@ -589,7 +589,7 @@
       "contratoAte": 2028
     },
     {
-      "id": 3063,
+      "id": 2959,
       "nome": "Henrique",
       "idade": 34,
       "posicao": "ATA",
@@ -614,7 +614,7 @@
       "contratoAte": 2027
     },
     {
-      "id": 3064,
+      "id": 2960,
       "nome": "Histone",
       "idade": 25,
       "posicao": "ATA",
@@ -640,140 +640,6 @@
       },
       "salario": 6000,
       "contratoAte": 2027
-    },
-    {
-      "id": 3065,
-      "nome": "Alan Queiroz",
-      "idade": 24,
-      "posicao": "ZAG",
-      "atributos": {
-        "finalizacao": 6,
-        "passe": 12,
-        "desarme": 11,
-        "drible": 11,
-        "velocidade": 11,
-        "resistencia": 9,
-        "decisao": 12,
-        "determinacao": 9,
-        "reflexos": 4,
-        "posicionamento": 2
-      },
-      "ocultos": {
-        "potencial": 54,
-        "propensaoLesao": 8,
-        "profissionalismo": 1
-      },
-      "salario": 9000,
-      "contratoAte": 2027
-    },
-    {
-      "id": 3066,
-      "nome": "Reinaldo Goiano",
-      "idade": 21,
-      "posicao": "LE",
-      "atributos": {
-        "finalizacao": 9,
-        "passe": 11,
-        "desarme": 10,
-        "drible": 9,
-        "velocidade": 13,
-        "resistencia": 9,
-        "decisao": 9,
-        "determinacao": 11,
-        "reflexos": 1,
-        "posicionamento": 1
-      },
-      "ocultos": {
-        "potencial": 62,
-        "propensaoLesao": 4,
-        "profissionalismo": 17
-      },
-      "salario": 7500,
-      "contratoAte": 2029
-    },
-    {
-      "id": 3067,
-      "nome": "Matheuzinho",
-      "idade": 22,
-      "posicao": "MC",
-      "posicoesSecundarias": [
-        "ME"
-      ],
-      "atributos": {
-        "finalizacao": 12,
-        "passe": 10,
-        "desarme": 10,
-        "drible": 10,
-        "velocidade": 6,
-        "resistencia": 12,
-        "decisao": 8,
-        "determinacao": 13,
-        "reflexos": 4,
-        "posicionamento": 4
-      },
-      "ocultos": {
-        "potencial": 56,
-        "propensaoLesao": 10,
-        "profissionalismo": 7
-      },
-      "salario": 6000,
-      "contratoAte": 2028
-    },
-    {
-      "id": 3068,
-      "nome": "Marcelinho",
-      "idade": 22,
-      "posicao": "PD",
-      "posicoesSecundarias": [
-        "MD"
-      ],
-      "atributos": {
-        "finalizacao": 13,
-        "passe": 9,
-        "desarme": 9,
-        "drible": 10,
-        "velocidade": 12,
-        "resistencia": 8,
-        "decisao": 10,
-        "determinacao": 9,
-        "reflexos": 1,
-        "posicionamento": 3
-      },
-      "ocultos": {
-        "potencial": 57,
-        "propensaoLesao": 3,
-        "profissionalismo": 9
-      },
-      "salario": 9000,
-      "contratoAte": 2028
-    },
-    {
-      "id": 3069,
-      "nome": "Daniel Siqueira",
-      "idade": 24,
-      "posicao": "PE",
-      "posicoesSecundarias": [
-        "ME"
-      ],
-      "atributos": {
-        "finalizacao": 10,
-        "passe": 10,
-        "desarme": 7,
-        "drible": 12,
-        "velocidade": 14,
-        "resistencia": 11,
-        "decisao": 12,
-        "determinacao": 10,
-        "reflexos": 2,
-        "posicionamento": 1
-      },
-      "ocultos": {
-        "potencial": 57,
-        "propensaoLesao": 6,
-        "profissionalismo": 6
-      },
-      "salario": 24500,
-      "contratoAte": 2026
     }
   ]
 }

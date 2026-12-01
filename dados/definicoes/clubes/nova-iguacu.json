@@ -18,7 +18,7 @@
   "caixa": 3000000,
   "elenco": [
     {
-      "id": 1976,
+      "id": 1914,
       "nome": "Matheus Miranda",
       "idade": 27,
       "posicao": "GOL",
@@ -43,7 +43,7 @@
       "contratoAte": 2027
     },
     {
-      "id": 1977,
+      "id": 1915,
       "nome": "Mota",
       "idade": 40,
       "posicao": "GOL",
@@ -68,7 +68,7 @@
       "contratoAte": 2029
     },
     {
-      "id": 1978,
+      "id": 1916,
       "nome": "Arthur Vidal",
       "idade": 18,
       "posicao": "GOL",
@@ -93,7 +93,7 @@
       "contratoAte": 2028
     },
     {
-      "id": 1979,
+      "id": 1917,
       "nome": "Augusto",
       "idade": 24,
       "posicao": "ZAG",
@@ -121,7 +121,7 @@
       "contratoAte": 2026
     },
     {
-      "id": 1980,
+      "id": 1918,
       "nome": "Kaua Leite",
       "idade": 21,
       "posicao": "ZAG",
@@ -149,7 +149,7 @@
       "contratoAte": 2028
     },
     {
-      "id": 1981,
+      "id": 1919,
       "nome": "Gabriel Saulo",
       "idade": 24,
       "posicao": "ZAG",
@@ -177,7 +177,7 @@
       "contratoAte": 2027
     },
     {
-      "id": 1982,
+      "id": 1920,
       "nome": "Zavoli Daniel",
       "idade": 20,
       "posicao": "LD",
@@ -205,7 +205,7 @@
       "contratoAte": 2029
     },
     {
-      "id": 1983,
+      "id": 1921,
       "nome": "Wender",
       "idade": 27,
       "posicao": "LD",
@@ -233,7 +233,7 @@
       "contratoAte": 2027
     },
     {
-      "id": 1984,
+      "id": 1922,
       "nome": "Davi",
       "idade": 22,
       "posicao": "LE",
@@ -261,7 +261,7 @@
       "contratoAte": 2027
     },
     {
-      "id": 1985,
+      "id": 1923,
       "nome": "Ze Gabriel",
       "idade": 22,
       "posicao": "LE",
@@ -289,7 +289,7 @@
       "contratoAte": 2027
     },
     {
-      "id": 1986,
+      "id": 1924,
       "nome": "Iago Lacerda",
       "idade": 19,
       "posicao": "VOL",
@@ -314,7 +314,7 @@
       "contratoAte": 2027
     },
     {
-      "id": 1987,
+      "id": 1925,
       "nome": "Joao Paulo",
       "idade": 32,
       "posicao": "MC",
@@ -342,7 +342,7 @@
       "contratoAte": 2026
     },
     {
-      "id": 1988,
+      "id": 1926,
       "nome": "Joao Pedro",
       "idade": 21,
       "posicao": "MO",
@@ -370,7 +370,7 @@
       "contratoAte": 2029
     },
     {
-      "id": 1989,
+      "id": 1927,
       "nome": "Pedro Thomaz",
       "idade": 25,
       "posicao": "MD",
@@ -395,7 +395,7 @@
       "contratoAte": 2028
     },
     {
-      "id": 1990,
+      "id": 1928,
       "nome": "Xandinho",
       "idade": 28,
       "posicao": "ATA",
@@ -420,7 +420,7 @@
       "contratoAte": 2028
     },
     {
-      "id": 1991,
+      "id": 1929,
       "nome": "Bill",
       "idade": 26,
       "posicao": "ATA",
@@ -448,7 +448,7 @@
       "contratoAte": 2029
     },
     {
-      "id": 1992,
+      "id": 1930,
       "nome": "Weverton",
       "idade": 23,
       "posicao": "ATA",
@@ -473,7 +473,7 @@
       "contratoAte": 2029
     },
     {
-      "id": 1993,
+      "id": 1931,
       "nome": "Isaque",
       "idade": 21,
       "posicao": "ATA",
@@ -498,7 +498,7 @@
       "contratoAte": 2027
     },
     {
-      "id": 1994,
+      "id": 1932,
       "nome": "Leo Muchacho",
       "idade": 25,
       "posicao": "ATA",
@@ -523,7 +523,7 @@
       "contratoAte": 2028
     },
     {
-      "id": 1995,
+      "id": 1933,
       "nome": "Lucas Cruz",
       "idade": 21,
       "posicao": "ATA",
@@ -551,7 +551,7 @@
       "contratoAte": 2027
     },
     {
-      "id": 1996,
+      "id": 1934,
       "nome": "H. Nunes",
       "idade": 18,
       "posicao": "ATA",
@@ -579,7 +579,7 @@
       "contratoAte": 2028
     },
     {
-      "id": 1997,
+      "id": 1935,
       "nome": "K. Ancantara",
       "idade": 20,
       "posicao": "ATA",
@@ -605,199 +605,6 @@
       },
       "salario": 7500,
       "contratoAte": 2026
-    },
-    {
-      "id": 1998,
-      "nome": "Fábio Pernambucano",
-      "idade": 24,
-      "posicao": "ZAG",
-      "atributos": {
-        "finalizacao": 9,
-        "passe": 12,
-        "desarme": 11,
-        "drible": 10,
-        "velocidade": 9,
-        "resistencia": 12,
-        "decisao": 9,
-        "determinacao": 11,
-        "reflexos": 3,
-        "posicionamento": 4
-      },
-      "ocultos": {
-        "potencial": 54,
-        "propensaoLesao": 9,
-        "profissionalismo": 8
-      },
-      "salario": 9000,
-      "contratoAte": 2026
-    },
-    {
-      "id": 1999,
-      "nome": "Sandro Campos",
-      "idade": 27,
-      "posicao": "VOL",
-      "posicoesSecundarias": [
-        "MC",
-        "ZAG"
-      ],
-      "atributos": {
-        "finalizacao": 8,
-        "passe": 11,
-        "desarme": 13,
-        "drible": 11,
-        "velocidade": 7,
-        "resistencia": 8,
-        "decisao": 8,
-        "determinacao": 11,
-        "reflexos": 1,
-        "posicionamento": 1
-      },
-      "ocultos": {
-        "potencial": 50,
-        "propensaoLesao": 2,
-        "profissionalismo": 6
-      },
-      "salario": 6000,
-      "contratoAte": 2027
-    },
-    {
-      "id": 2000,
-      "nome": "Wesley Nogueira",
-      "idade": 29,
-      "posicao": "MC",
-      "posicoesSecundarias": [
-        "MD",
-        "VOL"
-      ],
-      "atributos": {
-        "finalizacao": 7,
-        "passe": 12,
-        "desarme": 8,
-        "drible": 12,
-        "velocidade": 6,
-        "resistencia": 8,
-        "decisao": 13,
-        "determinacao": 11,
-        "reflexos": 2,
-        "posicionamento": 3
-      },
-      "ocultos": {
-        "potencial": 52,
-        "propensaoLesao": 10,
-        "profissionalismo": 9
-      },
-      "salario": 11000,
-      "contratoAte": 2028
-    },
-    {
-      "id": 2001,
-      "nome": "Robson Paiva",
-      "idade": 21,
-      "posicao": "MC",
-      "posicoesSecundarias": [
-        "MO"
-      ],
-      "atributos": {
-        "finalizacao": 8,
-        "passe": 9,
-        "desarme": 11,
-        "drible": 9,
-        "velocidade": 5,
-        "resistencia": 7,
-        "decisao": 13,
-        "determinacao": 12,
-        "reflexos": 3,
-        "posicionamento": 1
-      },
-      "ocultos": {
-        "potencial": 54,
-        "propensaoLesao": 7,
-        "profissionalismo": 13
-      },
-      "salario": 4000,
-      "contratoAte": 2027
-    },
-    {
-      "id": 2002,
-      "nome": "Willian Mineiro",
-      "idade": 25,
-      "posicao": "ME",
-      "posicoesSecundarias": [
-        "MC"
-      ],
-      "atributos": {
-        "finalizacao": 10,
-        "passe": 11,
-        "desarme": 10,
-        "drible": 9,
-        "velocidade": 11,
-        "resistencia": 11,
-        "decisao": 12,
-        "determinacao": 11,
-        "reflexos": 3,
-        "posicionamento": 3
-      },
-      "ocultos": {
-        "potencial": 53,
-        "propensaoLesao": 13,
-        "profissionalismo": 10
-      },
-      "salario": 9000,
-      "contratoAte": 2029
-    },
-    {
-      "id": 2003,
-      "nome": "Wellington Rocha",
-      "idade": 33,
-      "posicao": "PD",
-      "atributos": {
-        "finalizacao": 10,
-        "passe": 9,
-        "desarme": 8,
-        "drible": 10,
-        "velocidade": 14,
-        "resistencia": 8,
-        "decisao": 8,
-        "determinacao": 7,
-        "reflexos": 1,
-        "posicionamento": 3
-      },
-      "ocultos": {
-        "potencial": 49,
-        "propensaoLesao": 14,
-        "profissionalismo": 12
-      },
-      "salario": 6000,
-      "contratoAte": 2027
-    },
-    {
-      "id": 2004,
-      "nome": "Tiago Sampaio",
-      "idade": 28,
-      "posicao": "PE",
-      "posicoesSecundarias": [
-        "PD",
-        "SA"
-      ],
-      "atributos": {
-        "finalizacao": 12,
-        "passe": 9,
-        "desarme": 5,
-        "drible": 8,
-        "velocidade": 13,
-        "resistencia": 10,
-        "decisao": 10,
-        "determinacao": 10,
-        "reflexos": 1,
-        "posicionamento": 2
-      },
-      "ocultos": {
-        "potencial": 49,
-        "propensaoLesao": 8,
-        "profissionalismo": 12
-      },
-      "salario": 6000,
-      "contratoAte": 2028
     }
   ]
 }

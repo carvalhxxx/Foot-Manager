@@ -18,7 +18,7 @@
   "caixa": 3000000,
   "elenco": [
     {
-      "id": 2600,
+      "id": 2513,
       "nome": "Samuel Deuner",
       "idade": 25,
       "posicao": "GOL",
@@ -43,7 +43,7 @@
       "contratoAte": 2029
     },
     {
-      "id": 2601,
+      "id": 2514,
       "nome": "Rodolfo Filemon",
       "idade": 31,
       "posicao": "ZAG",
@@ -71,7 +71,7 @@
       "contratoAte": 2027
     },
     {
-      "id": 2602,
+      "id": 2515,
       "nome": "Raphael Carvalho",
       "idade": 28,
       "posicao": "ZAG",
@@ -99,7 +99,7 @@
       "contratoAte": 2027
     },
     {
-      "id": 2603,
+      "id": 2516,
       "nome": "Caio Cesar",
       "idade": 36,
       "posicao": "ZAG",
@@ -124,7 +124,7 @@
       "contratoAte": 2027
     },
     {
-      "id": 2604,
+      "id": 2517,
       "nome": "Murillo Pereira de Lima",
       "idade": 23,
       "posicao": "LD",
@@ -149,7 +149,7 @@
       "contratoAte": 2026
     },
     {
-      "id": 2605,
+      "id": 2518,
       "nome": "Antonio Thiel",
       "idade": 16,
       "posicao": "LD",
@@ -174,7 +174,7 @@
       "contratoAte": 2027
     },
     {
-      "id": 2606,
+      "id": 2519,
       "nome": "Willian Rocha",
       "idade": 36,
       "posicao": "LE",
@@ -199,7 +199,7 @@
       "contratoAte": 2027
     },
     {
-      "id": 2607,
+      "id": 2520,
       "nome": "Pedrinho",
       "idade": 25,
       "posicao": "LE",
@@ -224,7 +224,7 @@
       "contratoAte": 2028
     },
     {
-      "id": 2608,
+      "id": 2521,
       "nome": "Brian",
       "idade": 22,
       "posicao": "VOL",
@@ -249,7 +249,7 @@
       "contratoAte": 2027
     },
     {
-      "id": 2609,
+      "id": 2522,
       "nome": "Felipe Vieira",
       "idade": 22,
       "posicao": "MC",
@@ -277,7 +277,7 @@
       "contratoAte": 2028
     },
     {
-      "id": 2610,
+      "id": 2523,
       "nome": "Joao Mafra",
       "idade": 24,
       "posicao": "MO",
@@ -306,7 +306,7 @@
       "contratoAte": 2026
     },
     {
-      "id": 2611,
+      "id": 2524,
       "nome": "Júlio Rusch",
       "idade": 28,
       "posicao": "MD",
@@ -331,7 +331,7 @@
       "contratoAte": 2029
     },
     {
-      "id": 2612,
+      "id": 2525,
       "nome": "Pedro Brito",
       "idade": 20,
       "posicao": "ME",
@@ -356,7 +356,7 @@
       "contratoAte": 2028
     },
     {
-      "id": 2613,
+      "id": 2526,
       "nome": "Elias Carioca",
       "idade": 26,
       "posicao": "ATA",
@@ -381,7 +381,7 @@
       "contratoAte": 2028
     },
     {
-      "id": 2614,
+      "id": 2527,
       "nome": "Danilo Mariotto",
       "idade": 29,
       "posicao": "ATA",
@@ -406,7 +406,7 @@
       "contratoAte": 2029
     },
     {
-      "id": 2615,
+      "id": 2528,
       "nome": "Niltinho",
       "idade": 32,
       "posicao": "ATA",
@@ -431,7 +431,7 @@
       "contratoAte": 2028
     },
     {
-      "id": 2616,
+      "id": 2529,
       "nome": "Gaucho Lucas",
       "idade": 34,
       "posicao": "ATA",
@@ -456,7 +456,7 @@
       "contratoAte": 2029
     },
     {
-      "id": 2617,
+      "id": 2530,
       "nome": "Juliano",
       "idade": 30,
       "posicao": "ATA",
@@ -484,7 +484,7 @@
       "contratoAte": 2027
     },
     {
-      "id": 2618,
+      "id": 2531,
       "nome": "Thiaguinho",
       "idade": 26,
       "posicao": "ATA",
@@ -512,7 +512,7 @@
       "contratoAte": 2026
     },
     {
-      "id": 2619,
+      "id": 2532,
       "nome": "Gustavo Cruz",
       "idade": 35,
       "posicao": "GOL",
@@ -537,7 +537,7 @@
       "contratoAte": 2028
     },
     {
-      "id": 2620,
+      "id": 2533,
       "nome": "Tiago Silva",
       "idade": 34,
       "posicao": "GOL",
@@ -562,7 +562,7 @@
       "contratoAte": 2027
     },
     {
-      "id": 2621,
+      "id": 2534,
       "nome": "Kaio Gomes",
       "idade": 23,
       "posicao": "ZAG",
@@ -587,7 +587,7 @@
       "contratoAte": 2028
     },
     {
-      "id": 2622,
+      "id": 2535,
       "nome": "Eduardo Dias",
       "idade": 20,
       "posicao": "VOL",
@@ -612,7 +612,7 @@
       "contratoAte": 2028
     },
     {
-      "id": 2623,
+      "id": 2536,
       "nome": "Andrezinho",
       "idade": 30,
       "posicao": "MC",
@@ -640,7 +640,7 @@
       "contratoAte": 2026
     },
     {
-      "id": 2624,
+      "id": 2537,
       "nome": "Matheus Assis",
       "idade": 28,
       "posicao": "MC",
@@ -662,59 +662,6 @@
         "profissionalismo": 9
       },
       "salario": 3000,
-      "contratoAte": 2027
-    },
-    {
-      "id": 2625,
-      "nome": "Robson Santana",
-      "idade": 20,
-      "posicao": "PD",
-      "posicoesSecundarias": [
-        "PE"
-      ],
-      "atributos": {
-        "finalizacao": 12,
-        "passe": 9,
-        "desarme": 7,
-        "drible": 9,
-        "velocidade": 9,
-        "resistencia": 10,
-        "decisao": 8,
-        "determinacao": 8,
-        "reflexos": 2,
-        "posicionamento": 2
-      },
-      "ocultos": {
-        "potencial": 53,
-        "propensaoLesao": 8,
-        "profissionalismo": 4
-      },
-      "salario": 3000,
-      "contratoAte": 2028
-    },
-    {
-      "id": 2626,
-      "nome": "Hugo Santana",
-      "idade": 31,
-      "posicao": "PE",
-      "atributos": {
-        "finalizacao": 9,
-        "passe": 12,
-        "desarme": 9,
-        "drible": 11,
-        "velocidade": 14,
-        "resistencia": 10,
-        "decisao": 10,
-        "determinacao": 5,
-        "reflexos": 3,
-        "posicionamento": 3
-      },
-      "ocultos": {
-        "potencial": 53,
-        "propensaoLesao": 6,
-        "profissionalismo": 13
-      },
-      "salario": 13500,
       "contratoAte": 2027
     }
   ]

@@ -18,7 +18,7 @@
   "caixa": 3000000,
   "elenco": [
     {
-      "id": 3468,
+      "id": 3334,
       "nome": "João Vitor",
       "idade": 23,
       "posicao": "GOL",
@@ -43,7 +43,7 @@
       "contratoAte": 2028
     },
     {
-      "id": 3469,
+      "id": 3335,
       "nome": "Wallace",
       "idade": 33,
       "posicao": "GOL",
@@ -68,7 +68,7 @@
       "contratoAte": 2027
     },
     {
-      "id": 3470,
+      "id": 3336,
       "nome": "Alan Ferreira",
       "idade": 29,
       "posicao": "ZAG",
@@ -96,7 +96,7 @@
       "contratoAte": 2029
     },
     {
-      "id": 3471,
+      "id": 3337,
       "nome": "Victor Salles Nogueira Joao",
       "idade": 24,
       "posicao": "ZAG",
@@ -124,7 +124,7 @@
       "contratoAte": 2028
     },
     {
-      "id": 3472,
+      "id": 3338,
       "nome": "Selson Gomes da Silva Paulo",
       "idade": 30,
       "posicao": "ZAG",
@@ -149,7 +149,7 @@
       "contratoAte": 2029
     },
     {
-      "id": 3473,
+      "id": 3339,
       "nome": "Einstein Davy",
       "idade": 31,
       "posicao": "LD",
@@ -177,7 +177,7 @@
       "contratoAte": 2029
     },
     {
-      "id": 3474,
+      "id": 3340,
       "nome": "Fernando Augusto",
       "idade": 32,
       "posicao": "LE",
@@ -205,7 +205,7 @@
       "contratoAte": 2027
     },
     {
-      "id": 3475,
+      "id": 3341,
       "nome": "Robert",
       "idade": 34,
       "posicao": "VOL",
@@ -230,7 +230,7 @@
       "contratoAte": 2029
     },
     {
-      "id": 3476,
+      "id": 3342,
       "nome": "Ninho",
       "idade": 25,
       "posicao": "VOL",
@@ -255,7 +255,7 @@
       "contratoAte": 2029
     },
     {
-      "id": 3477,
+      "id": 3343,
       "nome": "Rosa Murilo",
       "idade": 30,
       "posicao": "MC",
@@ -283,7 +283,7 @@
       "contratoAte": 2027
     },
     {
-      "id": 3478,
+      "id": 3344,
       "nome": "Rafinha",
       "idade": 26,
       "posicao": "MC",
@@ -308,7 +308,7 @@
       "contratoAte": 2028
     },
     {
-      "id": 3479,
+      "id": 3345,
       "nome": "Maciel Gean",
       "idade": 28,
       "posicao": "MC",
@@ -336,7 +336,7 @@
       "contratoAte": 2028
     },
     {
-      "id": 3480,
+      "id": 3346,
       "nome": "Neves Jonathan",
       "idade": 21,
       "posicao": "MO",
@@ -365,7 +365,7 @@
       "contratoAte": 2028
     },
     {
-      "id": 3481,
+      "id": 3347,
       "nome": "Miguel Lucas",
       "idade": 20,
       "posicao": "MD",
@@ -393,7 +393,7 @@
       "contratoAte": 2026
     },
     {
-      "id": 3482,
+      "id": 3348,
       "nome": "Luisinho",
       "idade": 24,
       "posicao": "ME",
@@ -418,7 +418,7 @@
       "contratoAte": 2029
     },
     {
-      "id": 3483,
+      "id": 3349,
       "nome": "Victor Lucas",
       "idade": 28,
       "posicao": "ATA",
@@ -446,7 +446,7 @@
       "contratoAte": 2027
     },
     {
-      "id": 3484,
+      "id": 3350,
       "nome": "Marcos Vinicius",
       "idade": 21,
       "posicao": "ATA",
@@ -474,7 +474,7 @@
       "contratoAte": 2026
     },
     {
-      "id": 3485,
+      "id": 3351,
       "nome": "Igor Pedro",
       "idade": 29,
       "posicao": "ATA",
@@ -502,7 +502,7 @@
       "contratoAte": 2027
     },
     {
-      "id": 3486,
+      "id": 3352,
       "nome": "Nicolas Ferreira Castro",
       "idade": 23,
       "posicao": "ATA",
@@ -530,7 +530,7 @@
       "contratoAte": 2027
     },
     {
-      "id": 3487,
+      "id": 3353,
       "nome": "Waltinho",
       "idade": 21,
       "posicao": "ATA",
@@ -555,7 +555,7 @@
       "contratoAte": 2027
     },
     {
-      "id": 3488,
+      "id": 3354,
       "nome": "Everton",
       "idade": 30,
       "posicao": "VOL",
@@ -583,7 +583,7 @@
       "contratoAte": 2029
     },
     {
-      "id": 3489,
+      "id": 3355,
       "nome": "Juliano Figueiredo",
       "idade": 23,
       "posicao": "GOL",
@@ -608,7 +608,7 @@
       "contratoAte": 2026
     },
     {
-      "id": 3490,
+      "id": 3356,
       "nome": "Antônio Cruz",
       "idade": 26,
       "posicao": "ZAG",
@@ -636,7 +636,7 @@
       "contratoAte": 2026
     },
     {
-      "id": 3491,
+      "id": 3357,
       "nome": "Wellington Guimarães",
       "idade": 22,
       "posicao": "LD",
@@ -664,7 +664,7 @@
       "contratoAte": 2029
     },
     {
-      "id": 3492,
+      "id": 3358,
       "nome": "Baiano",
       "idade": 23,
       "posicao": "LE",
@@ -692,7 +692,7 @@
       "contratoAte": 2029
     },
     {
-      "id": 3493,
+      "id": 3359,
       "nome": "Sérgio Ferreira",
       "idade": 28,
       "posicao": "PD",
@@ -715,31 +715,6 @@
       },
       "salario": 11000,
       "contratoAte": 2026
-    },
-    {
-      "id": 3494,
-      "nome": "Otávio Brito",
-      "idade": 31,
-      "posicao": "PE",
-      "atributos": {
-        "finalizacao": 9,
-        "passe": 7,
-        "desarme": 5,
-        "drible": 13,
-        "velocidade": 9,
-        "resistencia": 10,
-        "decisao": 7,
-        "determinacao": 8,
-        "reflexos": 3,
-        "posicionamento": 3
-      },
-      "ocultos": {
-        "potencial": 45,
-        "propensaoLesao": 8,
-        "profissionalismo": 15
-      },
-      "salario": 3000,
-      "contratoAte": 2028
     }
   ]
 }

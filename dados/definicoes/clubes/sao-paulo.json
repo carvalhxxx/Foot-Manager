@@ -635,15 +635,15 @@
     },
     {
       "id": 294,
-      "nome": "Aurélio Buta",
-      "idade": 27,
-      "posicao": "LD",
+      "nome": "Damián Bobadilla",
+      "idade": 24,
+      "posicao": "VOL",
       "atributos": {
         "finalizacao": 9,
-        "passe": 15,
+        "passe": 16,
         "desarme": 14,
-        "drible": 10,
-        "velocidade": 15,
+        "drible": 9,
+        "velocidade": 13,
         "resistencia": 13,
         "decisao": 13,
         "determinacao": 13,
@@ -660,15 +660,15 @@
     },
     {
       "id": 295,
-      "nome": "Damián Bobadilla",
-      "idade": 24,
-      "posicao": "VOL",
+      "nome": "Aurélio Buta",
+      "idade": 27,
+      "posicao": "LD",
       "atributos": {
         "finalizacao": 11,
-        "passe": 16,
+        "passe": 15,
         "desarme": 15,
-        "drible": 12,
-        "velocidade": 12,
+        "drible": 13,
+        "velocidade": 14,
         "resistencia": 14,
         "decisao": 11,
         "determinacao": 11,
@@ -764,55 +764,30 @@
     },
     {
       "id": 299,
-      "nome": "Nicolas Paiva",
-      "idade": 29,
-      "posicao": "LE",
+      "nome": "Ryan Francisco",
+      "idade": 26,
+      "posicao": "ATA",
       "posicoesSecundarias": [
-        "ALE"
+        "SA"
       ],
       "atributos": {
         "finalizacao": 13,
-        "passe": 15,
-        "desarme": 17,
-        "drible": 15,
-        "velocidade": 13,
-        "resistencia": 11,
-        "decisao": 11,
-        "determinacao": 13,
-        "reflexos": 1,
+        "passe": 12,
+        "desarme": 11,
+        "drible": 14,
+        "velocidade": 12,
+        "resistencia": 14,
+        "decisao": 14,
+        "determinacao": 16,
+        "reflexos": 2,
         "posicionamento": 1
       },
       "ocultos": {
-        "potencial": 67,
-        "propensaoLesao": 5,
-        "profissionalismo": 9
+        "potencial": 68,
+        "propensaoLesao": 8,
+        "profissionalismo": 7
       },
-      "salario": 233000,
-      "contratoAte": 2026
-    },
-    {
-      "id": 300,
-      "nome": "Leandrinho",
-      "idade": 28,
-      "posicao": "MC",
-      "atributos": {
-        "finalizacao": 13,
-        "passe": 14,
-        "desarme": 12,
-        "drible": 14,
-        "velocidade": 11,
-        "resistencia": 12,
-        "decisao": 17,
-        "determinacao": 10,
-        "reflexos": 3,
-        "posicionamento": 4
-      },
-      "ocultos": {
-        "potencial": 66,
-        "propensaoLesao": 9,
-        "profissionalismo": 10
-      },
-      "salario": 190000,
+      "salario": 155000,
       "contratoAte": 2027
     }
   ]

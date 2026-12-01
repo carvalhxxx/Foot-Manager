@@ -18,7 +18,7 @@
   "caixa": 3000000,
   "elenco": [
     {
-      "id": 2963,
+      "id": 2860,
       "nome": "Patyego",
       "idade": 24,
       "posicao": "GOL",
@@ -43,7 +43,7 @@
       "contratoAte": 2029
     },
     {
-      "id": 2964,
+      "id": 2861,
       "nome": "Gabriel Bartelli",
       "idade": 21,
       "posicao": "GOL",
@@ -68,7 +68,7 @@
       "contratoAte": 2026
     },
     {
-      "id": 2965,
+      "id": 2862,
       "nome": "Anderson Santos",
       "idade": 33,
       "posicao": "ZAG",
@@ -96,7 +96,7 @@
       "contratoAte": 2028
     },
     {
-      "id": 2966,
+      "id": 2863,
       "nome": "Hernandes Fagundes de Alencar",
       "idade": 20,
       "posicao": "ZAG",
@@ -124,7 +124,7 @@
       "contratoAte": 2026
     },
     {
-      "id": 2967,
+      "id": 2864,
       "nome": "Jefferson",
       "idade": 22,
       "posicao": "ZAG",
@@ -152,7 +152,7 @@
       "contratoAte": 2028
     },
     {
-      "id": 2968,
+      "id": 2865,
       "nome": "Artur Sousa Rodrigues",
       "idade": 30,
       "posicao": "LD",
@@ -181,7 +181,7 @@
       "contratoAte": 2028
     },
     {
-      "id": 2969,
+      "id": 2866,
       "nome": "Van",
       "idade": 34,
       "posicao": "LD",
@@ -206,7 +206,7 @@
       "contratoAte": 2029
     },
     {
-      "id": 2970,
+      "id": 2867,
       "nome": "Guilherme Queiroz",
       "idade": 18,
       "posicao": "LE",
@@ -235,7 +235,7 @@
       "contratoAte": 2028
     },
     {
-      "id": 2971,
+      "id": 2868,
       "nome": "D. Crispim",
       "idade": 22,
       "posicao": "VOL",
@@ -263,7 +263,7 @@
       "contratoAte": 2026
     },
     {
-      "id": 2972,
+      "id": 2869,
       "nome": "J. Risuenho",
       "idade": 31,
       "posicao": "VOL",
@@ -288,7 +288,7 @@
       "contratoAte": 2027
     },
     {
-      "id": 2973,
+      "id": 2870,
       "nome": "Rafael Argolo",
       "idade": 24,
       "posicao": "MC",
@@ -316,7 +316,7 @@
       "contratoAte": 2028
     },
     {
-      "id": 2974,
+      "id": 2871,
       "nome": "Willian Kaefer",
       "idade": 32,
       "posicao": "MC",
@@ -344,7 +344,7 @@
       "contratoAte": 2029
     },
     {
-      "id": 2975,
+      "id": 2872,
       "nome": "Esquerdinha",
       "idade": 36,
       "posicao": "MC",
@@ -369,7 +369,7 @@
       "contratoAte": 2027
     },
     {
-      "id": 2976,
+      "id": 2873,
       "nome": "Everson Ribeiro",
       "idade": 25,
       "posicao": "MO",
@@ -394,7 +394,7 @@
       "contratoAte": 2028
     },
     {
-      "id": 2977,
+      "id": 2874,
       "nome": "Jadson",
       "idade": 20,
       "posicao": "MD",
@@ -419,7 +419,7 @@
       "contratoAte": 2028
     },
     {
-      "id": 2978,
+      "id": 2875,
       "nome": "Miller",
       "idade": 33,
       "posicao": "ME",
@@ -447,7 +447,7 @@
       "contratoAte": 2028
     },
     {
-      "id": 2979,
+      "id": 2876,
       "nome": "Gleydisson",
       "idade": 29,
       "posicao": "ATA",
@@ -472,7 +472,7 @@
       "contratoAte": 2028
     },
     {
-      "id": 2980,
+      "id": 2877,
       "nome": "Ruan Ribeiro Teles",
       "idade": 28,
       "posicao": "ATA",
@@ -500,7 +500,7 @@
       "contratoAte": 2028
     },
     {
-      "id": 2981,
+      "id": 2878,
       "nome": "Higor Farias",
       "idade": 23,
       "posicao": "ATA",
@@ -528,7 +528,7 @@
       "contratoAte": 2029
     },
     {
-      "id": 2982,
+      "id": 2879,
       "nome": "Michael",
       "idade": 29,
       "posicao": "ATA",
@@ -556,7 +556,7 @@
       "contratoAte": 2026
     },
     {
-      "id": 2983,
+      "id": 2880,
       "nome": "Walter",
       "idade": 36,
       "posicao": "ATA",
@@ -581,7 +581,7 @@
       "contratoAte": 2026
     },
     {
-      "id": 2984,
+      "id": 2881,
       "nome": "Léo",
       "idade": 22,
       "posicao": "GOL",
@@ -606,7 +606,7 @@
       "contratoAte": 2026
     },
     {
-      "id": 2985,
+      "id": 2882,
       "nome": "Pablo Medeiros",
       "idade": 36,
       "posicao": "ZAG",
@@ -634,7 +634,7 @@
       "contratoAte": 2028
     },
     {
-      "id": 2986,
+      "id": 2883,
       "nome": "Washington Assis",
       "idade": 29,
       "posicao": "LE",
@@ -659,7 +659,7 @@
       "contratoAte": 2027
     },
     {
-      "id": 2987,
+      "id": 2884,
       "nome": "Gustavo Gaúcho",
       "idade": 24,
       "posicao": "PD",
@@ -686,31 +686,6 @@
       },
       "salario": 3000,
       "contratoAte": 2027
-    },
-    {
-      "id": 2988,
-      "nome": "Luís Melo",
-      "idade": 30,
-      "posicao": "PE",
-      "atributos": {
-        "finalizacao": 7,
-        "passe": 8,
-        "desarme": 7,
-        "drible": 11,
-        "velocidade": 13,
-        "resistencia": 6,
-        "decisao": 10,
-        "determinacao": 9,
-        "reflexos": 4,
-        "posicionamento": 1
-      },
-      "ocultos": {
-        "potencial": 47,
-        "propensaoLesao": 13,
-        "profissionalismo": 11
-      },
-      "salario": 4000,
-      "contratoAte": 2029
     }
   ]
 }

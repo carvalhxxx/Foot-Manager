@@ -18,7 +18,7 @@
   "caixa": 3000000,
   "elenco": [
     {
-      "id": 3409,
+      "id": 3280,
       "nome": "Almeida Vinicius",
       "idade": 26,
       "posicao": "GOL",
@@ -43,7 +43,7 @@
       "contratoAte": 2028
     },
     {
-      "id": 3410,
+      "id": 3281,
       "nome": "Cleriston",
       "idade": 33,
       "posicao": "GOL",
@@ -68,7 +68,7 @@
       "contratoAte": 2028
     },
     {
-      "id": 3411,
+      "id": 3282,
       "nome": "Henrique Luis",
       "idade": 22,
       "posicao": "GOL",
@@ -93,7 +93,7 @@
       "contratoAte": 2027
     },
     {
-      "id": 3412,
+      "id": 3283,
       "nome": "Airton",
       "idade": 36,
       "posicao": "ZAG",
@@ -118,7 +118,7 @@
       "contratoAte": 2029
     },
     {
-      "id": 3413,
+      "id": 3284,
       "nome": "Luan Sales",
       "idade": 24,
       "posicao": "ZAG",
@@ -143,7 +143,7 @@
       "contratoAte": 2027
     },
     {
-      "id": 3414,
+      "id": 3285,
       "nome": "Gabriel Fontes",
       "idade": 25,
       "posicao": "ZAG",
@@ -168,7 +168,7 @@
       "contratoAte": 2029
     },
     {
-      "id": 3415,
+      "id": 3286,
       "nome": "Da Silva",
       "idade": 24,
       "posicao": "LD",
@@ -196,7 +196,7 @@
       "contratoAte": 2026
     },
     {
-      "id": 3416,
+      "id": 3287,
       "nome": "Lima Lucas",
       "idade": 25,
       "posicao": "LD",
@@ -224,7 +224,7 @@
       "contratoAte": 2027
     },
     {
-      "id": 3417,
+      "id": 3288,
       "nome": "Danrlei Santos",
       "idade": 31,
       "posicao": "LE",
@@ -253,7 +253,7 @@
       "contratoAte": 2027
     },
     {
-      "id": 3418,
+      "id": 3289,
       "nome": "Caio Cunha",
       "idade": 24,
       "posicao": "VOL",
@@ -278,7 +278,7 @@
       "contratoAte": 2026
     },
     {
-      "id": 3419,
+      "id": 3290,
       "nome": "Mota Vitor",
       "idade": 20,
       "posicao": "VOL",
@@ -303,7 +303,7 @@
       "contratoAte": 2027
     },
     {
-      "id": 3420,
+      "id": 3291,
       "nome": "Jair",
       "idade": 24,
       "posicao": "MC",
@@ -331,7 +331,7 @@
       "contratoAte": 2028
     },
     {
-      "id": 3421,
+      "id": 3292,
       "nome": "Riquelmo",
       "idade": 23,
       "posicao": "MC",
@@ -359,7 +359,7 @@
       "contratoAte": 2027
     },
     {
-      "id": 3422,
+      "id": 3293,
       "nome": "Tata",
       "idade": 28,
       "posicao": "MC",
@@ -384,7 +384,7 @@
       "contratoAte": 2028
     },
     {
-      "id": 3423,
+      "id": 3294,
       "nome": "Jefferson",
       "idade": 33,
       "posicao": "MO",
@@ -409,7 +409,7 @@
       "contratoAte": 2027
     },
     {
-      "id": 3424,
+      "id": 3295,
       "nome": "Azevedo Leo",
       "idade": 23,
       "posicao": "MD",
@@ -434,7 +434,7 @@
       "contratoAte": 2026
     },
     {
-      "id": 3425,
+      "id": 3296,
       "nome": "Menezes",
       "idade": 28,
       "posicao": "ME",
@@ -459,7 +459,7 @@
       "contratoAte": 2027
     },
     {
-      "id": 3426,
+      "id": 3297,
       "nome": "Rafhael Lucas",
       "idade": 33,
       "posicao": "ATA",
@@ -484,7 +484,7 @@
       "contratoAte": 2027
     },
     {
-      "id": 3427,
+      "id": 3298,
       "nome": "Reidiner Nascimento de Jesus",
       "idade": 21,
       "posicao": "ATA",
@@ -512,7 +512,7 @@
       "contratoAte": 2026
     },
     {
-      "id": 3428,
+      "id": 3299,
       "nome": "A. Choco",
       "idade": 25,
       "posicao": "ATA",
@@ -540,7 +540,7 @@
       "contratoAte": 2027
     },
     {
-      "id": 3429,
+      "id": 3300,
       "nome": "Lucao",
       "idade": 26,
       "posicao": "ATA",
@@ -565,7 +565,7 @@
       "contratoAte": 2029
     },
     {
-      "id": 3430,
+      "id": 3301,
       "nome": "Martins Iago",
       "idade": 31,
       "posicao": "ATA",
@@ -590,7 +590,7 @@
       "contratoAte": 2027
     },
     {
-      "id": 3431,
+      "id": 3302,
       "nome": "Romario",
       "idade": 32,
       "posicao": "ATA",
@@ -618,7 +618,7 @@
       "contratoAte": 2027
     },
     {
-      "id": 3432,
+      "id": 3303,
       "nome": "Ruan",
       "idade": 24,
       "posicao": "ATA",
@@ -643,7 +643,7 @@
       "contratoAte": 2029
     },
     {
-      "id": 3433,
+      "id": 3304,
       "nome": "Valter Bala",
       "idade": 27,
       "posicao": "ATA",
@@ -668,7 +668,7 @@
       "contratoAte": 2029
     },
     {
-      "id": 3434,
+      "id": 3305,
       "nome": "Robinho",
       "idade": 22,
       "posicao": "ATA",
@@ -696,107 +696,79 @@
       "contratoAte": 2026
     },
     {
-      "id": 3435,
-      "nome": "Everton Pinheiro",
-      "idade": 23,
-      "posicao": "ZAG",
+      "id": 3306,
+      "nome": "Vitor Hugo",
+      "idade": 21,
+      "posicao": "ATA",
       "atributos": {
-        "finalizacao": 5,
-        "passe": 8,
+        "finalizacao": 11,
+        "passe": 10,
         "desarme": 9,
-        "drible": 8,
-        "velocidade": 8,
+        "drible": 11,
+        "velocidade": 11,
         "resistencia": 10,
         "decisao": 9,
-        "determinacao": 12,
-        "reflexos": 2,
+        "determinacao": 10,
+        "reflexos": 1,
         "posicionamento": 3
       },
       "ocultos": {
-        "potencial": 48,
+        "potencial": 56,
         "propensaoLesao": 5,
         "profissionalismo": 4
       },
-      "salario": 3000,
-      "contratoAte": 2026
-    },
-    {
-      "id": 3436,
-      "nome": "Washington Oliveira",
-      "idade": 24,
-      "posicao": "LE",
-      "atributos": {
-        "finalizacao": 9,
-        "passe": 7,
-        "desarme": 11,
-        "drible": 10,
-        "velocidade": 14,
-        "resistencia": 11,
-        "decisao": 8,
-        "determinacao": 10,
-        "reflexos": 3,
-        "posicionamento": 4
-      },
-      "ocultos": {
-        "potencial": 51,
-        "propensaoLesao": 7,
-        "profissionalismo": 4
-      },
-      "salario": 7500,
-      "contratoAte": 2027
-    },
-    {
-      "id": 3437,
-      "nome": "César Oliveira",
-      "idade": 22,
-      "posicao": "PD",
-      "atributos": {
-        "finalizacao": 9,
-        "passe": 6,
-        "desarme": 8,
-        "drible": 11,
-        "velocidade": 13,
-        "resistencia": 10,
-        "decisao": 11,
-        "determinacao": 12,
-        "reflexos": 2,
-        "posicionamento": 3
-      },
-      "ocultos": {
-        "potencial": 54,
-        "propensaoLesao": 13,
-        "profissionalismo": 9
-      },
       "salario": 7500,
       "contratoAte": 2026
     },
     {
-      "id": 3438,
-      "nome": "Rafael Vasconcelos",
-      "idade": 28,
-      "posicao": "PE",
-      "posicoesSecundarias": [
-        "ME"
-      ],
+      "id": 3307,
+      "nome": "João Veras",
+      "idade": 25,
+      "posicao": "ATA",
       "atributos": {
         "finalizacao": 11,
-        "passe": 13,
-        "desarme": 8,
-        "drible": 10,
-        "velocidade": 12,
+        "passe": 11,
+        "desarme": 9,
+        "drible": 11,
+        "velocidade": 11,
         "resistencia": 9,
-        "decisao": 11,
+        "decisao": 12,
         "determinacao": 9,
-        "reflexos": 1,
+        "reflexos": 4,
         "posicionamento": 4
       },
       "ocultos": {
         "potencial": 53,
-        "propensaoLesao": 7,
-        "profissionalismo": 10
+        "propensaoLesao": 13,
+        "profissionalismo": 8
       },
-      "salario": 13500,
+      "salario": 9000,
       "contratoAte": 2029
+    },
+    {
+      "id": 3308,
+      "nome": "Robson Alemao",
+      "idade": 30,
+      "posicao": "VOL",
+      "atributos": {
+        "finalizacao": 9,
+        "passe": 10,
+        "desarme": 13,
+        "drible": 7,
+        "velocidade": 11,
+        "resistencia": 8,
+        "decisao": 9,
+        "determinacao": 11,
+        "reflexos": 2,
+        "posicionamento": 1
+      },
+      "ocultos": {
+        "potencial": 49,
+        "propensaoLesao": 9,
+        "profissionalismo": 3
+      },
+      "salario": 6000,
+      "contratoAte": 2028
     }
   ]
 }

@@ -18,7 +18,7 @@
   "caixa": 3000000,
   "elenco": [
     {
-      "id": 3201,
+      "id": 3087,
       "nome": "Ytalo",
       "idade": 25,
       "posicao": "GOL",
@@ -43,7 +43,7 @@
       "contratoAte": 2029
     },
     {
-      "id": 3202,
+      "id": 3088,
       "nome": "Geferson",
       "idade": 28,
       "posicao": "GOL",
@@ -68,7 +68,7 @@
       "contratoAte": 2028
     },
     {
-      "id": 3203,
+      "id": 3089,
       "nome": "Ze Rafael",
       "idade": 23,
       "posicao": "GOL",
@@ -93,7 +93,7 @@
       "contratoAte": 2027
     },
     {
-      "id": 3204,
+      "id": 3090,
       "nome": "João Pedro",
       "idade": 21,
       "posicao": "ZAG",
@@ -118,7 +118,7 @@
       "contratoAte": 2026
     },
     {
-      "id": 3205,
+      "id": 3091,
       "nome": "Biel Potiguar",
       "idade": 28,
       "posicao": "ZAG",
@@ -143,7 +143,7 @@
       "contratoAte": 2028
     },
     {
-      "id": 3206,
+      "id": 3092,
       "nome": "Marquinhos",
       "idade": 22,
       "posicao": "ZAG",
@@ -168,7 +168,7 @@
       "contratoAte": 2029
     },
     {
-      "id": 3207,
+      "id": 3093,
       "nome": "Diguinho",
       "idade": 24,
       "posicao": "LD",
@@ -193,7 +193,7 @@
       "contratoAte": 2029
     },
     {
-      "id": 3208,
+      "id": 3094,
       "nome": "Tafinha",
       "idade": 22,
       "posicao": "LD",
@@ -221,7 +221,7 @@
       "contratoAte": 2027
     },
     {
-      "id": 3209,
+      "id": 3095,
       "nome": "Eric",
       "idade": 25,
       "posicao": "LE",
@@ -246,7 +246,7 @@
       "contratoAte": 2029
     },
     {
-      "id": 3210,
+      "id": 3096,
       "nome": "Talisson Calcinha",
       "idade": 28,
       "posicao": "LE",
@@ -271,7 +271,7 @@
       "contratoAte": 2027
     },
     {
-      "id": 3211,
+      "id": 3097,
       "nome": "Ze Oliveira",
       "idade": 26,
       "posicao": "VOL",
@@ -299,7 +299,7 @@
       "contratoAte": 2026
     },
     {
-      "id": 3212,
+      "id": 3098,
       "nome": "Uchoa",
       "idade": 24,
       "posicao": "VOL",
@@ -327,7 +327,7 @@
       "contratoAte": 2026
     },
     {
-      "id": 3213,
+      "id": 3099,
       "nome": "Rogério",
       "idade": 39,
       "posicao": "MC",
@@ -356,7 +356,7 @@
       "contratoAte": 2026
     },
     {
-      "id": 3214,
+      "id": 3100,
       "nome": "Caio",
       "idade": 20,
       "posicao": "MC",
@@ -384,7 +384,7 @@
       "contratoAte": 2028
     },
     {
-      "id": 3215,
+      "id": 3101,
       "nome": "Victor Salvador",
       "idade": 31,
       "posicao": "MC",
@@ -409,7 +409,7 @@
       "contratoAte": 2028
     },
     {
-      "id": 3216,
+      "id": 3102,
       "nome": "Danilo",
       "idade": 25,
       "posicao": "MO",
@@ -438,7 +438,7 @@
       "contratoAte": 2029
     },
     {
-      "id": 3217,
+      "id": 3103,
       "nome": "Joao Neto",
       "idade": 21,
       "posicao": "MD",
@@ -463,7 +463,7 @@
       "contratoAte": 2026
     },
     {
-      "id": 3218,
+      "id": 3104,
       "nome": "Pedrinho",
       "idade": 24,
       "posicao": "ME",
@@ -492,7 +492,7 @@
       "contratoAte": 2026
     },
     {
-      "id": 3219,
+      "id": 3105,
       "nome": "J. Klaivert",
       "idade": 22,
       "posicao": "ATA",
@@ -517,7 +517,7 @@
       "contratoAte": 2027
     },
     {
-      "id": 3220,
+      "id": 3106,
       "nome": "Matheus Lima",
       "idade": 23,
       "posicao": "ATA",
@@ -542,7 +542,7 @@
       "contratoAte": 2026
     },
     {
-      "id": 3221,
+      "id": 3107,
       "nome": "Leandrinho",
       "idade": 25,
       "posicao": "ATA",
@@ -570,7 +570,7 @@
       "contratoAte": 2028
     },
     {
-      "id": 3222,
+      "id": 3108,
       "nome": "Marcos Otacilio",
       "idade": 30,
       "posicao": "ATA",
@@ -598,7 +598,7 @@
       "contratoAte": 2029
     },
     {
-      "id": 3223,
+      "id": 3109,
       "nome": "Menezes",
       "idade": 23,
       "posicao": "VOL",
@@ -620,91 +620,6 @@
         "profissionalismo": 14
       },
       "salario": 7500,
-      "contratoAte": 2026
-    },
-    {
-      "id": 3224,
-      "nome": "Reinaldo Sergipano",
-      "idade": 33,
-      "posicao": "ZAG",
-      "posicoesSecundarias": [
-        "VOL"
-      ],
-      "atributos": {
-        "finalizacao": 8,
-        "passe": 9,
-        "desarme": 11,
-        "drible": 8,
-        "velocidade": 10,
-        "resistencia": 11,
-        "decisao": 11,
-        "determinacao": 9,
-        "reflexos": 1,
-        "posicionamento": 2
-      },
-      "ocultos": {
-        "potencial": 49,
-        "propensaoLesao": 4,
-        "profissionalismo": 19
-      },
-      "salario": 6000,
-      "contratoAte": 2027
-    },
-    {
-      "id": 3225,
-      "nome": "Jefferson Pinheiro",
-      "idade": 26,
-      "posicao": "PD",
-      "posicoesSecundarias": [
-        "PE"
-      ],
-      "atributos": {
-        "finalizacao": 9,
-        "passe": 9,
-        "desarme": 6,
-        "drible": 11,
-        "velocidade": 10,
-        "resistencia": 9,
-        "decisao": 10,
-        "determinacao": 7,
-        "reflexos": 4,
-        "posicionamento": 1
-      },
-      "ocultos": {
-        "potencial": 46,
-        "propensaoLesao": 8,
-        "profissionalismo": 11
-      },
-      "salario": 3000,
-      "contratoAte": 2028
-    },
-    {
-      "id": 3226,
-      "nome": "Kauã Moura",
-      "idade": 19,
-      "posicao": "PE",
-      "posicoesSecundarias": [
-        "PD",
-        "SA"
-      ],
-      "atributos": {
-        "finalizacao": 6,
-        "passe": 9,
-        "desarme": 7,
-        "drible": 8,
-        "velocidade": 11,
-        "resistencia": 4,
-        "decisao": 8,
-        "determinacao": 9,
-        "reflexos": 1,
-        "posicionamento": 4
-      },
-      "ocultos": {
-        "potencial": 51,
-        "propensaoLesao": 7,
-        "profissionalismo": 14
-      },
-      "salario": 3000,
       "contratoAte": 2026
     }
   ]

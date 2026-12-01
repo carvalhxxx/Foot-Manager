@@ -18,7 +18,7 @@
   "caixa": 3000000,
   "elenco": [
     {
-      "id": 2219,
+      "id": 2141,
       "nome": "Aranha",
       "idade": 21,
       "posicao": "GOL",
@@ -43,7 +43,7 @@
       "contratoAte": 2029
     },
     {
-      "id": 2220,
+      "id": 2142,
       "nome": "Jefferson Luís",
       "idade": 31,
       "posicao": "GOL",
@@ -68,7 +68,7 @@
       "contratoAte": 2028
     },
     {
-      "id": 2221,
+      "id": 2143,
       "nome": "Max Miller",
       "idade": 27,
       "posicao": "ZAG",
@@ -93,7 +93,7 @@
       "contratoAte": 2029
     },
     {
-      "id": 2222,
+      "id": 2144,
       "nome": "Samuel",
       "idade": 21,
       "posicao": "ZAG",
@@ -121,7 +121,7 @@
       "contratoAte": 2027
     },
     {
-      "id": 2223,
+      "id": 2145,
       "nome": "Ben Hur",
       "idade": 29,
       "posicao": "ZAG",
@@ -146,7 +146,7 @@
       "contratoAte": 2027
     },
     {
-      "id": 2224,
+      "id": 2146,
       "nome": "Nathan",
       "idade": 27,
       "posicao": "ZAG",
@@ -171,7 +171,7 @@
       "contratoAte": 2028
     },
     {
-      "id": 2225,
+      "id": 2147,
       "nome": "Gabriel Ferreira",
       "idade": 28,
       "posicao": "LD",
@@ -196,7 +196,7 @@
       "contratoAte": 2027
     },
     {
-      "id": 2226,
+      "id": 2148,
       "nome": "Rayne",
       "idade": 28,
       "posicao": "LD",
@@ -221,7 +221,7 @@
       "contratoAte": 2029
     },
     {
-      "id": 2227,
+      "id": 2149,
       "nome": "Renan",
       "idade": 24,
       "posicao": "LE",
@@ -249,7 +249,7 @@
       "contratoAte": 2026
     },
     {
-      "id": 2228,
+      "id": 2150,
       "nome": "Marcelo Augusto",
       "idade": 32,
       "posicao": "LE",
@@ -274,7 +274,7 @@
       "contratoAte": 2027
     },
     {
-      "id": 2229,
+      "id": 2151,
       "nome": "Tomas Bastos",
       "idade": 33,
       "posicao": "VOL",
@@ -299,7 +299,7 @@
       "contratoAte": 2029
     },
     {
-      "id": 2230,
+      "id": 2152,
       "nome": "J. Balao",
       "idade": 23,
       "posicao": "VOL",
@@ -327,7 +327,7 @@
       "contratoAte": 2026
     },
     {
-      "id": 2231,
+      "id": 2153,
       "nome": "Diego Fumaça",
       "idade": 31,
       "posicao": "MC",
@@ -352,7 +352,7 @@
       "contratoAte": 2027
     },
     {
-      "id": 2232,
+      "id": 2154,
       "nome": "Rafinha",
       "idade": 29,
       "posicao": "MC",
@@ -377,7 +377,7 @@
       "contratoAte": 2028
     },
     {
-      "id": 2233,
+      "id": 2155,
       "nome": "Evanderson",
       "idade": 27,
       "posicao": "MO",
@@ -406,7 +406,7 @@
       "contratoAte": 2029
     },
     {
-      "id": 2234,
+      "id": 2156,
       "nome": "Jhonatan Lima",
       "idade": 20,
       "posicao": "MD",
@@ -431,7 +431,7 @@
       "contratoAte": 2026
     },
     {
-      "id": 2235,
+      "id": 2157,
       "nome": "Rafael da Conceição",
       "idade": 21,
       "posicao": "ME",
@@ -456,7 +456,7 @@
       "contratoAte": 2029
     },
     {
-      "id": 2236,
+      "id": 2158,
       "nome": "Carlos Alberto Guimarães Filho",
       "idade": 29,
       "posicao": "ATA",
@@ -484,7 +484,7 @@
       "contratoAte": 2028
     },
     {
-      "id": 2237,
+      "id": 2159,
       "nome": "Kayke",
       "idade": 38,
       "posicao": "ATA",
@@ -509,7 +509,7 @@
       "contratoAte": 2027
     },
     {
-      "id": 2238,
+      "id": 2160,
       "nome": "Léo Reis",
       "idade": 24,
       "posicao": "ATA",
@@ -534,7 +534,7 @@
       "contratoAte": 2028
     },
     {
-      "id": 2239,
+      "id": 2161,
       "nome": "Marcos Calazans",
       "idade": 29,
       "posicao": "ATA",
@@ -562,7 +562,7 @@
       "contratoAte": 2026
     },
     {
-      "id": 2240,
+      "id": 2162,
       "nome": "Da Silva",
       "idade": 26,
       "posicao": "ATA",
@@ -590,7 +590,7 @@
       "contratoAte": 2028
     },
     {
-      "id": 2241,
+      "id": 2163,
       "nome": "Julio Rodrigues",
       "idade": 24,
       "posicao": "ATA",
@@ -616,106 +616,6 @@
       },
       "salario": 5000,
       "contratoAte": 2029
-    },
-    {
-      "id": 2242,
-      "nome": "Henrique Carioca",
-      "idade": 26,
-      "posicao": "GOL",
-      "atributos": {
-        "finalizacao": 2,
-        "passe": 8,
-        "desarme": 1,
-        "drible": 5,
-        "velocidade": 12,
-        "resistencia": 1,
-        "decisao": 7,
-        "determinacao": 7,
-        "reflexos": 12,
-        "posicionamento": 12
-      },
-      "ocultos": {
-        "potencial": 50,
-        "propensaoLesao": 10,
-        "profissionalismo": 14
-      },
-      "salario": 7500,
-      "contratoAte": 2029
-    },
-    {
-      "id": 2243,
-      "nome": "Nicolas Baiano",
-      "idade": 31,
-      "posicao": "MC",
-      "atributos": {
-        "finalizacao": 10,
-        "passe": 9,
-        "desarme": 12,
-        "drible": 9,
-        "velocidade": 7,
-        "resistencia": 9,
-        "decisao": 14,
-        "determinacao": 8,
-        "reflexos": 3,
-        "posicionamento": 2
-      },
-      "ocultos": {
-        "potencial": 49,
-        "propensaoLesao": 7,
-        "profissionalismo": 9
-      },
-      "salario": 6000,
-      "contratoAte": 2027
-    },
-    {
-      "id": 2244,
-      "nome": "Edson Sales",
-      "idade": 28,
-      "posicao": "PD",
-      "atributos": {
-        "finalizacao": 13,
-        "passe": 9,
-        "desarme": 7,
-        "drible": 12,
-        "velocidade": 12,
-        "resistencia": 8,
-        "decisao": 9,
-        "determinacao": 11,
-        "reflexos": 3,
-        "posicionamento": 2
-      },
-      "ocultos": {
-        "potencial": 53,
-        "propensaoLesao": 9,
-        "profissionalismo": 10
-      },
-      "salario": 13500,
-      "contratoAte": 2028
-    },
-    {
-      "id": 2245,
-      "nome": "Bruno Araújo",
-      "idade": 26,
-      "posicao": "PE",
-      "atributos": {
-        "finalizacao": 10,
-        "passe": 11,
-        "desarme": 5,
-        "drible": 9,
-        "velocidade": 10,
-        "resistencia": 9,
-        "decisao": 9,
-        "determinacao": 8,
-        "reflexos": 2,
-        "posicionamento": 2
-      },
-      "ocultos": {
-        "potencial": 48,
-        "propensaoLesao": 10,
-        "profissionalismo": 8
-      },
-      "salario": 3000,
-      "contratoAte": 2026
     }
   ]
 }

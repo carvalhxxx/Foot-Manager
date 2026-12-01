@@ -377,3 +377,164 @@ santa-cruz|Silva|MEI|31|
 santa-cruz|Régis|MEI|33|
 santa-cruz|Matheus Melo|MEI|27|
 santa-cruz|Willian Júnior|MEI|27|
+amazonas|Marcelo Cirino|ATA|33|
+amazonas|Adrien Graffin|ATA|21|
+amazonas|Bernardo Daciolo|ATA|19|
+amazonas|Vinícius Leite|ATA|32|
+amazonas|Ronan|ATA|30|
+amazonas|Kauan Firmo|DEF|19|
+anapolis|Fernandinho|ATA|22|
+anapolis|Gustavo Henrique|ATA|27|
+anapolis|William|ATA|23|
+anapolis|Espanhol|DEF|26|
+anapolis|Marcio Defendi|GOL|21|
+barra-sc|Betinho|ATA|23|
+barra-sc|Marcelinho|ATA|26|
+barra-sc|Lucas Vargas|ATA|20|
+barra-sc|Cléo Silva|ATA|36|
+barra-sc|Gabriel Silva|ATA|26|
+barra-sc|Renan Bernabé|ATA|22|
+barra-sc|Nicolas|ATA|24|
+botafogo-pb|Diego Tavares|ATA|34|
+botafogo-pb|Wendel Lomar|ATA|29|
+botafogo-pb|Kayon|ATA|21|
+brusque|Macário|ATA|24|
+brusque|Marlyson|ATA|28|
+caxias|Diego Quirino|ATA|32|
+caxias|Calyson Rosa|ATA|32|
+caxias|Dentinho|ATA|28|
+confianca|Iago|ATA|29|
+confianca|Danielzinho|ATA|26|
+ferroviaria|Gustavo|GOL|21|
+ferroviaria|Dênis Júnior|GOL|27|
+ferroviaria|I. Carvalho|GOL|19|
+ferroviaria|Rhuan|DEF|25|
+ferroviaria|Carlão|DEF|25|
+ferroviaria|Vinícius Kauê|DEF|22|
+ferroviaria|Felipe Rodrigues|DEF|30|
+ferroviaria|Lucas Rodrigues|DEF|26|
+ferroviaria|Zé Vitor|DEF|23|
+ferroviaria|Guilherme Ferreira|DEF|25|
+ferroviaria|Gustavo Medina|DEF|24|
+ferroviaria|Eduardo Oliveira|DEF|18|
+ferroviaria|Arthur Schilling|MEI|20|
+ferroviaria|David|MEI|21|
+ferroviaria|Fernandinho|MEI|22|
+ferroviaria|Alencar|MEI|23|
+ferroviaria|Alan|MEI|23|
+ferroviaria|Albano|MEI|28|
+ferroviaria|Sam McNee|MEI|19|
+ferroviaria|Ricardinho|MEI|36|
+ferroviaria|Rafael Carrilho|MEI|30|
+ferroviaria|Guilherme Maranhão|ATA|29|
+ferroviaria|Juninho|ATA|30|
+ferroviaria|Pedrinho|ATA|20|
+ferroviaria|Mateus Cantarelli|ATA|20|
+ferroviaria|Pedro Estevam|ATA|20|
+ferroviaria|Denilson|ATA|27|
+ferroviaria|Douglas Skilo|ATA|31|
+figueirense|Igor Bolt|ATA|25|
+figueirense|Arthur Martins|ATA|26|
+figueirense|Émerson Galego|ATA|26|
+floresta|João Celeri|ATA|26|
+floresta|Baianinho|ATA|26|
+guarani|Mateus Claus|GOL|30|
+guarani|Fred Conte|GOL|22|
+guarani|Raphael Rodrigues|DEF|26|
+guarani|Yan Henrique|DEF|20|
+guarani|Ynaiã|DEF|26|
+guarani|Maurício Antônio|DEF|34|
+guarani|Matheus Montagnine|DEF|25|
+guarani|Rafael Donato|DEF|36|
+guarani|Rian|DEF|21|
+guarani|Edson|DEF|23|
+guarani|Wictor|DEF|18|
+guarani|Ralf|MEI|41|
+guarani|Willian Farias|MEI|36|
+guarani|Isaque|MEI|28|
+guarani|Nathan Melo|MEI|24|
+guarani|Kauã Jesus|MEI|22|
+guarani|Luis Otavio|MEI|25|
+guarani|João Paulo|MEI|35|
+guarani|Kaua|MEI|17|
+guarani|D. Torres|MEI|35|
+guarani|Éverton Brito|ATA|30|
+guarani|Lucca|ATA|35|
+guarani|Kewen|ATA|21|
+guarani|Rafael Freitas|ATA|20|
+guarani|Neto Costa|ATA|28|
+inter-de-limeira|Felipe Saraiva|ATA|27|
+inter-de-limeira|Miguel Bianconi|ATA|33|
+ituano|Alason Carioca|ATA|26|
+ituano|Bruno Alves|ATA|33|
+ituano|Gabriel Razera|ATA|21|
+ituano|Marlinho|ATA|20|
+ituano|Neto Berola|ATA|38|
+ituano|Léo Passos|ATA|26|
+ituano|Richard|DEF|20|
+maranhao|Rafael Teixeira|ATA|24|
+maringa|Rai|ATA|21|
+maringa|Rafael|ATA|25|
+paysandu|Kleiton|ATA|26|
+paysandu|Ítalo Carvalho|ATA|29|
+paysandu|Thayllon|ATA|24|
+paysandu|Thalyson|ATA|19|
+paysandu|larley|DEF|20|
+paysandu|Matheus Capixaba|DEF|19|
+paysandu|Lucas Rodrigues|DEF|23|
+paysandu|Emerson|MEI|20|
+volta-redonda|Deivity|GOL|34|
+volta-redonda|Heitor Silva|GOL|26|
+volta-redonda|Avelino|GOL|27|
+volta-redonda|Rafael Castro|DEF|30|
+volta-redonda|Lucas Adell|DEF|25|
+volta-redonda|Wellington Silva|DEF|37|
+volta-redonda|Lucas Rocha|DEF|30|
+volta-redonda|Fabrício Silva Dornellas|DEF|35|
+volta-redonda|Alan|DEF|24|
+volta-redonda|Jean Victor|DEF|31|
+volta-redonda|Juninho|DEF|26|
+volta-redonda|João Valença|DEF|19|
+volta-redonda|Juninho Ramos|MEI|23|
+volta-redonda|Juliano Fabro|MEI|26|
+volta-redonda|Wagninho|MEI|25|
+volta-redonda|Luciano Naninho|MEI|33|
+volta-redonda|Caio Silva|MEI|20|
+volta-redonda|Caetano|MEI|20|
+volta-redonda|Bruno Barra|MEI|39|
+volta-redonda|Henrique Silva|MEI|31|
+volta-redonda|Dener|MEI|34|
+volta-redonda|Marquinhos|ATA|27|
+volta-redonda|Wendel|ATA|23|
+volta-redonda|Rafael Furtado|ATA|26|
+volta-redonda|Miguel Teixeira|ATA|19|
+volta-redonda|Andrey|ATA|24|
+volta-redonda|Matheus Régis|ATA|26|
+volta-redonda|Levi|ATA|19|
+ypiranga|Edu|GOL|23|
+ypiranga|Lucas Maticoli|GOL|28|
+ypiranga|Zé Carlos|GOL|40|
+ypiranga|Leo Gobo|DEF|29|
+ypiranga|Walce|DEF|26|
+ypiranga|Willian Gomes|DEF|36|
+ypiranga|Grechi|DEF|20|
+ypiranga|Dudu|DEF|22|
+ypiranga|Cleiton|DEF|32|
+ypiranga|Reinaldo|DEF|36|
+ypiranga|Ranisson|DEF|23|
+ypiranga|Adilson Junior|DEF|21|
+ypiranga|Kauan Bruno|MEI|21|
+ypiranga|Dionísio|MEI|31|
+ypiranga|Robson|MEI|33|
+ypiranga|Léo Rafael|MEI|24|
+ypiranga|Lucas Ramos|MEI|24|
+ypiranga|Rian|MEI|21|
+ypiranga|Ramon|MEI|25|
+ypiranga|L. Pitol|MEI|18|
+ypiranga|Mago|ATA|22|
+ypiranga|Alex Goncalves|ATA|35|
+ypiranga|Felipe Ferreira|ATA|30|
+ypiranga|Gustavo Santos|ATA|23|
+ypiranga|Nathan Zamith|ATA|20|
+ypiranga|Vini Charopem|ATA|27|
+ypiranga|Marcelinho|ATA|30|

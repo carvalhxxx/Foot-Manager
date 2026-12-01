@@ -779,28 +779,31 @@
     },
     {
       "id": 60,
-      "nome": "Douglas Paranaense",
-      "idade": 23,
-      "posicao": "MC",
+      "nome": "Erick Belé",
+      "idade": 19,
+      "posicao": "ATA",
+      "posicoesSecundarias": [
+        "SA"
+      ],
       "atributos": {
-        "finalizacao": 14,
-        "passe": 16,
-        "desarme": 13,
-        "drible": 13,
-        "velocidade": 10,
-        "resistencia": 16,
-        "decisao": 12,
-        "determinacao": 13,
-        "reflexos": 4,
-        "posicionamento": 1
+        "finalizacao": 10,
+        "passe": 10,
+        "desarme": 10,
+        "drible": 11,
+        "velocidade": 12,
+        "resistencia": 12,
+        "decisao": 13,
+        "determinacao": 11,
+        "reflexos": 2,
+        "posicionamento": 3
       },
       "ocultos": {
-        "potencial": 75,
-        "propensaoLesao": 6,
-        "profissionalismo": 10
+        "potencial": 66,
+        "propensaoLesao": 5,
+        "profissionalismo": 15
       },
-      "salario": 350000,
-      "contratoAte": 2028
+      "salario": 13500,
+      "contratoAte": 2027
     }
   ]
 }

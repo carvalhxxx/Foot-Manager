@@ -18,7 +18,7 @@
   "caixa": 3000000,
   "elenco": [
     {
-      "id": 1946,
+      "id": 1886,
       "nome": "Yuri",
       "idade": 28,
       "posicao": "GOL",
@@ -43,7 +43,7 @@
       "contratoAte": 2028
     },
     {
-      "id": 1947,
+      "id": 1887,
       "nome": "Dida",
       "idade": 40,
       "posicao": "GOL",
@@ -68,7 +68,7 @@
       "contratoAte": 2029
     },
     {
-      "id": 1948,
+      "id": 1888,
       "nome": "Julio Cesar",
       "idade": 39,
       "posicao": "GOL",
@@ -93,7 +93,7 @@
       "contratoAte": 2028
     },
     {
-      "id": 1949,
+      "id": 1889,
       "nome": "Almir",
       "idade": 31,
       "posicao": "ZAG",
@@ -118,7 +118,7 @@
       "contratoAte": 2028
     },
     {
-      "id": 1950,
+      "id": 1890,
       "nome": "Heltton",
       "idade": 32,
       "posicao": "ZAG",
@@ -146,7 +146,7 @@
       "contratoAte": 2029
     },
     {
-      "id": 1951,
+      "id": 1891,
       "nome": "Victor Pereira",
       "idade": 33,
       "posicao": "ZAG",
@@ -174,7 +174,7 @@
       "contratoAte": 2029
     },
     {
-      "id": 1952,
+      "id": 1892,
       "nome": "E. Landini",
       "idade": 29,
       "posicao": "ZAG",
@@ -199,7 +199,7 @@
       "contratoAte": 2027
     },
     {
-      "id": 1953,
+      "id": 1893,
       "nome": "Magno Nunes Rodrigues",
       "idade": 33,
       "posicao": "LD",
@@ -227,7 +227,7 @@
       "contratoAte": 2026
     },
     {
-      "id": 1954,
+      "id": 1894,
       "nome": "L. B. Fernandes",
       "idade": 18,
       "posicao": "LD",
@@ -252,7 +252,7 @@
       "contratoAte": 2027
     },
     {
-      "id": 1955,
+      "id": 1895,
       "nome": "P. C. Freitas Barreto",
       "idade": 26,
       "posicao": "LE",
@@ -281,7 +281,7 @@
       "contratoAte": 2027
     },
     {
-      "id": 1956,
+      "id": 1896,
       "nome": "Sandro",
       "idade": 37,
       "posicao": "LE",
@@ -306,7 +306,7 @@
       "contratoAte": 2027
     },
     {
-      "id": 1957,
+      "id": 1897,
       "nome": "Octávio",
       "idade": 32,
       "posicao": "VOL",
@@ -334,7 +334,7 @@
       "contratoAte": 2027
     },
     {
-      "id": 1958,
+      "id": 1898,
       "nome": "A. Quinonez",
       "idade": 21,
       "posicao": "VOL",
@@ -363,7 +363,7 @@
       "contratoAte": 2028
     },
     {
-      "id": 1959,
+      "id": 1899,
       "nome": "Matheus Lira",
       "idade": 27,
       "posicao": "MC",
@@ -392,7 +392,7 @@
       "contratoAte": 2026
     },
     {
-      "id": 1960,
+      "id": 1900,
       "nome": "Oliver",
       "idade": 20,
       "posicao": "MC",
@@ -417,7 +417,7 @@
       "contratoAte": 2026
     },
     {
-      "id": 1961,
+      "id": 1901,
       "nome": "Rafael Carioca",
       "idade": 33,
       "posicao": "MC",
@@ -445,7 +445,7 @@
       "contratoAte": 2027
     },
     {
-      "id": 1962,
+      "id": 1902,
       "nome": "Luizinho",
       "idade": 29,
       "posicao": "MO",
@@ -470,7 +470,7 @@
       "contratoAte": 2026
     },
     {
-      "id": 1963,
+      "id": 1903,
       "nome": "Magno",
       "idade": 35,
       "posicao": "MD",
@@ -498,7 +498,7 @@
       "contratoAte": 2028
     },
     {
-      "id": 1964,
+      "id": 1904,
       "nome": "Marcelo",
       "idade": 37,
       "posicao": "ME",
@@ -523,7 +523,7 @@
       "contratoAte": 2027
     },
     {
-      "id": 1965,
+      "id": 1905,
       "nome": "A. Medeiros",
       "idade": 35,
       "posicao": "ATA",
@@ -548,7 +548,7 @@
       "contratoAte": 2028
     },
     {
-      "id": 1966,
+      "id": 1906,
       "nome": "Bere",
       "idade": 22,
       "posicao": "ATA",
@@ -573,7 +573,7 @@
       "contratoAte": 2029
     },
     {
-      "id": 1967,
+      "id": 1907,
       "nome": "Mendes",
       "idade": 19,
       "posicao": "ATA",
@@ -598,7 +598,7 @@
       "contratoAte": 2027
     },
     {
-      "id": 1968,
+      "id": 1908,
       "nome": "Pablo Thomaz",
       "idade": 26,
       "posicao": "ATA",
@@ -626,7 +626,7 @@
       "contratoAte": 2027
     },
     {
-      "id": 1969,
+      "id": 1909,
       "nome": "Rafael Lucas da Costa Rodrigues",
       "idade": 25,
       "posicao": "ATA",
@@ -654,7 +654,7 @@
       "contratoAte": 2027
     },
     {
-      "id": 1970,
+      "id": 1910,
       "nome": "Lucas Sibito",
       "idade": 28,
       "posicao": "ATA",
@@ -682,7 +682,7 @@
       "contratoAte": 2026
     },
     {
-      "id": 1971,
+      "id": 1911,
       "nome": "Bernardo",
       "idade": 21,
       "posicao": "VOL",
@@ -710,7 +710,7 @@
       "contratoAte": 2029
     },
     {
-      "id": 1972,
+      "id": 1912,
       "nome": "Vinícius Matheus",
       "idade": 31,
       "posicao": "MO",
@@ -739,7 +739,7 @@
       "contratoAte": 2028
     },
     {
-      "id": 1973,
+      "id": 1913,
       "nome": "Caio Vitor",
       "idade": 25,
       "posicao": "MC",
@@ -765,59 +765,6 @@
       },
       "salario": 6000,
       "contratoAte": 2027
-    },
-    {
-      "id": 1974,
-      "nome": "Rogério Castro",
-      "idade": 33,
-      "posicao": "PD",
-      "posicoesSecundarias": [
-        "MD"
-      ],
-      "atributos": {
-        "finalizacao": 11,
-        "passe": 12,
-        "desarme": 9,
-        "drible": 9,
-        "velocidade": 9,
-        "resistencia": 7,
-        "decisao": 10,
-        "determinacao": 10,
-        "reflexos": 3,
-        "posicionamento": 4
-      },
-      "ocultos": {
-        "potencial": 46,
-        "propensaoLesao": 11,
-        "profissionalismo": 4
-      },
-      "salario": 3000,
-      "contratoAte": 2029
-    },
-    {
-      "id": 1975,
-      "nome": "Leandro Moura",
-      "idade": 31,
-      "posicao": "PE",
-      "atributos": {
-        "finalizacao": 12,
-        "passe": 9,
-        "desarme": 7,
-        "drible": 15,
-        "velocidade": 10,
-        "resistencia": 8,
-        "decisao": 13,
-        "determinacao": 9,
-        "reflexos": 1,
-        "posicionamento": 3
-      },
-      "ocultos": {
-        "potencial": 55,
-        "propensaoLesao": 3,
-        "profissionalismo": 3
-      },
-      "salario": 20000,
-      "contratoAte": 2029
     }
   ]
 }

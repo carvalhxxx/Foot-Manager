@@ -18,7 +18,7 @@
   "caixa": 3000000,
   "elenco": [
     {
-      "id": 1784,
+      "id": 1735,
       "nome": "Batista Eduardo",
       "idade": 21,
       "posicao": "GOL",
@@ -43,7 +43,7 @@
       "contratoAte": 2026
     },
     {
-      "id": 1785,
+      "id": 1736,
       "nome": "Gustavo Sciencia",
       "idade": 22,
       "posicao": "ZAG",
@@ -68,7 +68,7 @@
       "contratoAte": 2026
     },
     {
-      "id": 1786,
+      "id": 1737,
       "nome": "Carlos Eduardo",
       "idade": 24,
       "posicao": "ZAG",
@@ -93,7 +93,7 @@
       "contratoAte": 2029
     },
     {
-      "id": 1787,
+      "id": 1738,
       "nome": "Gustavo Salomão",
       "idade": 28,
       "posicao": "ZAG",
@@ -121,7 +121,7 @@
       "contratoAte": 2027
     },
     {
-      "id": 1788,
+      "id": 1739,
       "nome": "Eduardo Biazus",
       "idade": 24,
       "posicao": "LD",
@@ -146,7 +146,7 @@
       "contratoAte": 2028
     },
     {
-      "id": 1789,
+      "id": 1740,
       "nome": "Lucas Hipólito",
       "idade": 30,
       "posicao": "LD",
@@ -171,7 +171,7 @@
       "contratoAte": 2029
     },
     {
-      "id": 1790,
+      "id": 1741,
       "nome": "Eric Botteghin",
       "idade": 38,
       "posicao": "LE",
@@ -199,7 +199,7 @@
       "contratoAte": 2027
     },
     {
-      "id": 1791,
+      "id": 1742,
       "nome": "Wellington",
       "idade": 21,
       "posicao": "LE",
@@ -224,7 +224,7 @@
       "contratoAte": 2028
     },
     {
-      "id": 1792,
+      "id": 1743,
       "nome": "Denis",
       "idade": 21,
       "posicao": "VOL",
@@ -252,7 +252,7 @@
       "contratoAte": 2027
     },
     {
-      "id": 1793,
+      "id": 1744,
       "nome": "Tontini Felipe",
       "idade": 30,
       "posicao": "MC",
@@ -277,7 +277,7 @@
       "contratoAte": 2028
     },
     {
-      "id": 1794,
+      "id": 1745,
       "nome": "Hudson",
       "idade": 24,
       "posicao": "MO",
@@ -302,7 +302,7 @@
       "contratoAte": 2027
     },
     {
-      "id": 1795,
+      "id": 1746,
       "nome": "Thiaguinho",
       "idade": 28,
       "posicao": "MD",
@@ -330,7 +330,7 @@
       "contratoAte": 2029
     },
     {
-      "id": 1796,
+      "id": 1747,
       "nome": "Cauari",
       "idade": 23,
       "posicao": "ATA",
@@ -358,7 +358,7 @@
       "contratoAte": 2026
     },
     {
-      "id": 1797,
+      "id": 1748,
       "nome": "Igor Torres",
       "idade": 25,
       "posicao": "ATA",
@@ -386,7 +386,7 @@
       "contratoAte": 2026
     },
     {
-      "id": 1798,
+      "id": 1749,
       "nome": "João Diogo",
       "idade": 26,
       "posicao": "ATA",
@@ -411,7 +411,7 @@
       "contratoAte": 2028
     },
     {
-      "id": 1799,
+      "id": 1750,
       "nome": "Guilherme Henrique de Oliveira Morais",
       "idade": 19,
       "posicao": "ATA",
@@ -436,7 +436,7 @@
       "contratoAte": 2028
     },
     {
-      "id": 1800,
+      "id": 1751,
       "nome": "Matheus Cadorini",
       "idade": 23,
       "posicao": "ATA",
@@ -464,7 +464,7 @@
       "contratoAte": 2027
     },
     {
-      "id": 1801,
+      "id": 1752,
       "nome": "Fernando Gomes",
       "idade": 23,
       "posicao": "GOL",
@@ -489,7 +489,7 @@
       "contratoAte": 2029
     },
     {
-      "id": 1802,
+      "id": 1753,
       "nome": "Jorge Tavares",
       "idade": 22,
       "posicao": "GOL",
@@ -514,7 +514,7 @@
       "contratoAte": 2028
     },
     {
-      "id": 1803,
+      "id": 1754,
       "nome": "Lucas Santos",
       "idade": 24,
       "posicao": "ZAG",
@@ -539,7 +539,7 @@
       "contratoAte": 2028
     },
     {
-      "id": 1804,
+      "id": 1755,
       "nome": "Cristiano Garcia",
       "idade": 30,
       "posicao": "VOL",
@@ -567,7 +567,7 @@
       "contratoAte": 2028
     },
     {
-      "id": 1805,
+      "id": 1756,
       "nome": "Ivan Garcia",
       "idade": 35,
       "posicao": "MC",
@@ -592,7 +592,7 @@
       "contratoAte": 2028
     },
     {
-      "id": 1806,
+      "id": 1757,
       "nome": "Paulinho",
       "idade": 30,
       "posicao": "MC",
@@ -620,7 +620,7 @@
       "contratoAte": 2028
     },
     {
-      "id": 1807,
+      "id": 1758,
       "nome": "André Mineiro",
       "idade": 27,
       "posicao": "ME",
@@ -648,7 +648,7 @@
       "contratoAte": 2027
     },
     {
-      "id": 1808,
+      "id": 1759,
       "nome": "João Brito",
       "idade": 33,
       "posicao": "PD",
@@ -674,35 +674,6 @@
       },
       "salario": 3000,
       "contratoAte": 2026
-    },
-    {
-      "id": 1809,
-      "nome": "Henrique Melo",
-      "idade": 33,
-      "posicao": "PE",
-      "posicoesSecundarias": [
-        "ME",
-        "SA"
-      ],
-      "atributos": {
-        "finalizacao": 9,
-        "passe": 11,
-        "desarme": 8,
-        "drible": 12,
-        "velocidade": 9,
-        "resistencia": 10,
-        "decisao": 9,
-        "determinacao": 9,
-        "reflexos": 1,
-        "posicionamento": 3
-      },
-      "ocultos": {
-        "potencial": 48,
-        "propensaoLesao": 6,
-        "profissionalismo": 7
-      },
-      "salario": 5000,
-      "contratoAte": 2027
     }
   ]
 }

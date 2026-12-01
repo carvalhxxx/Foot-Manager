@@ -77,9 +77,15 @@ public static class GeradorDeMundoReal
             .Select(j => ForcaPeloValor(j.ValorEmEuros!.Value, j.Idade ?? 26)).OrderByDescending(f => f).ToArray();
         var nivelPelaReputacao = 48 + (int)Math.Round(modelo.Reputacao * 0.25);
         var nivel = comValor.Length >= 8 ? (int)Math.Round(comValor.Take(15).Average()) : nivelPelaReputacao;
+        if (modelo.Divisao == 1)
+        {
+            nivel = Math.Max(nivel, 62);
+        }
 
         // Quem não tem valor de mercado costuma ser reserva: fica no quartil de baixo do elenco conhecido.
-        var nivelSemValor = comValor.Length >= 8 ? comValor[(int)(comValor.Length * 0.75)] - 1 : nivel - 3;
+        var nivelSemValor = comValor.Length >= 8
+            ? comValor[(int)(comValor.Length * 0.75)] - (modelo.Divisao == 1 ? 0 : 1)
+            : nivel - 3;
 
         var jogadores = new GeradorDeJogadores(aleatorio);
         var candidatos = Distribuir(modelo.Elenco)
@@ -109,6 +115,27 @@ public static class GeradorDeMundoReal
             {
                 faltando.Add(posicao);
             }
+        }
+
+        // Segunda passada: antes de inventar jogadores genéricos, aproveita jogadores reais restantes do mesmo setor.
+        for (var i = faltando.Count - 1; i >= 0; i--)
+        {
+            var setorVaga = faltando[i].Setor();
+            var indice = restantes.FindIndex(c => c.Posicao.Setor() == setorVaga);
+            if (indice >= 0)
+            {
+                escolhidos.Add(restantes[indice]);
+                restantes.RemoveAt(indice);
+                faltando.RemoveAt(i);
+            }
+        }
+
+        // Se o clube já tem elenco real robusto (>= 22 atletas com cobertura mínima de goleiros e linha),
+        // evita completar vagas extras com nomes genéricos apenas para preencher o elenco-base.
+        var goleirosEscolhidos = escolhidos.Count(c => c.Posicao == Posicao.Goleiro);
+        if (escolhidos.Count + restantes.Count >= 22 && goleirosEscolhidos >= 2)
+        {
+            faltando.Clear();
         }
 
         escolhidos.AddRange(restantes.Take(Math.Max(0, ElencoMaximo - escolhidos.Count - faltando.Count)));
