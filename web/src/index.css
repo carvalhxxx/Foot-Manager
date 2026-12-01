@@ -2936,3 +2936,44 @@ select {
     grid-template-columns: 1fr;
   }
 }
+
+/* ------------------------------------------------------------------ início clássico: painel à esquerda + elenco */
+
+.corpo-jogo[data-tela='inicio'] .conteudo {
+  max-width: 1520px;
+}
+
+.tela-inicio-classica {
+  display: grid;
+  grid-template-columns: 320px minmax(0, 1fr);
+  gap: 18px;
+  align-items: start;
+}
+
+.inicio-coluna-esquerda {
+  position: sticky;
+  top: 72px;
+}
+
+.inicio-coluna-esquerda .painel-partida {
+  max-width: none;
+  margin: 0;
+}
+
+.inicio-coluna-elenco {
+  min-width: 0;
+}
+
+.inicio-coluna-elenco .cabecalho {
+  display: none;
+}
+
+@media (max-width: 980px) {
+  .tela-inicio-classica {
+    grid-template-columns: 1fr;
+  }
+
+  .inicio-coluna-esquerda {
+    position: static;
+  }
+}

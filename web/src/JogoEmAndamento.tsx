@@ -183,76 +183,83 @@ export function JogoEmAndamento({ nucleo, mundo, botaoTema, slotId, armazenament
     atualizar()
   }
 
+  const renderizarElenco = () => (
+    <Elenco
+      jogadores={dados(nucleo.elenco())}
+      erros={errosElenco}
+      aoRenovar={(id, anos) => {
+        const r = nucleo.renovarContrato(id, anos)
+        setErrosElenco(r.ok ? [] : descreverErros(r.erros))
+        if (r.ok) {
+          salvar()
+        }
+        atualizar()
+      }}
+      aoDispensar={(id) => {
+        const r = nucleo.dispensar(id)
+        setErrosElenco(r.ok ? [] : descreverErros(r.erros))
+        if (r.ok) {
+          salvar()
+        }
+        atualizar()
+      }}
+      consultarOferta={(id) => {
+        const r = nucleo.ofertaPor(id)
+        setErrosElenco(r.ok ? [] : descreverErros(r.erros))
+        return r.ok ? r.dados : undefined
+      }}
+      aoVender={(id) => {
+        const r = nucleo.vender(id)
+        setErrosElenco(r.ok ? [] : descreverErros(r.erros))
+        if (r.ok) {
+          salvar()
+        }
+        atualizar()
+      }}
+      base={dados(nucleo.base())}
+      aoPromover={(id) => {
+        const r = nucleo.promoverDaBase(id)
+        setErrosElenco(r.ok ? [] : descreverErros(r.erros))
+        if (r.ok) {
+          salvar()
+        }
+        atualizar()
+      }}
+    />
+  )
+
   const conteudo = () => {
     switch (tela) {
       case 'inicio':
         return financas ? (
-          <PainelPartida
-            estado={estado}
-            caixa={financas.caixa}
-            acoes={acoesDaRodada}
-            aoDisputarTorneioEspecial={(tipo) => {
-              dados(nucleo.disputarTorneioEspecial(tipo))
-              salvar()
-              atualizar()
-            }}
-            aoResponderSelecao={(aceitar) => {
-              dados(nucleo.responderConviteSelecao(aceitar))
-              salvar()
-              atualizar()
-            }}
-            aoDisputarSelecao={() => {
-              dados(nucleo.disputarTorneioSelecao())
-              salvar()
-              atualizar()
-            }}
-          />
+          <div className="tela-inicio-classica">
+            <aside className="inicio-coluna-esquerda">
+              <PainelPartida
+                estado={estado}
+                caixa={financas.caixa}
+                acoes={acoesDaRodada}
+                aoDisputarTorneioEspecial={(tipo) => {
+                  dados(nucleo.disputarTorneioEspecial(tipo))
+                  salvar()
+                  atualizar()
+                }}
+                aoResponderSelecao={(aceitar) => {
+                  dados(nucleo.responderConviteSelecao(aceitar))
+                  salvar()
+                  atualizar()
+                }}
+                aoDisputarSelecao={() => {
+                  dados(nucleo.disputarTorneioSelecao())
+                  salvar()
+                  atualizar()
+                }}
+              />
+            </aside>
+            <div className="inicio-coluna-elenco">{renderizarElenco()}</div>
+          </div>
         ) : null
       case 'elenco':
-        return (
-          <Elenco
-            jogadores={dados(nucleo.elenco())}
-            erros={errosElenco}
-            aoRenovar={(id, anos) => {
-              const r = nucleo.renovarContrato(id, anos)
-              setErrosElenco(r.ok ? [] : descreverErros(r.erros))
-              if (r.ok) {
-                salvar()
-              }
-              atualizar()
-            }}
-            aoDispensar={(id) => {
-              const r = nucleo.dispensar(id)
-              setErrosElenco(r.ok ? [] : descreverErros(r.erros))
-              if (r.ok) {
-                salvar()
-              }
-              atualizar()
-            }}
-            consultarOferta={(id) => {
-              const r = nucleo.ofertaPor(id)
-              setErrosElenco(r.ok ? [] : descreverErros(r.erros))
-              return r.ok ? r.dados : undefined
-            }}
-            aoVender={(id) => {
-              const r = nucleo.vender(id)
-              setErrosElenco(r.ok ? [] : descreverErros(r.erros))
-              if (r.ok) {
-                salvar()
-              }
-              atualizar()
-            }}
-            base={dados(nucleo.base())}
-            aoPromover={(id) => {
-              const r = nucleo.promoverDaBase(id)
-              setErrosElenco(r.ok ? [] : descreverErros(r.erros))
-              if (r.ok) {
-                salvar()
-              }
-              atualizar()
-            }}
-          />
-        )
+        return renderizarElenco()
       case 'mercado':
         return (
           <Mercado
