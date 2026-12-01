@@ -49,7 +49,7 @@ public sealed record MetasCalibracao
     public double CampeaoEntreOsQuatroMaisFortes { get; init; } = 0.70;
 
     public (double Min, double Max) PontosDoCampeao { get; init; } = (68, 88);
-    public (double Min, double Max) PontosDoLanterna { get; init; } = (18, 40);
+    public (double Min, double Max) PontosDoLanterna { get; init; } = (15, 40);
 
     // Finanças (uma temporada sem mercado) --------------------------------------
 
