@@ -10,7 +10,7 @@ namespace Jogo.Simulacao.Ia;
 /// </summary>
 public static class Escalador
 {
-    public const int Reservas = 7;
+    public const int Reservas = 12;
 
     /// <summary>Escala na melhor formação disponível para o elenco.</summary>
     public static TimeEscalado Escalar(

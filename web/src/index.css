@@ -2491,3 +2491,119 @@ select {
   width: 112px;
   text-align: right;
 }
+
+/* ------------------------------------------------------------------ escolha de time clássica */
+
+.escolher-classico {
+  max-width: 560px;
+  margin: 0.75rem auto 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.escolher-topo-pais {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+.escolher-label-pais {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: #f5c400;
+  text-shadow: 0 2px 3px rgb(0 0 0 / 60%);
+}
+
+.escolher-select-pais {
+  min-width: 190px;
+  padding: 8px 12px;
+  font-weight: 700;
+  font-size: 0.96rem;
+  border-radius: 4px;
+  border: 2px solid #0d3a1e;
+  background: #ffffff;
+  color: #111111;
+}
+
+.escolher-divisoria {
+  border: none;
+  border-top: 2px solid rgb(0 0 0 / 35%);
+  margin: 0.15rem 0;
+}
+
+.escolher-divisoes-selects {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0.5rem 0;
+}
+
+.escolher-linha-divisao {
+  width: min(360px, 100%);
+}
+
+.escolher-select-divisao {
+  width: 100%;
+  padding: 10px 14px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  border-radius: 4px;
+  border: 2px solid #0d3a1e;
+  background: #ffffff;
+  color: #111111;
+  box-shadow: 0 2px 5px rgb(0 0 0 / 30%);
+}
+
+.escolher-select-divisao.ativo {
+  border-color: #f5c400;
+  box-shadow: 0 0 0 2px rgb(245 196 0 / 45%), 0 3px 8px rgb(0 0 0 / 35%);
+}
+
+.escolher-selecionado {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.escolher-selecionado-info {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.escolher-selecionado-info > div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.escolher-selecionado-nome {
+  font-size: 1.1rem;
+}
+
+.escolher-dicas summary {
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.escolher-dicas ol {
+  margin-top: 0.6rem;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}

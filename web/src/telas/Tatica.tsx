@@ -60,7 +60,7 @@ function IconeCamisa({
   )
 }
 
-const MAXIMO_RESERVAS = 7
+const MAXIMO_RESERVAS = 12
 
 interface Arrasto {
   nome: string

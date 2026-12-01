@@ -5,7 +5,7 @@ namespace Jogo.Motor;
 /// <summary>O que o treinador entrega antes do jogo: formação, titulares, reservas e mentalidade.</summary>
 public sealed class TimeEscalado
 {
-    public const int MaximoReservas = 9;
+    public const int MaximoReservas = 12;
     public const double BonusEntrosamentoMaximo = 0.1;
 
     /// <param name="titulares">11 jogadores alinhados com <see cref="Formacao.PosicoesComGoleiro"/> (o primeiro vai no gol).</param>
